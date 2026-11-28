@@ -391,6 +391,8 @@ const named = (els: El[], words: string[]) => els.find(e => words.includes(e.tex
 /** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close.
  *  A picker that ignores the tap is closed with its own Cancel and a new one opened (gate runs 46158994320 and
  *  46163383574: one picker ignored four taps while the next took the first). */
+/** Points from the OCR'd file name up to its thumbnail's centre in the Files grid (402×874 points). */
+const ICON_ABOVE_NAME = 55;
 function pickInPicker(c: Ctx, open: string, file: string) {
   // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
   // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
@@ -404,7 +406,9 @@ function pickInPicker(c: Ctx, open: string, file: string) {
       const f = fileLabel(words, file);
       const mine = words.find(w => /^on my iphone$/i.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
-      if (f) { c.ui.touchPoint(f.x, f.y, 'picker-file'); picked = true; }
+      // iOS 26's grid selects a file by its thumbnail, which sits above the name OCR reads (gate run 46200479133:
+      // nine taps on the name, none taken). Tap the thumbnail first; the name is tried once more below.
+      if (f) { c.ui.touchPoint(f.x, Math.max(0, f.y - ICON_ABOVE_NAME), 'picker-file-icon'); picked = true; }
       else if (mine) c.ui.touchPoint(mine.x, mine.y, 'picker-on-my-iphone');
       else if (browse) c.ui.touchPoint(browse.x, browse.y, 'picker-browse');
     }
@@ -413,6 +417,7 @@ function pickInPicker(c: Ctx, open: string, file: string) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
       if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text)) && !fileLabel(words, file)) return;
+      const name = s === 2 ? fileLabel(words, file) : undefined; if (name) c.ui.touchPoint(name.x, name.y, 'picker-file-name');
       const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
