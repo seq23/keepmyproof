@@ -3,8 +3,8 @@
 // never did the wrong thing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { clear, elements, keyboard, type AxNode } from '../scripts/device-gate/ui';
-import { parseCount } from '../scripts/device-gate/checks';
+import { BLIND, clear, elements, keyboard, Ui, type AxNode } from '../scripts/device-gate/ui';
+import { parseBoxes, parseCount } from '../scripts/device-gate/checks';
 import { decide, type Attempt } from '../scripts/device-gate/gate';
 import { copy } from '../src/strings';
 
@@ -101,4 +101,21 @@ test('a crash report of the app during a try is found and read as one line; an o
   assert.deepEqual(found.map(f => f.split('/').pop()), ['KeepMyProof-2026-11-28-194100.ips']);
   assert.equal(crashSummary(found[0]!), 'EXC_CRASH | SIGABRT | abort < RCTFatal');
   assert.deepEqual(crashReports(now, j(d, 'none')), []);
+});
+
+test('the file picker is read with OCR: a box from the top-left becomes its centre in points', () => {
+  // OCR of the picker in gate run 46188281479 (store-build-smoke try 1): "Browse" in the picker's bottom bar.
+  const words = parseBoxes('0.4132 0.1164 0.1736 0.0219\tRecents\n0.6667 0.9509 0.1000 0.0123\tBrowse\nnoise line', 402, 874);
+  assert.deepEqual(words.map(w => w.text), ['Recents', 'Browse']);
+  assert.deepEqual(words[1], { text: 'Browse', x: 288, y: 836 });
+});
+
+test('a screen AXe reads as empty is said at once as AXe gone blind, so the gate reboots; a drawn screen waits its time', () => {
+  const was = Ui.blankMs; Ui.blankMs = 300;
+  try {
+    const blind = Object.create(Ui.prototype) as Ui; blind.tree = () => [];
+    assert.throws(() => blind.waitFor(() => false, 5_000, 'the lock screen'), (e: Error) => e.message.startsWith(BLIND));
+    const drawn = Object.create(Ui.prototype) as Ui; drawn.tree = () => elements(screen(tabs));
+    assert.throws(() => drawn.waitFor(() => false, 600, 'the lock screen'), (e: Error) => e.message === 'waited 1 s for the lock screen');
+  } finally { Ui.blankMs = was; }
 });

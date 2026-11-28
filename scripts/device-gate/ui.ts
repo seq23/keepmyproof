@@ -67,7 +67,10 @@ export function clear(els: El[], id: string): Clear {
 }
 const overlaps = (a: Box, b: Box) => Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1) > 2 && Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1) > 2;
 
+/** The words a try ends with when AXe cannot see the screen; gate.ts reboots the Simulator before the next try. */
+export const BLIND = 'AXe saw nothing on screen';
 export class Ui {
+  static blankMs = 20_000;
   constructor(private sim: Sim, private dir: string, private log: (s: string) => void) { mkdirSync(dir, { recursive: true }); }
   /** The screen tree now (AXe's accessibility tree of the whole screen, system alerts and the keyboard included). */
   tree(): El[] {
@@ -78,7 +81,7 @@ export class Ui {
       this.log(`screen read failed (${r.status}): ${(r.err || r.out).trim().slice(-300)}`);
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
     }
-    throw new TestError('AXe could not read the screen 3 times');
+    throw new TestError(`${BLIND}: AXe could not read the screen 3 times`);
   }
   private axe(args: string[]) { return run('axe', [...args, '--udid', this.sim.udid], { timeout: 60_000 }); }
   private act(name: string, args: string[]) {
@@ -148,9 +151,15 @@ export class Ui {
   /** Polls the screen until `pick` returns something; undefined after `ms` (or a TestError when `must`). */
   waitFor<T>(pick: (els: El[]) => T | undefined | false | null, ms: number, what: string, must = true): T | undefined {
     const end = Date.now() + ms;
+    let blankSince = 0;
     for (;;) {
-      const v = pick(this.tree());
+      const els = this.tree();
+      const v = pick(els);
       if (v) return v;
+      // A screen with no element at all for 20 s is AXe gone blind, never the app (gate run 46188281479: 90 s waits
+      // on a lock screen that was drawn the whole time). Said at once, so the gate reboots before the next try.
+      if (els.length) blankSince = 0; else if (!blankSince) blankSince = Date.now();
+      else if (Date.now() - blankSince > Ui.blankMs) throw new TestError(`${BLIND}: AXe read no element for ${Math.round(Ui.blankMs / 1000)} s while waiting for ${what}`);
       if (Date.now() > end) { if (must) throw new TestError(`waited ${Math.round(ms / 1000)} s for ${what}`); return undefined; }
       // eslint-disable-next-line no-await-in-loop
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);

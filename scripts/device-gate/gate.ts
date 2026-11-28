@@ -12,7 +12,7 @@ import { mkdirSync, readFileSync, writeFileSync, appendFileSync, readdirSync, st
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { run, Sim } from './sim';
-import { Ui } from './ui';
+import { Ui, BLIND } from './ui';
 import { CHECKS, type Ctx, type Fixture } from './checks';
 import { makeFixture, type Manifest } from './vault-fixture';
 
@@ -86,6 +86,7 @@ function main() {
         await video.stop();
         log(`${name}, try ${n}: ${a.result} — ${a.why}`);
         tries.push(a); d = decide(tries);
+        if (d.result === 'again' && a.why.includes(BLIND)) sim.reboot();
       }
       final[name] = { result: d.result as Result, why: `${d.why} (tries: ${tries.map(t => t.result).join(', ')}; evidence/${name}/)` };
       appendFileSync(tsv, `${name}\t${final[name]!.result}\t${final[name]!.why.replace(/[\t\n]/g, ' ')}\n`);

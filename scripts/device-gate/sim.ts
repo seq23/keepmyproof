@@ -24,6 +24,13 @@ export class Sim {
     return r;
   }
   terminate() { this.simctl(['terminate', this.udid, BID], false); }
+  /** Shut the Simulator down and boot it again (apps, their data and settings stay). AXe's view of the app can go
+   *  blank for the rest of a run: gate run 46188281479, group E, every read after 20:54 gave an Application with no
+   *  children while the lock screen was plainly drawn (final.png), across 6 tries and 2 relaunches. */
+  reboot() {
+    this.log('rebooting the Simulator (AXe saw nothing on screen)');
+    this.simctl(['shutdown', this.udid], false); this.simctl(['boot', this.udid]); this.simctl(['bootstatus', this.udid, '-b'], true, 300_000);
+  }
   launch() { this.simctl(['launch', this.udid, BID]); }
   /** A clean app state: the app deleted, the Simulator's Keychain emptied, the given build installed. */
   freshInstall(app: string) {
@@ -41,6 +48,12 @@ export class Sim {
   }
   /** iOS gave up showing the Face ID sheet in the last `secs` seconds ("UI activation timed out after 5 seconds",
    *  LAError -1000): the Simulator was too slow to draw it, not an answer from the app (gate run 46185657972, B). */
+  /** Whether the app asked LocalAuthentication to evaluate (Face ID) in the last `secs` seconds. */
+  faceAsked(secs: number): boolean {
+    const r = spawnSync('xcrun', ['simctl', 'spawn', this.udid, 'log', 'show', '--style', 'compact', '--last', `${secs}s`, '--predicate',
+      'process == "KeepMyProof" AND subsystem == "com.apple.LocalAuthentication"'], { encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024 });
+    return (r.stdout || '').split('\n').some(l => /evaluat/i.test(l) && !/canEvaluatePolicy/.test(l));
+  }
   faceSheetTimedOut(secs: number): boolean {
     const r = spawnSync('xcrun', ['simctl', 'spawn', this.udid, 'log', 'show', '--style', 'compact', '--last', `${secs}s`, '--predicate',
       'eventMessage CONTAINS "UI activation timed out"'], { encoding: 'utf8', timeout: 60_000, maxBuffer: 16 * 1024 * 1024 });

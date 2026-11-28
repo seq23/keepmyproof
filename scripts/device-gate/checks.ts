@@ -390,23 +390,54 @@ const named = (els: El[], words: string[]) => els.find(e => words.includes(e.tex
  *  A picker that ignores the tap is closed with its own Cancel and a new one opened (gate runs 46158994320 and
  *  46163383574: one picker ignored four taps while the next took the first). */
 function pickInPicker(c: Ctx, open: string, file: string) {
-  const cell = (els: El[]) => els.find(e => e.id.startsWith(`${file}, `) || e.id.startsWith(`${file}.`));
+  // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
+  // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
+  // only the Add screen). It is read with OCR on screenshots and tapped by those points.
+  const want = file.toLowerCase();
   for (let k = 1; k <= 3; k++) {
     c.ui.tap(open);
-    for (let s = 0; s < 4 && !cell(c.ui.tree()); s++) {
-      const els = c.ui.tree(), browse = named(els, ['Browse']), mine = named(els, ['On My iPhone']);
-      if (mine) tapEl(c, mine, 'picker-on-my-iphone'); else if (browse) tapEl(c, browse, 'picker-browse'); else wait(2000);
+    let picked = false;
+    for (let s = 0; s < 12 && !picked; s++) {
+      wait(1500);
+      const words = screenWords(c, `picker-${k}-${s}`);
+      const f = words.find(w => w.text.toLowerCase().startsWith(want));
+      const mine = words.find(w => /^on my iphone$/i.test(w.text));
+      const browse = words.find(w => /^browse$/i.test(w.text));
+      if (f) { c.ui.tapPoint(f.x, f.y, 'picker-file'); picked = true; }
+      else if (mine) c.ui.tapPoint(mine.x, mine.y, 'picker-on-my-iphone');
+      else if (browse) c.ui.tapPoint(browse.x, browse.y, 'picker-browse');
     }
-    const f = c.ui.waitFor(els => cell(els), 20_000, `${file} in the picker`, false);
-    if (!f) throw new TestError(`${file} is not in Files › On My iPhone`);
-    tapEl(c, f, 'picker-file');
-    const closed = c.ui.waitFor(els => { if (!cell(els)) return true; const o = named(els, ['Open']); if (o) tapEl(c, o, 'picker-open'); return false; }, 30_000, 'the picker to close', false);
-    if (closed) return;
+    if (!picked) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
+    for (let s = 0; s < 10; s++) {
+      wait(1500);
+      const words = screenWords(c, `picker-${k}-closed-${s}`);
+      if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text) || w.text.toLowerCase().startsWith(want))) return;
+      const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.tapPoint(o.x, o.y, 'picker-open');
+    }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
-    const cancel = named(c.ui.tree(), ['Cancel']); if (cancel) tapEl(c, cancel, 'picker-cancel');
-    c.ui.waitFor(els => !cell(els), 20_000, 'the cancelled picker to close');
+    const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^cancel$/i.test(w.text));
+    if (cancel) c.ui.tapPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.tapPoint(308, 110, 'picker-close');
+    wait(2000);
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
+}
+/** Every line of text on the screen now, with its centre in screen points (OCR on a screenshot; kept in work/). */
+export function screenWords(c: Ctx, name: string): { text: string; x: number; y: number }[] {
+  const png = join(c.work, `${name}.png`);
+  c.sim.screenshot(png);
+  const r = run(c.ocr, ['--boxes', png], { timeout: 60_000 });
+  writeFileSync(join(c.work, `${name}.txt`), r.out);
+  const px = pngSize(png);
+  return parseBoxes(r.out, px.w / 3, px.h / 3);
+}
+/** OCR's "x y w h<TAB>text" lines (fractions from the top-left) to centres in points on a w × h screen. */
+export function parseBoxes(out: string, w: number, h: number): { text: string; x: number; y: number }[] {
+  return out.split('\n').map(l => /^([\d.]+) ([\d.]+) ([\d.]+) ([\d.]+)\t(.+)$/.exec(l)).filter((m): m is RegExpExecArray => !!m)
+    .map(m => ({ text: m[5]!.trim(), x: Math.round((+m[1]! + +m[3]! / 2) * w), y: Math.round((+m[2]! + +m[4]! / 2) * h) }));
+}
+function pngSize(file: string): { w: number; h: number } {
+  const b = readFileSync(file);
+  return { w: b.readUInt32BE(16), h: b.readUInt32BE(20) };
 }
 /** Back up now in the store build: the share sheet opens with the encrypted file, which is read from the app's own
  *  outgoing folder while the sheet is up; the sheet is then closed. */
@@ -428,10 +459,16 @@ function shareSheetBackup(c: Ctx): string {
 
 /** Face ID: taps the one-time "allow Face ID" alert if it shows and matches the enrolled face until `done`. */
 function faceId(c: Ctx, done: (els: El[]) => boolean, what: string, again?: () => void) {
-  let slow = 0;
+  let slow = 0, quiet = 0, asked = Date.now();
   for (let end = Date.now() + 60_000; Date.now() < end;) {
     const els = c.ui.tree();
     if (done(els)) return;
+    // A tap that drew nothing at all (gate run 46188281479: Face ID switch tapped at its centre, then 80 s with no
+    // Face ID sheet, no alert and no LocalAuthentication line in device.log; the switch stayed off on screen) is made
+    // again, at most twice. The switch must still turn on through a matched face.
+    if (again && quiet < 2 && Date.now() - asked > 15_000 && !c.sim.faceAsked(Math.ceil((Date.now() - asked) / 1000) + 2)) {
+      quiet++; c.log(`${what}: no Face ID request reached the system in 15 s; tapping again (${quiet})`); again(); asked = Date.now(); end = Date.now() + 60_000; continue;
+    }
     const err = byId(els, 'kmp-error');
     // A Face ID sheet the Simulator drew too late is retried (at most twice); any other error is the app's answer.
     if (err && again && slow < 2 && c.sim.faceSheetTimedOut(90)) { slow++; c.log(`${what}: the Face ID sheet timed out on the Simulator; asking again (${slow})`); again(); end = Date.now() + 60_000; continue; }
