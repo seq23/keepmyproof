@@ -1,0 +1,85 @@
+{
+  "h1": "How Do You Empty a Hidden Photo Folder After a Screenshot?",
+  "title_lead": "Empty hidden folder iPhone screenshot",
+  "meta_description": "Learn how to empty your iPhone hidden photo folder after taking a screenshot, keep your private images secure, and organize your files safely on your device.",
+  "direct_answer": "An empty hidden folder on an iPhone is a photo album protected by Face ID or a passcode that contains no images at the moment. When you take a screenshot, it lands in your main library until you move it into the hidden area and delete the original camera roll copy.",
+  "sections": [
+    {
+      "heading": "Understanding Your iPhone Hidden Album",
+      "paragraphs": [
+        "Your iPhone includes a built-in Hidden album designed to keep sensitive pictures out of your main photo grid and memories. When you unlock this album using Face ID, Touch ID, or your device passcode, you can view everything stored inside it. If the folder appears empty, no pictures currently reside in that specific location on your device.",
+        "Taking a screenshot immediately saves that image to your standard photo library. Moving that screenshot to the hidden album requires a few manual steps through the share sheet. Once the image is safely placed in the hidden section, the original file remains in your recent photos until you remove it. Protecting your privacy means managing both locations carefully every single time you capture something sensitive."
+      ],
+      "bullets": [
+        "Open the Photos app and tap the albums tab at the bottom.",
+        "Scroll down until you find the Utilities section and select Hidden.",
+        "Authenticate with Face ID, Touch ID, or your device passcode to view contents.",
+        "Check whether any items remain visible inside the locked folder."
+      ]
+    },
+    {
+      "heading": "Managing Screenshots and Your Camera Roll",
+      "paragraphs": [
+        "Screenshots often contain sensitive personal information that you may need for a dispute, a claim, or personal records. Leaving these files unprotected in your main camera roll exposes them to anyone who picks up your unlocked device. Moving them into a secure album helps keep your personal life private while you gather papers for your records.",
+        "KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots and notes a person already has. Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it. The app has no account, no ads and no analytics, and it never sends your papers to AI. Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose."
+      ],
+      "bullets": [
+        "KeepMyProof is not in the App Store or Google Play yet: it is coming soon to both.",
+        "A 12-word recovery phrase you write down opens your encrypted backup on a new phone.",
+        "Search on Home matches item names, typed notes, file names and tags.",
+        "Photos you add never show in your camera roll."
+      ]
+    },
+    {
+      "heading": "Keeping Your Records Organized and Secure",
+      "paragraphs": [
+        "Gathering personal evidence for a serious matter requires careful organization and strict privacy controls. Keeping your files secure on your own device prevents accidental exposure while you manage your affairs. Organizing your screenshots and notes into clear categories makes it easier to review your material whenever you need to prepare a summary.",
+        "The app has seven folders with suggested checklists: divorce prep and co-parenting log, VA disability claim papers, after a parent dies, special-ed binder, workplace evidence, tenant move-in and move-out, and home inventory for insurance. Each item has two dates: the date it happened, which you enter, and the date it was saved on the phone. A folder becomes one PDF with an index. You can organize your materials without relying on outside servers or complex cloud setups."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How Your Encrypted Files Stay Private",
+      "paragraphs": [
+        "Privacy depends on keeping your sensitive documents entirely under your own control on your physical device. Many cloud services automatically upload your camera roll, which can expose private screenshots to third-party servers without your active consent. Managing your files locally ensures that only you decide where your information goes and who sees it.",
+        "Your records stay secure because the application encrypts everything directly on your phone and never transmits your data to external networks. You choose when to generate a PDF or save an encrypted backup file to your own personal storage location. Visit the vault hub at https://keepmyproof.com/vault to learn more about how your data remains protected. Always review the full terms at https://keepmyproof.com/disclaimer to understand how the system operates before you begin organizing your papers."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does KeepMyProof sync my files to the cloud automatically?",
+      "a": "KeepMyProof does not sync papers or open them on any other device, and it does not keep them in iCloud or Google Drive. The only copy elsewhere is the encrypted backup file you choose to save on your own."
+    },
+    {
+      "q": "Can KeepMyProof read the text inside my screenshot?",
+      "a": "Search on Home matches item names, typed notes, file names and tags. The internal search engine does not read the text inside your documents or photos, keeping your private data hidden from automated scanners."
+    },
+    {
+      "q": "Where can I find an accredited representative for my VA claim?",
+      "a": "KeepMyProof is not affiliated with the VA, any court, or any school, and does not prepare or file claims. You can find free VA-accredited representatives to assist you directly by visiting the official VA website."
+    },
+    {
+      "q": "How do I remove the original photo after adding it to KeepMyProof?",
+      "a": "On iPhone, if you turn on the offer at setup or in Settings, the app asks after each import whether to remove the original from Photos. On Android, you delete the original image yourself manually."
+    }
+  ],
+  "facts_heading": "Before you check your device settings and gather evidence",
+  "facts": [
+    {
+      "claim": "You can find free help and accredited representatives to assist with your federal benefits paperwork through official government resources.",
+      "source_url": "https://www.va.gov/resources/va-accredited-representative-faqs/",
+      "source_name": "U.S. Department of Veterans Affairs",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Official guidance on managing digital evidence and documentation for legal and administrative matters is available through state court self-help centers.",
+      "source_url": "https://selfhelp.courts.ca.gov/divorce-california",
+      "source_name": "California Courts Self-Help",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

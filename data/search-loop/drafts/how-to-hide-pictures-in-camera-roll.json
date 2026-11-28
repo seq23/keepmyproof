@@ -1,0 +1,96 @@
+{
+  "h1": "How to Hide Pictures in Your Camera Roll",
+  "title_lead": "How to hide pictures in camera roll",
+  "meta_description": "Learn how to keep sensitive photos private on your phone. See built-in options and how a secure locked vault app keeps pictures out of your normal camera roll.",
+  "direct_answer": "Hiding pictures in your camera roll is a way to stop casual viewers from seeing private photos when you hand them your phone. You can use built-in hidden albums on your device or a private app that keeps your sensitive images encrypted and locked behind your own personal passcode.",
+  "sections": [
+    {
+      "heading": "Using Built-In Hidden Albums on Your Phone",
+      "paragraphs": [
+        "Most modern smartphones include built-in features to hide specific photos from your main picture stream. On an Apple device, you can select an image, tap the menu, and choose the option to hide it. The operating system moves that file into a locked hidden album that requires Face ID, Touch ID, or a passcode to open. This stops anyone scrolling through your recent memories from spotting the image right away.",
+        "Android devices offer similar tools through built-in gallery settings or dedicated folders. You can move selected pictures into a secure folder that remains locked until you unlock it with your biometric data or PIN. These built-in methods are quick to use, but they still live inside your standard photo library structure and share space with your everyday cloud backups unless you change those settings."
+      ],
+      "bullets": [
+        "Open your main photo gallery app.",
+        "Select the specific picture you want to move.",
+        "Tap the menu options to find the hide command.",
+        "Confirm your choice to move the image.",
+        "Access the hidden album using your device security."
+      ]
+    },
+    {
+      "heading": "Moving Photos to a Secure Private Vault App",
+      "paragraphs": [
+        "When you need stronger privacy for sensitive documents, screenshots, or personal photos, a dedicated vault app provides an alternative. KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots, and notes you already have. Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it.",
+        "This app operates as a normal locked app on your home screen. It has no account, no ads, and no analytics, and it never sends your papers to artificial intelligence. Your papers leave the phone only when you send a file yourself or save your encrypted backup file where you choose, such as your own cloud drive. The phone's own cloud backup does not copy them."
+      ],
+      "bullets": [
+        "Download the app when it becomes available.",
+        "Set up your secure app passcode and biometrics.",
+        "Import photos directly from your library.",
+        "Keep your data safe from casual phone glances."
+      ]
+    },
+    {
+      "heading": "Managing Your Original Photos After Import",
+      "paragraphs": [
+        "Importing a picture into a secure app does not automatically erase the original file sitting in your main camera roll. You must deal with that original file separately if your goal is to remove it from public view entirely. On an iPhone, if you turn on the offer at setup or in Settings, the app asks after each import whether to remove the original from Photos. The phone asks you to confirm, and the recently deleted folder keeps it for thirty days.",
+        "On Android devices, the application never deletes your original files automatically. You must open your Google Photos or device gallery app and delete the original yourself once you confirm the secure copy is safely inside your vault. Always check both locations to ensure sensitive images do not linger where anyone else might see them."
+      ],
+      "bullets": [
+        "Turn on the removal prompt during initial setup.",
+        "Confirm the prompt to delete the original image.",
+        "Check your recently deleted folder for lingering files.",
+        "Delete original files manually on Android devices."
+      ]
+    },
+    {
+      "heading": "Backing Up Your Private Photos Safely",
+      "paragraphs": [
+        "Securing pictures on your phone requires careful handling of your backup files to ensure privacy remains intact. KeepMyProof does not sync papers or open them on any other device, and it does not keep them in remote cloud servers. The only copy elsewhere is the encrypted backup file you choose to save in a location of your own choosing.",
+        "A twelve-word recovery phrase you write down opens your encrypted backup on a new phone if you switch devices. Without that recovery phrase, nobody, including the app developers, can open your backup file. This design ensures that your private visual records remain strictly under your control from start to finish."
+      ],
+      "bullets": [
+        "Write down your twelve-word recovery phrase.",
+        "Store the recovery phrase in a safe physical spot.",
+        "Choose your own cloud drive for backup storage.",
+        "Test your ability to restore on a new device."
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can other people see my hidden photos if I unlock my phone?",
+      "a": "Built-in hidden albums often require a separate biometric scan to open, but anyone who unlocks your main device can still see thumbnail previews in certain menus. Using a secure vault app that requires an independent app passcode adds an extra layer of defense against curious viewers."
+    },
+    {
+      "q": "Does hiding a photo delete it from my cloud backup?",
+      "a": "Simply hiding an image in a standard gallery app may not stop it from uploading to your automatic cloud backup services. You must adjust your cloud settings or use an encrypted app that keeps files strictly on your physical device to prevent automatic cloud synchronization."
+    },
+    {
+      "q": "What happens to deleted original photos on my phone?",
+      "a": "When you delete an original photo from your device gallery, it typically moves to a temporary folder that stores deleted items for thirty days before permanent removal. You must empty that temporary folder if you want the image gone immediately from your device."
+    },
+    {
+      "q": "Are my hidden pictures sent to any external servers?",
+      "a": "Your private pictures stay encrypted on your phone and never go to external servers unless you manually export them or save your own backup file. Secure vault apps ensure that your data remains local to your device and hidden from third-party data collection tools."
+    }
+  ],
+  "facts_heading": "Before you check your privacy settings",
+  "facts": [
+    {
+      "claim": "Apple devices store recently deleted photos for thirty days before removing them permanently.",
+      "source_url": "https://support.apple.com/en-us/104987",
+      "source_name": "Apple Support",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Google Photos lets users move sensitive pictures to a locked folder protected by screen lock settings.",
+      "source_url": "https://support.google.com/photos/answer/10694388",
+      "source_name": "Google Help",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

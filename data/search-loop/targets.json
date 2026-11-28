@@ -4037,6 +4037,33 @@
   ],
   "strengthen": [
     {
+      "query": "how many hours can a 17 year old work in massachusetts",
+      "page": "/questions/hour-restrictions-for-17-year-olds/",
+      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "score": 37,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how many hours can 17 year olds work a week",
+      "page": "/questions/hour-restrictions-for-17-year-olds/",
+      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "score": 37,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how many hours a day can a 17 year old work",
+      "page": "/questions/hour-restrictions-for-17-year-olds/",
+      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "score": 37,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
       "query": "how much for death certificate",
       "variants": [],
       "signals": {

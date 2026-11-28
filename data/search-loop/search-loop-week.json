@@ -2,31 +2,55 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W48",
   "site": "keepmyproof.com",
-  "generated_at": "2026-11-27T22:39:30.173Z",
+  "generated_at": "2026-11-28T21:40:41.893Z",
   "state": "running",
-  "published": 0,
+  "published": 5,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 732,
+  "ai_bot_hits": 734,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 1,
   "undone": 0,
   "merged": 1,
   "held_by_cap": 0,
-  "redirected": [],
+  "redirected": [
+    {
+      "query": "how many hours a day can a 17 year old work",
+      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how many hours can 17 year olds work a week",
+      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    },
+    {
+      "query": "how many hours can a 17 year old work in massachusetts",
+      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
+      "matched_by": "high token overlap (0.63 >= 0.6)",
+      "at": "2026-11-28"
+    }
+  ],
   "cap": {
     "max_live_pages": 28,
-    "live": 19,
-    "room": 9,
+    "live": 24,
+    "room": 4,
     "why": "up from 25 to 28: Google impressions 6628 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-09-30..2026-10-27: the site had no impressions before 2026-10-28)"
   },
   "notes": [
-    "cap: up from 25 to 28: Google impressions 6628 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-09-30..2026-10-27: the site had no impressions before 2026-10-28)",
-    "BUILD: \"how to hide pictures in camera roll\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
     "BUILD: \"california va regional office\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"department of veterans affairs address\" not written: product-claim check: the model listed no sentence from the page, but the page names KeepMyProof; it stays queued for the next run",
-    "BUILD published 0 of quota 9: 17 draft(s) failed the gate and were dropped; 3 got no answer from the free model and stay queued"
+    "BUILD: \"disabled homestead exemption texas\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
+    "BUILD: \"georgia va regional office\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
+    "BUILD: \"how many hours can a 15 year old work on weekends\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
+    "BUILD: \"how many hours can a minor work during the summer\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 4 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 5 new page(s) not live yet; submitted when they answer 200",
+    "reshape of /questions/hour-restrictions-for-17-year-olds/ left as it was: b4: the answer under the H1 defines nothing (\"X is ...\"); the writer cannot rewrite this lead in place; it changes when the page is strengthened",
+    "reshape of /questions/how-many-days-a-week-can-a-minor-work/ left as it was: b4: the answer under the H1 defines nothing (\"X is ...\"); the writer cannot rewrite this lead in place; it changes when the page is strengthened"
   ],
   "lanes": {
     "ratio": {
@@ -34,7 +58,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 6,
+      "pages": 11,
       "measured": 6,
       "top3": 0,
       "hit_rate": 0
@@ -134,5 +158,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/46077917932"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/46192780032"
 }

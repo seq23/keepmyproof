@@ -1,0 +1,89 @@
+{
+  "h1": "Hour Restrictions for 17 Year Olds at Work",
+  "title_lead": "Hour restrictions for 17 year olds",
+  "meta_description": "Learn about federal and state hour restrictions for 17 year olds who have a job, and how to keep a secure private record of your work hours.",
+  "direct_answer": "Hour restrictions for 17 year olds refer to the state and federal labor laws that limit how late and how many hours teenagers can work while still in school. These rules protect young workers from exhausting schedules. Federal law places few limits at age 17, but your state may set stricter rules.",
+  "sections": [
+    {
+      "heading": "Federal Rules for 17 Year Old Workers",
+      "paragraphs": [
+        "Under federal child labor laws enforced by the Department of Labor, teenagers who reach age 17 have no federal limits on the total number of hours they can work in a week. They can work late nights and early mornings just like adults. The federal rules focus heavily on the types of hazardous jobs they can do rather than the exact hours on the clock.",
+        "However, federal rules are a baseline. If you work in a state with stricter laws, your employer must follow the state rules instead. Many parents and young workers look up local guidelines to ensure employers do not cross legal lines. Keeping a reliable log of every shift you work helps you spot patterns if scheduling conflicts arise with school or personal health.",
+        "When disputes happen at a job, gathering your own papers matters. You might need pay stubs, schedule printouts, and notes about the hours you actually worked. KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots, and notes you already have. It helps you stay organized without relying on the employer's systems."
+      ],
+      "bullets": [
+        "No federal hour limits at age 17",
+        "Hazardous job bans still apply",
+        "State laws may set stricter rules",
+        "Keep your own shift records"
+      ]
+    },
+    {
+      "heading": "Why State Laws Matter More for 17 Year Olds",
+      "paragraphs": [
+        "Federal standards allow 17 year olds to work unlimited hours, but state laws often protect teenagers who are still enrolled in high school. Some states restrict late night shifts on school nights or limit total weekly hours during the school year. You must check your specific state labor department rules to know your exact rights.",
+        "Employers sometimes misclassify young workers or schedule them for shifts that violate local minor work laws. If you believe your hours violate state rules, you need concrete evidence. Write down the dates, times, and hours of every shift you work. Save copies of your work schedules before they disappear from the company portal or bulletin board.",
+        "Never try to secretly record managers or copy an employer's internal digital systems without permission, as that can cause legal trouble. Instead, save what is rightfully yours, such as personal pay stubs and photos of paper schedules. Everything you add to KeepMyProof is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How to Track Your Work Hours Securely",
+      "paragraphs": [
+        "Tracking your work hours protects you from unpaid time and scheduling errors. Write down your start and end times every single day. Take a photo of your paper timecard or shift schedule when you finish your shift. Store these photos in a secure place so you can review them whenever you need to check your records.",
+        "KeepMyProof has no account, no ads, and no analytics, and it never sends your papers to AI. Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own iCloud Drive or Google Drive. The phone's own backup does not copy them.",
+        "A twelve-word recovery phrase you write down opens your encrypted backup on a new phone. Without the phrase nobody, including KeepMyProof, can open it. The app has seven folders with suggested checklists, including a workplace evidence folder. Each item has two dates: the date it happened, which you enter, and the date it was saved on the phone. A folder becomes one PDF with an index."
+      ],
+      "bullets": [
+        "Record start and end times daily",
+        "Photograph paper schedules safely",
+        "Keep files encrypted on your phone",
+        "Export folders as a single PDF"
+      ]
+    },
+    {
+      "heading": "Using KeepMyProof for Workplace Evidence",
+      "paragraphs": [
+        "Gathering papers for a workplace issue requires care and organization. KeepMyProof is a private vault for photos and documents, operating as a normal locked app on the home screen. It is not hidden, disguised, a calculator vault, or undetectable. It does not sync papers or open them on any other device, and it does not keep them in cloud storage automatically.",
+        "The app does not record calls or conversations, read your messages, or pull texts or emails off your phone for you. It does not contact an employer for you or make papers official or guaranteed to change an outcome. The app has no computer or web app and no sync. The records open only in the app on the phone.",
+        "Search on Home matches item names, typed notes, file names, and tags. It does not read the text inside documents or photos. Photos you add never show in your camera roll. On iPhone, if you turn on the offer at setup or in Settings, it asks after each import whether to remove the original from Photos. On Android, you delete the original yourself. The app is free for the first twenty-five items."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do 17 year olds have federal hour caps?",
+      "a": "Federal child labor laws do not place any weekly hour limits on seventeen year olds. However, individual states often maintain strict rules that restrict late night shifts and total weekly hours for teens who are still enrolled in high school classes."
+    },
+    {
+      "q": "How can I prove my work hours?",
+      "a": "You can prove your work hours by keeping a daily written log, saving your pay stubs, and taking photos of paper schedules or timecards before they vanish. Store these records in a secure app on your phone so you can reference them easily."
+    },
+    {
+      "q": "Where should I store my work documents?",
+      "a": "Store your work documents in a private, encrypted phone application that keeps your files locally on your device rather than on public servers. This ensures you maintain total control over your personal records without relying on company portal access."
+    },
+    {
+      "q": "Who enforces minor work hour rules?",
+      "a": "State labor departments and the federal Wage and Hour Division enforce child labor rules. If you suspect a violation regarding your schedule, you can contact these official agencies or review their public guidelines to understand your rights as a young worker."
+    }
+  ],
+  "facts_heading": "Before you check state labor rules and track your shifts",
+  "facts": [
+    {
+      "claim": "The Wage and Hour Division of the U.S. Department of Labor enforces federal child labor laws, including minimum age and hour standards for young workers.",
+      "source_url": "https://www.dol.gov/agencies/whd/overtime",
+      "source_name": "U.S. Department of Labor",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "State labor offices provide direct contact information and guidance for local minor employment standards that may differ from federal rules.",
+      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
+      "source_name": "U.S. Department of Labor",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}
