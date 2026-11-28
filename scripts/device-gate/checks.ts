@@ -167,8 +167,10 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     goTab(c, 'settings');
     c.ui.tapSwitch('kmp-biometrics');
     faceId(c, els => !!byId(els, 'kmp-biometrics')?.checked || byId(els, 'kmp-biometrics')?.value === '1', 'the Face ID switch to turn on', () => c.ui.tapSwitch('kmp-biometrics'));
-    c.ui.tap('kmp-lockNow'); c.ui.waitFor(els => onScreen(els, 'lock'), 20_000, 'the lock screen');
-    cancelFaceId(c);
+    // With Face ID on, the lock screen opens the Face ID sheet at once, and while it is up AXe reads no app tree (gate
+    // run 46194572011, final.png: only the sheet, so a wait for the lock screen first timed out on all 3 tries).
+    c.ui.tap('kmp-lockNow'); cancelFaceId(c);
+    c.ui.waitFor(els => onScreen(els, 'lock'), 20_000, 'the lock screen');
     c.ui.tap('kmp-forgot'); c.ui.waitFor(els => onScreen(els, 'reset'), 20_000, 'the reset screen');
     c.ui.type('kmp-new-code', m.code, true); c.ui.type('kmp-confirm-code', m.code, true);
     c.ui.tap('kmp-useBio');
@@ -402,20 +404,20 @@ function pickInPicker(c: Ctx, open: string, file: string) {
       const f = fileLabel(words, file);
       const mine = words.find(w => /^on my iphone$/i.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
-      if (f) { c.ui.tapPoint(f.x, f.y, 'picker-file'); picked = true; }
-      else if (mine) c.ui.tapPoint(mine.x, mine.y, 'picker-on-my-iphone');
-      else if (browse) c.ui.tapPoint(browse.x, browse.y, 'picker-browse');
+      if (f) { c.ui.touchPoint(f.x, f.y, 'picker-file'); picked = true; }
+      else if (mine) c.ui.touchPoint(mine.x, mine.y, 'picker-on-my-iphone');
+      else if (browse) c.ui.touchPoint(browse.x, browse.y, 'picker-browse');
     }
     if (!picked) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
     for (let s = 0; s < 10; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
       if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text)) && !fileLabel(words, file)) return;
-      const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.tapPoint(o.x, o.y, 'picker-open');
+      const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
     const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^cancel$/i.test(w.text));
-    if (cancel) c.ui.tapPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.tapPoint(308, 110, 'picker-close');
+    if (cancel) c.ui.touchPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.touchPoint(308, 110, 'picker-close');
     wait(2000);
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
@@ -498,6 +500,9 @@ function cancelFaceId(c: Ctx) {
     wait(2000);
     const cancel = named(c.ui.tree(), ['Cancel']);
     if (cancel) { tapEl(c, cancel, 'faceid-cancel'); c.ui.waitFor(e2 => !named(e2, ['Cancel']), 10_000, 'Face ID to close'); return; }
+    // The sheet is drawn by the system, so its Cancel may be on screen but not in the app's tree: read it with OCR.
+    const seen = screenWords(c, `faceid-${k}`).find(w => /^cancel$/i.test(w.text));
+    if (seen) { c.ui.touchPoint(seen.x, seen.y, 'faceid-cancel'); c.ui.waitFor(e2 => onScreen(e2, 'lock'), 10_000, 'Face ID to close'); return; }
     c.sim.face(false);
   }
   c.log('no Face ID prompt to cancel on the lock screen');
