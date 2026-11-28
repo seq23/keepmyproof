@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, clear, elements, keyboard, Ui, type AxNode } from '../scripts/device-gate/ui';
-import { parseBoxes, parseCount } from '../scripts/device-gate/checks';
+import { fileLabel, parseBoxes, parseCount } from '../scripts/device-gate/checks';
 import { decide, type Attempt } from '../scripts/device-gate/gate';
 import { copy } from '../src/strings';
 
@@ -108,6 +108,14 @@ test('the file picker is read with OCR: a box from the top-left becomes its cent
   const words = parseBoxes('0.4132 0.1164 0.1736 0.0219\tRecents\n0.6667 0.9509 0.1000 0.0123\tBrowse\nnoise line', 402, 874);
   assert.deepEqual(words.map(w => w.text), ['Recents', 'Browse']);
   assert.deepEqual(words[1], { text: 'Browse', x: 288, y: 836 });
+});
+
+test('a file name the picker wraps under its icon is found by joining it with the line below, never by its first half alone', () => {
+  // OCR of the picker in gate run 46191723448 (store-build-smoke try 1, picker-1-1.txt): the name wraps after "gate-smoke-".
+  const words = parseBoxes('0.0883 0.2921 0.1136 0.0031\tinvented cale babe\n0.0631 0.3561 0.2271 0.0160\tgate-smoke-\n0.1262 0.3808 0.1009 0.0131\tpaper\n0.1041 0.4214 0.1420 0.0146\t419 bytes', 402, 874);
+  assert.equal(fileLabel(words, 'gate-smoke-paper')?.text, 'gate-smoke-');
+  assert.equal(fileLabel(words, 'gate-smoke-backup'), undefined);
+  assert.equal(fileLabel(parseBoxes('0.1 0.3 0.4 0.02\tgate-smoke-backup.kmpbackup', 402, 874), 'gate-smoke-backup')?.text, 'gate-smoke-backup.kmpbackup');
 });
 
 test('a screen AXe reads as empty is said at once as AXe gone blind, so the gate reboots; a drawn screen waits its time', () => {

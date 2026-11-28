@@ -165,8 +165,8 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     mustUnlock(c, code2); expectCount(c, 4, 'new passcode after the reset with the 12 words');
     // 2. Face ID on (Settings), then a reset with a Face ID match.
     goTab(c, 'settings');
-    c.ui.tap('kmp-biometrics');
-    faceId(c, els => !!byId(els, 'kmp-biometrics')?.checked || byId(els, 'kmp-biometrics')?.value === '1', 'the Face ID switch to turn on', () => c.ui.tap('kmp-biometrics'));
+    c.ui.tapSwitch('kmp-biometrics');
+    faceId(c, els => !!byId(els, 'kmp-biometrics')?.checked || byId(els, 'kmp-biometrics')?.value === '1', 'the Face ID switch to turn on', () => c.ui.tapSwitch('kmp-biometrics'));
     c.ui.tap('kmp-lockNow'); c.ui.waitFor(els => onScreen(els, 'lock'), 20_000, 'the lock screen');
     cancelFaceId(c);
     c.ui.tap('kmp-forgot'); c.ui.waitFor(els => onScreen(els, 'reset'), 20_000, 'the reset screen');
@@ -393,14 +393,13 @@ function pickInPicker(c: Ctx, open: string, file: string) {
   // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
   // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
   // only the Add screen). It is read with OCR on screenshots and tapped by those points.
-  const want = file.toLowerCase();
   for (let k = 1; k <= 3; k++) {
     c.ui.tap(open);
     let picked = false;
     for (let s = 0; s < 12 && !picked; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-${s}`);
-      const f = words.find(w => w.text.toLowerCase().startsWith(want));
+      const f = fileLabel(words, file);
       const mine = words.find(w => /^on my iphone$/i.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
       if (f) { c.ui.tapPoint(f.x, f.y, 'picker-file'); picked = true; }
@@ -411,7 +410,7 @@ function pickInPicker(c: Ctx, open: string, file: string) {
     for (let s = 0; s < 10; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
-      if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text) || w.text.toLowerCase().startsWith(want))) return;
+      if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text)) && !fileLabel(words, file)) return;
       const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.tapPoint(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
@@ -420,6 +419,20 @@ function pickInPicker(c: Ctx, open: string, file: string) {
     wait(2000);
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
+}
+/** A file's label in the picker, read with OCR. The icon grid wraps a long name under its icon (gate run 46191723448:
+ *  "gate-smoke-" on one line and "paper" on the next), so a line is joined with the one straight below it before the
+ *  name is matched whole; "gate-smoke-" alone never matches, since two fixture files start that way. */
+export function fileLabel(words: { text: string; x: number; y: number }[], file: string) {
+  const want = file.toLowerCase();
+  for (const w of words) {
+    const text = w.text.toLowerCase();
+    if (text.startsWith(want)) return w;
+    if (!want.startsWith(text) || text.length < 3) continue;
+    const below = words.find(b => b !== w && Math.abs(b.x - w.x) <= 40 && b.y > w.y && b.y - w.y <= 30 && (text + b.text.toLowerCase()).startsWith(want));
+    if (below) return w;
+  }
+  return undefined;
 }
 /** Every line of text on the screen now, with its centre in screen points (OCR on a screenshot; kept in work/). */
 export function screenWords(c: Ctx, name: string): { text: string; x: number; y: number }[] {

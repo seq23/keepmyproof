@@ -138,6 +138,13 @@ export class Ui {
     throw new TestError(`none of ${texts.join(', ')} came into view after 6 scrolls`);
   }
   tap(id: string) { const p = this.clearPoint(id); this.log(`tap ${id} at ${p.x},${p.y}`); this.tapPoint(p.x, p.y, `tap-${id}`); }
+  /** A switch takes a real touch, never AXe's simulator tap (gate runs 46188281479 and 46191723448: the Face ID switch was
+   *  tapped at its centre three times a try, the app got each gesture and the switch never moved; AXe's README: a tap by
+   *  point is a simulator tap, and only `--tap-style physical` sends the touch a UISwitch toggles on). */
+  tapSwitch(id: string) {
+    const p = this.clearPoint(id); this.log(`tap switch ${id} at ${p.x},${p.y}`);
+    this.act(`tap-${id}`, ['tap', '-x', String(p.x), '-y', String(p.y), '--tap-style', 'physical']); this.settle();
+  }
   /** Types into a text box (found and made clear like a tap), then checks the box holds it. */
   type(id: string, text: string, secret = false) {
     const p = this.clearPoint(id), had = byId(this.tree(), id)?.value.length ?? 0; this.log(`type into ${id}`);
