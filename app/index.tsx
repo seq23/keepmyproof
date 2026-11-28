@@ -3,6 +3,7 @@ import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Pla
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { getLocales } from 'expo-localization';
 import { copy, strings, type StringKey } from '../src/strings';
+import { whenActive } from '../src/core/whenActive';
 import { b64, decode, equal, open, phrase, recoveryKey } from '../src/core/crypto';
 import { DEFAULT_ADD_FOLDER, LANGS, LANG_NAME, LOCALE, type Labels, allTags, appFolders, backupNudge, checked, folderLines, homeButtons, parseTags, phoneLang, searchItems, tickedBy, validate, type Item, type Lang } from '../src/core/model';
 import { backupName, dateBoundary, inputDate, inputTime, resolveHappened, showHappened } from '../src/core/dates';
@@ -87,10 +88,9 @@ export default function App() {
   const [from, setFrom, fromNow] = useTyped(''), [to, setTo, toNow] = useTyped(''), [cover, setCover, coverNow] = useTyped('');
   const busyRef = useRef(false), sharing = useRef(false), mounted = useRef(true);
   const billing = purchases();
-  const acceptVault = (v: Vault) => {
-    if (!mounted.current || AppState.currentState !== 'active') { v.lock(); return; }
+  const acceptVault = (v: Vault) => whenActive(AppState, () => mounted.current, () => {
     vaultRef.current = v; setVault(v); setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); autoBio.current = false; setScreen(resume.current);
-  };
+  }, () => v.lock());
   function lock() {
     resume.current = ['home','folder','add','detail','pdf','backup','restore','settings','plus','custom','heard'].includes(screenRef.current) ? screenRef.current : 'home';
     setViewUri(null);

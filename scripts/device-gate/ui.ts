@@ -91,9 +91,11 @@ export class Ui {
   last = '';
   saveTree(file: string) { try { this.tree(); } catch { /* keep the last one read */ } writeFileSync(file, this.last || '{}'); }
   tapPoint(x: number, y: number, name = 'tap') { this.act(name, ['tap', '-x', String(x), '-y', String(y)]); this.settle(); }
-  /** A real touch at a point, for views drawn by another process (the Files picker): those, like a UISwitch, ignore
-   *  AXe's default simulator tap (gate run 46194572011: 9 picker taps on the file's label, none taken). */
-  touchPoint(x: number, y: number, name = 'touch') { this.act(name, ['tap', '-x', String(x), '-y', String(y), '--tap-style', 'physical']); this.settle(); }
+  /** A finger-length touch at a point, for views drawn by another process (the Files picker, the Face ID sheet). They
+   *  ignore AXe's simulator tap (gate run 46194572011) and its instant physical tap too: in gate run 46197309987 the
+   *  touch server delivered every down and up to com.apple.DocumentManager.Service, yet neither a file nor the close
+   *  button was taken. A real tap rests about a tenth of a second; this one rests 0.15 s before it lifts. */
+  touchPoint(x: number, y: number, name = 'touch') { this.act(name, ['touch', '-x', String(x), '-y', String(y), '--down', '--up', '--delay', '0.15']); this.settle(); }
   /** A short pause for the tap's animation (screen change, keyboard) before the next read. */
   private settle(ms = 700) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
   private swipe(view: Box, dy: number) {
