@@ -241,6 +241,7 @@ appId: com.keepmyproof.app
 - scrollUntilVisible:
     element: "Change passcode ›"
     direction: DOWN
+    centerElement: true
 - tapOn: "Change passcode ›"
 - waitForAnimationToEnd
 - takeScreenshot: 16-changeCode
@@ -248,6 +249,7 @@ appId: com.keepmyproof.app
 - scrollUntilVisible:
     element: "Make new recovery words ›"
     direction: DOWN
+    centerElement: true
 - tapOn: "Make new recovery words ›"
 - waitForAnimationToEnd
 - takeScreenshot: 17-renew
@@ -255,6 +257,7 @@ appId: com.keepmyproof.app
 - scrollUntilVisible:
     element: "Erase everything on this device…"
     direction: DOWN
+    centerElement: true
 - tapOn: "Erase everything on this device…"
 - waitForAnimationToEnd
 - takeScreenshot: 18-erase
