@@ -1,6 +1,6 @@
 # KeepMyProof
 
-Keep the papers you already have, private on this device.
+Hide your photos and documents in a private vault on this device.
 
 Organize photos, files and notes in seven folders with suggested checklists,
 plus a Private folder for anything else.
@@ -16,7 +16,7 @@ affiliated with the VA. It does not prepare, file or judge a claim.
 
 ## App Store promotional text
 
-Keep the texts, photos and papers, dated, on your device.
+Hide your photos and documents in a private vault: locked, encrypted, no account, no ads. Plus dated folders and checklists for your papers.
 
 ## Privacy (published on keepmyproof.com)
 

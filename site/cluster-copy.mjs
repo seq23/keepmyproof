@@ -119,7 +119,7 @@ export const CC = {
 // The KeepMyProof facts page (AEO/GEO: one clear source an answer engine can cite).
 export const FACTS_PAGE = {
   en: (n, p, live) => [
-    ['What it is', [`KeepMyProof is a private phone app for keeping copies of papers, photos and notes you already have, in folders with suggested checklists.`, 'Made by Spry Labs.']],
+    ['What it is', [`KeepMyProof is a private vault app that hides your photos and documents on your phone, and keeps your papers in folders with suggested checklists.`, 'Made by Spry Labs.']],
     ['Folders', [...folderList('en'), privateName('en'), 'With Plus: your own folders']],
     ['What it does', ['Saves photos, files and notes into folders on your phone.', 'Keeps two dates on every item: the day it happened (yours to fill in) and the day you saved it on this phone.', 'Turns a folder into one PDF you can send to a lawyer, mediator, school or VA representative.', 'Makes an encrypted backup file you save to your own iCloud Drive or Google Drive, opened with a 12-word recovery phrase.']],
     ['What it does not do', ['It does not give legal, tax or medical advice, and it is not a law firm.', 'It does not prepare, file or judge a VA claim, and it is not affiliated with the VA.', 'It does not send your papers to us, to analytics or to AI.', 'The saved date shows when you saved something on this phone. It does not show when an event happened.']],
@@ -147,7 +147,7 @@ export const ALT = {
     h1: (a) => `An alternative to ${a.name} for keeping papers private`,
     link: (a) => `Alternative to ${a.name}`,
     kind: { 'photo vault': 'a photo vault', 'timestamp camera': 'a timestamp camera', 'co-parenting app': 'a co-parenting app' },
-    answer: (a, kind, n) => `${a.name} is ${kind}. KeepMyProof is a private phone app for keeping copies of papers, photos and dated notes in folders with checklists, encrypted on the phone, with no account and no ads. It backs up to your own cloud drive, and it is free for ${n} items.`,
+    answer: (a, kind, n) => `${a.name} is ${kind}. KeepMyProof is a private vault app that hides your photos and documents on your phone, encrypted, with no account and no ads, and keeps papers and dated notes in folders with checklists. It backs up to your own cloud drive, and it is free for ${n} items.`,
     desc: (a) => `Looking for a ${a.name} alternative? What recent App Store reviews of ${a.name} raise, counted and dated, and how KeepMyProof handles backups and price.`,
     reviewsH: 'What recent reviews raise',
     reviews: (a, d) => `In the ${a.sample} most recent US App Store reviews of ${a.app} that we read on ${d}, ${a.counts.lost_files} ${a.counts.lost_files === 1 ? 'describes' : 'describe'} photos, videos or files lost or deleted, ${a.counts.lost_messages} ${a.counts.lost_messages === 1 ? 'describes' : 'describe'} messages or records lost or deleted, and ${a.counts.price} ${a.counts.price === 1 ? 'mentions' : 'mention'} a subscription, a charge or the price.`,
