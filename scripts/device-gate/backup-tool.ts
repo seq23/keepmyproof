@@ -72,3 +72,13 @@ export function bigger(text: string, n: number, words: string): string {
   }
   return sealBackup(validate(s), words);
 }
+
+/** The same backup plus n invented notes (a vault filled up to the free limit for the item-26 check). */
+export function padded(text: string, n: number, words: string): string {
+  const s = readBackup(text, words), now = new Date().toISOString();
+  for (let k = 1; k <= n; k++)
+    s.items.push({ id: `gate-note-${k}-${b64(random(6)).replace(/[^A-Za-z0-9]/g, '')}`, folder: PRIVATE_FOLDER.id, checklist: null, kind: 'note',
+      title: `Gate invented note ${k + 2}`, note: 'An invented note for the device gate.', happenedOn: null, savedOn: now, changedOn: null, filename: null,
+      mime: null, bytes: null, sha256: null, tags: [], history: [] });
+  return sealBackup(validate(s), words);
+}

@@ -43,9 +43,10 @@ export function Button({ title, onPress, quiet, disabled, checked, primary, dang
     <Text {...textProps(lang)} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:20, fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Text>
   </Pressable>;
 }
-export function Card({ children, tone }: { children: React.ReactNode; tone?: 'gold' | 'red' | 'ok' }) {
+export function Card({ children, tone, id }: { children: React.ReactNode; tone?: 'gold' | 'amber' | 'red' | 'ok'; id?: string }) {
   const c = useContext(Theme);
-  return <View style={{ padding:12, gap:8, borderRadius:12, borderWidth:1, borderColor:c.line, backgroundColor: tone === 'gold' ? c.goldbg : tone === 'red' ? c.redbg : tone === 'ok' ? c.okbg : c.card }}>{children}</View>;
+  // amber: the free plan's last few items, the light yellow card with a thicker gold edge.
+  return <View testID={id} style={{ padding:12, gap:8, borderRadius:12, borderWidth: tone === 'amber' ? 2 : 1, borderColor: tone === 'amber' ? c.gold : c.line, backgroundColor: tone === 'gold' || tone === 'amber' ? c.goldbg : tone === 'red' ? c.redbg : tone === 'ok' ? c.okbg : c.card }}>{children}</View>;
 }
 /** numeric: a 6-digit passcode (digits: another length, e.g. the 10-digit Android review code). keyboard="date": the number pad, for a date typed as digits (the app adds the slashes).
  *  Every text box in the app is this one. The phone's box owns the text (uncontrolled, `defaultValue`): the app never

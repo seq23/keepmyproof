@@ -4,5 +4,5 @@
 import type { StringKey } from '../strings';
 export type StoreName = 'App Store' | 'Google Play';
 export const storeName = (os: string): StoreName => os === 'android' ? 'Google Play' : 'App Store';
-/** The yearly plan's renewal terms, with that store's own cancel path. */
-export const annualTermsKey = (os: string): StringKey => os === 'android' ? 'annualTermsAndroid' : 'annualTerms';
+/** "No Plus purchase found for this Apple ID / Google account": Restore names the account that store checked. */
+export const noPurchaseKey = (os: string): StringKey => os === 'android' ? 'noPurchaseGoogle' : 'noPurchaseApple';

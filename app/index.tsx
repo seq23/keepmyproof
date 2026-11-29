@@ -7,13 +7,13 @@ import { whenActive } from '../src/core/whenActive';
 import { b64, decode, equal, open, phrase, recoveryKey } from '../src/core/crypto';
 import { DEFAULT_ADD_FOLDER, LANGS, LANG_NAME, LOCALE, type Labels, allTags, appFolders, backupNudge, checked, folderLines, homeButtons, launchFolders, parseTags, phoneLang, searchItems, tickedBy, validate, type Item, type Lang } from '../src/core/model';
 import { backupName, dateBoundary, inputDate, inputTime, resolveHappened, showHappened, stampDate } from '../src/core/dates';
-import { backName, folderFoot, plusPage, upsell } from '../src/core/screens';
+import { backName, folderFoot, planBanner, plusButton, plusPage, upsell } from '../src/core/screens';
 import { LockError } from '../src/core/lock';
 import { afterPaint } from '../src/core/paint';
 import { FREE_LIMIT, Vault, mayAdd, newestFirst, type Draft, type Replacement } from '../src/core/vault';
 import { BIO_NAME, bioKind, type BioKind } from '../src/core/bio';
 import { FileView } from '../src/viewer';
-import { activeLaunch, free, renewalDue, type Entitlement, type Product } from '../src/billing/provider';
+import { buyResult, free, type Entitlement, type Product } from '../src/billing/provider';
 import { purchases } from '../src/billing/revenuecat';
 import { ReviewCode } from '../src/billing/ReviewCode';
 import * as device from '../src/native/storage';
@@ -32,7 +32,7 @@ import { Button, Card, Field, LangContext, P, Theme, bodyFont, flushFields, styl
 const preview: typeof import('../src/preview') | null = process.env.EXPO_PUBLIC_KMP_PREVIEW === '1' ? require('../src/preview') : null;
 import { Glyph, folderGlyph, type GlyphName } from '../src/icons';
 import { HEARD, readHeard, saveHeard, sendHeard, type Heard, type HeardAnswer } from '../src/core/heard';
-import { annualTermsKey, storeName as storeFor } from '../src/core/store';
+import { noPurchaseKey, storeName as storeFor } from '../src/core/store';
 const HEARD_KEY: Record<Heard, StringKey> = { google:'heardGoogle', ai:'heardAi', store:'heardStore', advocate:'heardAdvocate', friend:'heardFriend', social:'heardSocial', other:'heardOther' };
 
 // Folder-specific help above the checklist, and the folder's own footer line (default: folderFoot).
@@ -68,6 +68,9 @@ export default function App() {
   // What the app is doing while busy, said in words (sim review finding 9), and the Plus prices' state.
   const [busyLabel, setBusyLabel] = useState<StringKey>('working');
   const [productsState, setProductsState] = useState<'loading'|'ready'|'failed'|'missing'>('loading');
+  // What the last Buy or Restore tap ended as, said right under the button that was tapped (build 9: a cancelled
+  // purchase said nothing, and a notice at the top of a long screen is out of sight).
+  const [storeNote, setStoreNote] = useState<{ tone: 'ok' | 'gold'; text: string } | null>(null);
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
@@ -169,8 +172,23 @@ export default function App() {
       .catch(e => { setProducts([]); setProductsState((e as Error).message === 'STORE_PRODUCTS_MISSING' ? 'missing' : 'failed'); });
   }
   useEffect(() => { if (screen === 'plus') loadProducts(); }, [screen, billing]);
+  // The price is fetched once at start too, so Home's Plus button can say what Plus costs.
+  useEffect(() => { if (!ent.plus) loadProducts(); }, [billing, ent.plus]);
+  const lifetime = products.find(p => p.plan === 'lifetime') ?? null;
+  /** Buy and Restore: every outcome is said under the button, and the screen stays put (on success it turns green). */
+  async function buy(p: Product) {
+    let r: ReturnType<typeof buyResult>;
+    try { const next = await billing.purchase(p.id); setEnt(next); r = buyResult({ ent: next }); } catch (e) { r = buyResult({ error: e }); }
+    const key = ({ plus:'plusThanks', notPlus:'buyNotPlus', cancelled:'buyCancelled', pending:'buyPending', owned:'buyOwned', mock:'mock', failed:'buyFailed' } as const)[r.result];
+    setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }) });
+  }
+  async function restorePlus() {
+    try { const next = await billing.restore(); setEnt(next); setStoreNote(next.plus ? { tone:'ok', text:t('restoredPurchases') } : { tone:'gold', text:t(noPurchaseKey(Platform.OS)) }); }
+    catch (e) { setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: buyResult({ error: e }).code }) }); }
+  }
+  const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P></Card>;
   const storeName = storeFor(Platform.OS);
-  function navigate(next: Screen) { setError(''); setNotice(''); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
+  function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 
   }
   function back() {
@@ -276,6 +294,12 @@ export default function App() {
   // The disclaimer opens the site page (Spanish has its own; Chinese and Korean read the English page).
   const disclaimerUrl = lang === 'es' ? 'https://keepmyproof.com/es/aviso-legal' : 'https://keepmyproof.com/disclaimer';
   // Terms · Privacy: one row of two small links (finding 12: six full-width buttons on the Plus page).
+  /** Home's, Settings' and the PDF screen's way in to Plus: names what you get and the price ("See Plus" said neither). */
+  const plusLink = (quiet = false) => { const b = plusButton(lifetime?.price ?? null);
+    return <Button id="kmp-getPlus" title={t(b.key, { price: b.price })} onPress={() => navigate('plus')} quiet={quiet} disabled={busy} />; };
+  /** The plan banner (src/core/screens.ts planBanner); with `cta`, a free plan's banner carries the Plus button. */
+  const planCard = (cta: boolean) => { if (!vault) return null; const n = vault.snapshot().items.length, b = planBanner(ent.plus, n, FREE_LIMIT);
+    return <Card tone={b.tone} id="kmp-plan"><P section id="kmp-count">{t(b.count, { n })}</P><P>{t(b.line, { left: b.left })}</P>{cta && !ent.plus && plusLink()}</Card>; };
   const legal = <View style={styles.row}><View style={styles.flex}><Button quiet title={t('terms')} onPress={() => void Linking.openURL('https://keepmyproof.com/terms')} /></View>
     <View style={styles.flex}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
   const removeSwitch = <Card><P>{t('removeSetting')}</P><P muted>{t('removeSettingHint')}</P><Switch accessibilityLabel={t('removeSetting')} value={removePref === 'ask'}
@@ -348,16 +372,15 @@ export default function App() {
     }), false, true)}<P muted>{t('loss')}</P></>;
   else if (!state || !vault) body = <P>{t('locked')}</P>;
   else if (screen === 'home') body = <>
-    <P heading>KeepMyProof</P><P muted id="kmp-count">{t(ent.plus ? 'plusCount':'homeIntro', { n:state.items.length })}</P>
-    {/* Plus from Home, not only from Settings (finding 1); "Make your own folder" closes the folder list below. */}
-    {upsell(ent.plus) && btn('seePlus', () => navigate('plus'), true)}
+    <P heading>KeepMyProof</P>
+    {/* The plan, always in sight: free in light yellow with its 25-item count, amber near the limit, Plus in green. */}
+    {planCard(true)}
     {nudge !== 'none' && <Card tone="gold"><P>{t(nudge === 'check' ? 'checkNow' : 'newBackup', { n:state.items.length })}</P>{btn(nudge === 'check' ? 'backupCheck' : 'backUp', () => navigate('backup'))}</Card>}
-    {renewalDue(ent) && <Card tone="gold"><P>{t('renewal', { date:displayDate(ent.renewsOn) })}</P></Card>}
     {state.items.length > 0 && <><Field label={t('search')} value={query} onChange={setQuery} />
       {!!query.trim() && (() => { const found = searchItems(state.items, query).sort(newestFirst);
         return found.length ? found.map(i => <Card key={i.id}><P>{i.title}</P><P muted>{folderName(i.folder)} · {t('happened')}: {displayDay(i.happenedOn)}</P>
           {btn('open', () => { setFolder(i.folder); setItemId(i.id); setViewUri(null); navigate('detail'); })}</Card>) : <P muted>{t('searchNone')}</P>; })()}</>}
-    <BigButton glyph="camera" title={t('addPhotos')} sub={t('addPhotosSub')} go={t('addGo')} disabled={busy} onPress={() => addTo(DEFAULT_ADD_FOLDER, 'photo')} />
+    <BigButton id="kmp-add" glyph="camera" title={t('addPhotos')} sub={t('addPhotosSub')} go={t('addGo')} disabled={busy} onPress={() => addTo(DEFAULT_ADD_FOLDER, 'photo')} />
     <P section>{t('canKeep')}</P>
     {/* Each tile starts an add of that kind, asking which folder (finding 12). */}
     <View style={styles.tiles}>{([['page','keepLetters','file'],['phone','keepTexts','photo'],['receipt','keepBills','photo'],['camera','keepPhotos','photo'],['calendar','keepNotes','note'],['medical','keepSchool','file']] as [GlyphName, StringKey, Draft['kind']][])
@@ -463,7 +486,7 @@ export default function App() {
       const items = vault.items(folder, { ids:selected, from:selection && from ? dateBoundary(from,false):undefined, to:selection && to ? dateBoundary(to,true):undefined }, ent.plus);
       await share(() => files.sharePdf(items,{title,madeOn:new Date().toISOString(),lang,cover:selection ? cover:undefined,history:withHistory}));
     }, 'workingPdf'), false, true)}{btn('saveOriginals', doRun(async () => share(() => files.shareOriginals(vault.items(folder, { ids:selected }, ent.plus)))))}
-    {upsell(ent.plus) && <><P muted>{t('plusPdf')}</P>{btn('seePlus', () => navigate('plus'),true)}</>}</>;
+    {upsell(ent.plus) && <><P muted>{t('plusPdf')}</P>{plusLink(true)}</>}</>;
   else if (screen === 'backup') body = <><P heading>{t('backup')}</P>
     <Card tone={state.backup ? 'ok':undefined}><P>{state.backup ? t('lastBackup',{date:displayDate(state.backup.checkedOn)}):t('noBackup')}</P></Card>
     {nudge !== 'none' && <Card tone="gold"><P>{t(nudge === 'check' ? 'checkNow' : 'newBackup',{n:state.items.length})}</P></Card>}<P>{t('backupDestination')}</P>
@@ -489,9 +512,8 @@ export default function App() {
       <Switch accessibilityLabel={folderName(f.id)} value={!state.hidden.includes(f.id)} disabled={busy} onValueChange={on => void run(async () => vault.hide(f.id, !on))} /></View>)}</Card>
     <Card><P>{t('heardSettings')}</P><P muted>{heard && heard !== 'skip' ? t(HEARD_KEY[heard], { store: storeName }) : t('heardNone')}</P>
       <Button quiet title={t('heardChange')} onPress={() => { setHeardFrom('settings'); navigate('heard'); }} disabled={busy} /></Card>
-    {btn('ownFolder', () => ent.plus ? navigate('custom'):navigate('plus'))}{btn('seePlus', () => navigate('plus'))}
-    {btn('restorePurchases', doRun(async () => { const next=await billing.restore();setEnt(next);setNotice(t(next.plus?'restoredPurchases':'noPurchase')); }))}
-    {ent.managementURL && <Button title={t('manage')} onPress={() => void Linking.openURL(ent.managementURL!)} />}{legal}
+    {btn('ownFolder', () => ent.plus ? navigate('custom'):navigate('plus'))}{planCard(!ent.plus)}
+    {btn('restorePurchases', doRun(restorePlus))}{note}{legal}
     <Button quiet title={t('disclaimer')} onPress={() => void Linking.openURL(disclaimerUrl)} />{btn('lockNow', lock,true)}
     {btn('eraseOpen', () => { setCurrentCode(''); navigate('erase'); }, true, false, true)}</>;
   else if (screen === 'changeCode') body = <><P heading>{t('changeCode').replace(/\s*›$/, '')}</P>
@@ -525,22 +547,19 @@ export default function App() {
       : btn('heardSkip', () => { setHeard('skip'); navigate(heardFrom); void saveHeard(device.heardStore, 'skip').catch(() => {}); }, true)}</>;
   else if (screen === 'custom') body = <><P heading>{t('makeOwn')}</P><Field label={t('folderName')} value={newFolder} onChange={setNewFolder} />
     {btn('createFolder',doRun(async () => { const id = await vault.addFolder(newFolderNow().trim(),ent.plus);setFolder(id);setNewFolder('');navigate('folder'); }), false, true)}</>;
-  else if (screen === 'plus') { const page = plusPage(ent.plus, !!ent.managementURL);
-    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{ent.plus && <Card tone="ok"><P>{t('plusOn')}</P></Card>}
-    <P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
-    <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('plusLines')}</P></Card><Card><P>{t('selectedPdf')}</P></Card>
-    {/* A member is never asked to pay again (finding 6); plans, Restore, Terms · Privacy once, Not now last (finding 12). */}
+  else if (screen === 'plus') { const page = plusPage(ent.plus);
+    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
+    {!ent.plus && <><P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
+    <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('plusLines')}</P></Card><Card><P>{t('selectedPdf')}</P></Card></>}
+    {/* A member is never asked to pay again (finding 6); the price, Restore, Terms · Privacy once, Not now last (finding 12). */}
     {page.plans && <>{billing.mode === 'mock' && <Card tone="gold"><P>{t('mock')}</P></Card>}
     {productsState === 'loading' && <P muted>{t('storeLoading', { store: storeName })}</P>}
     {productsState === 'missing' && <Card tone="gold"><P>{t('storeMissing', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
     {productsState === 'failed' && <Card tone="gold"><P>{t('storeFailed', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
-    {products.map(p => { const launch=activeLaunch(p);const price=launch?.price ?? p.price;
-      return <Card key={p.id}><P heading>{launch ? t('launch',{price,normal:launch.normalPrice}):t(p.plan==='lifetime'?'lifetimePrice':'annualPrice',{price})}</P>
-        <P muted>{t(p.plan==='lifetime'?'lifetimeTerms':annualTermsKey(Platform.OS))}</P><Button title={t(p.plan==='lifetime'?'buyLifetime':'buyAnnual',{price})} disabled={busy||billing.mode==='mock'}
-          onPress={doRun(async () => {setEnt(await billing.purchase(p.id));back();})} /></Card>;
-    })}<P muted>{t('storeConfirm')}</P></>}
-    {page.restore && btn('restorePurchases',doRun(async () => {const next=await billing.restore();setEnt(next);setNotice(t(next.plus?'restoredPurchases':'noPurchase'));}))}
-    {page.manage && <Button title={t('manage')} onPress={() => void Linking.openURL(ent.managementURL!)} />}
+    {products.map(p => <Card key={p.id}><P heading>{t('lifetimePrice',{price:p.price})}</P>
+        <P muted>{t('lifetimeTerms')}</P><Button id="kmp-buy" primary title={t('buyLifetime',{price:p.price})} disabled={busy||billing.mode==='mock'} onPress={doRun(() => buy(p))} /></Card>)}
+    <P muted>{t('storeConfirm')}</P></>}
+    {page.restore && btn('restorePurchases',doRun(restorePlus))}{note}
     {/* Android only (Google Play's reviewer); on iOS and the web ReviewCode renders nothing and has no code in the bundle. */}
     <ReviewCode eligible={billing.mode === 'sandbox' && !ent.plus} busy={busy} run={job => { void run(job); }} setError={setError}
       appUserId={() => billing.appUserId()} refresh={() => billing.refresh()} onEntitlement={setEnt} />

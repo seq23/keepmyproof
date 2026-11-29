@@ -136,16 +136,16 @@ export const strings = {
     "선택한 항목에는 메모만 있어요. PDF로 만들어 저장하세요."
   ],
   "loading": [
-    "Opening your papers…",
-    "Abriendo sus documentos…",
-    "正在打开您的文件…",
-    "서류를 여는 중…"
+    "Opening your vault…",
+    "Abriendo su bóveda…",
+    "正在打开您的保险箱…",
+    "금고를 여는 중…"
   ],
   "firstTitle": [
-    "Keep the papers you already have, private on this device.",
-    "Guarde los documentos que ya tiene, privados en este dispositivo.",
-    "把您已有的文件保存在这台设备上，保持私密。",
-    "이미 가지고 있는 서류를 이 기기에 비공개로 보관하세요."
+    "Keep your photos and papers private, in a vault on this device.",
+    "Guarde sus fotos y documentos en privado, en una bóveda en este dispositivo.",
+    "把您的照片和文件私密地保存在这台设备上的保险箱里。",
+    "사진과 서류를 이 기기의 금고에 비공개로 보관하세요."
   ],
   "vaultTitle": [
     "Your private vault for photos and documents",
@@ -238,10 +238,10 @@ export const strings = {
     "이 기기에만 저장"
   ],
   "local": [
-    "Locked and scrambled. Your papers leave only when you send them or back them up.",
-    "Bajo llave y cifrado. Sus documentos solo salen si usted los envía o hace una copia.",
-    "已上锁并加密。只有您自己发送或备份时，您的文件才会离开这台设备。",
-    "잠금과 암호화로 보호돼요. 직접 보내거나 백업할 때만 서류가 밖으로 나가요."
+    "Locked and scrambled. What's in your vault leaves only when you send it or back it up.",
+    "Bajo llave y cifrado. Lo que hay en su bóveda solo sale si usted lo envía o hace una copia.",
+    "已上锁并加密。只有您自己发送或备份时，保险箱里的内容才会离开这台设备。",
+    "잠금과 암호화로 보호돼요. 직접 보내거나 백업할 때만 금고 안의 것이 밖으로 나가요."
   ],
   "firstFree": [
     "Free for your first 25 items",
@@ -298,10 +298,10 @@ export const strings = {
     "이 앱의 암호를 정하세요"
   ],
   "six": [
-    "Six numbers. Use a different one from your device's, so someone who knows your device code can't open your papers.",
-    "Seis números. Use uno distinto al del dispositivo, para que quien conozca ese código no pueda abrir sus documentos.",
-    "六位数字。请使用和设备解锁密码不同的数字，这样知道您设备密码的人也打不开您的文件。",
-    "숫자 여섯 자리예요. 기기 암호와 다른 숫자를 쓰세요. 그래야 기기 암호를 아는 사람도 서류를 열 수 없어요."
+    "Six numbers. Use a different one from your device's, so someone who knows your device code can't open your vault.",
+    "Seis números. Use uno distinto al del dispositivo, para que quien conozca ese código no pueda abrir su bóveda.",
+    "六位数字。请使用和设备解锁密码不同的数字，这样知道您设备密码的人也打不开您的保险箱。",
+    "숫자 여섯 자리예요. 기기 암호와 다른 숫자를 쓰세요. 그래야 기기 암호를 아는 사람도 금고를 열 수 없어요."
   ],
   "removeAsk": [
     "Remove the original from Photos?",
@@ -364,10 +364,10 @@ export const strings = {
     "암호도 계속 사용할 수 있어요."
   ],
   "wrongGuesses": [
-    "After a few wrong guesses the app makes you wait, longer each time. It never erases your papers. Forgot the passcode? You can set a new one with {bio} or your recovery phrase.",
-    "Después de algunos intentos incorrectos, la app le hace esperar, cada vez más. Nunca borra sus documentos. ¿Olvidó el código? Puede crear uno nuevo con {bio} o con su frase de recuperación.",
-    "输错几次后，应用会让您等待，而且一次比一次久，但绝不会删除您的文件。忘记密码？可以用{bio}或恢复短语设置新密码。",
-    "몇 번 잘못 입력하면 기다려야 하고, 그 시간은 점점 길어지지만 서류는 절대 지워지지 않아요. 암호를 잊으셨나요? {bio} 또는 복구 문구로 새 암호를 만들 수 있어요."
+    "After a few wrong guesses the app makes you wait, longer each time. It never erases anything you kept. Forgot the passcode? You can set a new one with {bio} or your recovery phrase.",
+    "Después de algunos intentos incorrectos, la app le hace esperar, cada vez más. Nunca borra nada de lo que guardó. ¿Olvidó el código? Puede crear uno nuevo con {bio} o con su frase de recuperación.",
+    "输错几次后，应用会让您等待，而且一次比一次久，但绝不会删除您保存的任何内容。忘记密码？可以用{bio}或恢复短语设置新密码。",
+    "몇 번 잘못 입력하면 기다려야 하고, 그 시간은 점점 길어지지만 보관한 것은 절대 지워지지 않아요. 암호를 잊으셨나요? {bio} 또는 복구 문구로 새 암호를 만들 수 있어요."
   ],
   "saveCode": [
     "Save passcode ›",
@@ -388,16 +388,16 @@ export const strings = {
     "암호"
   ],
   "unlock": [
-    "Open my papers ›",
-    "Abrir mis documentos ›",
-    "打开我的文件 ›",
-    "내 서류 열기 ›"
+    "Open my vault ›",
+    "Abrir mi bóveda ›",
+    "打开我的保险箱 ›",
+    "내 금고 열기 ›"
   ],
   "locked": [
-    "Your papers are locked",
-    "Sus documentos están bajo llave",
-    "您的文件已上锁",
-    "서류가 잠겨 있어요"
+    "Your vault is locked",
+    "Su bóveda está bajo llave",
+    "您的保险箱已上锁",
+    "금고가 잠겨 있어요"
   ],
   "useBio": [
     "Open with {bio} ›",
@@ -496,10 +496,10 @@ export const strings = {
     "무료 플랜: 25개 중 {n}개 사용."
   ],
   "plusCount": [
-    "{n} items · Plus",
-    "{n} documentos · Plus",
-    "{n} 项 · Plus",
-    "{n}개 항목 · Plus"
+    "Plus is on · {n} items",
+    "Plus activo · {n} documentos",
+    "Plus 已开启 · {n} 项",
+    "Plus 사용 중 · {n}개 항목"
   ],
   "hideHint": [
     "Don't need a folder? Hide it in Settings.",
@@ -849,12 +849,6 @@ export const strings = {
     "使用 Plus，您还可以选择日期范围并添加封面。",
     "Plus를 쓰면 기간을 고르고 표지도 넣을 수 있어요."
   ],
-  "seePlus": [
-    "See Plus ›",
-    "Ver Plus ›",
-    "查看 Plus ›",
-    "Plus 보기 ›"
-  ],
   "contents": [
     "Contents",
     "Índice",
@@ -1035,47 +1029,17 @@ export const strings = {
     "一次性 {price}",
     "{price} 한 번 결제"
   ],
-  "annualPrice": [
-    "{price} a year",
-    "{price} al año",
-    "每年 {price}",
-    "연 {price}"
-  ],
   "lifetimeTerms": [
     "Lifetime. One payment, no renewal. Plus stays yours for life.",
     "De por vida. Un solo pago, sin renovación. Plus es suyo de por vida.",
     "终身版。一次付款，不会续订。Plus 终身归您所有。",
     "평생 이용. 한 번 결제하고 갱신되지 않아요. Plus를 평생 쓸 수 있어요."
   ],
-  "annualTerms": [
-    "Renews every year on the same date until you cancel. Cancel any time: Settings › your name › Subscriptions. We remind you in the app 7 days before it renews. If you cancel, you keep every item.",
-    "Se renueva cada año en la misma fecha hasta que lo cancele. Cancele cuando quiera: Ajustes › su nombre › Suscripciones. Le avisamos en la app 7 días antes de renovar. Si cancela, conserva todos sus documentos.",
-    "每年在同一日期自动续订，直到您取消为止。随时可以取消：“设置”› 您的姓名 ›“订阅”。续订前 7 天，我们会在应用内提醒您。取消后，您的所有项目都会保留。",
-    "취소할 때까지 매년 같은 날짜에 갱신돼요. 언제든 취소할 수 있어요: 설정 › 내 이름 › 구독. 갱신 7일 전에 앱에서 알려 드려요. 취소해도 모든 항목은 그대로 남아요."
-  ],
-  "annualTermsAndroid": [
-    "Renews every year on the same date until you cancel. Cancel any time: Play Store › Payments & subscriptions. We remind you in the app 7 days before it renews. If you cancel, you keep every item.",
-    "Se renueva cada año en la misma fecha hasta que lo cancele. Cancele cuando quiera: Play Store › Pagos y suscripciones. Le avisamos en la app 7 días antes de renovar. Si cancela, conserva todos sus documentos.",
-    "每年在同一日期自动续订，直到您取消为止。随时可以取消：Play 商店 › 付款和订阅。续订前 7 天，我们会在应用内提醒您。取消后，您的所有项目都会保留。",
-    "취소할 때까지 매년 같은 날짜에 갱신돼요. 언제든 취소할 수 있어요: Play 스토어 › 결제 및 정기 결제. 갱신 7일 전에 앱에서 알려 드려요. 취소해도 모든 항목은 그대로 남아요."
-  ],
   "buyLifetime": [
     "Buy lifetime for {price} ›",
     "Comprar de por vida por {price} ›",
     "以 {price} 购买终身版 ›",
     "{price}에 평생 이용권 구매 ›"
-  ],
-  "buyAnnual": [
-    "Subscribe for {price} a year ›",
-    "Suscribirse por {price} al año ›",
-    "以每年 {price} 订阅 ›",
-    "연 {price}에 구독 ›"
-  ],
-  "launch": [
-    "{price} for life — launch week only, then {normal}",
-    "{price} de por vida — solo la semana de lanzamiento, después {normal}",
-    "终身 {price}，仅限上线首周，之后为 {normal}",
-    "평생 {price}, 출시 첫 주에만, 이후 {normal}"
   ],
   "notNow": [
     "Not now",
@@ -1119,18 +1083,6 @@ export const strings = {
     "这个预览版无法购买，不会收取任何费用。",
     "이 미리보기에서는 구매할 수 없어요. 결제되지 않아요."
   ],
-  "manage": [
-    "Manage or cancel subscription ›",
-    "Administrar o cancelar suscripción ›",
-    "管理或取消订阅 ›",
-    "구독 관리 또는 취소 ›"
-  ],
-  "renewal": [
-    "Your yearly plan renews on {date}. You can cancel in your device’s subscription settings.",
-    "Su plan anual se renueva el {date}. Puede cancelarlo en los ajustes de suscripciones del dispositivo.",
-    "您的年度方案将于 {date} 续订。您可以在设备的订阅设置中取消。",
-    "연간 플랜이 {date}에 갱신돼요. 기기의 구독 설정에서 취소할 수 있어요."
-  ],
   "foldersOnHome": [
     "Folders on Home",
     "Carpetas en Inicio",
@@ -1168,28 +1120,28 @@ export const strings = {
     "태그 (쉼표로 구분)"
   ],
   "lockNow": [
-    "Lock my papers ›",
-    "Cerrar mis documentos ›",
-    "锁上我的文件 ›",
-    "내 서류 잠그기 ›"
+    "Lock my vault ›",
+    "Cerrar mi bóveda ›",
+    "锁上我的保险箱 ›",
+    "내 금고 잠그기 ›"
   ],
   "noAnalytics": [
-    "No account. No ads. No analytics. Your papers are never uploaded to us or to any AI service.",
-    "Sin cuenta. Sin anuncios. Sin análisis de uso. Sus documentos nunca se suben a nuestros servidores ni a ningún servicio de IA.",
-    "无需账户。没有广告。没有使用分析。您的文件绝不会上传给我们，也不会上传到任何 AI 服务。",
-    "계정 없음. 광고 없음. 사용 분석 없음. 서류는 저희에게도, 어떤 AI 서비스에도 절대 업로드되지 않아요."
+    "No account. No ads. No analytics. Nothing in your vault is ever uploaded to us or to any AI service.",
+    "Sin cuenta. Sin anuncios. Sin análisis de uso. Nada de su bóveda se sube nunca a nuestros servidores ni a ningún servicio de IA.",
+    "无需账户。没有广告。没有使用分析。您保险箱里的内容绝不会上传给我们，也不会上传到任何 AI 服务。",
+    "계정 없음. 광고 없음. 사용 분석 없음. 금고 안의 어떤 것도 저희에게도, 어떤 AI 서비스에도 절대 업로드되지 않아요."
   ],
   "error": [
-    "That did not finish. Your saved papers are still here. Please try again.",
-    "No se pudo terminar. Sus documentos guardados siguen aquí. Inténtelo de nuevo.",
-    "操作没有完成。您已保存的文件都还在。请再试一次。",
-    "완료되지 않았어요. 저장한 서류는 그대로 있어요. 다시 시도해 주세요."
+    "That did not finish. Everything you kept is still here. Please try again.",
+    "No se pudo terminar. Todo lo que guardó sigue aquí. Inténtelo de nuevo.",
+    "操作没有完成。您保存的一切都还在。请再试一次。",
+    "완료되지 않았어요. 보관한 것은 모두 그대로 있어요. 다시 시도해 주세요."
   ],
   "WAIT": [
-    "Please wait before trying again. Wrong guesses never erase your papers.",
-    "Espere antes de volver a intentarlo. Los intentos incorrectos nunca borran sus documentos.",
-    "请稍等再试。输错密码绝不会删除您的文件。",
-    "잠시 후 다시 시도하세요. 잘못 입력해도 서류는 절대 지워지지 않아요."
+    "Please wait before trying again. Wrong guesses never erase anything you kept.",
+    "Espere antes de volver a intentarlo. Los intentos incorrectos nunca borran nada de lo que guardó.",
+    "请稍等再试。输错密码绝不会删除您保存的任何内容。",
+    "잠시 후 다시 시도하세요. 잘못 입력해도 보관한 것은 절대 지워지지 않아요."
   ],
   "PASSCODE_WRONG": [
     "That passcode did not match. Try again.",
@@ -1270,22 +1222,16 @@ export const strings = {
     "처리 중…"
   ],
   "restoredPurchases": [
-    "✓ Purchases checked.",
-    "✓ Compras comprobadas.",
-    "✓ 已检查购买记录。",
-    "✓ 구매 내역을 확인했어요."
-  ],
-  "noPurchase": [
-    "No active Plus purchase was found. Your papers remain available.",
-    "No se encontró una compra activa de Plus. Sus documentos siguen disponibles.",
-    "没有找到有效的 Plus 购买记录。您的文件仍然可以使用。",
-    "유효한 Plus 구매 내역이 없어요. 서류는 계속 이용할 수 있어요."
+    "✓ Plus restored.",
+    "✓ Plus restaurado.",
+    "✓ 已恢复 Plus。",
+    "✓ Plus를 복원했어요."
   ],
   "backupFailed": [
-    "The backup check failed. Your papers on this device have not changed. Try checking the saved copy again.",
-    "Falló la comprobación de la copia. Sus documentos en este dispositivo no cambiaron. Intente comprobar la copia guardada otra vez.",
-    "备份检查失败。这台设备上的文件没有任何改变。请再次检查已保存的副本。",
-    "백업 확인에 실패했어요. 이 기기의 서류는 바뀌지 않았어요. 저장한 사본을 다시 확인해 보세요."
+    "The backup check failed. Your vault on this device has not changed. Try checking the saved copy again.",
+    "Falló la comprobación de la copia. Su bóveda en este dispositivo no cambió. Intente comprobar la copia guardada otra vez.",
+    "备份检查失败。这台设备上的保险箱没有任何改变。请再次检查已保存的副本。",
+    "백업 확인에 실패했어요. 이 기기의 금고는 바뀌지 않았어요. 저장한 사본을 다시 확인해 보세요."
   ],
   "language": [
     "Language",
@@ -1528,10 +1474,10 @@ export const strings = {
     "PDF에 넣을 항목을 하나 이상 고르세요."
   ],
   "search": [
-    "Search your papers",
-    "Buscar en sus documentos",
-    "搜索您的文件",
-    "서류 검색"
+    "Search your vault",
+    "Buscar en su bóveda",
+    "搜索您的保险箱",
+    "금고 검색"
   ],
   "searchNone": [
     "Nothing matches.",
@@ -1648,16 +1594,16 @@ export const strings = {
     "이런 종류의 파일은 여기서 보여 줄 수 없어요. '원본 파일도 저장'으로 파일을 받을 수 있어요."
   ],
   "waitSeconds": [
-    "Too many wrong tries. You can try again in {n} seconds. Wrong guesses never erase your papers.",
-    "Demasiados intentos incorrectos. Puede volver a intentarlo en {n} segundos. Los intentos incorrectos nunca borran sus documentos.",
-    "输错次数过多。{n} 秒后可以再试。输错密码绝不会删除您的文件。",
-    "잘못 입력한 횟수가 많아요. {n}초 뒤에 다시 시도할 수 있어요. 잘못 입력해도 서류는 절대 지워지지 않아요."
+    "Too many wrong tries. You can try again in {n} seconds. Wrong guesses never erase anything you kept.",
+    "Demasiados intentos incorrectos. Puede volver a intentarlo en {n} segundos. Los intentos incorrectos nunca borran nada de lo que guardó.",
+    "输错次数过多。{n} 秒后可以再试。输错密码绝不会删除您保存的任何内容。",
+    "잘못 입력한 횟수가 많아요. {n}초 뒤에 다시 시도할 수 있어요. 잘못 입력해도 보관한 것은 절대 지워지지 않아요."
   ],
   "waitMinutes": [
-    "Too many wrong tries. You can try again in {n} minutes. Wrong guesses never erase your papers.",
-    "Demasiados intentos incorrectos. Puede volver a intentarlo en {n} minutos. Los intentos incorrectos nunca borran sus documentos.",
-    "输错次数过多。{n} 分钟后可以再试。输错密码绝不会删除您的文件。",
-    "잘못 입력한 횟수가 많아요. {n}분 뒤에 다시 시도할 수 있어요. 잘못 입력해도 서류는 절대 지워지지 않아요."
+    "Too many wrong tries. You can try again in {n} minutes. Wrong guesses never erase anything you kept.",
+    "Demasiados intentos incorrectos. Puede volver a intentarlo en {n} minutos. Los intentos incorrectos nunca borran nada de lo que guardó.",
+    "输错次数过多。{n} 分钟后可以再试。输错密码绝不会删除您保存的任何内容。",
+    "잘못 입력한 횟수가 많아요. {n}분 뒤에 다시 시도할 수 있어요. 잘못 입력해도 보관한 것은 절대 지워지지 않아요."
   ],
   "storeLoading": [
     "Getting the prices from {store}…",
@@ -1720,10 +1666,10 @@ export const strings = {
     "사진을 누르면 전체 화면으로 보여요."
   ],
   "workingCheck": [
-    "Checking your passcode and opening your papers…",
-    "Comprobando su código y abriendo sus documentos…",
-    "正在核对密码并打开您的文件…",
-    "암호를 확인하고 서류를 여는 중이에요…"
+    "Checking your passcode and opening your vault…",
+    "Comprobando su código y abriendo su bóveda…",
+    "正在核对密码并打开您的保险箱…",
+    "암호를 확인하고 금고를 여는 중이에요…"
   ],
   "photoCamera": [
     "Taken with the camera and kept only in KeepMyProof. It is not in your Photos or Gallery app.",
@@ -1804,10 +1750,10 @@ export const strings = {
     "PDF를 만드는 중이에요…"
   ],
   "plusOn": [
-    "✓ Plus is on.",
-    "✓ Plus está activo.",
-    "✓ Plus 已开启。",
-    "✓ Plus가 켜져 있어요."
+    "✓ Plus is on, yours for life.",
+    "✓ Plus está activo, suyo de por vida.",
+    "✓ Plus 已开启，终身归您所有。",
+    "✓ Plus가 켜져 있어요. 평생 내 것이에요."
   ],
   "plusLines": [
     "Your own lines on any checklist (+ Add a line in a folder)",
@@ -1838,6 +1784,102 @@ export const strings = {
     "Con fecha y en orden, listo para compartir cuando lo necesite.",
     "注明日期、整理有序，需要时随时可以分享。",
     "날짜가 적혀 있고 정리되어 있어 필요할 때 바로 공유할 수 있어요."
+  ],
+  "planFree": [
+    "Free forever for 25 items. Plus adds unlimited items, your own folders, tags and date-range PDFs.",
+    "Gratis para siempre hasta 25 documentos. Plus añade documentos sin límite, sus propias carpetas, etiquetas y PDF por fechas.",
+    "25 项以内永久免费。Plus 可添加不限数量的项目、您自己的文件夹、标签和按日期范围的 PDF。",
+    "25개 항목까지 평생 무료예요. Plus는 무제한 항목, 나만의 폴더, 태그, 기간별 PDF를 더해 줘요."
+  ],
+  "planNear": [
+    "{left} free items left. Plus has no limit.",
+    "Le quedan {left} documentos gratis. Plus no tiene límite.",
+    "还剩 {left} 个免费项目。Plus 不限数量。",
+    "무료 항목이 {left}개 남았어요. Plus는 제한이 없어요."
+  ],
+  "planNearOne": [
+    "1 free item left. Plus has no limit.",
+    "Le queda 1 documento gratis. Plus no tiene límite.",
+    "还剩 1 个免费项目。Plus 不限数量。",
+    "무료 항목이 1개 남았어요. Plus는 제한이 없어요."
+  ],
+  "planFull": [
+    "All 25 free items are used. Everything you kept stays open, and PDFs, backup and restore stay free. Plus lets you keep adding.",
+    "Ya usó los 25 documentos gratis. Todo lo que guardó sigue abierto, y los PDF, la copia y la restauración siguen gratis. Con Plus puede seguir añadiendo.",
+    "25 个免费项目已用完。您保存的一切仍可打开，PDF、备份和恢复依然免费。有了 Plus，您可以继续添加。",
+    "무료 항목 25개를 모두 썼어요. 보관한 것은 계속 열 수 있고 PDF, 백업, 복원도 계속 무료예요. Plus로 계속 추가할 수 있어요."
+  ],
+  "planPlus": [
+    "Yours for life: unlimited items, your own folders, tags and date-range PDFs.",
+    "Suyo de por vida: documentos sin límite, sus propias carpetas, etiquetas y PDF por fechas.",
+    "终身归您所有：不限数量的项目、您自己的文件夹、标签和按日期范围的 PDF。",
+    "평생 내 것이에요: 무제한 항목, 나만의 폴더, 태그, 기간별 PDF."
+  ],
+  "getPlus": [
+    "Get unlimited items · {price} once ›",
+    "Documentos sin límite · {price} una vez ›",
+    "获取不限数量 · 一次性 {price} ›",
+    "무제한 항목 받기 · {price} 한 번 결제 ›"
+  ],
+  "getPlusNoPrice": [
+    "Get unlimited items ›",
+    "Obtener documentos sin límite ›",
+    "获取不限数量的项目 ›",
+    "무제한 항목 받기 ›"
+  ],
+  "plusThanks": [
+    "Thank you. Plus is on, for life.",
+    "Gracias. Plus está activo, de por vida.",
+    "谢谢！Plus 已开启，终身有效。",
+    "감사합니다. Plus가 켜졌어요. 평생 쓸 수 있어요."
+  ],
+  "buyCancelled": [
+    "The purchase wasn't finished, so you were not charged. You can try again any time.",
+    "La compra no se terminó, así que no se le cobró. Puede intentarlo de nuevo cuando quiera.",
+    "购买没有完成，因此没有扣费。您可以随时再试。",
+    "구매가 끝나지 않아서 요금이 청구되지 않았어요. 언제든 다시 시도할 수 있어요."
+  ],
+  "buyPending": [
+    "Waiting for approval from {store}. Plus turns on once it is approved; tap Restore purchases to check.",
+    "Esperando la aprobación de {store}. Plus se activa en cuanto se apruebe; toque Restaurar compras para comprobarlo.",
+    "正在等待 {store} 批准。批准后 Plus 就会开启；点“恢复购买”即可查看。",
+    "{store}의 승인을 기다리고 있어요. 승인되면 Plus가 켜져요. 구매 복원을 눌러 확인하세요."
+  ],
+  "buyFailed": [
+    "{store} didn't finish the purchase (code {code}). Try again. If you were charged, tap Restore purchases.",
+    "{store} no terminó la compra (código {code}). Inténtelo de nuevo. Si se le cobró, toque Restaurar compras.",
+    "{store} 没有完成购买（代码 {code}）。请再试一次。如果已扣费，请点“恢复购买”。",
+    "{store}에서 구매를 끝내지 못했어요(코드 {code}). 다시 시도하세요. 요금이 청구됐다면 구매 복원을 누르세요."
+  ],
+  "buyOwned": [
+    "{store} says you already own Plus. Tap Restore purchases to turn it on.",
+    "{store} indica que ya tiene Plus. Toque Restaurar compras para activarlo.",
+    "{store} 显示您已拥有 Plus。点“恢复购买”即可开启。",
+    "{store}에 따르면 이미 Plus를 갖고 있어요. 구매 복원을 눌러 켜세요."
+  ],
+  "buyNotPlus": [
+    "{store} took the purchase, but Plus has not turned on yet. Tap Restore purchases.",
+    "{store} registró la compra, pero Plus aún no se activó. Toque Restaurar compras.",
+    "{store} 已收到购买，但 Plus 还没有开启。请点“恢复购买”。",
+    "{store}에서 구매는 처리됐지만 Plus가 아직 켜지지 않았어요. 구매 복원을 누르세요."
+  ],
+  "noPurchaseApple": [
+    "No Plus purchase found for this Apple ID. Nothing you kept has changed.",
+    "No se encontró una compra de Plus para este ID de Apple. Nada de lo que guardó cambió.",
+    "这个 Apple 账户没有 Plus 购买记录。您保存的内容没有任何改变。",
+    "이 Apple 계정에서 Plus 구매 내역을 찾지 못했어요. 보관한 것은 바뀌지 않았어요."
+  ],
+  "noPurchaseGoogle": [
+    "No Plus purchase found for this Google account. Nothing you kept has changed.",
+    "No se encontró una compra de Plus para esta cuenta de Google. Nada de lo que guardó cambió.",
+    "这个 Google 账号没有 Plus 购买记录。您保存的内容没有任何改变。",
+    "이 Google 계정에서 Plus 구매 내역을 찾지 못했어요. 보관한 것은 바뀌지 않았어요."
+  ],
+  "restoreFailed": [
+    "Couldn't check purchases with {store} (code {code}). Nothing you kept has changed. Try again.",
+    "No se pudieron comprobar las compras con {store} (código {code}). Nada de lo que guardó cambió. Inténtelo de nuevo.",
+    "无法向 {store} 查询购买记录（代码 {code}）。您保存的内容没有任何改变。请再试一次。",
+    "{store}에서 구매 내역을 확인하지 못했어요(코드 {code}). 보관한 것은 바뀌지 않았어요. 다시 시도하세요."
   ]
 } as const satisfies Record<string, readonly [en: string, es: string, zh: string, ko: string]>;
 export type StringKey = keyof typeof strings;

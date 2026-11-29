@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
 import { AppLock, FREE_TRIES, LockError, createLock, waitAfter, type LockRecord, type LockStore } from '../src/core/lock';
 import { phrase, recoveryKey, equal, unb64 } from '../src/core/crypto';
-import { activeLaunch, acceptedKey, MockPurchases, purchaseId, renewalDue, withLaunch, type Product } from '../src/billing/provider';
+import { acceptedKey, buyResult, MockPurchases, type Product } from '../src/billing/provider';
 import { assemblePdf, exportHtml } from '../src/core/export';
 import { draft, fixture, fileDraft, random } from './helpers';
 
@@ -45,19 +45,19 @@ test('mock purchases never grant Plus or charge; restore cannot manufacture purc
   for(const p of await mock.products())await assert.rejects(mock.purchase(p.id),/REVENUECAT_KEY_MISSING/);
 });
 
-test('launch offer requires eligible store verification and active store dates; no stale, fake or undercut price',()=>{
-  const now=Date.parse('2026-01-02T00:00:00Z');
-  const product:Product={id:'fictional',plan:'lifetime',price:'$39.99',amount:39.99,currency:'USD',launch:{id:'fictional-launch',price:'$29.99',amount:29.99,normalPrice:'$39.99',normalAmount:39.99,startsAt:'2026-01-01T00:00:00Z',endsAt:'2026-01-08T00:00:00Z',eligible:true,storeVerified:true}};
-  assert.equal(activeLaunch(product,now)?.amount,29.99);
-  assert.equal(activeLaunch(product,Date.parse('2026-01-08T00:00:00Z')),null);assert.equal(activeLaunch(product,Date.parse('2025-12-30T00:00:00Z')),null);
-  for(const patch of [{eligible:false},{storeVerified:false},{amount:19.99},{endsAt:'2026-02-01T00:00:00Z'},{startsAt:'bad'}])assert.equal(activeLaunch({...product,launch:{...product.launch!,...patch}},now),null);
-  assert.equal(activeLaunch({...product,plan:'annual'},now),null);assert.equal(activeLaunch({...product,launch:undefined},now),null);
-});
-
-test('in-app renewal reminder applies only to active renewing annual entitlement within seven days',()=>{
-  const now=Date.parse('2026-01-01T00:00:00Z'),e={plus:true,renewsOn:'2026-01-08T00:00:00Z',managementURL:null};
-  assert.equal(renewalDue(e,now),true);assert.equal(renewalDue({...e,plus:false},now),false);assert.equal(renewalDue({...e,renewsOn:null},now),false);
-  assert.equal(renewalDue(e,now-1),false);assert.equal(renewalDue(e,Date.parse(e.renewsOn)),false);
+// Build 9 on TestFlight: after the Apple sign-in the store answered "cancelled" and the screen said nothing. Every
+// outcome of a Buy tap now has its own words (app/index.tsx buy()).
+test('every Buy outcome is named: Plus on, bought but not on, cancelled, pending, already owned, preview, failed with its code',()=>{
+  assert.deepEqual(buyResult({ent:{plus:true}}),{result:'plus',code:''});
+  assert.deepEqual(buyResult({ent:{plus:false}}),{result:'notPlus',code:''});
+  assert.equal(buyResult({error:{code:'1',userCancelled:true}}).result,'cancelled');
+  assert.equal(buyResult({error:{code:'1'}}).result,'cancelled');
+  assert.equal(buyResult({error:{code:'20',userCancelled:false}}).result,'pending');
+  assert.equal(buyResult({error:{code:'6',userCancelled:false}}).result,'owned');
+  assert.equal(buyResult({error:Error('REVENUECAT_KEY_MISSING')}).result,'mock');
+  assert.deepEqual(buyResult({error:{code:'2',userCancelled:false}}),{result:'failed',code:'2'});
+  assert.deepEqual(buyResult({error:Error('STORE_PRODUCTS_MISSING')}),{result:'failed',code:'STORE_PRODUCTS_MISSING'});
+  assert.deepEqual(buyResult({error:undefined}),{result:'failed',code:'unknown'});
 });
 
 test('PDF includes full multipage original, photo, index metadata and dates above free cap; escapes user HTML',async()=>{
@@ -85,8 +85,7 @@ test('USD store list prices cannot silently undercut the approved catalog; other
   const {approvedListPrice}=await import('../src/billing/provider');
   const p:Product={id:'fictional',plan:'lifetime',price:'$39.99',amount:39.99,currency:'USD'};
   assert.equal(approvedListPrice(p),true);assert.equal(approvedListPrice({...p,amount:29.99}),false);
-  assert.equal(approvedListPrice({...p,plan:'annual',amount:19.99}),true);
-  assert.equal(approvedListPrice({...p,plan:'annual',amount:39.99}),false);
+  assert.equal(approvedListPrice({...p,amount:19.99}),false);
   assert.equal(approvedListPrice({...p,currency:'EUR',amount:44.99}),true);assert.equal(approvedListPrice({...p,amount:NaN}),false);
 });
 
@@ -97,21 +96,6 @@ test('originals ZIP preserves bytes and safe paths, including empty files; notes
   const originals=unzipSync(originalArchive(vault.snapshot().items));const names=Object.keys(originals);
   assert.equal(names.length,2);assert.ok(names.every(n=>!n.includes('/')));assert.deepEqual(Object.values(originals)[0],bytes);assert.equal(Object.values(originals)[1].length,0);
   assert.throws(()=>originalArchive(vault.snapshot().items.filter(i=>i.kind==='note')),/NO_ORIGINALS/);
-});
-
-test('launch-week lifetime comes only from a store product plus RevenueCat dates; outside the week the list product is shown and sold',()=>{
-  const list:Product={id:'fictional-lifetime',plan:'lifetime',price:'$39.99',amount:39.99,currency:'USD'};
-  const launch={id:'fictional-lifetime-launch',price:'$29.99',amount:29.99,currency:'USD'};
-  const meta={launchStartsAt:'2026-01-01T00:00:00Z',launchEndsAt:'2026-01-08T00:00:00Z'};
-  const p=withLaunch(list,launch,meta),during=Date.parse('2026-01-03T00:00:00Z'),after=Date.parse('2026-01-08T00:00:00Z');
-  assert.equal(activeLaunch(p,during)?.price,'$29.99');assert.equal(purchaseId(p,during),'fictional-lifetime-launch');
-  assert.equal(activeLaunch(p,after),null);assert.equal(purchaseId(p,after),'fictional-lifetime');
-  assert.equal(purchaseId(p,Date.parse('2025-12-31T00:00:00Z')),'fictional-lifetime');
-  assert.equal(withLaunch(list,launch,{}).launch,undefined);assert.equal(withLaunch(list,null,meta).launch,undefined);
-  assert.equal(withLaunch(list,{...launch,currency:'EUR'},meta).launch,undefined);
-  assert.equal(withLaunch({...list,plan:'annual'},launch,meta).launch,undefined);
-  assert.equal(purchaseId(withLaunch(list,{...launch,amount:9.99},meta),during),'fictional-lifetime');
-  assert.equal(purchaseId(withLaunch(list,launch,{...meta,launchEndsAt:'2026-01-20T00:00:00Z'}),during),'fictional-lifetime');
 });
 
 test('store keys unlock real purchases only on their own platform; anything else stays on the non-selling mock',()=>{

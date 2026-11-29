@@ -53,13 +53,9 @@ no calculated deadlines, and no prediction about the value of a record. Your
 device's save date is a record of saving, not proof that an event happened.
 
 Free supports 25 items. Adding stops at the limit; existing records, full-folder
-PDFs, originals, backup and restore remain available. Plus costs
-$19.99 per year, renewing annually until canceled, or $39.99 once for lifetime
-access. Lifetime has no renewal. Store-localized prices appear before payment.
-There is no trial or preselected plan. Cancel a subscription in iPhone Settings
-under your name and Subscriptions, or Android Play Store under Payments and
-subscriptions. Canceling does not remove papers. Restore purchases is in the app.
-A launch promotion is shown only when verified by the store; it does not change
-the normal list price.
+PDFs, originals, backup and restore remain available. Plus is
+$39.99 once, for life: one payment, with no subscription and no renewal.
+Store-localized prices appear before payment. There is no trial. Restore
+purchases is in the app.
 
 Keep backup copies and check them. We cannot recover a lost recovery phrase.

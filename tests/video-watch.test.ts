@@ -68,14 +68,11 @@ test('finding 11: a saved date reads like a date stamp, with no seconds, in ever
 });
 
 test('finding 6: someone with Plus is never shown Buy, Subscribe, Restore or an upsell; without Plus they are', () => {
-  for (const manage of [true, false]) {
-    const member = plusPage(true, manage);
-    assert.deepEqual([member.plans, member.restore, member.notNow], [false, false, false]);
-    assert.equal(member.manage, manage, 'a subscriber can manage it');
-    // Never bought, or lapsed (expired = no entitlement): the plans are shown.
-    const free = plusPage(false, manage);
-    assert.deepEqual([free.plans, free.restore, free.notNow, free.manage], [true, true, true, false]);
-  }
+  // Plus is one lifetime purchase (her ruling 29 Nov 2026): nothing to manage or cancel, for a member or not.
+  const member = plusPage(true);
+  assert.deepEqual(member, { plans: false, restore: false, notNow: false });
+  // Never bought (no entitlement): the price, Restore and Not now are shown.
+  assert.deepEqual(plusPage(false), { plans: true, restore: true, notNow: true });
   assert.equal(upsell(true), false);
   assert.equal(upsell(false), true);
   // Every Buy button and the Restore button are inside the page's own switches.
@@ -93,7 +90,7 @@ test('finding 6: someone with Plus is never shown Buy, Subscribe, Restore or an 
 
 test('finding 1: Plus is reachable from Home, and "Make your own folder" is on Home', () => {
   const home = screenOf('home');
-  assert.match(home, /upsell\(ent\.plus\) && btn\('seePlus', \(\) => navigate\('plus'\)/);
+  assert.match(home, /\{planCard\(true\)\}/, 'Home shows the plan card, whose free version carries the Plus button');
   assert.match(home, /title=\{t\('makeOwn'\)\}[\s\S]*?navigate\(ent\.plus \? 'custom' : 'plus'\)/);
 });
 

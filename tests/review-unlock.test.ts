@@ -281,9 +281,9 @@ test('the app: Plus only from RevenueCat, never from the server alone; no networ
 
 test('the Play reviewer note fits 500 characters and every screen name in it is on the Android build', async () => {
   const { strings } = await import('../src/strings');
-  const words = (key: 'seePlus' | 'reviewLink' | 'reviewUse') => key === 'seePlus' ? strings[key][0] : reviewStrings[key][0];
+  const words = (key: 'getPlusNoPrice' | 'reviewLink' | 'reviewUse') => key === 'getPlusNoPrice' ? strings[key][0] : reviewStrings[key][0];
   const note = readFileSync('store/play-console-answers.md', 'utf8').split('## App access')[1]!.match(/^> (.+)$/m)![1]!;
   assert.ok([...note].length <= 500, `${[...note].length} characters`);
-  for (const key of ['seePlus', 'reviewLink', 'reviewUse'] as const) assert.ok(note.includes(words(key).replace(/\s*›$/, '')), key);
+  for (const key of ['getPlusNoPrice', 'reviewLink', 'reviewUse'] as const) assert.ok(note.includes(words(key).replace(/\s*›$/, '')), key);
   assert.ok(note.includes('Settings'));
 });
