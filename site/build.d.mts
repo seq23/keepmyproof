@@ -13,3 +13,8 @@ export declare function legalSections(markdown: string): { privacy: string[]; te
 export declare function repeatsPhrase(text: string, n?: number, max?: number): boolean;
 export declare function quotableAnswer(claims: string[], tails: string[], lang?: string): string | null;
 export declare function questionGate(html: string): string[];
+export declare function comparePublished(): boolean;
+export declare const COMPARE_PRE: string;
+export declare function compareSlug(app: { slug: string }): string;
+export declare function compareRows(app: any): { key: string; h: string; kmp: string; them: { text: string; url: string; read: string } }[];
+export declare function llmsFull(pages: SitePage[], files: Record<string, string>): string;

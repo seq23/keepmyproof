@@ -33,7 +33,7 @@ async function read(row) {
   return { label: 'help-page', app: row.name, owner: row.owner, url: row.sourcePage, text: plain(await r.text()) };
 }
 
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+async function main() {
   const data = JSON.parse(readFileSync(FILE, 'utf8')), today = new Date().toISOString().slice(0, 10), failed = [];
   for (const row of data.apps) {
     try {
@@ -46,3 +46,4 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   writeFileSync(FILE, `${JSON.stringify(data, null, 2)}\n`);
   console.log(`read ${data.apps.length} listings on ${today}`);
 }
+if (process.argv[1] === fileURLToPath(import.meta.url)) main();
