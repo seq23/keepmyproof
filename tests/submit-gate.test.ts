@@ -13,7 +13,9 @@ import { record, recordPurchase } from '../scripts/device-gate/record.mjs';
 const now = Date.parse('2026-11-28T12:00:00Z');
 const result = (over: Record<string, string> = {}) => ({ device: 'iPhone 17 Simulator, iOS-26-5', commit: 'abc',
   checks: Object.fromEntries([...DEVICE_CHECKS, 'store-build-smoke'].map(c => [c, { result: over[c] ?? (c === PURCHASE_CHECK ? 'testflight' : 'pass'), evidence: 'e' }])) });
-const simRecord = () => record(result(), { run: 'r', version: '1.0' });
+const simRecord = (version = '1.0') => record(result(), { run: 'r', version });
+// The real-path test copies the real app.config.ts, so its record names the version that file ships.
+const shipping = /version: '([^']+)'/.exec(readFileSync('app.config.ts', 'utf8'))?.[1] ?? 'APP_VERSION_UNREAD';
 const bought = (o: Record<string, unknown> = {}) => recordPurchase(simRecord(), { build: '8', date: '2026-11-28', by: 'owner', restored: true, version: '1.0', now, ...o });
 const base = (device: unknown) => ({ env: { EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY: 'appl_x', EXPO_PUBLIC_KMP_REVENUECAT_ANDROID_KEY: 'goog_x' }, version: '1.0', now,
   readJson: (p: string) => p.includes('device') ? device : p.includes('price') ? { checkedOn: '2026-11-27', incumbentLifetimeUSD: 39.99 } : null,
@@ -82,7 +84,7 @@ test('the upload stage neither raises nor clears the purchase stop on Open Loops
 test('real path: the EAS TestFlight hook passes the purchase by; submit-gate refuses it, then clears on the right build', () => {
   const dir = mkdtempSync(join(tmpdir(), 'kmp-gate-'));
   for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
-  writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(simRecord()));
+  writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(simRecord(shipping)));
   const env = { ...process.env, EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY: 'appl_x', EXPO_PUBLIC_KMP_REVENUECAT_ANDROID_KEY: 'goog_x', BOSS_OPEN_LOOPS_TOKEN: '' } as NodeJS.ProcessEnv;
   delete env.EXPO_PUBLIC_KMP_PREVIEW;
   const run = (args: string[], extra: Record<string, string> = {}) => { const r = spawnSync(process.execPath, ['scripts/release-gate.mjs', ...args], { cwd: dir, env: { ...env, ...extra }, encoding: 'utf8', timeout: 90_000 }); return { code: r.status, out: r.stdout + r.stderr }; };
@@ -93,7 +95,7 @@ test('real path: the EAS TestFlight hook passes the purchase by; submit-gate ref
   assert.equal(submit.code, 2, submit.out); assert.match(submit.out, /NAMED STOP \[TESTFLIGHT_PURCHASE_UNRECORDED\]/);
   const unnamed = run(['--submit']);
   assert.notEqual(unnamed.code, 0); assert.match(unnamed.out, /SUBMIT_BUILD_UNNAMED/);
-  writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(recordPurchase(simRecord(), { build: '8', date: '2026-11-28', by: 'owner', restored: true, version: '1.0' })));
+  writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(recordPurchase(simRecord(shipping), { build: '8', date: '2026-11-28', by: 'owner', restored: true, version: shipping })));
   const after = run(['--submit', '8']);
   assert.doesNotMatch(after.out, /TESTFLIGHT_PURCHASE_UNRECORDED|DEVICE_RELEASE_GATE_PENDING/, after.out);
   assert.match(run(['--submit', '9']).out, /NAMED STOP \[TESTFLIGHT_PURCHASE_UNRECORDED\][^\n]*build 8, not build 9/);

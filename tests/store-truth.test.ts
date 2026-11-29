@@ -159,3 +159,13 @@ test('the live Privacy check says "couldn\'t check" when the site cannot be reac
   const scripted = page('en').replace('<body>', '<body><SCRIPT type="x">"used only by reviewers"</SCRIPT ><Style>.reviewers{}</style\n>');
   assert.deepEqual(await livePrivacyProblems(async () => ({ status: 200, text: async () => scripted }), [['/privacy', 'en']]), []);
 });
+
+test('what Apple reads names the version the build ships, and no other (review of #107: notes said 1.0 (8) after the move to 1.0.1)', () => {
+  const version = /version:\s*'([0-9.]+)'/.exec(read('app.config.ts'))?.[1];
+  assert.ok(version, 'app.config.ts names a version');
+  for (const f of ['store/review-notes.md', 'store/resolution-reply.md']) {
+    const named = [...read(f).matchAll(/\b(?:[Vv]ersion|[Bb]uild|KeepMyProof)\s+(\d+\.\d+(?:\.\d+)?)\b/g)].map(m => m[1]);
+    assert.ok(named.length >= 1, `${f} names the version`);
+    assert.deepEqual([...new Set(named)], [version], `${f} names only ${version}`);
+  }
+});

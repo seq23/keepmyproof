@@ -1,4 +1,4 @@
-# Reply to App Review (Resolution Center), KeepMyProof 1.0
+# Reply to App Review (Resolution Center), KeepMyProof 1.0.1
 
 For the owner to send with the resubmission; an agent never sends it.
 
@@ -6,7 +6,7 @@ For the owner to send with the resubmission; an agent never sends it.
 
 Hello,
 
-Thank you for the review. Build 1.0 (8) makes these changes:
+Thank you for the review. Version 1.0.1 makes these changes:
 
 - Screenshots and screen recording are no longer blocked anywhere in the app.
 - There is no separate review build any more. The build you review is the build every customer gets.
