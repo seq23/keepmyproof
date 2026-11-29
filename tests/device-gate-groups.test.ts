@@ -22,7 +22,10 @@ test('every Simulator check and the store-build smoke check is in exactly one gr
 test('every grouped check has its code in checks.ts and checks.ts has no check outside the groups', () => {
   assert.deepEqual(Object.keys(CHECKS).sort(), [...ALL].sort());
   const wf = readFileSync('.github/workflows/device-gate.yml', 'utf8');
-  for (const [g] of groups) assert.match(wf, new RegExp(`group: \\[[^\\]]*\\b${g}\\b`), `the workflow matrix does not run group ${g}`);
+  // The matrix is built from groups.json (review of #106: only asked groups get a job), so "all" runs every group in it.
+  assert.match(wf, /group: \$\{\{ fromJSON\(needs\.build\.outputs\.groups\) \}\}/, 'the checks matrix does not come from the build job\'s group list');
+  assert.match(wf, /all=\$\(node -e .*require\("\.\/scripts\/device-gate\/groups\.json"\)/, 'the group list is not read from groups.json');
+  assert.match(wf, /\[ "\$ASKED" = all \]; then list="\$all"/, '"all" does not run every group in groups.json');
   assert.match(wf, /scripts\/device-gate\/gate\.ts/);
 });
 
