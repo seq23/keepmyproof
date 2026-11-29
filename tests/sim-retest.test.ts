@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { b64 } from '../src/core/crypto';
 import { Vault, newestFirst } from '../src/core/vault';
-import { activeLaunch, storeProducts, type StoreOfferings, type StorePackage } from '../src/billing/provider';
+import { planOf, storeProducts, type StoreOfferings, type StorePackage } from '../src/billing/provider';
 import { MemoryStore, draft, random } from './helpers';
 
 // Simulator retest of fe26b0d (14 Nov 2026).
@@ -23,7 +23,7 @@ test('newest first: photos saved together with one typed date list by their own 
 });
 
 // RevenueCat package shapes as react-native-purchases returns them on iOS: StoreKit's Decimal price arrives as a
-// double, the package identifier can be custom, and the annual product may carry an intro offer.
+// double and the package identifier can be custom. The live offering still holds a yearly package, which is never sold.
 const product = (identifier: string, price: number, priceString: string, period: string | null, extra: Record<string, unknown> = {}) => ({
   identifier, description: 'Invented', title: 'Invented', price, priceString, currencyCode: 'USD', pricePerWeek: null, pricePerMonth: null,
   pricePerYear: null, introPrice: null, discounts: [], productCategory: period ? 'SUBSCRIPTION' : 'NON_SUBSCRIPTION',
@@ -33,36 +33,39 @@ const product = (identifier: string, price: number, priceString: string, period:
 const pkg = (identifier: string, packageType: string, p: ReturnType<typeof product>) => ({ identifier, packageType, product: p, offeringIdentifier: 'default' });
 const offering = (identifier: string, availablePackages: StorePackage[], metadata: Record<string, unknown> = {}) => ({ identifier, serverDescription: identifier, metadata, availablePackages });
 
-test('Plus prices: the real store shapes give both plans with the store\'s own price text', () => {
+// Her ruling 29 Nov 2026 ("it was supposed to be a free option and a lifetime option"): RevenueCat's live "default"
+// offering still carries $rc_annual (kmp_plus_annual, $19.99/yr, with a free week), and build 9 showed it.
+test('Plus prices: only the lifetime product is shown, even when the offering also holds a yearly plan', () => {
   const annual = pkg('$rc_annual', 'ANNUAL', product('kmp_plus_annual', 19.990000000000002, '$19.99', 'P1Y',
     { introPrice: { price: 0, priceString: '$0.00', period: 'P1W', cycles: 1, periodUnit: 'WEEK', periodNumberOfUnits: 1 } }));
   const lifetime = pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime', 39.99000000000001, '$39.99', null));
   const def = offering('default', [annual, lifetime]);
   const { products, packages } = storeProducts({ current: def, all: { default: def } } as StoreOfferings, 'default');
-  assert.deepEqual(products.map(p => [p.plan, p.id, p.price]), [['lifetime', 'kmp_plus_lifetime', '$39.99'], ['annual', 'kmp_plus_annual', '$19.99']]);
-  assert.equal(packages.get('kmp_plus_annual'), annual);
+  assert.deepEqual(products.map(p => [p.plan, p.id, p.price]), [['lifetime', 'kmp_plus_lifetime', '$39.99']]);
+  assert.deepEqual([...packages.keys()], ['kmp_plus_lifetime']);
   assert.equal(packages.get('kmp_plus_lifetime'), lifetime);
 });
 
-test('Plus prices: custom package identifiers are matched by product id, and the Play base plan suffix is read', () => {
+test('Plus prices: a custom package identifier is matched by product id; yearly, monthly and launch packages are never sold', () => {
   const def = offering('plus', [
     pkg('plus_year', 'CUSTOM', product('kmp_plus_annual:annual', 19.99, '$19.99', 'P1Y')),
     pkg('plus_forever', 'CUSTOM', product('kmp_plus_lifetime', 39.99, '$39.99', null)),
     pkg('$rc_monthly', 'MONTHLY', product('monthly', 2.99, '$2.99', 'P1M')),
   ]);
-  const { products } = storeProducts({ current: def, all: { plus: def } } as StoreOfferings, 'default');
-  assert.deepEqual(products.map(p => [p.plan, p.id]), [['lifetime', 'kmp_plus_lifetime'], ['annual', 'kmp_plus_annual:annual']]);
-});
-
-test('Plus prices: the launch-week lifetime comes from the current offering and is sold only in its week', () => {
-  const def = offering('default', [pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime', 39.99000000000001, '$39.99', null)), pkg('$rc_annual', 'ANNUAL', product('kmp_plus_annual', 19.99, '$19.99', 'P1Y'))]);
-  const launch = offering('launch', [pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime_launch', 29.989999999999998, '$29.99', null))],
-    { launchStartsAt: '2026-12-01T00:00:00Z', launchEndsAt: '2026-12-07T00:00:00Z' });
-  const { products, packages } = storeProducts({ current: launch, all: { default: def, launch } } as StoreOfferings, 'default');
-  const life = products.find(p => p.plan === 'lifetime')!;
-  assert.equal(activeLaunch(life, Date.parse('2026-12-03T00:00:00Z'))?.price, '$29.99');
-  assert.equal(activeLaunch(life, Date.parse('2026-12-08T00:00:00Z')), null);
-  assert.ok(packages.has('kmp_plus_lifetime_launch'));
+  assert.deepEqual(storeProducts({ current: def, all: { plus: def } } as StoreOfferings, 'default').products.map(p => [p.plan, p.id]), [['lifetime', 'kmp_plus_lifetime']]);
+  // The $29.99 launch product in a "launch" current offering: the list offering's $39.99 lifetime is what is sold.
+  const list = offering('default', [pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime', 39.99, '$39.99', null))]);
+  const launch = offering('launch', [pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime_launch', 29.99, '$29.99', null))], { launchStartsAt: '2026-12-01T00:00:00Z', launchEndsAt: '2026-12-07T00:00:00Z' });
+  const { products, packages } = storeProducts({ current: launch, all: { default: list, launch } } as StoreOfferings, 'default');
+  assert.deepEqual(products.map(p => [p.id, p.price]), [['kmp_plus_lifetime', '$39.99']]);
+  assert.ok(!packages.has('kmp_plus_lifetime_launch'));
+  // A yearly-only offering sells nothing: it says the Plus price is missing rather than selling a subscription.
+  const yearOnly = offering('default', [pkg('$rc_annual', 'ANNUAL', product('kmp_plus_annual', 19.99, '$19.99', 'P1Y'))]);
+  assert.throws(() => storeProducts({ current: yearOnly, all: { default: yearOnly } } as StoreOfferings), /STORE_PRODUCTS_MISSING/);
+  // A package typed LIFETIME that holds a subscription is still a subscription: never sold as the lifetime.
+  assert.equal(planOf(pkg('$rc_lifetime', 'LIFETIME', product('kmp_plus_lifetime', 39.99, '$39.99', 'P1Y'))), null);
+  // A one-time product that is neither the Plus id nor a LIFETIME package (a tip, a test item) is not Plus.
+  assert.equal(planOf(pkg('tip', 'CUSTOM', product('kmp_tip', 39.99, '$39.99', null))), null);
 });
 
 test('Plus prices: offerings with no Plus product say STORE_PRODUCTS_MISSING (not a network error)', () => {

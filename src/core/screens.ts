@@ -3,17 +3,34 @@
 import type { StringKey } from '../strings';
 
 /**
- * The Plus page. A member who already has Plus is never asked to pay again (finding 6): no Buy or Subscribe
- * buttons, no Restore, no "Not now"; a subscriber gets Manage. Anyone without Plus (never bought, or it lapsed)
- * sees the plans, then Restore, then one Terms · Privacy line, then "Not now" last (finding 12).
+ * The Plus page. A member who already has Plus is never asked to pay again (finding 6): no Buy button, no Restore,
+ * no "Not now". Anyone without Plus sees the lifetime price, then Restore, then one Terms · Privacy line, then
+ * "Not now" last (finding 12). Plus is one lifetime purchase, so there is nothing to manage or cancel.
  */
-export function plusPage(plus: boolean, canManage: boolean) {
-  return plus
-    ? { plans: false, restore: false, notNow: false, manage: canManage }
-    : { plans: true, restore: true, notNow: true, manage: false };
+export function plusPage(plus: boolean) {
+  return plus ? { plans: false, restore: false, notNow: false } : { plans: true, restore: true, notNow: true };
 }
-/** "With Plus you can also…" and its See Plus button on the PDF screen, and Home's own way in to Plus (findings 1, 6). */
+/** Home's way in to Plus, and the PDF screen's "With Plus you can also…" (findings 1, 6). */
 export const upsell = (plus: boolean) => !plus;
+
+/** From this many items the free banner turns amber and counts down (her words 29 Nov 2026: "is there a 1 of 25
+ *  counter or something?"). */
+export const NEAR_LIMIT = 20;
+/**
+ * The plan banner on Home and the Plus page, so the plan is never a guess (her words 29 Nov 2026: "there should be
+ * something to show that im currently on the free plan … and then when on plus its a green"). Free is light yellow,
+ * amber with a countdown from NEAR_LIMIT items, and says the limit is reached at 25; Plus is green. Never red: the
+ * free plan is not an error. `count` is the line the device gate reads (kmp-count).
+ */
+export function planBanner(plus: boolean, n: number, limit: number): { tone: 'ok' | 'gold' | 'amber'; count: StringKey; line: StringKey; left: number } {
+  if (plus) return { tone: 'ok', count: 'plusCount', line: 'planPlus', left: 0 };
+  const left = Math.max(0, limit - n);
+  if (left === 0) return { tone: 'amber', count: 'homeIntro', line: 'planFull', left };
+  if (n >= NEAR_LIMIT) return { tone: 'amber', count: 'homeIntro', line: left === 1 ? 'planNearOne' : 'planNear', left };
+  return { tone: 'gold', count: 'homeIntro', line: 'planFree', left };
+}
+/** The Plus button names what you get and what it costs, once the store has said the price ("See Plus" said neither). */
+export const plusButton = (price: string | null): { key: StringKey; price: string } => price ? { key: 'getPlus', price } : { key: 'getPlusNoPrice', price: '' };
 
 /** Each folder's own footer. Only the folders about a legal matter mention a lawyer (finding 14): a folder the
  *  person made, and the catch-all Private folder, say it is dated and organized. */

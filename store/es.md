@@ -52,12 +52,8 @@ reloj del dispositivo registra cuándo lo guardó, no prueba cuándo pasó algo.
 
 El plan gratis permite 25 documentos. El límite solo impide añadir; sus documentos,
 PDF de carpetas completas, originales, copias y restauración siguen disponibles.
-Plus cuesta $19.99 al año, con renovación anual hasta que lo cancele,
-o $39.99 una sola vez de por vida, sin renovación. La tienda muestra los precios
-en su moneda antes del pago. No hay prueba gratis ni plan preseleccionado.
-Cancele en Ajustes del iPhone, su nombre, Suscripciones; en Android, Play Store,
-Pagos y suscripciones. Cancelar no elimina sus documentos. La app permite restaurar
-compras. Una oferta de lanzamiento solo se muestra si la tienda la confirma; no
-cambia el precio normal de lista.
+Plus cuesta $39.99 una sola vez, de por vida: un solo pago, sin suscripción
+ni renovación. La tienda muestra el precio en su moneda antes del pago. No hay
+prueba gratis. La app permite restaurar compras.
 
 Conserve copias y compruébelas. No podemos recuperar una frase perdida.

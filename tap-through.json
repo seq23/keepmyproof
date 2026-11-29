@@ -94,13 +94,13 @@
           "then": "/Divorce, custody or co-parenting log/"
         },
         {
-          "tap": "See Plus ›",
+          "tap": "/^Get unlimited items/",
           "then": "KeepMyProof Plus",
           "id": "plans"
         },
         {
           "tap": "Restore purchases ›",
-          "then": "No active Plus purchase was found. Your papers remain available.",
+          "then": "No Plus purchase found for this Apple ID. Nothing you kept has changed.",
           "id": "restore-purchase"
         },
         {
@@ -115,19 +115,8 @@
       "steps": [
         {
           "tap": "Preview only: skip to a sample vault ›",
-          "then": "/^\\d+ items · Plus/",
+          "then": "/^Plus is on · \\d+ items/",
           "id": "home-plus"
-        },
-        {
-          "tap": "Settings"
-        },
-        {
-          "tap": "See Plus ›",
-          "then": "✓ Plus is on.",
-          "id": "plus-on"
-        },
-        {
-          "tap": "← Back to Home"
         },
         {
           "tap": "/Divorce, custody or co-parenting log/",

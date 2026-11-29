@@ -5,7 +5,7 @@
 import { MockPurchases, type Entitlement, type PurchasesProvider } from './provider';
 
 const plusPreview = typeof location !== 'undefined' && new URLSearchParams(location.search).get('plus') === '1';
-const plus: Entitlement = { plus: true, renewsOn: null, managementURL: null };
+const plus: Entitlement = { plus: true };
 
 class PreviewPlus extends MockPurchases {
   override async entitlement() { return { ...plus }; }

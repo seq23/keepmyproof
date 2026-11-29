@@ -42,7 +42,7 @@ Category: **Utility, Productivity, Communication or other** (a private vault for
 | Drugs, alcohol, tobacco, gambling, simulated gambling | No | None in the app |
 | Users can interact or exchange content with each other | No | No accounts, no chat (the only server route is the Play review-code check); sharing is the system share sheet to the user's own apps |
 | Shares the user's current physical location with other users | No | Location permission blocked (`app.config.ts:13`) |
-| Allows purchases of digital goods | Yes | KeepMyProof Plus, annual or lifetime (`src/billing/provider.ts:45`) |
+| Allows purchases of digital goods | Yes | KeepMyProof Plus, one lifetime purchase (`src/billing/provider.ts:3`) |
 | Unrestricted internet access (e.g. a browser) | No | The viewer is local-files-only with JavaScript off (`src/viewer.tsx:16`); fixed links (terms, privacy, va.gov, state rules) open the phone's own browser (`app/index.tsx:252-253,353,367`) |
 | Content is user-generated and shown to other users | No | Papers stay on the user's phone |
 
@@ -61,7 +61,7 @@ Expected rating: Everyone / PEGI 3 / USK 0.
 
 Choose **"All or some functionality is restricted"**, then Sign in details: Username `No account needed`, Password = the review code (vault `KMP_PLAY_REVIEW_CODE`; the owner pastes it, agents never type it), tick full access including paid content, and paste in "Any other instructions" (must stay at most 500 characters; `tests/review-unlock.test.ts` checks it):
 
-> No account. On first launch choose any 6-digit passcode (e.g. 135790), write down the 12-word recovery phrase, type it back. Free: eight folders, 25 items, PDFs, backup. To open Plus free: Settings > See Plus > Have a review code? (foot of the screen), type the 10-digit code from the password field, tap Use this code. Plus opens for 7 days. The code check sends only the code and an anonymous purchase ID; your papers never leave the phone.
+> No account. On first launch choose any 6-digit passcode (e.g. 135790), write down the 12-word recovery phrase, type it back. Free: eight folders, 25 items, PDFs, backup. To open Plus free: Settings > Get unlimited items > Have a review code? (foot of the screen), type the 10-digit code from the password field, tap Use this code. Plus opens for 7 days. The code check sends only the code and an anonymous purchase ID; your papers never leave the phone.
 
 (The code is checked on keepmyproof.com, `site/server/review.mjs`: Android only, 7 days of Plus per phone, at most 10 phones per code version, switched off by unsetting `REVIEW_UNTIL` on the Pages project. The passcode and phrase flow: `app/index.tsx`, screens `setup`, `phrase`, `confirmPhrase`.)
 

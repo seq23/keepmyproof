@@ -1,10 +1,7 @@
 import { Platform } from 'react-native';
 import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { MockPurchases, acceptedKey, purchaseId, storeProducts, type Product, type Entitlement, type PurchasesProvider } from './provider';
-const entitlement = (info: CustomerInfo): Entitlement => {
-  const active = info.entitlements.active.plus;
-  return { plus: !!active, renewsOn: active?.willRenew ? active.expirationDate : null, managementURL: info.managementURL };
-};
+import { MockPurchases, acceptedKey, storeProducts, type Product, type Entitlement, type PurchasesProvider } from './provider';
+const entitlement = (info: CustomerInfo): Entitlement => ({ plus: !!info.entitlements.active.plus });
 const LIST_OFFERING = 'default';
 class RevenueCat implements PurchasesProvider {
   readonly mode = 'sandbox';
@@ -19,7 +16,7 @@ class RevenueCat implements PurchasesProvider {
   async entitlement() { return entitlement(await Purchases.getCustomerInfo()); }
   async purchase(id: string) {
     const product = (await this.products()).find(p => p.id === id); if (!product) throw Error('STORE_PRODUCTS_MISSING');
-    const pkg = this.packages.get(purchaseId(product)); if (!pkg) throw Error('STORE_PRODUCTS_MISSING');
+    const pkg = this.packages.get(product.id); if (!pkg) throw Error('STORE_PRODUCTS_MISSING');
     return entitlement((await Purchases.purchasePackage(pkg)).customerInfo);
   }
   async restore() { return entitlement(await Purchases.restorePurchases()); }

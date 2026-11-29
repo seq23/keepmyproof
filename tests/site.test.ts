@@ -72,7 +72,7 @@ test('before launch: "coming soon to Google Play", no store link, no install lin
   SITE.stores.appStore = null; SITE.stores.googlePlay = null;
   try {
   const before = renderAll(fixture());
-  const listPrices = ['0', SITE.prices.yearlyUSD, SITE.prices.lifetimeUSD];
+  const listPrices = ['0', SITE.prices.lifetimeUSD];
   let apps = 0, withOffer = 0, noOffer = 0;
   for (const [p, s] of html(before.files)) {
     // Competitor pages cite competitors' App Store pages; no page may link to a store for our own app.
@@ -125,7 +125,7 @@ test('before launch: "coming soon to Google Play", no store link, no install lin
 
 test('site prices and free limit are the app\'s approved ones, and the published Terms state the same prices', () => {
   assert.equal(SITE.freeItems, FREE_LIMIT);
-  assert.ok(approvedListPrice({ id: 'a', plan: 'annual', price: '', amount: Number(SITE.prices.yearlyUSD), currency: 'USD' }));
+  assert.deepEqual(Object.keys(SITE.prices), ['lifetimeUSD'], 'one price: Plus is a lifetime purchase, no yearly plan');
   assert.ok(approvedListPrice({ id: 'l', plan: 'lifetime', price: '', amount: Number(SITE.prices.lifetimeUSD), currency: 'USD' }));
   for (const lang of ['en', 'es']) {
     const { terms } = legalSections(readFileSync(`store/${lang}.md`, 'utf8')), text = terms.join(' ');
@@ -246,7 +246,8 @@ test('each Kindle book companion is at the exact path printed in its book, and e
     const page = files[fileOf(`/amazon/${slug}/`)];
     assert.ok(page, `/amazon/${slug}/ is built`);
     assert.match(visible(page), /You're reading /);
-    assert.ok(visible(page).includes(`$${SITE.prices.yearlyUSD}`), `${slug} shows the approved yearly price`);
+    assert.ok(visible(page).includes(`$${SITE.prices.lifetimeUSD}`), `${slug} shows the approved lifetime price`);
+    assert.doesNotMatch(visible(page), /\$19\.99|a year|al año/, `${slug} shows no yearly plan`);
     if (!SITE.stores.appStore && !SITE.stores.googlePlay) assert.doesNotMatch(page, /apps\.apple\.com|play\.google\.com/, `${slug} has no store link before launch`);
     const hrefs = [...page.matchAll(/href="(\/[^"#?]*)"/g)].map((m) => m[1]).filter((h) => !/\.(png|ico|svg|webmanifest|woff2)$/.test(h));
     assert.ok(hrefs.length > 5, `${slug} has internal links`);

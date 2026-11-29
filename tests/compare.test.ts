@@ -63,12 +63,12 @@ test('every competitor claim has its own page and read date, and every page show
 test('KeepMyProof prices and the free limit on comparison pages come from site/config.mjs', () => {
   const saved = { prices: { ...SITE.prices }, free: SITE.freeItems };
   try {
-    Object.assign(SITE.prices, { yearlyUSD: '11.11', lifetimeUSD: '22.22' }); (SITE as any).freeItems = 7;
+    Object.assign(SITE.prices, { lifetimeUSD: '22.22' }); (SITE as any).freeItems = 7;
     const r = withStores(IPHONE, () => renderAll(fixture()));
     for (const a of DATA.apps) {
       const html = r.files[`compare/${compareSlug(a)}/index.html`];
       const own = /<p data-price>([^<]+)<\/p>/.exec(html)?.[1] ?? '';
-      assert.match(own, /\$11\.11 a year or \$22\.22 once/, `${a.slug} price from config`);
+      assert.match(own, /\$22\.22 once, for life/, `${a.slug} price from config`);
       assert.match(own, /first 7 items/, `${a.slug} free limit from config`);
       const kmpCells = (html.match(/<span class="who">KeepMyProof:<\/span>[^<]*/g) ?? []).join(' ') + own;
       assert.doesNotMatch(kmpCells, /19\.99|39\.99|\b25 items/, `${a.slug} no typed KeepMyProof price or limit`);

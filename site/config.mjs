@@ -7,9 +7,9 @@ export const SITE = {
   // day they last changed, set with that change. Every other page dates itself from its own data
   // (published + checked fields, official-source check dates, review measurement dates).
   updated: '2026-11-24',
-  // US list prices (spec, her ruling 1 Nov 2026). The launch-week offer is never written here:
-  // the store shows it at checkout when it is live.
-  prices: { yearlyUSD: '19.99', lifetimeUSD: '39.99' },
+  // The one US list price: Plus is a single lifetime purchase, no subscription (her ruling 29 Nov 2026:
+  // "it was supposed to be a free option and a lifetime option").
+  prices: { lifetimeUSD: '39.99' },
   freeItems: 25,
   // Public support address: Cloudflare Email Routing on keepmyproof.com (free, set up 2 Nov 2026)
   // forwards it to a Spry Labs business mailbox (the destination lives only in Cloudflare, never here).

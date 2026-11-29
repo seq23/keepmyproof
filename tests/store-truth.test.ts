@@ -8,7 +8,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { LANGS, PRIVATE_FOLDER, appFolders, launchFolders, type Lang } from '../src/core/model';
 import { copy, strings, type StringKey } from '../src/strings';
-import { annualTermsKey, storeName } from '../src/core/store';
+import { noPurchaseKey, storeName } from '../src/core/store';
 import { HEARD, heardWords } from '../src/core/heard';
 import { PRODUCT_IDS } from '../src/billing/provider';
 import { folderCount } from '../site/lib/folders.mjs';
@@ -63,14 +63,14 @@ test('the Play answers cite only files that exist', () => {
   assert.deepEqual(missing, []);
 });
 
-const OTHER_STORE = { ios: /Google Play|Play Store|Play 商店|Play 스토어|Android/, android: /App Store|iPhone|\biOS\b|Settings › your name|Ajustes › su nombre|“设置”|설정 › 내 이름/ } as const;
+const OTHER_STORE = { ios: /Google Play|Play Store|Play 商店|Play 스토어|Android|Google account|cuenta de Google|Google 账号|Google 계정/, android: /App Store|iPhone|\biOS\b|Settings › your name|Ajustes › su nombre|“设置”|설정 › 내 이름|Apple ID|ID de Apple|Apple 账户|Apple 계정/ } as const;
 
-test('an iPhone never shows or emails Google Play; Android never shows the App Store (survey and Plus terms)', () => {
+test('an iPhone never shows or emails Google Play; Android never shows the App Store (survey, prices, Restore)', () => {
   for (const os of ['ios', 'android'] as const) {
     const store = storeName(os);
     for (const lang of LANGS) {
       const t = copy(lang);
-      const shown = [t('heardStore', { store }), t(annualTermsKey(os)), t('storeLoading', { store })];
+      const shown = [t('heardStore', { store }), t(noPurchaseKey(os)), t('storeLoading', { store }), t('buyPending', { store }), t('buyFailed', { store, code: '2' }), t('restoreFailed', { store, code: '10' })];
       for (const s of shown) {
         assert.doesNotMatch(s, OTHER_STORE[os], `${os} ${lang}: "${s}"`);
         assert.doesNotMatch(s, /\{\w+\}/, `${os} ${lang}: placeholder left in "${s}"`);
@@ -81,20 +81,20 @@ test('an iPhone never shows or emails Google Play; Android never shows the App S
     assert.ok(heardWords('store', store).includes(store));
   }
   assert.equal(storeName('web'), 'App Store');
-  // The screen fills {store} from this phone's platform wherever it shows a survey answer, and picks the
-  // yearly terms by platform (TypeScript already makes sendHeard take the store).
+  // The screen fills {store} from this phone's platform wherever it shows a survey answer, and picks Restore's
+  // "no purchase for this Apple ID / Google account" by platform (TypeScript already makes sendHeard take the store).
   const screen = read('app/index.tsx');
   const surveyLabels = [...screen.matchAll(/t\(HEARD_KEY\[[^\]]+\]([^)]*)\)/g)];
   assert.ok(surveyLabels.length >= 2, 'the survey labels moved: update this check');
   for (const m of surveyLabels) assert.match(m[1]!, /^, \{ store: storeName \}$/, `survey label without its store: ${m[0]}`);
   assert.match(screen, /const storeName = storeFor\(Platform\.OS\);/);
-  assert.doesNotMatch(screen, /'annualTerms'/, 'the yearly terms are picked by annualTermsKey(Platform.OS)');
-  assert.match(screen, /annualTermsKey\(Platform\.OS\)/);
+  assert.doesNotMatch(screen, /'noPurchase(Apple|Google)'/, 'Restore\'s account line is picked by noPurchaseKey(Platform.OS)');
+  assert.match(screen, /noPurchaseKey\(Platform\.OS\)/);
   // Any app string that names Google Play or Android is an Android-only key, picked by platform.
   const keys = Object.keys(strings) as StringKey[];
   const named = keys.filter(k => (strings[k] as readonly string[]).some(s => OTHER_STORE.ios.test(s)));
-  assert.ok(named.includes('annualTermsAndroid'), 'the scan reads nothing');
-  assert.deepEqual(named.filter(k => !/android/i.test(k)), [], 'a string any iPhone may show names Google Play or Android');
+  assert.ok(named.includes('noPurchaseGoogle'), 'the scan reads nothing');
+  assert.deepEqual(named.filter(k => !/android|google/i.test(k)), [], 'a string any iPhone may show names Google Play, Android or a Google account');
 });
 
 test('Apple-facing notes name no other platform and only the purchases the build sells today, at list price', () => {
@@ -104,30 +104,23 @@ test('Apple-facing notes name no other platform and only the purchases the build
     assert.doesNotMatch(text, /Vaultaire/i, f);
   }
   const notes = pasted('store/review-notes.md');
-  const sold = [...PRODUCT_IDS.annual, ...PRODUCT_IDS.lifetime] as string[];
+  const sold = [...PRODUCT_IDS.lifetime] as string[];
   const named = [...notes.matchAll(/\bkmp_[a-z_]+/g)].map(m => m[0]);
-  assert.deepEqual([...new Set(named)].sort(), ['kmp_plus_annual', 'kmp_plus_lifetime']);
+  assert.deepEqual([...new Set(named)].sort(), ['kmp_plus_lifetime']);
   for (const id of named) assert.ok(sold.includes(id), `${id} is not a product the default offering sells`);
-  // Every price Apple reads is a list price; the launch-week price is not promised to App Review.
+  // The one price Apple reads is the lifetime list price; no yearly plan, subscription or launch price is promised.
   const prices = [...notes.matchAll(/\$(\d+\.\d\d)/g)].map(m => m[1]!);
-  assert.ok(prices.length >= 2, 'the notes name no prices');
-  assert.deepEqual([...new Set(prices)].sort(), [SITE.prices.yearlyUSD, SITE.prices.lifetimeUSD].sort());
+  assert.ok(prices.length >= 1, 'the notes name no prices');
+  assert.deepEqual([...new Set(prices)], [SITE.prices.lifetimeUSD]);
+  assert.doesNotMatch(notes, /a year|yearly|annual|launch price|launch offering|Manage or cancel/i, 'the notes promise a plan the build does not sell');
 });
 
-// N1 of the #78 review: the build can show a launch-week lifetime price that RevenueCat's offering switches on,
-// so what Apple reads may never say nothing is set from a server; it says which one thing is, and how.
-const SERVER_DENIAL = /no server (turns|switches|sets|controls)|(switched|turned) on or off (from|by) a server|nothing (is )?(set|switched|controlled|changed) (from|by) a server|nothing remote/i;
-test('Apple-facing notes never deny the server-set launch offering the build can show, and name it', () => {
-  const screen = read('app/index.tsx');
-  const canShowLaunch = /\bactiveLaunch\(/.test(screen) && PRODUCT_IDS.launch.length > 0;
-  assert.ok(canShowLaunch, 'the Plus screen no longer shows a launch price: drop the disclosure and this check together');
-  for (const f of ['store/review-notes.md', 'store/resolution-reply.md']) {
-    const sentences = pasted(f).replace(/\s+/g, ' ').split(/(?<=[.!?])\s+/);
-    const denial = sentences.filter(x => SERVER_DENIAL.test(x));
-    assert.deepEqual(denial, [], `${f} says nothing is set from a server`);
-    const told = sentences.filter(x => /server/i.test(x) && /RevenueCat/.test(x) && /launch/i.test(x) && /only if/i.test(x));
-    assert.equal(told.length, 1, `${f}: no one sentence says the launch price is set by RevenueCat's offering, and only if`);
-  }
+// N1 of the #78 review asked the notes to name the server-set launch price. The build no longer has one (her ruling
+// 29 Nov 2026: free + $39.99 lifetime only), so the app must not be able to show it and the notes must not mention it.
+test('no launch price: the Plus screen cannot show one, and what Apple reads never mentions one', () => {
+  const screen = read('app/index.tsx'), billing = read('src/billing/provider.ts');
+  assert.doesNotMatch(screen + billing, /activeLaunch|withLaunch|launchStartsAt|kmp_plus_lifetime_launch/);
+  for (const f of ['store/review-notes.md', 'store/resolution-reply.md']) assert.doesNotMatch(pasted(f), /launch (price|offer)/i, f);
 });
 
 // N2 of the #78 review: /privacy, which the reply sends Apple to, describes the Android access code truly.

@@ -10,7 +10,8 @@ import { copy } from '../../src/strings';
 import { phrase } from '../../src/core/crypto';
 import { AppFail, run, TestError, type Sim } from './sim';
 import { byId, center, type El, type Ui } from './ui';
-import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, readBackup } from './backup-tool';
+import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, padded, readBackup } from './backup-tool';
+import { FREE_LIMIT } from '../../src/core/vault';
 import { inventedFiles, sha256, type Manifest } from './vault-fixture';
 
 const t = copy('en');
@@ -150,6 +151,27 @@ const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c
 
 // ── the checks ─────────────────────────────────────────────────────────────────────────────────────────────────────
 export const CHECKS: Record<string, (c: Ctx) => string> = {
+  // Her words 29 Nov 2026: "did we test to see if #26 refuses". A free vault filled to 25 through a real restore; the
+  // 26th add is refused on screen (the Plus page with the limit title, the amber banner at 25 of 25) and nothing is
+  // added, before or after a relaunch. The core's own refusal (ITEM_LIMIT) is tests/new-folders.test.ts.
+  'item-26-refused': c => {
+    const m = c.cur.m;
+    newVault(c);
+    mustRestore(c, { text: padded(backupNow(c), FREE_LIMIT - m.items.length, m.words), words: m.words }, `restoring ${FREE_LIMIT - m.items.length} more items`);
+    expectCount(c, FREE_LIMIT, 'after filling the free plan');
+    const plan = c.ui.text('kmp-plan');
+    goTab(c, 'home'); c.ui.tap('kmp-add');
+    const r = c.ui.settled(els => (onScreen(els, 'plus') && byId(els, 'kmp-heading')?.text === t('limitTitle') && 'refused') || (onScreen(els, 'add') && 'add screen')
+      || byId(els, 'kmp-error')?.text, 30_000, 'the 26th add')!;
+    if (r !== 'refused') throw new AppFail(`at ${FREE_LIMIT} free items, Add opened "${r}" instead of the Plus page saying the limit`);
+    const banner = c.ui.text('kmp-count');
+    if (banner !== t('homeIntro', { n: FREE_LIMIT })) miss(c, `the Plus page's plan line says "${banner}", not "${t('homeIntro', { n: FREE_LIMIT })}"`);
+    c.ui.tap('kmp-notNow');
+    expectCount(c, FREE_LIMIT, 'after the refused 26th add');
+    launch(c, 'lock'); mustUnlock(c, m.code); expectCount(c, FREE_LIMIT, 'after a relaunch');
+    return `a free vault at ${FREE_LIMIT} items (4 made + ${FREE_LIMIT - m.items.length} restored); Home's plan card read "${plan ?? banner}"; Add opened the Plus page titled "${t('limitTitle')}" and added nothing: Home ${FREE_LIMIT} before and after a relaunch`;
+  },
+
   'old-data-upgraded': c => {
     newVault(c, c.old);
     expectCount(c, c.old.m.items.length, 'old vault opened by this build');

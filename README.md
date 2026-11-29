@@ -17,9 +17,8 @@ photo's own EXIF time. Camera turned off or missing: the app says so and opens t
 
 Free includes 25 items, app lock, both dates, checklist ticks, full-folder PDF,
 original-file export, encrypted backup and restore. The limit stops **adding**.
-Your existing papers, exports and backups remain accessible after Plus expires.
 Plus adds unlimited items, custom folders, tags and PDFs selected by item or date.
-The intended US list prices are $19.99/year and $39.99 lifetime. Nothing here
+The US list price is $39.99 once, for life; there is no subscription. Nothing here
 charges money; purchases use a sandbox provider or the non-purchasing mock.
 
 ## Run
@@ -89,23 +88,23 @@ no submission workflow. This job has not created any accounts, uploaded binaries
 registered bundle IDs, configured store products, or invoked EAS. Do not choose
 a paid build option. Local native builds avoid hosted build usage.
 
-## Purchases and launch offer
+## Purchases
 
 `src/billing/provider.ts` is the only purchases interface. Without a key, the UI
-previews normal prices, disables buy buttons, and restore cannot grant Plus.
+previews the normal price, disables the buy button, and restore cannot grant Plus.
 Keys come from `EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY` / `..._ANDROID_KEY` (EAS
 secrets, never git): `test_` (RevenueCat Test Store) in any build, `appl_` on iOS,
-`goog_` on Android. Diagnostics and device identifier collection are off. Annual
-packages with trials or intro terms are rejected. No plan is preselected.
+`goog_` on Android. Diagnostics and device identifier collection are off.
 
-**Launch week ($29.99 lifetime, then $39.99).** Stores have no intro offer for a
-one-time purchase, so the launch price is a second lifetime store product placed
-in a RevenueCat offering made current for launch week, with offering metadata
-`launchStartsAt` / `launchEndsAt` (at most 7 days). List prices always come from
-the `default` offering. Inside the dates the paywall says "$29.99 for life, launch
-week only, then $39.99" and sells the launch product; outside them it shows and
-sells the list product even if the launch offering is still current. No clock or
-countdown is in the app. USD list prices must equal $19.99 / $39.99.
+**One product: `kmp_plus_lifetime`, $39.99 once** (her ruling 29 Nov 2026: free for
+25 items plus a lifetime option, no yearly plan and no launch price). The app reads
+the `default` offering and shows only the lifetime package; a yearly, monthly or
+launch package left in RevenueCat is never shown or sold. The USD price must be
+$39.99. Every Buy outcome is said under the button (`buyResult`: Plus on, cancelled
+and not charged, pending approval, already owned, failed with its store code), and
+Restore names the Apple ID or Google account it checked. Home, Settings and the Plus
+page show the plan in a banner: light yellow "Free plan: n of 25 items used", amber
+with a countdown from 20 items, green "Plus is on" (`planBanner`).
 
 ## Checks and review
 

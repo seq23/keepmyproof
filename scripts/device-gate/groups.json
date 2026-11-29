@@ -3,6 +3,6 @@
   "A": ["old-data-upgraded", "app-switcher-preview-hidden", "store-build-smoke"],
   "B": ["passcode-reset-face-id-and-phrase", "full-test-vault-backed-up"],
   "C": ["fresh-install-restore-with-phrase-only", "every-file-hash-matches", "restore-twice-no-duplicates"],
-  "D": ["corrupt-or-missing-file-rejected", "wrong-phrase-changes-nothing"],
+  "D": ["corrupt-or-missing-file-rejected", "wrong-phrase-changes-nothing", "item-26-refused"],
   "E": ["full-disk-changes-nothing", "interrupted-restore-changes-nothing"]
 }

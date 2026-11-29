@@ -16,7 +16,7 @@ export const DEVICE_CHECKS = [
   'full-test-vault-backed-up', 'fresh-install-restore-with-phrase-only', 'every-file-hash-matches',
   'restore-twice-no-duplicates', 'old-data-upgraded', 'corrupt-or-missing-file-rejected', 'wrong-phrase-changes-nothing',
   'full-disk-changes-nothing', 'interrupted-restore-changes-nothing', 'passcode-reset-face-id-and-phrase',
-  'app-switcher-preview-hidden', 'store-sandbox-purchase-and-restore',
+  'app-switcher-preview-hidden', 'item-26-refused', 'store-sandbox-purchase-and-restore',
 ];
 // A Simulator cannot buy from the App Store (Apple sandbox sign-in fails on the iOS 26 Simulator), so this one check is
 // met by a recorded TestFlight sandbox Buy + Restore on her own iPhone (her yes, 27 Nov 2026), written into
