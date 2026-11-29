@@ -1809,6 +1809,12 @@ export const strings = {
     "✓ Plus 已开启。",
     "✓ Plus가 켜져 있어요."
   ],
+  "plusLines": [
+    "Your own lines on any checklist (+ Add a line in a folder)",
+    "Sus propias líneas en cualquier lista (+ Añadir una línea en una carpeta)",
+    "在任何清单上添加您自己的项目（在文件夹里点“+ 添加一行”）",
+    "어느 체크리스트에나 나만의 줄 추가 (폴더에서 + 줄 추가)"
+  ],
   "plusTags": [
     "Tags on any item, and a tag filter in each folder",
     "Etiquetas en cualquier documento y un filtro por etiqueta en cada carpeta",

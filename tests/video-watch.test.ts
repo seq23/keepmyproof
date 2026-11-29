@@ -99,10 +99,12 @@ test('finding 1: Plus is reachable from Home, and "Make your own folder" is on H
 
 test('finding 2: every Plus card names one thing the app has; the create screen promises only a folder', () => {
   const plus = screenOf('plus');
-  for (const key of ['unlimited', 'plusFolders', 'plusTags', 'selectedPdf']) assert.ok(plus.includes(`t('${key}')`), key);
+  for (const key of ['unlimited', 'plusFolders', 'plusTags', 'plusLines', 'selectedPdf']) assert.ok(plus.includes(`t('${key}')`), key);
   // Tags are real: a Plus member types them on the add screen and filters a folder by them.
   assert.match(app, /ent\.plus \? <Field label=\{t\('tags'\)\}/);
   assert.match(app, /allTags\(folderItems\)\.length > 0 &&/);
+  // + Add a line is Plus-only (vault.addLine throws PLUS_REQUIRED), so the Plus screen names it (review of #107).
+  assert.match(app, /title=\{t\('addLine'\)\} tag=\{ent\.plus \? undefined : t\('plusTag'\)\}/);
   assert.match(app, /screen === 'custom'\) body = <><P heading>\{t\('makeOwn'\)\}/);
   assert.equal('custom' in strings, false, 'the old "Your own folders and tags" title is gone');
 });

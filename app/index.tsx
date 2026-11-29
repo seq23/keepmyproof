@@ -528,7 +528,7 @@ export default function App() {
   else if (screen === 'plus') { const page = plusPage(ent.plus, !!ent.managementURL);
     body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{ent.plus && <Card tone="ok"><P>{t('plusOn')}</P></Card>}
     <P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
-    <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('selectedPdf')}</P></Card>
+    <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('plusLines')}</P></Card><Card><P>{t('selectedPdf')}</P></Card>
     {/* A member is never asked to pay again (finding 6); plans, Restore, Terms · Privacy once, Not now last (finding 12). */}
     {page.plans && <>{billing.mode === 'mock' && <Card tone="gold"><P>{t('mock')}</P></Card>}
     {productsState === 'loading' && <P muted>{t('storeLoading', { store: storeName })}</P>}
