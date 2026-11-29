@@ -1,0 +1,473 @@
+{
+  "schema": "One row per app that Vaultaire compares itself with, plus Vaultaire. claims: what the app says about itself, each with the page it says it on and the day it was read. listing: written by scripts/read-compare-listings.mjs.",
+  "apps": [
+    {
+      "slug": "vaultaire",
+      "name": "Vaultaire",
+      "appStoreId": 6758529311,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, videos and files; its home page says you can “import photos, documents, and notes”",
+          "url": "https://vaultaire.app/",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "platform",
+          "says": "an encrypted photo vault “for iPhone” (and iPad)",
+          "url": "https://vaultaire.app/about/",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "deletes",
+          "says": "its duress mode: “one pattern opens a decoy vault and silently deletes your other vaults from the phone”",
+          "url": "https://vaultaire.app/features/duress-mode/",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "privacy",
+          "says": "“Anonymous usage and crash data are on by default. You can turn them off in Settings.”",
+          "url": "https://vaultaire.app/",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Photo Vault - Vaultaire",
+        "owner": "Wraxle LLC",
+        "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "apple-hidden-album",
+      "name": "Apple Hidden Album",
+      "sourcePage": "https://support.apple.com/en-us/104987",
+      "owner": "Apple Inc.",
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos you move to the Hidden album in Photos, opened with Face ID or Touch ID",
+          "url": "https://support.apple.com/en-us/104987",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "help-page",
+        "app": "Apple Hidden Album",
+        "owner": "Apple Inc.",
+        "url": "https://support.apple.com/en-us/104987",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "calculator-hide-photos",
+      "name": "Calculator# Hide Photos Videos",
+      "appStoreId": 1165276801,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, videos, documents, passwords, notes, contacts and to-dos behind a working calculator",
+          "url": "https://apps.apple.com/us/app/calculator-hide-photos-videos/id1165276801",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Calculator# Hide Photos Videos",
+        "owner": "Salman Ashraf",
+        "url": "https://apps.apple.com/us/app/calculator-hide-photos-videos/id1165276801",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "encamera",
+      "name": "Encamera",
+      "appStoreId": 1639202616,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos it encrypts, plus “personal documents”",
+          "url": "https://apps.apple.com/us/app/encamera-encrypted-photo-vault/id1639202616",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Encamera Encrypted Photo Vault",
+        "owner": "Encamera LLC",
+        "url": "https://apps.apple.com/us/app/encamera-encrypted-photo-vault/id1639202616",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "hiddenvault",
+      "name": "HiddenVault",
+      "appStoreId": 1519673105,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos",
+          "url": "https://apps.apple.com/us/app/hiddenvault-secret-photo-vault/id1519673105",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "price",
+          "says": "Premium at $34.99 a year, $7.99 a month or $2.99 a week",
+          "url": "https://apps.apple.com/us/app/hiddenvault-secret-photo-vault/id1519673105",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "HiddenVault Secret Photo Vault",
+        "owner": "Kyle Allen",
+        "url": "https://apps.apple.com/us/app/hiddenvault-secret-photo-vault/id1519673105",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "hide-it-pro",
+      "name": "Hide it Pro",
+      "appStoreId": 523488488,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos",
+          "url": "https://apps.apple.com/us/app/hide-photos-video-hide-it-pro/id523488488",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Hide Photos Video -Hide it Pro",
+        "owner": "Anuj Tenani",
+        "url": "https://apps.apple.com/us/app/hide-photos-video-hide-it-pro/id523488488",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "inner-gallery",
+      "name": "Inner Gallery",
+      "appStoreId": 6759598232,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, each “encrypted using ChaCha20-Poly1305”",
+          "url": "https://apps.apple.com/us/app/inner-gallery-photo-vault/id6759598232",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Inner Gallery: Photo Vault",
+        "owner": "Jungle Labs",
+        "url": "https://apps.apple.com/us/app/inner-gallery-photo-vault/id6759598232",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "keepsafe",
+      "name": "Keepsafe",
+      "appStoreId": 510873505,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos, plus copies of IDs and cards and “important documents”",
+          "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Secret Photo Vault: Keepsafe",
+        "owner": "KeepSafe Software, Inc",
+        "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "obscura",
+      "name": "Obscura",
+      "appStoreId": 6759755376,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "“photos, videos and documents” behind AES-256-GCM encryption",
+          "url": "https://apps.apple.com/us/app/obscura-encrypted-photo-vault/id6759755376",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Obscura: Encrypted Photo Vault",
+        "owner": "Orlio Inc",
+        "url": "https://apps.apple.com/us/app/obscura-encrypted-photo-vault/id6759755376",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "private-photo-vault",
+      "name": "Private Photo Vault",
+      "appStoreId": 417571834,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos",
+          "url": "https://apps.apple.com/us/app/private-photo-vault-pic-safe/id417571834",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Private Photo Vault - Pic Safe",
+        "owner": "Legendary Software Labs LLC",
+        "url": "https://apps.apple.com/us/app/private-photo-vault-pic-safe/id417571834",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "privault",
+      "name": "Privault",
+      "appStoreId": 1186436980,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, videos and files behind a keypad",
+          "url": "https://apps.apple.com/us/app/privault-private-photo-vault/id1186436980",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "deletes",
+          "says": "an “Erase-all Passcode” meant to “erase all secret files”",
+          "url": "https://apps.apple.com/us/app/privault-private-photo-vault/id1186436980",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Privault - Private Photo Vault",
+        "owner": "Binspir Technologies Co., Ltd.",
+        "url": "https://apps.apple.com/us/app/privault-private-photo-vault/id1186436980",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "pv-secret-photo-album",
+      "name": "PV Secret Photo Album",
+      "appStoreId": 867586326,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos",
+          "url": "https://apps.apple.com/us/app/pv-secret-photo-album/id867586326",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "PV - Secret Photo Album",
+        "owner": "Haibin Jiao",
+        "url": "https://apps.apple.com/us/app/pv-secret-photo-album/id867586326",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "safe-lock",
+      "name": "Safe Lock",
+      "appStoreId": 1195429570,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos, plus copies of documents such as licences, passports and bank cards",
+          "url": "https://apps.apple.com/us/app/safe-lock-hidden-photo-vault/id1195429570",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "pdf",
+          "says": "“GIF and PDF support”",
+          "url": "https://apps.apple.com/us/app/safe-lock-hidden-photo-vault/id1195429570",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Safe Lock - Hidden Photo Vault",
+        "owner": "Katerina Akhlebinina",
+        "url": "https://apps.apple.com/us/app/safe-lock-hidden-photo-vault/id1195429570",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": true,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "secret-photo-album",
+      "name": "Secret Photo Album",
+      "appStoreId": 1174964304,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos in a PIN-protected secret folder",
+          "url": "https://apps.apple.com/us/app/secret-photo-album-sa/id1174964304",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Secret Photo Album - SA",
+        "owner": "BP Mobile LLC",
+        "url": "https://apps.apple.com/us/app/secret-photo-album-sa/id1174964304",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "secret-photo-vault",
+      "name": "Secret Photo Vault",
+      "appStoreId": 448033053,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, videos, texts, voice recordings, notes, documents and other files",
+          "url": "https://apps.apple.com/us/app/secret-photo-vault-lock-photos/id448033053",
+          "read": "2026-11-29"
+        },
+        {
+          "topic": "pdf",
+          "says": "stores and views PDF, Word, Excel and other files",
+          "url": "https://apps.apple.com/us/app/secret-photo-vault-lock-photos/id448033053",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Secret Photo Vault Lock Photos",
+        "owner": "伟林 莫",
+        "url": "https://apps.apple.com/us/app/secret-photo-vault-lock-photos/id448033053",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": true,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "spv",
+      "name": "SPV Photo Vault",
+      "appStoreId": 1449239240,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos, contacts, passwords and a browser, behind a PIN",
+          "url": "https://apps.apple.com/us/app/spv-secret-photo-vault/id1449239240",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "SPV - Secret Photo Vault",
+        "owner": "MAPLE LABS COMPANY LIMITED",
+        "url": "https://apps.apple.com/us/app/spv-secret-photo-vault/id1449239240",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    },
+    {
+      "slug": "vaulty",
+      "name": "Vaulty",
+      "appStoreId": 1616386868,
+      "claims": [
+        {
+          "topic": "hides",
+          "says": "photos and videos in a “secondary” private space",
+          "url": "https://apps.apple.com/us/app/vaulty-hidden-photos-vault/id1616386868",
+          "read": "2026-11-29"
+        }
+      ],
+      "listing": {
+        "label": "app-store",
+        "app": "Vaulty: Hidden Photos Vault",
+        "owner": "MAPPVATE YAZILIM LIMITED SIRKETI",
+        "url": "https://apps.apple.com/us/app/vaulty-hidden-photos-vault/id1616386868",
+        "read": "2026-11-29",
+        "mentions": {
+          "pdf": false,
+          "checklist": false,
+          "fingerprint": false
+        }
+      }
+    }
+  ]
+}
