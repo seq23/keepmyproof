@@ -56,8 +56,7 @@ function launch(c: Ctx, expect: 'lock' | 'first', faceIdOn = false) {
 function unlock(c: Ctx, code: string): string {
   c.ui.type('kmp-passcode', code, true);
   c.ui.tap('kmp-unlock');
-  const r = c.ui.waitFor(els => vaultOpen(els) ? 'open' : byId(els, 'kmp-error')?.text, 90_000, 'the vault to open or a refusal');
-  return r!;
+  return c.ui.settled(els => vaultOpen(els) ? 'open' : byId(els, 'kmp-error')?.text, 90_000, 'the vault to open or a refusal')!;
 }
 function mustUnlock(c: Ctx, code: string) { const r = unlock(c, code); if (r !== 'open') throw new AppFail(`passcode ${code} did not open the vault: "${r}"`); }
 /** Goes to a tab screen (home, backup, settings): Back from a screen without tabs, then the tab. */
@@ -88,7 +87,7 @@ function backupNow(c: Ctx): string {
   const f = until(() => readdirSync(out).find(n => n.endsWith('.kmp') && statSync(join(out, n)).size > 0), 90_000, 'the backup file');
   wait(1000);
   c.ui.waitFor(els => !byId(els, 'kmp-busy'), 60_000, 'the backup to finish');
-  const err = byId(c.ui.tree(), 'kmp-error'); if (err) throw new AppFail(`Back up now showed: "${err.text}"`);
+  const err = c.ui.text('kmp-error'); if (err !== undefined) throw new AppFail(`Back up now showed: "${err}"`);
   return readFileSync(join(out, f), 'utf8');
 }
 /** "Choose a file" in the gate build: the seam returns this text (src/gate.ts pick). */
@@ -110,18 +109,16 @@ function restore(c: Ctx, o: { text: string; words: string; newCode?: string; arm
   c.ui.tap('kmp-restoreChoose');
   until(() => !existsSync(join(c.sim.gateDir(), 'pick')), 30_000, 'the app to take the chosen file');
   c.ui.waitFor(els => byId(els, 'kmp-restore') || byId(els, 'kmp-error'), 120_000, 'the Restore button after choosing the file');
-  const early = byId(c.ui.tree(), 'kmp-error'); if (early) throw new TestError(`choosing the file showed: "${early.text}"`);
+  const early = c.ui.text('kmp-error'); if (early !== undefined) throw new TestError(`choosing the file showed: "${early}"`);
   const tag = `cut-${Date.now()}`;
   if (o.arm) writeFileSync(join(c.sim.gateDir(), 'arm'), `vault-write ${o.arm} ${tag}`);
   c.ui.tap('kmp-restore');
   const at = join(c.sim.gateDir(), `at-${tag}`), disarm = () => rmSync(join(c.sim.gateDir(), 'arm'), { force: true });
-  for (const end = Date.now() + 300_000; Date.now() < end;) {
-    if (o.arm && existsSync(at)) return { outcome: 'cut' };
-    const els = c.ui.tree();
-    const err = byId(els, 'kmp-error'); if (err) { disarm(); return { outcome: 'refused', text: err.text }; }
-    if (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone')) { disarm(); return { outcome: 'restored' }; }
-  }
-  throw new TestError('waited 300 s for the restore to end');
+  const r = c.ui.settled(els => (o.arm && existsSync(at) && 'cut') || ((e => e && `refused ${e.text}`)(byId(els, 'kmp-error')))
+    || (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone') && 'restored'), 300_000, 'the restore to end')!;
+  if (r === 'cut') return { outcome: 'cut' };
+  disarm();
+  return r === 'restored' ? { outcome: 'restored' } : { outcome: 'refused', text: r.slice('refused '.length) };
 }
 function mustRestore(c: Ctx, o: { text: string; words: string; newCode?: string }, when: string) {
   const r = restore(c, o); if (r.outcome !== 'restored') throw new AppFail(`${when}: the restore was ${r.outcome}${'text' in r ? `: "${r.text}"` : ''}`);
@@ -160,8 +157,8 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.ui.tap('kmp-forgot'); c.ui.waitFor(els => onScreen(els, 'reset'), 20_000, 'the reset screen');
     c.ui.type('kmp-new-code', code2, true); c.ui.type('kmp-confirm-code', code2, true); c.ui.type('kmp-words', m.words);
     c.ui.tap('kmp-reset');
-    c.ui.waitFor(els => vaultOpen(els) || byId(els, 'kmp-error'), 90_000, 'the vault after the reset with the 12 words');
-    const e1 = byId(c.ui.tree(), 'kmp-error'); if (e1) throw new AppFail(`reset with the 12 words refused: "${e1.text}"`);
+    const e1 = c.ui.settled(els => vaultOpen(els) ? 'open' : byId(els, 'kmp-error')?.text, 90_000, 'the vault after the reset with the 12 words');
+    if (e1 !== 'open') throw new AppFail(`reset with the 12 words refused: "${e1}"`);
     expectCount(c, 4, 'after the reset with the 12 words');
     launch(c, 'lock');
     if (unlock(c, m.code) === 'open') throw new AppFail('the old passcode still opens the vault after the reset');
@@ -194,7 +191,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     until(() => !existsSync(join(c.sim.gateDir(), 'pick')), 30_000, 'the app to take the saved backup');
     c.ui.waitFor(els => !byId(els, 'kmp-busy'), 60_000, 'the backup to be read');
     c.ui.tap('kmp-backupCheck');
-    const r = c.ui.waitFor(els => byId(els, 'kmp-notice')?.text ?? byId(els, 'kmp-error')?.text, 60_000, 'the check of the saved backup')!;
+    const r = c.ui.settled(els => !byId(els, 'kmp-busy') && (byId(els, 'kmp-notice')?.text ?? byId(els, 'kmp-error')?.text), 60_000, 'the check of the saved backup')!;
     if (r !== t('backupDone')) throw new AppFail(`Check the saved backup said "${r}", not "${t('backupDone')}"`);
     return `Back up now made a file the 12 words open holding all 4 items with every file's sha256 as made; Check the saved backup on that file: "${r}"`;
   },
@@ -273,7 +270,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
       run('dd', ['if=/dev/zero', `of=${join(V, '.filler')}`, 'bs=4k'], { timeout: 120_000 });
       free = run('df', ['-k', V]).out.split('\n')[1]?.split(/\s+/)[3] ?? '?';
       c.ui.tap(tick);
-      said = c.ui.waitFor(els => byId(els, 'kmp-error')?.text, 30_000, 'a refusal of the save on the full disk', false);
+      said = c.ui.settled(els => byId(els, 'kmp-error')?.text, 30_000, 'a refusal of the save on the full disk', false);
       tickedAfter = !!byId(c.ui.tree(), tick)?.checked;
     } finally {
       c.sim.terminate(); rmSync(join(V, '.filler'), { force: true });
@@ -356,8 +353,8 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.ui.waitFor(els => onScreen(els, 'add') && !byId(els, 'kmp-busy'), 60_000, 'the add screen with the file');
     c.ui.type('kmp-name', 'Gate smoke paper');
     c.ui.tap('kmp-save');
-    c.ui.waitFor(els => onScreen(els, 'folder') || onScreen(els, 'heard') || byId(els, 'kmp-error'), 60_000, 'the save');
-    const e = byId(c.ui.tree(), 'kmp-error'); if (e) throw new AppFail(`saving the picked file: "${e.text}"`);
+    const e = c.ui.settled(els => (onScreen(els, 'folder') && 'saved') || (onScreen(els, 'heard') && 'saved') || byId(els, 'kmp-error')?.text, 60_000, 'the save');
+    if (e !== 'saved') throw new AppFail(`saving the picked file: "${e}"`);
     if (onScreen(c.ui.tree(), 'folder')) c.ui.tap('kmp-back');
     expectCount(c, 5, 'after adding a file through the picker');
     const want = { items: [...m.items, { title: 'Gate smoke paper', kind: 'file', filename: 'gate-smoke-paper.pdf', sha256: sha256(smoke) }] };
@@ -370,7 +367,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.ui.type('kmp-words', m.words); c.ui.type('kmp-new-code', code2, true); c.ui.type('kmp-confirm-code', code2, true);
     pickInPicker(c, 'kmp-restoreChoose', 'gate-smoke-backup', els => byId(els, 'kmp-restore'), 'the Restore button after choosing the backup');
     c.ui.tap('kmp-restore');
-    const r = c.ui.waitFor(els => (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone') && 'restored') || byId(els, 'kmp-error')?.text, 300_000, 'the restore')!;
+    const r = c.ui.settled(els => (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone') && 'restored') || byId(els, 'kmp-error')?.text, 300_000, 'the restore')!;
     if (r !== 'restored') throw new AppFail(`the store build refused its own backup: "${r}"`);
     expectCount(c, 5, 'after the store build restored its backup');
     diff = againstManifest(opened(shareSheetBackup(c), m.words), want);
@@ -501,10 +498,10 @@ function faceId(c: Ctx, done: (els: El[]) => boolean, what: string, again?: () =
     if (again && quiet < 2 && Date.now() - asked > 15_000 && !c.sim.faceAsked(Math.ceil((Date.now() - asked) / 1000) + 2)) {
       quiet++; c.log(`${what}: no Face ID request reached the system in 15 s; tapping again (${quiet})`); again(); asked = Date.now(); end = Date.now() + 60_000; continue;
     }
-    const err = byId(els, 'kmp-error');
+    const err = byId(els, 'kmp-error') && c.ui.text('kmp-error');
     // A Face ID sheet the Simulator drew too late is retried (at most twice); any other error is the app's answer.
     if (err && again && slow < 2 && c.sim.faceSheetTimedOut(90)) { slow++; c.log(`${what}: the Face ID sheet timed out on the Simulator; asking again (${slow})`); again(); end = Date.now() + 60_000; continue; }
-    if (err) throw new AppFail(`${what}: "${err.text}"`);
+    if (err) throw new AppFail(`${what}: "${err}"`);
     const ok = named(els, ['OK', 'Allow']); if (ok) { tapEl(c, ok, 'faceid-allow'); continue; }
     c.sim.face(true); wait(2500);
   }

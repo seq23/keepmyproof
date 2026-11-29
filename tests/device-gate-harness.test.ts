@@ -3,7 +3,7 @@
 // never did the wrong thing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLIND, clear, elements, keyboard, Ui, type AxNode } from '../scripts/device-gate/ui';
+import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
 import { fileLabel, parseBoxes, parseCount, pickerOpen } from '../scripts/device-gate/checks';
 import { decide, type Attempt } from '../scripts/device-gate/gate';
 import { copy } from '../src/strings';
@@ -138,4 +138,23 @@ test('a screen AXe reads as empty is said at once as AXe gone blind, so the gate
     const drawn = Object.create(Ui.prototype) as Ui; drawn.tree = () => elements(screen(tabs));
     assert.throws(() => drawn.waitFor(() => false, 600, 'the lock screen'), (e: Error) => e.message === 'waited 1 s for the lock screen');
   } finally { Ui.blankMs = was; }
+});
+
+test('the app\'s answer is taken only when two reads agree: a read torn while "Working…" gives way to the answer is read again (gate run 46231925125 B)', () => {
+  const notice = (words: string) => elements(screen(tabs, el('kmp-notice', '[16,90][386,120]', { AXLabel: words })));
+  const feed = (reads: El[][]) => { const ui = Object.create(Ui.prototype) as Ui; const seen: string[] = []; let k = 0;
+    ui.tree = () => reads[Math.min(k++, reads.length - 1)]!; (ui as unknown as { log: (s: string) => void }).log = s => seen.push(s); return { ui, seen, reads: () => k }; };
+  const pick = (els: El[]) => byId(els, 'kmp-notice')?.text;
+  const torn = feed([notice('Working…'), notice('✓ Backup checked.'), notice('✓ Backup checked.')]);
+  assert.equal(torn.ui.settled(pick, 10_000, 'the check'), '✓ Backup checked.');
+  assert.match(torn.seen.join('\n'), /read "Working…", then "✓ Backup checked."/);
+  const was = Ui.blankMs; Ui.blankMs = 300;
+  try {
+    const flapping = feed(Array.from({ length: 6 }, (_, i) => notice(i % 2 ? 'A' : 'B')));
+    assert.throws(() => flapping.ui.settled(pick, 1_500, 'the check'), (e: Error) => e.message === 'waited 2 s for the check');
+  } finally { Ui.blankMs = was; }
+  const text = feed([notice('Working…'), notice('✓ Backup checked.'), notice('✓ Backup checked.')]);
+  assert.equal(text.ui.text('kmp-notice'), '✓ Backup checked.');
+  const gone = feed([elements(screen(tabs)), elements(screen(tabs))]);
+  assert.equal(gone.ui.text('kmp-notice'), undefined);
 });

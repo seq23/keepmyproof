@@ -177,7 +177,31 @@ export class Ui {
       Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 1000);
     }
   }
+  /** waitFor for the app's ANSWER (a notice, a refusal, the vault open), as words: taken only when two reads in a row
+   *  give the same answer. AXe builds one read element by element, so a read taken while the app swaps its busy line
+   *  for the answer can carry the busy line's words under the answer's id (gate run 46231925125, group B,
+   *  full-test-vault-backed-up try 1: kmp-notice read "Working…", while the app had written "Last backup checked:
+   *  7:02:44 AM" within 1.3 s of the 07:02:43.68 touch and the video shows "✓ Backup checked." one second later).
+   *  An answer that changes on every read never settles: waitFor's time runs out (not-run), never a pass. */
+  settled(pick: (els: El[]) => string | undefined | false | null, ms: number, what: string, must = true): string | undefined {
+    let prev: string | undefined;
+    return this.waitFor(els => {
+      const now = pick(els) || undefined;
+      if (now !== undefined && prev !== undefined && now !== prev) this.log?.(`${what}: read "${prev}", then "${now}"; reading again`);
+      const same = now !== undefined && now === prev; prev = now; return same ? now : undefined;
+    }, ms, what, must);
+  }
   screen(): string | undefined { return screenOf(this.tree()); }
-  text(id: string): string | undefined { return byId(this.tree(), id)?.text; }
+  /** An element's words once two reads in a row agree (undefined: not on screen in both), for the same reason as settled(). */
+  text(id: string): string | undefined {
+    let prev: string | undefined;
+    for (let k = 0; k < 5; k++) {
+      const now = byId(this.tree(), id)?.text;
+      if (k > 0 && now === prev) return now;
+      if (k > 0) this.log?.(`${id}: read "${prev ?? '(none)'}", then "${now ?? '(none)'}"; reading again`);
+      prev = now;
+    }
+    throw new TestError(`${id} read differently on each of 5 reads`);
+  }
 }
 export { sleep };

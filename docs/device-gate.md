@@ -44,6 +44,10 @@ code of b0531f3 (1.0 build 7, the build App Review last saw), Keychain entries i
 Results are `pass`, `fail` or `not-run`. A tap is made only where it reaches its target (`ui.ts` `clear()`: never
 under the keyboard, the Save bar or the tab bar); a target that cannot be made clear, a Simulator that does not
 answer, a picker that ignores three fresh tries are `not-run` (a test error), never a pass and never an app failure.
+The app's answer (a notice, a refusal, the vault open) is taken only when two screen reads in a row agree (`ui.ts`
+`settled()`, `text()`): AXe builds a read element by element, and one read taken while "Working…" gives way to the
+answer once carried the busy line's words under `kmp-notice` (gate run 46231925125, group B). An answer that never
+settles runs out its wait as `not-run`.
 A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (`gate.ts` `decide()`). Every try
 keeps `screen.mp4`, `final.png`, `final-tree.json` and its Maestro steps under `evidence/<check>/try-<n>/` in the
 group's artifact.
