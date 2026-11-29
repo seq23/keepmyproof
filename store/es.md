@@ -1,6 +1,6 @@
 # KeepMyProof
 
-Guarde los documentos que ya tiene, privados en este dispositivo.
+Oculte sus fotos y documentos en una bóveda privada en este dispositivo.
 
 Organice fotos, archivos y notas en siete carpetas con listas sugeridas,
 y en la carpeta «Privado» todo lo demás.
