@@ -349,7 +349,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     writeFileSync(join(files, 'gate-smoke-paper.pdf'), smoke);
     goTab(c, 'home'); c.ui.tap('kmp-add'); c.ui.waitFor(els => onScreen(els, 'add'), 20_000, 'the add screen');
     c.ui.tap('kmp-kind-file');
-    pickInPicker(c, 'kmp-pick', 'gate-smoke-paper');
+    pickInPicker(c, 'kmp-pick', 'gate-smoke-paper', els => els.some(e => e.text === 'gate-smoke-paper.pdf'), 'the picked file\'s name on the Add screen');
     c.ui.waitFor(els => onScreen(els, 'add') && !byId(els, 'kmp-busy'), 60_000, 'the add screen with the file');
     c.ui.type('kmp-name', 'Gate smoke paper');
     c.ui.tap('kmp-save');
@@ -365,8 +365,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.sim.freshInstall(c.storeApp); launch(c, 'first');
     c.ui.tap('kmp-restore'); c.ui.waitFor(els => onScreen(els, 'restore'), 20_000, 'the Restore screen');
     c.ui.type('kmp-words', m.words); c.ui.type('kmp-new-code', code2, true); c.ui.type('kmp-confirm-code', code2, true);
-    pickInPicker(c, 'kmp-restoreChoose', 'gate-smoke-backup');
-    c.ui.waitFor(els => byId(els, 'kmp-restore'), 120_000, 'the Restore button after choosing the backup');
+    pickInPicker(c, 'kmp-restoreChoose', 'gate-smoke-backup', els => byId(els, 'kmp-restore'), 'the Restore button after choosing the backup');
     c.ui.tap('kmp-restore');
     const r = c.ui.waitFor(els => (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone') && 'restored') || byId(els, 'kmp-error')?.text, 300_000, 'the restore')!;
     if (r !== 'restored') throw new AppFail(`the store build refused its own backup: "${r}"`);
@@ -388,12 +387,12 @@ function filesDir(c: Ctx): string {
 }
 const tapEl = (c: Ctx, e: El, name: string) => { const p = center(e.box); c.ui.tapPoint(p.x, p.y, name); };
 const named = (els: El[], words: string[]) => els.find(e => words.includes(e.text) && e.enabled);
-/** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close.
- *  A picker that ignores the tap is closed with its own Cancel and a new one opened (gate runs 46158994320 and
- *  46163383574: one picker ignored four taps while the next took the first). */
+/** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close,
+ *  then see in the app's own tree that the app holds the file (`has`). A picker that ignores the tap is closed with its
+ *  own Cancel and a new one opened. */
 /** Points from the OCR'd file name up to its thumbnail's centre in the Files grid (402×874 points). */
 const ICON_ABOVE_NAME = 55;
-function pickInPicker(c: Ctx, open: string, file: string) {
+function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => unknown, what: string) {
   // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
   // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
   // only the Add screen). It is read with OCR on screenshots and tapped by those points.
@@ -416,8 +415,11 @@ function pickInPicker(c: Ctx, open: string, file: string) {
     for (let s = 0; s < 10; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
-      if (!words.some(w => /^(browse|recents|on my iphone)$/i.test(w.text)) && !fileLabel(words, file)) return;
-      const name = s === 2 ? fileLabel(words, file) : undefined; if (name) c.ui.touchPoint(name.x, name.y, 'picker-file-name');
+      if (!pickerOpen(words)) {
+        // The picker is in another process, so only the app's own tree proves the file reached the app.
+        if (c.ui.waitFor(has, 60_000, what, false)) return;
+        throw new TestError(`the system file picker closed after the tap on ${file}, but the app never showed ${what} (picker-${k}-closed-${s}.png)`);
+      }
       const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
@@ -426,6 +428,13 @@ function pickInPicker(c: Ctx, open: string, file: string) {
     wait(2000);
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
+}
+/** Whether the system picker is on screen, read from its own chrome (tab bar, On My iPhone title). Never from the
+ *  file's name: the app's Add screen shows the picked file's name once it holds it (gate run 46204111643,
+ *  picker-1-closed-0.txt: "gate-smoke-paper.pdf" on the Add screen after the first tap was taken), which read as
+ *  "picker still open" and failed a pick that had worked. */
+export function pickerOpen(words: { text: string }[]): boolean {
+  return words.some(w => /^(browse|recents|shared|on my iphone)$/i.test(w.text));
 }
 /** A file's label in the picker, read with OCR. The icon grid wraps a long name under its icon (gate run 46191723448:
  *  "gate-smoke-" on one line and "paper" on the next), so a line is joined with the one straight below it before the

@@ -4,7 +4,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, clear, elements, keyboard, Ui, type AxNode } from '../scripts/device-gate/ui';
-import { fileLabel, parseBoxes, parseCount } from '../scripts/device-gate/checks';
+import { fileLabel, parseBoxes, parseCount, pickerOpen } from '../scripts/device-gate/checks';
 import { decide, type Attempt } from '../scripts/device-gate/gate';
 import { copy } from '../src/strings';
 
@@ -116,6 +116,18 @@ test('a file name the picker wraps under its icon is found by joining it with th
   assert.equal(fileLabel(words, 'gate-smoke-paper')?.text, 'gate-smoke-');
   assert.equal(fileLabel(words, 'gate-smoke-backup'), undefined);
   assert.equal(fileLabel(parseBoxes('0.1 0.3 0.4 0.02\tgate-smoke-backup.kmpbackup', 402, 874), 'gate-smoke-backup')?.text, 'gate-smoke-backup.kmpbackup');
+});
+
+test('the picker is open only while its own chrome is on screen; the picked file\'s name on the Add screen means it closed', () => {
+  // OCR from gate run 46204111643 (store-build-smoke try 3): the picker on On My iPhone (picker-1-2.txt), and the Add
+  // screen after the first tap was taken (picker-1-closed-0.txt), which shows the file's name twice.
+  const picker = parseBoxes('0.3626 0.1159 0.2747 0.0225\tOn My iPhone\n0.0631 0.3561 0.2271 0.0160\tgate-smoke-\n0.1262 0.3808 0.1009 0.0131\tpaper\n0.2362 0.9498 0.0985 0.0117\tRecents\n0.6688 0.9520 0.0915 0.0087\tBrowse', 402, 874);
+  const added = parseBoxes('0.4069 0.4084 0.1388 0.0291\tFile\n0.3596 0.4782 0.2776 0.0176\tChoose a file ›\n0.0694 0.5494 0.3912 0.0189\tgate-smoke-paper.pdf\n0.0726 0.5843 0.6215 0.0175\tKept exactly as it is. Nothing is uploaded.\n0.0441 0.6394 0.1168 0.0118\tName it\n0.0694 0.6817 0.3912 0.0189\tgate-smoke-paper.pdf', 402, 874);
+  assert.equal(pickerOpen(picker), true);
+  assert.equal(pickerOpen(parseBoxes('0.2364 0.9502 0.0982 0.0110\tRecents\n0.4573 0.9504 0.0854 0.0106\tShared', 402, 874)), true);
+  assert.ok(fileLabel(added, 'gate-smoke-paper'), 'the Add screen does show the name, so the name cannot decide');
+  assert.equal(pickerOpen(added), false);
+  assert.equal(pickerOpen([]), false);
 });
 
 test('a screen AXe reads as empty is said at once as AXe gone blind, so the gate reboots; a drawn screen waits its time', () => {
