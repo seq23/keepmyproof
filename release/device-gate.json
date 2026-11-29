@@ -1,8 +1,8 @@
 {
   "version": "1.0.1",
   "device": "iPhone 17 Simulator, iOS-26-5",
-  "run": "https://github.com/seq23/keepmyproof/actions/runs/46298180768",
-  "commit": "cd8b5b2286b417d272920de851357c94fcfdc8bb",
+  "run": "https://github.com/seq23/keepmyproof/actions/runs/46314108991",
+  "commit": "d0639400868f10becc0b17c05b75996c571ea59f",
   "checks": {
     "full-test-vault-backed-up": true,
     "fresh-install-restore-with-phrase-only": true,
@@ -15,6 +15,7 @@
     "interrupted-restore-changes-nothing": true,
     "passcode-reset-face-id-and-phrase": true,
     "app-switcher-preview-hidden": true,
+    "item-26-refused": true,
     "store-sandbox-purchase-and-restore": false
   },
   "evidence": {
@@ -23,13 +24,14 @@
     "every-file-hash-matches": "a backup made after a restore on a new install holds every item of the backup before it (same ids, fields and bytes), and each file's bytes hash to the sha256 of the file first saved (2 files) (tries: pass; evidence/every-file-hash-matches/)",
     "restore-twice-no-duplicates": "the vault's own backup restored into it twice: restored both times, Home 4 both times, and a backup after holds each item once (tries: pass; evidence/restore-twice-no-duplicates/)",
     "old-data-upgraded": "a vault made by b0531f3 (1.0 build 7, the build App Review last saw): src/core (4 items, 2 files; Keychain entries as that build wrote them) opened by this build with its passcode: Home 4, and its backup holds every item with every file's sha256 as made (tries: pass; evidence/old-data-upgraded/)",
-    "corrupt-or-missing-file-rejected": "a backup with a file's bytes removed, with a file's bytes altered under its recorded hash, with one ciphertext byte flipped, and cut in half: each refused into the vault (Home still 4; missing: \"That did not finish. Your saved papers a…\", changed: \"That did not finish. Your saved papers a…\", flipped: \"That did not finish. Your saved papers a…\", truncated: \"That did not finish. Your saved papers a…\") and on a new install (the app still had no vault after a relaunch) (tries: pass; evidence/corrupt-or-missing-file-rejected/)",
-    "wrong-phrase-changes-nothing": "a valid but different 12-word phrase on the real backup: refused into the vault (\"That did not finish. Your saved papers are still here. Please try again.\"), Home still 4; refused on a new install, which still had no vault after a relaunch (tries: pass; evidence/wrong-phrase-changes-nothing/)",
-    "full-disk-changes-nothing": "vault folder on a disk image filled to 0 KB free with the vault open: ticking a line was refused on screen (\"That did not finish. Your saved papers are still here. Please try again.\") and left unticked; after the disk was freed the vault opens with the same 4 items and files and the line unticked (tries: not-run, pass; evidence/full-disk-changes-nothing/)",
+    "corrupt-or-missing-file-rejected": "a backup with a file's bytes removed, with a file's bytes altered under its recorded hash, with one ciphertext byte flipped, and cut in half: each refused into the vault (Home still 4; missing: \"That did not finish. Everything you kept…\", changed: \"That did not finish. Everything you kept…\", flipped: \"That did not finish. Everything you kept…\", truncated: \"That did not finish. Everything you kept…\") and on a new install (the app still had no vault after a relaunch) (tries: pass; evidence/corrupt-or-missing-file-rejected/)",
+    "wrong-phrase-changes-nothing": "a valid but different 12-word phrase on the real backup: refused into the vault (\"That did not finish. Everything you kept is still here. Please try again.\"), Home still 4; refused on a new install, which still had no vault after a relaunch (tries: pass; evidence/wrong-phrase-changes-nothing/)",
+    "full-disk-changes-nothing": "vault folder on a disk image filled to 0 KB free with the vault open: ticking a line was refused on screen (\"That did not finish. Everything you kept is still here. Please try again.\") and left unticked; after the disk was freed the vault opens with the same 4 items and files and the line unticked (tries: pass; evidence/full-disk-changes-nothing/)",
     "interrupted-restore-changes-nothing": "a 34-item (60 MB) restore killed (simctl terminate) while stopped at each of its vault writes, written but not committed: cut at write 1: Home 4; run 2: finished, Home 34; every kill left the vault as it was (tries: pass; evidence/interrupted-restore-changes-nothing/)",
     "passcode-reset-face-id-and-phrase": "the app read Face ID as enrolled ([2]); reset with the 12 words: the old passcode refused, the new one opens the same 4 items; Face ID turned on in Settings with a match; reset with a Face ID match: the passcode before it refused, the new one opens the same 4 items (tries: pass; evidence/passcode-reset-face-id-and-phrase/)",
     "app-switcher-preview-hidden": "with a folder open, OCR read 3 paper titles on screen (folder-open.png); iOS kept 4 app-switcher snapshot(s) (switcher-snapshot-*.png) and OCR reads no title in any (tries: pass; evidence/app-switcher-preview-hidden/)",
+    "item-26-refused": "a free vault at 25 items (4 made + 21 restored); Home's plan card read \"\"; Add opened the Plus page titled \"You've kept 25 items on the free plan\" and added nothing: Home 25 before and after a relaunch (tries: pass; evidence/item-26-refused/)",
     "store-sandbox-purchase-and-restore": "Pending: a TestFlight sandbox Buy + Restore on a real iPhone (record.mjs --purchase)."
   },
-  "storeBuild": "the store build (no seam) opened the gate build's vault after an update, added a PDF through the system file picker, backed up through the share sheet (5 items, every sha256 as saved), and on a new install restored that file through the picker with the 12 words: Home 5, and its next backup holds every file byte for byte (tries: not-run, pass; evidence/store-build-smoke/)"
+  "storeBuild": "the store build (no seam) opened the gate build's vault after an update, added a PDF through the system file picker, backed up through the share sheet (5 items, every sha256 as saved), and on a new install restored that file through the picker with the 12 words: Home 5, and its next backup holds every file byte for byte (tries: pass; evidence/store-build-smoke/)"
 }
