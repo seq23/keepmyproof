@@ -7,7 +7,9 @@
 // Results: pass | fail | not-run. not-run = the harness or the Simulator could not do its part (never a pass).
 // A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (see decide()).
 // --expect-fail (mutation proof, scripts/device-gate/mutations/): the app was broken on purpose for these checks, and
-// the run exits 0 only if every one of them FAILS (not-run is not a red the mutation caused).
+// the run exits 0 only if every one of them FAILS (not-run is not a red the mutation caused); each --expect-why <words>
+// (the patch's `# expect:` lines) must also be in the fail's why, so a patch that breaks two things proves both are named.
+// Inside a check, a miss it can walk on from is recorded and the check fails once at its end with all of them (attempt()).
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, readdirSync, statSync, copyFileSync, existsSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
@@ -35,6 +37,28 @@ export function decide(tries: Attempt[], max = 3): { result: Result | 'again'; w
   if (tries.length >= max) return fails.length ? { result: 'fail', why: `failed once (${fails[0]!.why}); other tries not-run: ${tries.filter(t => t.result === 'not-run').map(t => t.why).join(' | ')}` }
     : { result: 'not-run', why: `test error on all ${tries.length} tries: ${tries.map(t => t.why).join(' | ')}` };
   return { result: 'again', why: '' };
+}
+
+// Copied from: approvalprep apps/mobile/scripts/device-gate/gate.ts @ ad94aaae (attempt).
+/** One try of a check: its run, then every miss it noted on the way (Ctx.misses). Any miss is a fail with all of them
+ *  in why, even when the walk later stopped on a test error: what the app got wrong was seen. */
+export function attempt(run: () => string, misses: string[], log: (s: string) => void = () => {}): Attempt {
+  let a: Attempt;
+  try { a = { result: 'pass', why: run() }; }
+  catch (e) {
+    const err = e as Error & { kind?: string };
+    a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
+    if (!err.kind) log(String(err.stack));
+  }
+  if (!misses.length) return a;
+  const all = `${misses.length} miss${misses.length > 1 ? 'es' : ''}: ${misses.join(' · ')}`;
+  return { result: 'fail', why: a.result === 'pass' ? all : `${all}; then ${a.why}` };
+}
+/** A mutation's proof: it failed, and its why names every break the patch's `# expect:` lines list (none missing). */
+export function caught(r: { result: Result; why: string }, expectWhy: string[]): string | null {
+  if (r.result !== 'fail') return r.result;
+  const lost = expectWhy.filter(w => !r.why.includes(w));
+  return lost.length ? `fail without ${lost.map(w => `"${w}"`).join(', ')} in its why` : null;
 }
 
 function main() {
@@ -66,14 +90,8 @@ function main() {
         log(`── ${name}, try ${n}`);
         const ui = new Ui(sim, join(work, 'flows'), log);
         const video = sim.record(join(work, 'screen.mp4')), started = Date.now();
-        const ctx: Ctx = { sim, ui, gateApp: resolve(gateApp), storeApp: resolve(storeApp), work, cur, old, log, ocr };
-        let a: Attempt;
-        try { a = { result: 'pass', why: CHECKS[name]!(ctx) }; }
-        catch (e) {
-          const err = e as Error & { kind?: string };
-          a = { result: err.kind === 'app' ? 'fail' : 'not-run', why: `${err.kind === 'app' ? '' : 'test error: '}${err.message}` };
-          if (!err.kind) log(String(err.stack));
-        }
+        const ctx: Ctx = { sim, ui, gateApp: resolve(gateApp), storeApp: resolve(storeApp), work, cur, old, log, ocr, misses: [] };
+        let a = attempt(() => CHECKS[name]!(ctx), ctx.misses, log);
         ui.saveTree(join(work, 'final-tree.json')); sim.screenshot(join(work, 'final.png'));
         // A crash of the app during the try is an app failure, whatever the check was doing (gate run 46181196558: the
         // store build left Home for the springboard 2 s after unlocking, and the check could only say "no tab bar").
@@ -93,8 +111,9 @@ function main() {
     }
     for (const [name, r] of Object.entries(final)) console.log(`${r.result.padEnd(7)} ${name}: ${r.why}`);
     if (process.argv.includes('--expect-fail')) {
-      const notRed = Object.entries(final).filter(([, r]) => r.result !== 'fail');
-      console.log(notRed.length ? `MUTATION NOT CAUGHT: ${notRed.map(([n, r]) => `${n} ${r.result}`).join(', ')}` : `MUTATION CAUGHT: ${names.join(', ')} failed`);
+      const expectWhy = process.argv.flatMap((v, i) => v === '--expect-why' && process.argv[i + 1] ? [process.argv[i + 1]!] : []);
+      const notRed = Object.entries(final).map(([n, r]) => [n, caught(r, expectWhy)] as const).filter(([, why]) => why);
+      console.log(notRed.length ? `MUTATION NOT CAUGHT: ${notRed.map(([n, why]) => `${n} ${why}`).join(', ')}` : `MUTATION CAUGHT: ${names.join(', ')} failed${expectWhy.length ? `, naming all ${expectWhy.length} expected breaks` : ''}`);
       process.exit(notRed.length ? 1 : 0);
     }
     process.exit(Object.values(final).every(r => r.result === 'pass') ? 0 : 1);

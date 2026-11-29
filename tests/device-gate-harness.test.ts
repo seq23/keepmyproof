@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
 import { fileLabel, parseBoxes, parseCount, pickerOpen } from '../scripts/device-gate/checks';
-import { decide, type Attempt } from '../scripts/device-gate/gate';
+import { attempt, caught, decide, type Attempt } from '../scripts/device-gate/gate';
 import { copy } from '../src/strings';
 
 // AXe's describe-ui shape: frames in points, the testID as AXUniqueId.
@@ -157,4 +157,22 @@ test('the app\'s answer is taken only when two reads agree: a read torn while "W
   assert.equal(text.ui.text('kmp-notice'), '✓ Backup checked.');
   const gone = feed([elements(screen(tabs)), elements(screen(tabs))]);
   assert.equal(gone.ui.text('kmp-notice'), undefined);
+});
+
+test('a check walks past a miss and fails once at its end with every miss; a miss then a harness error is still a fail (her rule 28 Nov 2026)', async () => {
+  const { AppFail, TestError } = await import('../scripts/device-gate/sim');
+  const two = ['the backup file is not the whole vault: 0 items titled "Gate invented lease"', 'the backup file is not the whole vault: 0 items titled "Gate invented photo"'];
+  const walked = (misses: string[], end: () => string) => attempt(() => { misses.push(...two); return end(); }, misses);
+  const a = walked([], () => 'walked to the end');
+  assert.equal(a.result, 'fail'); assert.match(a.why, /^2 misses: .*lease.* · .*photo/);
+  const b = walked([], () => { throw new TestError('waited 20 s for the lock screen'); });
+  assert.equal(b.result, 'fail'); assert.match(b.why, /lease.*photo.*; then test error: waited 20 s/);
+  const c = walked([], () => { throw new AppFail('passcode 246802 did not open the vault'); });
+  assert.equal(c.result, 'fail'); assert.match(c.why, /photo"; then passcode 246802/);
+  assert.deepEqual(attempt(() => 'clean', []), { result: 'pass', why: 'clean' });
+  assert.equal(attempt(() => { throw new TestError('AXe blind'); }, []).result, 'not-run');
+  // The mutation proof: a fail counts only when its why names every break the patch lists.
+  assert.equal(caught(a, ['items titled "Gate invented lease"', 'items titled "Gate invented photo"']), null);
+  assert.match(caught({ result: 'fail', why: '1 miss: 0 items titled "Gate invented lease"' }, ['Gate invented lease', 'Gate invented photo'])!, /without "Gate invented photo"/);
+  assert.equal(caught({ result: 'not-run', why: 'x' }, []), 'not-run');
 });

@@ -48,6 +48,11 @@ The app's answer (a notice, a refusal, the vault open) is taken only when two sc
 `settled()`, `text()`): AXe builds a read element by element, and one read taken while "Working…" gives way to the
 answer once carried the busy line's words under `kmp-notice` (gate run 46231925125, group B). An answer that never
 settles runs out its wait as `not-run`.
+Inside a check, every miss it can walk on from (a wrong count, a missing refusal, each broken item of a backup) is
+recorded and the check walks on; it fails once at its end with all of them in its why (`checks.ts` `miss()`,
+`gate.ts` `attempt()`, her rule 28 Nov 2026: get every error in one go). It stops early only when the next step
+cannot run (the wrong screen, a button it must tap, the vault not open, the app gone); a miss followed by such a stop
+is still a `fail`.
 A failure is tried again on a clean state: failing twice is a SUSPECTED APP BUG (`gate.ts` `decide()`). Every try
 keeps `screen.mp4`, `final.png`, `final-tree.json` and its Maestro steps under `evidence/<check>/try-<n>/` in the
 group's artifact.
@@ -58,6 +63,8 @@ group's artifact.
 `# breaks:`). A manual run with `mutate=<name|all>`, or a push to a `device-gate/mutate*` branch, builds one broken
 app per patch and passes only when each broken app makes its check fail. A patch that no longer applies stops the
 run (`GATE_MUTATION_STALE`).
+A patch's `# expect:` lines must each be in the fail's why: `backup-two-files-renamed` breaks two items (the lease
+and the photo) and passes only when the why names both and the check walked on to Check the saved backup.
 
 ## Recording a pass
 

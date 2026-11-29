@@ -19,7 +19,20 @@ function opened(text: string, words: string): ReturnType<typeof readBackup> {
   try { return readBackup(text, words); } catch (e) { throw new AppFail(`a backup the app made does not open with its 12 words as a valid backup (${(e as Error).message})`); }
 }
 export interface Fixture { dir: string; m: Manifest }
-export interface Ctx { sim: Sim; ui: Ui; gateApp: string; storeApp: string; work: string; cur: Fixture; old: Fixture; log: (s: string) => void; ocr: string }
+export interface Ctx { sim: Sim; ui: Ui; gateApp: string; storeApp: string; work: string; cur: Fixture; old: Fixture; log: (s: string) => void; ocr: string;
+  /** Expectations missed where the check could walk on (her rule 28 Nov 2026: get every error in one go). The check
+   *  walks on and fails at its end with all of them (gate.ts attempt). */
+  misses: string[] }
+// Copied from: approvalprep apps/mobile/scripts/device-gate/checks.ts @ ad94aaae (miss; soft is want's shape for a step).
+/** A miss the check can walk on from: noted, and the check fails at its end with every miss. A step the next one
+ *  needs (the screen it is on, a button it taps, the vault open, an untouched vault for the next cut) stays a throw. */
+function miss(c: Ctx, why: string) { c.misses.push(why); c.log(`miss: ${why}`); }
+/** A step whose app failure the check can walk on from: the failure becomes a miss and the step gives undefined. */
+function soft<T>(c: Ctx, step: () => T): T | undefined {
+  try { return step(); } catch (e) { if (e instanceof AppFail) { miss(c, e.message); return undefined; } throw e; }
+}
+/** Each difference is a miss of its own, so the why names every broken item, not the first. */
+function diffs(c: Ctx, when: string, diff: string[]) { for (const d of diff) miss(c, `${when}: ${d}`); }
 
 const wait = (ms: number) => Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
 /** Polls a file-system condition (the seam's files), every 0.5 s. */
@@ -77,7 +90,7 @@ function count(c: Ctx): number {
   if (n === null) throw new TestError(`Home's count line is not one the app writes: "${text}"`);
   return n;
 }
-function expectCount(c: Ctx, n: number, when: string) { const got = count(c); if (got !== n) throw new AppFail(`${when}: Home counts ${got} items, not ${n}`); }
+function expectCount(c: Ctx, n: number, when: string) { const got = count(c); if (got !== n) miss(c, `${when}: Home counts ${got} items, not ${n}`); }
 
 /** Backup › Back up now. The gate build hands the file to outbox/ instead of the share sheet; returns its text. */
 function backupNow(c: Ctx): string {
@@ -140,8 +153,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
   'old-data-upgraded': c => {
     newVault(c, c.old);
     expectCount(c, c.old.m.items.length, 'old vault opened by this build');
-    const diff = againstManifest(opened(backupNow(c), c.old.m.words), c.old.m);
-    if (diff.length) throw new AppFail(`the old vault read by this build differs: ${diff.join('; ')}`);
+    diffs(c, 'the old vault read by this build', againstManifest(opened(backupNow(c), c.old.m.words), c.old.m));
     return `a vault made by ${c.old.m.core} (4 items, 2 files; Keychain entries as that build wrote them) opened by this build with its passcode: Home 4, and its backup holds every item with every file's sha256 as made`;
   },
 
@@ -161,7 +173,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     if (e1 !== 'open') throw new AppFail(`reset with the 12 words refused: "${e1}"`);
     expectCount(c, 4, 'after the reset with the 12 words');
     launch(c, 'lock');
-    if (unlock(c, m.code) === 'open') throw new AppFail('the old passcode still opens the vault after the reset');
+    if (unlock(c, m.code) === 'open') { miss(c, 'the old passcode still opens the vault after the reset'); launch(c, 'lock'); }
     mustUnlock(c, code2); expectCount(c, 4, 'new passcode after the reset with the 12 words');
     // 2. Face ID on (Settings), then a reset with a Face ID match.
     goTab(c, 'settings');
@@ -177,22 +189,22 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     faceId(c, els => vaultOpen(els), 'the vault after the Face ID reset');
     expectCount(c, 4, 'after the reset with Face ID');
     launch(c, 'lock', true);
-    if (unlock(c, code2) === 'open') throw new AppFail('the passcode before the Face ID reset still opens the vault');
+    if (unlock(c, code2) === 'open') { miss(c, 'the passcode before the Face ID reset still opens the vault'); launch(c, 'lock', true); }
     mustUnlock(c, m.code); expectCount(c, 4, 'new passcode after the Face ID reset');
     return `the app read Face ID as enrolled (${JSON.stringify(status.types)}); reset with the 12 words: the old passcode refused, the new one opens the same 4 items; Face ID turned on in Settings with a match; reset with a Face ID match: the passcode before it refused, the new one opens the same 4 items`;
   },
 
   'full-test-vault-backed-up': c => {
     newVault(c);
-    const text = backupNow(c), diff = againstManifest(opened(text, c.cur.m.words), c.cur.m);
-    if (diff.length) throw new AppFail(`the backup file is not the whole vault: ${diff.join('; ')}`);
+    const text = backupNow(c);
+    diffs(c, 'the backup file is not the whole vault', againstManifest(opened(text, c.cur.m.words), c.cur.m));
     offer(c, 'saved.kmp', text);
     c.ui.tap('kmp-backupCheck');
     until(() => !existsSync(join(c.sim.gateDir(), 'pick')), 30_000, 'the app to take the saved backup');
     c.ui.waitFor(els => !byId(els, 'kmp-busy'), 60_000, 'the backup to be read');
     c.ui.tap('kmp-backupCheck');
     const r = c.ui.settled(els => !byId(els, 'kmp-busy') && (byId(els, 'kmp-notice')?.text ?? byId(els, 'kmp-error')?.text), 60_000, 'the check of the saved backup')!;
-    if (r !== t('backupDone')) throw new AppFail(`Check the saved backup said "${r}", not "${t('backupDone')}"`);
+    if (r !== t('backupDone')) miss(c, `Check the saved backup said "${r}", not "${t('backupDone')}"`);
     return `Back up now made a file the 12 words open holding all 4 items with every file's sha256 as made; Check the saved backup on that file: "${r}"`;
   },
 
@@ -210,30 +222,28 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.sim.freshInstall(c.gateApp); launch(c, 'first');
     mustRestore(c, { text: before, words: c.cur.m.words, newCode: '246802' }, 'restore on a new install');
     const after = backupNow(c), w = c.cur.m.words;
-    const diff = [...againstManifest(opened(after, w), c.cur.m), ...compare(opened(before, w), opened(after, w))];
-    if (diff.length) throw new AppFail(`after the restore: ${diff.join('; ')}`);
+    diffs(c, 'after the restore', [...againstManifest(opened(after, w), c.cur.m), ...compare(opened(before, w), opened(after, w))]);
     return `a backup made after a restore on a new install holds every item of the backup before it (same ids, fields and bytes), and each file's bytes hash to the sha256 of the file first saved (${c.cur.m.items.filter(i => i.sha256).length} files)`;
   },
 
   'restore-twice-no-duplicates': c => {
     newVault(c); const text = backupNow(c);
-    for (const k of [1, 2]) { mustRestore(c, { text, words: c.cur.m.words }, `restore ${k}`); expectCount(c, 4, `after restore ${k}`); }
-    const diff = againstManifest(opened(backupNow(c), c.cur.m.words), c.cur.m);
-    if (diff.length) throw new AppFail(`after two restores: ${diff.join('; ')}`);
+    for (const k of [1, 2]) { soft(c, () => mustRestore(c, { text, words: c.cur.m.words }, `restore ${k}`)); expectCount(c, 4, `after restore ${k}`); }
+    diffs(c, 'after two restores', againstManifest(opened(backupNow(c), c.cur.m.words), c.cur.m));
     return 'the vault\'s own backup restored into it twice: restored both times, Home 4 both times, and a backup after holds each item once';
   },
 
   'corrupt-or-missing-file-rejected': c => {
     newVault(c); const good = backupNow(c), w = c.cur.m.words, seen: string[] = [];
     for (const how of CORRUPTIONS) {
-      const said = mustRefuse(c, { text: corrupt(good, how, w), words: w }, `${how} file into the vault`);
-      expectCount(c, 4, `after the ${how} file was refused`); seen.push(`${how}: "${said.slice(0, 40)}…"`);
+      const said = soft(c, () => mustRefuse(c, { text: corrupt(good, how, w), words: w }, `${how} file into the vault`));
+      expectCount(c, 4, `after the ${how} file was refused`); seen.push(`${how}: "${(said ?? 'NOT REFUSED').slice(0, 40)}…"`);
     }
     // On a new install nothing else (an item already there) can be what refuses it: the file's own check must.
     for (const how of CORRUPTIONS) {
       c.sim.freshInstall(c.gateApp); launch(c, 'first');
-      mustRefuse(c, { text: corrupt(good, how, w), words: w, newCode: '246802' }, `${how} file on a new install`);
-      launch(c, 'first');
+      // Taken in: no relaunch to the first screen to check (the next file starts on a fresh install anyway).
+      if (soft(c, () => mustRefuse(c, { text: corrupt(good, how, w), words: w, newCode: '246802' }, `${how} file on a new install`)) !== undefined) launch(c, 'first');
     }
     return `a backup with a file's bytes removed, with a file's bytes altered under its recorded hash, with one ciphertext byte flipped, and cut in half: each refused into the vault (Home still 4; ${seen.join(', ')}) and on a new install (the app still had no vault after a relaunch)`;
   },
@@ -241,11 +251,10 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
   'wrong-phrase-changes-nothing': c => {
     newVault(c); const good = backupNow(c), random = (n: number) => new Uint8Array(randomBytes(n));
     let wrong = phrase(random); while (wrong === c.cur.m.words) wrong = phrase(random);
-    const said = mustRefuse(c, { text: good, words: wrong }, 'a different valid phrase into the vault');
+    const said = soft(c, () => mustRefuse(c, { text: good, words: wrong }, 'a different valid phrase into the vault'));
     expectCount(c, 4, 'after the wrong phrase was refused');
     c.sim.freshInstall(c.gateApp); launch(c, 'first');
-    mustRefuse(c, { text: good, words: wrong, newCode: '246802' }, 'a different valid phrase on a new install');
-    launch(c, 'first');
+    if (soft(c, () => mustRefuse(c, { text: good, words: wrong, newCode: '246802' }, 'a different valid phrase on a new install')) !== undefined) launch(c, 'first');
     return `a valid but different 12-word phrase on the real backup: refused into the vault ("${said}"), Home still 4; refused on a new install, which still had no vault after a relaunch`;
   },
 
@@ -278,13 +287,12 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
       if (run('hdiutil', ['detach', V]).status !== 0) run('hdiutil', ['detach', '-force', V]);
       rmSync(V, { recursive: true, force: true }); cpSync(after, V, { recursive: true });
     }
-    if (!said) throw new AppFail(`ticking a checklist line on a full disk (${free} KB free) showed no refusal`);
-    if (tickedAfter) throw new AppFail('the line shows ticked although the save was refused');
+    if (!said) miss(c, `ticking a checklist line on a full disk (${free} KB free) showed no refusal`);
+    if (tickedAfter) miss(c, 'the line shows ticked although the save was refused');
     launch(c, 'lock'); mustUnlock(c, m.code); expectCount(c, 4, 'after the disk was freed');
     openFolder(c, m.folder);
-    if (byId(c.ui.tree(), tick)?.checked) throw new AppFail('after the disk was freed the refused tick was saved after all');
-    const diff = againstManifest(opened(backupNow(c), m.words), m);
-    if (diff.length) throw new AppFail(`after the disk was freed: ${diff.join('; ')}`);
+    if (byId(c.ui.tree(), tick)?.checked) miss(c, 'after the disk was freed the refused tick was saved after all');
+    diffs(c, 'after the disk was freed', againstManifest(opened(backupNow(c), m.words), m));
     return `vault folder on a disk image filled to ${free} KB free with the vault open: ticking a line was refused on screen ("${said}") and left unticked; after the disk was freed the vault opens with the same 4 items and files and the line unticked`;
   },
 
@@ -303,6 +311,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
       c.sim.terminate(); rmSync(join(c.sim.gateDir(), 'arm'), { force: true }); cuts++;
       launch(c, 'lock'); mustUnlock(c, m.code);
       const n = count(c); seen.push(`cut at write ${k}: Home ${n}`);
+      // A part restore is a stop: the next cut needs the untouched vault this one left changed.
       if (n !== 4) throw new AppFail(`killed at the restore's vault write ${k}, the vault came back with ${n} items (4 before, ${full} restored): a part restore`);
       if (k === 6) throw new AppFail('the restore reached a 6th vault write');
     }
@@ -359,8 +368,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     expectCount(c, 5, 'after adding a file through the picker');
     const want = { items: [...m.items, { title: 'Gate smoke paper', kind: 'file', filename: 'gate-smoke-paper.pdf', sha256: sha256(smoke) }] };
     const first = shareSheetBackup(c);
-    let diff = againstManifest(opened(first, m.words), want);
-    if (diff.length) throw new AppFail(`the store build's backup: ${diff.join('; ')}`);
+    diffs(c, 'the store build\'s backup', againstManifest(opened(first, m.words), want));
     writeFileSync(join(files, 'gate-smoke-backup.kmp'), first);
     c.sim.freshInstall(c.storeApp); launch(c, 'first');
     c.ui.tap('kmp-restore'); c.ui.waitFor(els => onScreen(els, 'restore'), 20_000, 'the Restore screen');
@@ -370,8 +378,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     const r = c.ui.settled(els => (onScreen(els, 'home') && byId(els, 'kmp-notice')?.text === t('restoreDone') && 'restored') || byId(els, 'kmp-error')?.text, 300_000, 'the restore')!;
     if (r !== 'restored') throw new AppFail(`the store build refused its own backup: "${r}"`);
     expectCount(c, 5, 'after the store build restored its backup');
-    diff = againstManifest(opened(shareSheetBackup(c), m.words), want);
-    if (diff.length) throw new AppFail(`after the store build's restore: ${diff.join('; ')}`);
+    diffs(c, 'after the store build\'s restore', againstManifest(opened(shareSheetBackup(c), m.words), want));
     return 'the store build (no seam) opened the gate build\'s vault after an update, added a PDF through the system file picker, backed up through the share sheet (5 items, every sha256 as saved), and on a new install restored that file through the picker with the 12 words: Home 5, and its next backup holds every file byte for byte';
   },
 };

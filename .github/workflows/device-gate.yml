@@ -190,7 +190,8 @@ jobs:
           check=$(sed -n 's/^# check: //p' "$p"); echo "breaks: $(sed -n 's/^# breaks: //p' "$p")"
           gate="$PWD/apps/mut-${{ matrix.mutation }}/KeepMyProof.app"; store="$gate"
           [ -d "$PWD/apps/mut-${{ matrix.mutation }}-store/KeepMyProof.app" ] && store="$PWD/apps/mut-${{ matrix.mutation }}-store/KeepMyProof.app"
-          npx tsx scripts/device-gate/gate.ts --checks "$check" --udid "${{ steps.sim.outputs.udid }}" --gate-app "$gate" --store-app "$store" --out "$PWD/gate-out" --expect-fail | tee gate.log
+          expect=(); while IFS= read -r w; do expect+=(--expect-why "$w"); done < <(sed -n 's/^# expect: //p' "$p")
+          npx tsx scripts/device-gate/gate.ts --checks "$check" --udid "${{ steps.sim.outputs.udid }}" --gate-app "$gate" --store-app "$store" --out "$PWD/gate-out" --expect-fail "${expect[@]}" | tee gate.log
           s=${PIPESTATUS[0]}
           { echo "## Mutation ${{ matrix.mutation }}"; echo; echo '```'; tail -3 gate.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $s
