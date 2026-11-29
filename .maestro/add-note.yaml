@@ -17,7 +17,7 @@ appId: com.keepmyproof.app
 # The name: centred with no keyboard up, it sits mid-screen, clear of the Save bar at the bottom.
 - scrollUntilVisible:
     element:
-      id: "Name it"
+      id: "kmp-name"
     direction: DOWN
     centerElement: true
 - waitForAnimationToEnd
@@ -27,16 +27,16 @@ appId: com.keepmyproof.app
       # The name is read back from its field and typed again if it did not land: on run 46074471722 the tap came
       # while the page was still scrolling and the name stayed empty.
       - tapOn:
-          id: "Name it"
+          id: "kmp-name"
       - waitForAnimationToEnd
       - tapOn:
-          id: "Name it"
+          id: "kmp-name"
       - eraseText: 80
       - inputText: ${TITLE}
       - pressKey: Enter
       - waitForAnimationToEnd
       - assertVisible:
-          id: "Name it"
+          id: "kmp-name"
           text: ${TITLE}
 # The note: the page is scrolled until its last line shows. The note box is then above that line and the "Tags" row,
 # so it is clear of the Save bar, and a missed tap cannot press Save (the box is not centred: too little of the page

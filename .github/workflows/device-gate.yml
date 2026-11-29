@@ -38,11 +38,24 @@ jobs:
     timeout-minutes: 120
     outputs:
       mutations: ${{ steps.mut.outputs.list }}
+      # Only the asked groups get a job (review of #106, 29 Nov 2026: a one-group run left the other four "success"
+      # with zero checks, under the PR's check names). A name that is not a group stops the run.
+      groups: ${{ steps.groups.outputs.list }}
     env:
       EXPO_NO_TELEMETRY: '1'
       CI: '1'
     steps:
       - uses: actions/checkout@v4
+      - name: The groups to run
+        id: groups
+        env:
+          ASKED: ${{ github.event.inputs.group }}
+        run: |
+          all=$(node -e 'console.log(JSON.stringify(Object.keys(require("./scripts/device-gate/groups.json")).filter(k => !k.startsWith("_"))))')
+          if [ -z "$ASKED" ] || [ "$ASKED" = all ]; then list="$all"
+          elif node -e 'process.exit(Object.keys(require("./scripts/device-gate/groups.json")).filter(k => !k.startsWith("_")).includes(process.argv[1]) ? 0 : 1)' "$ASKED"; then list="[\"$ASKED\"]"
+          else echo "::error::NAMED STOP [GATE_NO_SUCH_GROUP] '$ASKED' is not one of $all"; exit 1; fi
+          echo "list=$list" >> "$GITHUB_OUTPUT"; echo "groups: $list"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -130,22 +143,14 @@ jobs:
       fail-fast: false
       max-parallel: 5
       matrix:
-        group: [A, B, C, D, E]
+        group: ${{ fromJSON(needs.build.outputs.groups) }}
     env:
       CI: '1'
     steps:
-      - name: Only the asked group
-        id: want
-        run: |
-          w='${{ github.event.inputs.group }}'
-          if [ -z "$w" ] || [ "$w" = all ] || [ "$w" = '${{ matrix.group }}' ]; then echo run=1 >> "$GITHUB_OUTPUT"; else echo run=0 >> "$GITHUB_OUTPUT"; fi
       - uses: actions/checkout@v4
-        if: steps.want.outputs.run == '1'
       - uses: ./.github/actions/device-gate-setup
-        if: steps.want.outputs.run == '1'
         id: sim
       - name: Group ${{ matrix.group }} checks
-        if: steps.want.outputs.run == '1'
         env:
           GATE_DEVICE: ${{ steps.sim.outputs.device }}
         run: |
@@ -157,7 +162,7 @@ jobs:
           { echo "## Device gate, group ${{ matrix.group }}"; echo; echo "Device: $GATE_DEVICE · commit ${GITHUB_SHA::7}"; echo; echo '```'; cat result.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           exit $s
       - uses: actions/upload-artifact@v4
-        if: always() && steps.want.outputs.run == '1'
+        if: always()
         with:
           name: device-gate-${{ matrix.group }}
           path: |

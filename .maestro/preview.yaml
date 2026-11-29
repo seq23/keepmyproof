@@ -155,7 +155,7 @@ appId: com.keepmyproof.app
     direction: DOWN
 - tapOn: "\\+ Add something"
 - tapOn:
-    id: "Name it"
+    id: "kmp-name"
 - inputText: "Car title and loan papers"
 - pressKey: Enter
 - waitForAnimationToEnd
