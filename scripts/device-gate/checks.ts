@@ -45,8 +45,11 @@ export function seed(c: Ctx, fx: Fixture) {
   cpSync(join(fx.dir, 'vault'), join(data, 'Documents', 'vault'), { recursive: true });
   writeFileSync(join(c.sim.gateDir(), 'keychain.json'), readFileSync(join(fx.dir, 'keychain.json')));
 }
-function launch(c: Ctx, expect: 'lock' | 'first') {
+/** With Face ID on, the lock screen opens the Face ID sheet at once and AXe reads no app tree while it is up (gate run
+ *  46207243533, passcode-reset try 1-3: final.png only the sheet, 90 s with no lock screen), so it is cancelled first. */
+function launch(c: Ctx, expect: 'lock' | 'first', faceIdOn = false) {
   c.sim.terminate(); c.sim.launch();
+  if (faceIdOn) cancelFaceId(c);
   c.ui.waitFor(els => onScreen(els, expect), 90_000, `the ${expect} screen after launch`);
 }
 /** Unlocks with a passcode: 'open', or the refusal the app showed. */
@@ -176,7 +179,7 @@ export const CHECKS: Record<string, (c: Ctx) => string> = {
     c.ui.tap('kmp-useBio');
     faceId(c, els => vaultOpen(els), 'the vault after the Face ID reset');
     expectCount(c, 4, 'after the reset with Face ID');
-    launch(c, 'lock'); cancelFaceId(c);
+    launch(c, 'lock', true);
     if (unlock(c, code2) === 'open') throw new AppFail('the passcode before the Face ID reset still opens the vault');
     mustUnlock(c, m.code); expectCount(c, 4, 'new passcode after the Face ID reset');
     return `the app read Face ID as enrolled (${JSON.stringify(status.types)}); reset with the 12 words: the old passcode refused, the new one opens the same 4 items; Face ID turned on in Settings with a match; reset with a Face ID match: the passcode before it refused, the new one opens the same 4 items`;
