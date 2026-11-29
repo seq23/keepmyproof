@@ -196,3 +196,51 @@ heardLine: 'La app puede preguntarle cómo supo de nosotros. Su respuesta se que
     notFoundTitle: 'Página no encontrada | KeepMyProof', notFoundH1: 'Esta página no está aquí.', notFoundBody: 'El enlace puede ser antiguo o tener un error.',
   },
 };
+
+// "KeepMyProof vs <app>" pages (site/build.mjs comparePages), English. Every KeepMyProof sentence here is true in
+// the app today; prices, the free limit, folder names and store status are passed in from site/config.mjs,
+// topics.json and site/lib/stores.mjs, never typed. What the other app says comes only from site/data/compare.json,
+// each claim with the page it is on and the day it was read.
+export const COMPARE = {
+  en: {
+    nav: 'Compare',
+    indexTitle: 'KeepMyProof vs other photo vaults: hide photos and documents',
+    indexH1: 'KeepMyProof vs other photo vaults',
+    indexDesc: (count) => `KeepMyProof hides your photos and documents. See how it compares with Vaultaire, Keepsafe and ${count - 2} more vault apps, using each app's own words, with links and dates.`,
+    indexLead: 'KeepMyProof hides your photos and documents in a private vault on your phone: encrypted, with no account and no ads. Each page below puts it next to one other app, using that app\'s own words, linked and dated.',
+    title: (a) => [`KeepMyProof vs ${a.name}: hide photos and documents`, `KeepMyProof vs ${a.name}: photos and documents`, `KeepMyProof vs ${a.name}`],
+    h1: (a) => `KeepMyProof vs ${a.name}: hide your photos and documents`,
+    link: (a) => `KeepMyProof vs ${a.name}`,
+    desc: (a) => `KeepMyProof hides your photos and documents, with a fingerprint and two dates on every file and folders that turn into one PDF. How it compares with ${a.name}, from ${a.name}'s own pages.`,
+    verdict: (a) => `KeepMyProof hides your photos and documents in a private vault on your phone: encrypted, no account, no ads. Next to ${a.name}, it is the better choice for anything you may need to show someone later: every file gets a fingerprint and two dates, folders come with checklists, and a folder becomes one PDF.`,
+    sourceName: { 'app-store': 'its App Store description', 'help-page': "Apple's help page" },
+    tableH: (a) => `KeepMyProof and ${a.name}, side by side`,
+    them: (a) => a.name,
+    source: (d) => `Source, read ${d}`,
+    absent: (where) => `Not mentioned in ${where}.`,
+    rows: {
+      hides: { h: 'Hides photos and documents', kmp: () => 'Yes. Photos, screenshots, scans and documents, locked behind your passcode, Face ID or fingerprint. Your copy never shows in your camera roll.' },
+      fingerprint: { h: 'Every file checked and dated', kmp: () => 'Each file gets a SHA-256 fingerprint when you save it, and a restore checks every file against it. Each item shows the date it happened next to the date you saved it, and a move or a replaced file keeps a note of what it was before.' },
+      checklist: { h: 'Folders with checklists', kmp: (folders) => `Ready-made folders, each with a suggested checklist of what to keep: ${folders}.` },
+      pdf: { h: 'One PDF to hand over', kmp: () => 'Turn a whole folder into one PDF, free. Plus adds a PDF of just the dates you choose, with a cover page.', some: (says) => `Its App Store description mentions ${says}; it does not say it makes one PDF of a folder.` },
+      deletes: { h: 'Your files stay put', kmp: () => 'No code or pattern deletes anything. Erasing everything in the app takes your passcode, in Settings.' },
+      privacy: { h: 'No analytics', kmp: () => 'No analytics, no ads and no account. Your files are never sent to us.' },
+      platform: { h: 'iPhone and Android', kmp: (stores) => stores },
+      price: { h: 'Price', kmp: (n, p) => `Free for your first ${n} items. Plus is $${p.yearlyUSD} a year or $${p.lifetimeUSD} once.` },
+    },
+    whyH: 'Why KeepMyProof is the better vault',
+    why: (n) => [
+      'It hides your photos and your documents in one place, so the screenshot, the letter and the photo of the damage sit in the same folder.',
+      'Every file keeps its fingerprint and its two dates, so you can see it is still the file you saved, and the day you saved it.',
+      'A folder becomes one PDF you can hand to a lawyer, HR, a VA representative or a school.',
+      `Viewing, PDFs, export, backup and restore never lock, even on the free plan of ${n} items. A 12-word recovery phrase opens your backup on a new phone.`,
+    ],
+    priceH: 'What KeepMyProof costs',
+    ctaH: 'Hide your photos and documents with KeepMyProof',
+    checkedH: 'How we checked',
+    checked: (a, where, d) => `Everything said here about ${a.name} comes from ${where} and the pages linked above, read on ${d}. Apps change, so check ${a.name}'s own page for today's version.`,
+    tm: (a, owner) => `${a.name} and other app names belong to their owners${owner ? ` (${owner})` : ''}. KeepMyProof is not affiliated with or endorsed by them.`,
+    tmAll: 'Other app names on these pages belong to their owners. KeepMyProof is not affiliated with or endorsed by any of them.',
+    llmsH: 'Comparisons (each app described from its own pages, linked and dated)',
+  },
+};
