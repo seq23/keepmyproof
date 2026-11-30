@@ -2,7 +2,7 @@
 
 The release gate (`scripts/release-gate.mjs`) refuses a store build until `release/device-gate.json` records the
 11 Simulator checks (`SIMULATOR_CHECKS`) as passed for the version. They run free on GitHub's iOS Simulator:
-`.github/workflows/device-gate.yml` (a push to a `device-gate/*` branch, or a manual run). The twelfth check, the
+`.github/workflows/device-gate.yml` (nightly on main at 02:00 CST, by hand before each store build, or a push to a `device-gate/*` branch). The twelfth check, the
 store purchase and restore, is her TestFlight Buy + Restore on a real iPhone (`record.mjs --purchase`).
 
 ## Two builds of one commit
