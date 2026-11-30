@@ -23,14 +23,14 @@ Shots 1–3 sell on their own: a full vault, the photo vault, the folders. No em
 | # | Headline | Line under it | Screen |
 |---|---|---|---|
 | 1 | Your private vault for photos and papers. | Locked, encrypted and kept on your phone. | Home, full vault |
-| 2 | Hide private photos and screenshots. | Move them out of your camera roll. (Play: Locked behind your own passcode.) | Private folder with photos |
+| 2 | Your phone becomes the vault. | Save a photo, then remove it from your camera roll in one tap. (Play: Kept on your phone, locked behind your own passcode. Android keeps the original.) | Private folder with photos |
 | 3 | Every paper in its place. | Folders and checklists for custody, renting, VA claims, IEPs and more. | Co-parenting folder, checklist ticked |
 | 4 | The day it happened, next to the day you saved it. | Your dates and notes, with every change kept. | A photo's detail page |
 | 5 | Snap it straight into the vault. | Take a photo, pick a file or write a note. | Add (App Store only) |
 | 6 | Find any paper in seconds. | Search every folder at once. | Home search: "receipt" |
 | 7 | One dated PDF, ready to share. | Choose what goes in. Send it to whoever needs it. | Folder PDF |
 | 8 | Locked with Face ID and your own passcode. | A 6-digit passcode only you know. | Lock screen (App Store only) |
-| 9 | Back up on your own terms. | An encrypted copy to your own drive, restored with your 12 words. | Backup |
+| 9 | Back up with 12 words. | The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive. (BIP39, src/core/crypto.ts) | Backup |
 | 10 | Pay once. No subscription. | Free for your first 25 items · Plus is US$39.99, once · No account · No ads, no analytics · Works offline · 4 languages | Settings |
 
 Claims checked against `store/en.md` and the risk brain: no competitor named, no "best", "most secure", "bank-level" or

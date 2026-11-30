@@ -1,5 +1,5 @@
 // THE STORE SCREENSHOT STORYBOARD (docs/store-screenshots.md): one benefit headline and one short line per shot, in every
-// listed language (a "|" in a headline marks where a line may break: Chinese has no spaces), and which Simulator screen (scripts/store/shots.ts) each shot shows. Every claim is true of the
+// listed language (a "|" in a headline or line marks where a line may break: Chinese has no spaces), and which Simulator screen (scripts/store/shots.ts) each shot shows. Every claim is true of the
 // built app (store/en.md) and kept inside the risk brain: no competitor named, no "best" or "most secure", no
 // "bank-level" or "military-grade", no legal outcome. The price is written "US$39.99" because other storefronts set
 // their own price.
@@ -13,12 +13,14 @@ export const SHOTS = [
     sub: { en: 'Locked, encrypted and kept on your phone.', es: 'Bajo llave, cifrada y guardada en tu teléfono.',
       zh: '上锁、加密，只存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에만 보관.' } },
   { n: '02', screen: 'private', head: {
-      en: 'Hide private photos and screenshots.', es: 'Esconde fotos y capturas privadas.',
-      zh: '隐藏私密照片和截图。', ko: '개인 사진과 캡처를 숨기세요.' },
-    sub: { en: 'Move them out of your camera roll.', es: 'Sácalas de tu carrete de fotos.',
-      zh: '把它们移出系统相册。', ko: '사진 앱에서 꺼내 따로 보관하세요.' },
-    playSub: { en: 'Locked behind your own passcode.', es: 'Protegidas con tu propio código.',
-      zh: '用你自己的密码锁住。', ko: '나만의 비밀번호로 잠급니다.' } },
+      en: 'Your phone becomes the vault.', es: 'Tu teléfono se convierte en tu bóveda.',
+      zh: '让你的手机|变成保险库。', ko: '내 휴대폰이 금고가 됩니다.' },
+    // iPhone/iPad only: after a photo is saved the app offers "Remove from Photos" (src/strings.ts removeAsk/removeWhy);
+    // one tap plus the device's own confirm, never automatic. Android keeps the original (photoCopyAndroid): Play gets playSub.
+    sub: { en: 'Save a photo, then remove it from your camera roll in one tap.', es: 'Guarda la foto y quítala de tu carrete con un toque.',
+      zh: '保存照片后，一键从系统相册移除。', ko: '사진을 저장하고, 탭 한 번으로 사진 앱에서 지우세요.' },
+    playSub: { en: 'Kept on your phone, locked behind your own passcode.', es: 'Guardado en tu teléfono, con tu propio código.',
+      zh: '存在你的手机上，用你自己的密码锁住。', ko: '내 휴대폰에 보관하고, 나만의 비밀번호로 잠급니다.' } },
   { n: '03', screen: 'divorce', head: {
       en: 'Every paper in its place.', es: 'Cada papel en su lugar.', zh: '每份文件，各归其位。', ko: '모든 서류를 제자리에.' },
     sub: { en: 'Folders and checklists for custody, renting, VA claims, IEPs and more.',
@@ -46,10 +48,11 @@ export const SHOTS = [
     sub: { en: 'A 6-digit passcode only you know.', es: 'Un código de 6 dígitos que solo tú sabes.',
       zh: '只有你知道的6位密码。', ko: '나만 아는 6자리 비밀번호.' } },
   { n: '09', screen: 'backup', head: {
-      en: 'Back up on your own terms.', es: 'Respaldos a tu manera.', zh: '备份，由你做主。', ko: '백업은 내 방식대로.' },
-    sub: { en: 'An encrypted copy to your own drive, restored with your 12 words.',
-      es: 'Una copia cifrada en tu propia nube, que recuperas con tus 12 palabras.',
-      zh: '加密副本存到你自己的云盘，用 12 个单词恢复。', ko: '암호화된 사본을 내 드라이브에, 12개 단어로 복원.' } },
+      en: 'Back up with 12 words.', es: 'Respalda con 12 palabras.', zh: '用 12 个单词|备份。', ko: '12개 단어로 백업하세요.' },
+    // The recovery phrase is a 12-word BIP39 English phrase (src/core/crypto.ts, @scure/bip39): the wallet standard. No coin or brand named.
+    sub: { en: 'The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive.',
+      es: 'El mismo estándar de frase de recuperación que usan las billeteras cripto. Cifrado, en tu propia nube.',
+      zh: '与加密货币钱包相同的|助记词标准。|加密后存到你自己的云盘。', ko: '암호화폐 지갑과 같은 복구 문구 표준. 암호화해서 내 드라이브에 보관.' } },
   { n: '10', screen: 'settings', why: true, head: {
       en: 'Pay once. No subscription.', es: 'Pagas una vez. Sin suscripción.', zh: '一次付费，没有订阅。', ko: '한 번 결제, 구독 없음.' },
     bullets: {
