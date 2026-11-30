@@ -52,6 +52,29 @@ are allowed to possess. It provides no legal, medical, tax or VA claim advice,
 no calculated deadlines, and no prediction about the value of a record. Your
 device's save date is a record of saving, not proof that an event happened.
 
+Lawful use only. You may store only material that is legal for you to have
+and to keep. Never store child sexual abuse material, anything that exploits a
+minor, material taken or shared without the consent of the people in it, or
+anything else that breaks the law where you live. You alone are responsible for
+what you store, why you store it and what you do with it.
+
+Your records stay on your device. Spry Labs (Spry LLC), which makes KeepMyProof, never
+receives, hosts, views, reviews or shares what you store: there is no account
+and no KeepMyProof server holding your files, and backups go only to storage you
+choose and control. We cannot see, check, recover or remove your records, and
+storing something in the app does not mean we know of it or approve of it.
+
+You agree to cover Spry Labs for any claim, loss or cost that comes from what
+you store or from your breaking these terms or the law. We comply with valid
+legal requests and the law; because your records never reach us, we have none
+of them to give.
+
+The app is provided as is, without warranties of any kind. To the fullest
+extent the law allows, Spry Labs is not liable for any indirect or
+consequential loss, or for any loss of records, and its total liability is
+limited to the amount you paid for the app. Some places do not allow these
+limits, so they apply to you only as far as your local law permits.
+
 Free supports 25 items. Adding stops at the limit; existing records, full-folder
 PDFs, originals, backup and restore remain available. Plus is
 $39.99 once, for life: one payment, with no subscription and no renewal.
