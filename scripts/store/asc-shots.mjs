@@ -18,15 +18,17 @@ export const LANGS = { en: 'en-', es: 'es-', zh: 'zh-Hans', ko: 'ko' };
 /** A language missing on Apple is added only when store/<lang>.md has its App Store fields (name, subtitle, keywords,
  *  promotional text); its description is the listing at the top of that file. es.md has no such fields: never added. */
 export const NEW_LOCALE = { zh: 'zh-Hans', ko: 'ko' };
-/** The App Store text of one language from store/<lang>.md, or null when the file has no App Store fields. */
+/** The App Store text of one language from store/<lang>.md, or null when the file has no App Store fields.
+ *  @param {string} md @param {string} lang
+ *  @returns {{ name: string, subtitle: string, keywords: string, promotionalText: string, description: string } | null} */
 export function storeFields(md, lang) {
-  const field = (k) => new RegExp(`[（(]${k}[^）)]*[）)][^：:\\n]*[：:]\\s*(.+)`).exec(md)?.[1]?.trim();
-  const f = { name: field('Name'), subtitle: field('Subtitle'), keywords: field('Keywords'), promotionalText: field('Promotional text') };
-  if (Object.values(f).some(v => !v)) return null;
+  const field = (/** @type {string} */ k) => new RegExp(`[（(]${k}[^）)]*[）)][^：:\\n]*[：:]\\s*(.+)`).exec(md)?.[1]?.trim() ?? '';
+  const f = { name: field('Name'), subtitle: field('Subtitle'), keywords: field('Keywords'), promotionalText: field('Promotional text'), description: '' };
+  if ([f.name, f.subtitle, f.keywords, f.promotionalText].some(v => !v)) return null;
   const join = lang === 'zh' ? '' : ' ';
   f.description = md.split(/^## /m)[0].replace(/^# .*\n/, '').trim().split(/\n\s*\n/).map(p => p.split('\n').map(l => l.trim()).join(join)).join('\n\n');
   const max = { name: 30, subtitle: 30, keywords: 100, promotionalText: 170, description: 4000 };
-  const over = Object.entries(max).filter(([k, n]) => [...f[k]].length > n).map(([k]) => `${k} ${[...f[k]].length}/${max[k]}`);
+  const over = /** @type {[keyof typeof f, number][]} */ (Object.entries(max)).filter(([k, n]) => [...f[k]].length > n).map(([k, n]) => `${k} ${[...f[k]].length}/${n}`);
   if (over.length) throw Error(`NAMED STOP [ASC_FIELD_TOO_LONG] ${lang}: ${over.join(', ')}`);
   return f;
 }
