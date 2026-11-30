@@ -13,7 +13,7 @@ import { afterPaint } from '../src/core/paint';
 import { FREE_LIMIT, Vault, mayAdd, newestFirst, type Draft, type Replacement } from '../src/core/vault';
 import { BIO_NAME, bioKind, type BioKind } from '../src/core/bio';
 import { FileView } from '../src/viewer';
-import { buyResult, free, withStoreCheck, type Entitlement, type Product } from '../src/billing/provider';
+import { buyResult, free, storeDetail, withStoreCheck, type Entitlement, type Product } from '../src/billing/provider';
 import { purchases } from '../src/billing/revenuecat';
 import { ReviewCode } from '../src/billing/ReviewCode';
 import * as device from '../src/native/storage';
@@ -70,7 +70,10 @@ export default function App() {
   const [productsState, setProductsState] = useState<'loading'|'ready'|'failed'|'missing'>('loading');
   // What the last Buy or Restore tap ended as, said right under the button that was tapped (build 9: a cancelled
   // purchase said nothing, and a notice at the top of a long screen is out of sight).
-  const [storeNote, setStoreNote] = useState<{ tone: 'ok' | 'gold'; text: string; detail?: string } | null>(null);
+  const [storeNote, setStoreNoteNow] = useState<{ tone: 'ok' | 'gold'; text: string; detail?: string } | null>(null);
+  const [detailOpen, setDetailOpen] = useState(false);
+  // Every new store note starts with its Details closed.
+  const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); setStoreNoteNow(n); };
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
@@ -189,8 +192,10 @@ export default function App() {
       setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail }); }
   }
   const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
-    {/* The store's raw answer in grey (codes and its message, no personal data): build 11 said only "cancelled". */}
-    {!!storeNote.detail && <P muted id="kmp-store-raw">{storeNote.detail}</P>}</Card>;
+    {/* The store's raw answer (codes, its message, the store check; no personal data) behind "Details ›", hidden by default. */}
+    {(() => { const d = storeDetail(storeNote.detail, detailOpen); return <>
+      {d.link && <Pressable accessibilityRole="button" testID="kmp-store-details" onPress={() => setDetailOpen(true)} hitSlop={12}><P muted>{t('storeDetails')}</P></Pressable>}
+      {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card>;
   const storeName = storeFor(Platform.OS);
   function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 

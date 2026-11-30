@@ -30,21 +30,20 @@ export class MockPurchases implements PurchasesProvider {
   async storeCheck() { return ''; }
 }
 
-/** StoreKit on iOS (build 13, 29 Nov 2026). Builds 9, 11 and 12 on her iPhone (iOS 26.6.2): Buy showed no Apple sheet
- *  and came back "code 1 · PURCHASE_CANCELLED · Purchase was cancelled." with no store error under it. In
- *  purchases-ios 5.99.0 (what react-native-purchases 10.16 ships) that bare error is what RevenueCat makes when
- *  StoreKit 2's Product.purchase() itself returns .userCancelled (PurchasesOrchestrator, StoreKit2TransactionListener);
- *  RevenueCat calls purchase(options:) with no confirmIn scene on iOS, so StoreKit picks the window itself.
- *  StoreKit 1 (SKPaymentQueue) needs no scene and its errors carry SKErrorDomain plus the App Store's own reason,
- *  which the grey line now shows. Android ignores the setting. */
-export const IOS_STOREKIT = 'STOREKIT_1' as const;
+/** StoreKit on iOS. Build 13 (29 Nov 2026) tried StoreKit 1 after builds 9, 11 and 12 came back "PURCHASE_CANCELLED" with
+ *  no Apple sheet. Then her iPhone failed Buy the same way in a second app (ApprovalPrep) on both StoreKit 1
+ *  ("SKErrorDomain 0") and StoreKit 2 ("cancelled"), with Apple's status clean and both products ready: the cause is the
+ *  Apple account on that phone, not the app. StoreKit 1 also needs an App-Specific Shared Secret in RevenueCat, which
+ *  this app does not have, so build 14 goes back to StoreKit 2 (uses the In-App Purchase key RevenueCat holds).
+ *  Set explicitly so an SDK default change can never move it. Android ignores the setting. */
+export const IOS_STOREKIT = 'STOREKIT_2' as const;
 export function purchasesConfig(os: string, apiKey: string) {
   return { apiKey, diagnosticsEnabled: false, automaticDeviceIdentifierCollectionEnabled: false,
     ...(os === 'ios' ? { storeKitVersion: IOS_STOREKIT } : {}) };
 }
-/** "StoreKit 1 · can pay yes · App Store USA": no account, name or ID, only the store's country. */
+/** "StoreKit 2 · can pay yes · App Store USA": no account, name or ID, only the store's country. */
 export function storeCheckLine(os: string, canPay: boolean | null, country: string | null): string {
-  const store = os === 'ios' ? (IOS_STOREKIT === 'STOREKIT_1' ? 'StoreKit 1' : 'StoreKit 2') : 'Play';
+  const store = os === 'ios' ? 'StoreKit 2' : 'Play';
   const pay = canPay === null ? 'can pay unknown' : canPay ? 'can pay yes' : 'can pay NO';
   const where = `${os === 'ios' ? 'App Store' : 'Play'} ${country && /^[A-Z]{2,3}$/.test(country) ? country : 'none'}`;
   return [store, pay, where].join(' · ');
@@ -133,4 +132,11 @@ export function storeProducts<P extends StorePackage>(offerings: StoreOfferings<
 // A production build without a store key is refused by scripts/release-gate.mjs (REVENUECAT_KEY_MISSING).
 export function acceptedKey(os: string, key: string | undefined): boolean {
   return !!key && (key.startsWith('test_') || (os === 'ios' && key.startsWith('appl_')) || (os === 'android' && key.startsWith('goog_')));
+}
+
+/** The technical line (codes, can pay, storefront) sits behind a small "Details ›" tap, hidden until tapped: the friendly
+ *  sentence is what a customer (or App Review) reads first. */
+export function storeDetail(detail: string | undefined, open: boolean): { link: boolean; text: string } {
+  const d = (detail ?? '').trim();
+  return { link: !!d && !open, text: d && open ? d : '' };
 }

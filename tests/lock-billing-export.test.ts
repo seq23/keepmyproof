@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
+import { readFileSync } from 'node:fs';
 import { AppLock, FREE_TRIES, LockError, createLock, waitAfter, type LockRecord, type LockStore } from '../src/core/lock';
 import { phrase, recoveryKey, equal, unb64 } from '../src/core/crypto';
-import { acceptedKey, buyResult, rawStoreError, MockPurchases, purchasesConfig, storeCheckLine, withStoreCheck, type Product } from '../src/billing/provider';
+import { acceptedKey, buyResult, rawStoreError, MockPurchases, purchasesConfig, storeCheckLine, storeDetail, withStoreCheck, type Product } from '../src/billing/provider';
 import { STOREKIT_VERSION } from '@revenuecat/purchases-typescript-internal';
 import { assemblePdf, exportHtml } from '../src/core/export';
 import { draft, fixture, fileDraft, random } from './helpers';
@@ -80,17 +81,17 @@ test('a cancelled or failed Buy carries the raw store error: code, readableError
   assert.equal(rawStoreError('boom'),'boom');assert.equal(rawStoreError({}),'no code or message');
 });
 
-// Build 12 on her iPhone (29 Nov 2026, iOS 26.6.2): no Apple sheet, grey line "code 1 · PURCHASE_CANCELLED · Purchase was
-// cancelled. · (RevenueCat.ErrorCode)", nothing under it = StoreKit 2 itself answered userCancelled. Build 13: StoreKit 1
-// on iOS, and the grey line shows the store's own underlying error, the userInfo key names and a store check.
-test('iOS configures RevenueCat on StoreKit 1; Android leaves the StoreKit setting out; privacy settings kept',()=>{
+// Build 13 tried StoreKit 1; her iPhone then failed Buy in a second app on both StoreKit versions (her Apple account, not the
+// app), and StoreKit 1 needs an App-Specific Shared Secret RevenueCat does not hold. Build 14: StoreKit 2, set explicitly.
+test('iOS configures RevenueCat on StoreKit 2 (never StoreKit 1); Android leaves the StoreKit setting out; privacy settings kept',()=>{
   const ios=purchasesConfig('ios','appl_x');
-  assert.equal(ios.storeKitVersion,STOREKIT_VERSION.STOREKIT_1);
+  assert.equal(ios.storeKitVersion,STOREKIT_VERSION.STOREKIT_2);
+  assert.notEqual(ios.storeKitVersion,STOREKIT_VERSION.STOREKIT_1);
   assert.deepEqual({...ios,storeKitVersion:undefined},{apiKey:'appl_x',diagnosticsEnabled:false,automaticDeviceIdentifierCollectionEnabled:false,storeKitVersion:undefined});
   assert.equal('storeKitVersion' in purchasesConfig('android','goog_x'),false);
   assert.equal(purchasesConfig('android','goog_x').apiKey,'goog_x');
 });
-test('the grey line shows StoreKit 1\'s underlying store error and only the NAMES of userInfo keys',()=>{
+test('the grey line shows the underlying store error and only the NAMES of userInfo keys',()=>{
   const build12={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,message:'Purchase was cancelled.',underlyingErrorMessage:'',readableErrorCode:'PURCHASE_CANCELLED',readable_error_code:'PURCHASE_CANCELLED',userCancelled:true}};
   assert.equal(buyResult({error:build12}).detail,'code 1 · PURCHASE_CANCELLED · Purchase was cancelled. · (RevenueCat.ErrorCode) · keys code,message,readableErrorCode,underlyingErrorMessage,userCancelled');
   const sk1={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,readableErrorCode:'PURCHASE_CANCELLED',underlyingErrorMessage:'Cannot connect to iTunes Store',userCancelled:true,storeError:{code:2,domain:'SKErrorDomain',message:'Cannot connect to iTunes Store'},secretish:'VALUE-NEVER-SHOWN'}};
@@ -100,14 +101,28 @@ test('the grey line shows StoreKit 1\'s underlying store error and only the NAME
   assert.ok(!d.includes('VALUE-NEVER-SHOWN'),'userInfo values outside the known fields are never shown');
   assert.equal(rawStoreError({code:'2',userInfo:{storeError:{domain:'AMSErrorDomain',code:6}}}),'code 2 · store AMSErrorDomain 6 · keys storeError');
 });
-test('store check: StoreKit 1, whether the phone may pay, the App Store country or none; added only to a shown grey line',()=>{
-  assert.equal(storeCheckLine('ios',true,'USA'),'StoreKit 1 · can pay yes · App Store USA');
-  assert.equal(storeCheckLine('ios',false,null),'StoreKit 1 · can pay NO · App Store none');
-  assert.equal(storeCheckLine('ios',null,'not a code'),'StoreKit 1 · can pay unknown · App Store none');
+test('store check: StoreKit 2, whether the phone may pay, the App Store country or none; added only to a shown grey line',()=>{
+  assert.equal(storeCheckLine('ios',true,'USA'),'StoreKit 2 · can pay yes · App Store USA');
+  assert.equal(storeCheckLine('ios',false,null),'StoreKit 2 · can pay NO · App Store none');
+  assert.equal(storeCheckLine('ios',null,'not a code'),'StoreKit 2 · can pay unknown · App Store none');
   assert.equal(storeCheckLine('android',true,'US'),'Play · can pay yes · Play US');
   assert.equal(withStoreCheck('code 1','StoreKit 1 · can pay yes · App Store USA'),'code 1 · StoreKit 1 · can pay yes · App Store USA');
   assert.equal(withStoreCheck('','StoreKit 1 · can pay yes · App Store USA'),'');
   assert.equal(withStoreCheck('code 1',''),'code 1');
+});
+
+// Build 13 printed codes, can-pay and storefront in grey under the friendly sentence for anyone (App Review included).
+// Build 14: the technical line only after a "Details ›" tap; nothing technical before it.
+test('store note: the technical line is hidden until Details is tapped; no link when there is nothing technical',()=>{
+  const raw='code 1 · PURCHASE_CANCELLED · Purchase was cancelled. · StoreKit 2 · can pay yes · App Store USA';
+  assert.deepEqual(storeDetail(raw,false),{link:true,text:''});
+  assert.deepEqual(storeDetail(raw,true),{link:false,text:raw});
+  for(const none of ['',undefined,'  '])for(const open of [false,true])assert.deepEqual(storeDetail(none,open),{link:false,text:''});
+  // The screen renders the raw line only through storeDetail's text, and every new note starts closed.
+  const screen=readFileSync('app/index.tsx','utf8');
+  assert.doesNotMatch(screen,/\{storeNote\.detail\}/,'the raw line is rendered straight from storeNote.detail, past the Details tap');
+  assert.match(screen,/storeDetail\(storeNote\.detail, detailOpen\)/);
+  assert.match(screen,/setStoreNote = \(n: typeof storeNote\) => \{ setDetailOpen\(false\);/);
 });
 
 test('PDF includes full multipage original, photo, index metadata and dates above free cap; escapes user HTML',async()=>{
