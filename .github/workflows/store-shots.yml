@@ -1,0 +1,134 @@
+# STORE SCREENSHOTS (docs/store-screenshots.md): the real app on iOS Simulators on free GitHub macOS runners, never on the
+# Mac. Builds this commit's gate build (EXPO_PUBLIC_KMP_GATE=1, the device gate's seam: src/gate.ts; never a store build),
+# puts the invented store-screenshot vault in it (scripts/store/demo-vault.ts) and walks the screens in every listed
+# language (scripts/store/shots.ts) on a 6.9" iPhone and a 13" iPad. The raw Simulator screens are the artifact; the
+# words around them are added by scripts/store/compose-shots.mjs and the finished set is committed to store/.
+# Runs by hand, or on a push to a store-shots/* branch. Never uploads anything to App Store Connect or Google Play.
+name: Store screenshots (Simulator)
+on:
+  workflow_dispatch:
+  push:
+    branches: ['store-shots/**']
+permissions:
+  contents: read
+concurrency:
+  group: store-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 90
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Cache key
+        id: key
+        run: echo "key=store-shots-app-v1-${{ hashFiles('app/**', 'src/**', 'modules/**', 'assets/**', 'topics.json', 'package-lock.json', 'package.json', 'app.config.ts', 'tsconfig.json') }}" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@v4
+        id: app
+        with:
+          path: apps
+          key: ${{ steps.key.outputs.key }}
+      - run: npm ci --no-audit --no-fund
+        if: steps.app.outputs.cache-hit != 'true'
+      - name: Generate the iOS project
+        if: steps.app.outputs.cache-hit != 'true'
+        run: npx expo prebuild --platform ios --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+      - uses: actions/cache@v4
+        if: steps.app.outputs.cache-hit != 'true'
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+      - name: Install pods
+        if: steps.app.outputs.cache-hit != 'true'
+        run: cd ios && pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
+      - name: Build the gate app (Release, Simulator)
+        if: steps.app.outputs.cache-hit != 'true'
+        run: |
+          for k in $(env | grep -o '^EXPO_PUBLIC_KMP_[A-Z_]*'); do unset "$k"; done
+          export EXPO_PUBLIC_KMP_GATE=1
+          xcodebuild -workspace ios/KeepMyProof.xcworkspace -scheme KeepMyProof -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 ONLY_ACTIVE_ARCH=NO COMPILER_INDEX_STORE_ENABLE=NO \
+            CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > xcodebuild.log 2>&1 \
+            || { grep -E 'error:|BUILD FAILED' xcodebuild.log | head -40; tail -40 xcodebuild.log; exit 1; }
+          mkdir -p apps/gate && cp -R build/Build/Products/Release-iphonesimulator/KeepMyProof.app apps/gate/
+      - name: The app carries the gate seam
+        run: n=$(grep -a -c 'kmp-gate' apps/gate/KeepMyProof.app/main.jsbundle || true); [ "$n" -gt 0 ] || { echo "NAMED STOP [SHOTS_NO_SEAM]"; exit 1; }
+      - uses: actions/cache/save@v4
+        if: steps.app.outputs.cache-hit != 'true'
+        with:
+          path: apps
+          key: ${{ steps.key.outputs.key }}
+      - run: ditto -c -k --keepParent apps/gate/KeepMyProof.app gate.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots-app
+          path: gate.zip
+          retention-days: 3
+
+  walk:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - device: iphone
+            pattern: '^iPhone [0-9]+ Pro Max$'
+          - device: ipad
+            pattern: '^iPad Pro 13-inch'
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          name: store-shots-app
+      - run: mkdir -p apps/gate && ditto -x -k gate.zip apps/gate && test -d apps/gate/KeepMyProof.app
+      - name: Install AXe
+        run: |
+          # The same pinned AXe as .github/actions/device-gate-setup/action.yml (checksum checked; nothing runs unchecked).
+          v=2.2.0 sum=66a8696752fe14266a111a231510ac233ce113ba39585aecf945b1e93ee899c1 dir="$RUNNER_TEMP/axe"
+          curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 -o "$RUNNER_TEMP/axe.tar.gz" "https://github.com/cameroncooke/AXe/releases/download/v$v/AXe-macOS-homebrew-v$v.tar.gz"
+          echo "$sum  $RUNNER_TEMP/axe.tar.gz" | shasum -a 256 -c -
+          mkdir -p "$dir" && tar -xzf "$RUNNER_TEMP/axe.tar.gz" -C "$dir"
+          codesign --force --sign - --timestamp=none "$dir/Frameworks/FBControlCore.framework" "$dir/Frameworks/FBSimulatorControl.framework" "$dir/axe"
+          echo "$dir" >> "$GITHUB_PATH"
+      - name: Boot the ${{ matrix.device }} Simulator
+        id: sim
+        env:
+          PATTERN: ${{ matrix.pattern }}
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r --arg p "$PATTERN" '[.devices | to_entries | sort_by(.key)[] | select(.key | test("iOS")) | .value[] | select(.name | test($p))] | last | .udid // empty')
+          [ -n "$udid" ] || { xcrun simctl list devices available; echo "NAMED STOP [SHOTS_NO_SIMULATOR] no Simulator matching $PATTERN"; exit 2; }
+          xcrun simctl list devices available | grep "$udid"
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+          echo "udid=$udid" >> "$GITHUB_OUTPUT"
+      - name: Walk every language
+        run: |
+          s=0
+          for lang in en es zh ko; do
+            npx tsx scripts/store/shots.ts --udid "${{ steps.sim.outputs.udid }}" --app "$PWD/apps/gate/KeepMyProof.app" --lang $lang --out "$PWD/shots/${{ matrix.device }}/$lang" || s=1
+          done
+          rm -rf shots/${{ matrix.device }}/.fixture-*
+          ls -R shots | head -80
+          exit $s
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: store-shots-${{ matrix.device }}
+          path: shots/
+          retention-days: 14
