@@ -5,8 +5,10 @@
 //      node scripts/device-gate/record.mjs <result.json> <run url>
 // 2. Her TestFlight sandbox Buy + Restore on a real iPhone (her yes, 27 Nov 2026), on the build that will be submitted:
 //      node scripts/device-gate/record.mjs --purchase --build <n> --date <YYYY-MM-DD> --by "<who tapped>" --restored
+// 3. Or her written waiver of that purchase for ONE build (owner only, her words quoted; the check stays false):
+//      node scripts/device-gate/record.mjs --owner-waiver --build <n> --by "<her words>" --date <YYYY-MM-DD>
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
-import { DEVICE_CHECKS, SIMULATOR_CHECKS, PURCHASE_CHECK, purchaseProblems } from '../release-gate.mjs';
+import { DEVICE_CHECKS, SIMULATOR_CHECKS, PURCHASE_CHECK, purchaseProblems, waiverProblems, waiverLine } from '../release-gate.mjs';
 import { SMOKE } from './result.mjs';
 
 /** @param {any} result @param {{ run: string, version: string | undefined }} o */
@@ -39,12 +41,26 @@ export function recordPurchase(existing, { build, date, by, restored, version, n
     evidence: { ...existing.evidence, [PURCHASE_CHECK]: `Bought Plus and restored it in TestFlight build ${purchase.build} on ${date} (${by}).` }, purchase };
 }
 
+/** Adds her owner waiver of the purchase check for ONE build. The check stays false; the waiver replaces any earlier one. @param {any} existing */
+export function recordWaiver(existing, { build, by, date, version, now = Date.now() }) {
+  if (!existing || existing.version !== version || SIMULATOR_CHECKS.some(c => existing.checks?.[c] !== true))
+    throw Error(`NAMED STOP [SIMULATOR_GATE_NOT_RECORDED] release/device-gate.json has no passing Simulator record for ${version}; a waiver covers only the purchase.`);
+  const ownerWaiver = { check: PURCHASE_CHECK, build: String(build ?? ''), by: typeof by === 'string' ? by.trim() : by, date };
+  const why = waiverProblems(ownerWaiver, { build: ownerWaiver.build, now });
+  if (why.length) throw Error(`NAMED STOP [WAIVER_NOT_RECORDED] ${why.join('; ')}`);
+  return { ...existing, ownerWaiver };
+}
+
 if (process.argv[1] === import.meta.filename) {
   const arg = (name) => { const i = process.argv.indexOf(name); return i > 0 ? process.argv[i + 1] : undefined; };
   const version = /version:\s*'([^']+)'/.exec(readFileSync('app.config.ts', 'utf8'))?.[1];
   const file = 'release/device-gate.json';
   let out;
-  if (process.argv.includes('--purchase')) {
+  if (process.argv.includes('--owner-waiver')) {
+    const existing = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+    out = recordWaiver(existing, { build: arg('--build'), by: arg('--by'), date: arg('--date'), version });
+    console.log(waiverLine(out.ownerWaiver));
+  } else if (process.argv.includes('--purchase')) {
     const existing = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
     out = recordPurchase(existing, { build: arg('--build'), date: arg('--date'), by: arg('--by'), restored: process.argv.includes('--restored'), version });
   } else {

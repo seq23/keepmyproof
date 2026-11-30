@@ -8,7 +8,7 @@ import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stops, DEVICE_CHECKS, SIMULATOR_CHECKS, PURCHASE_CHECK, knownHere } from '../scripts/release-gate.mjs';
-import { record, recordPurchase } from '../scripts/device-gate/record.mjs';
+import { record, recordPurchase, recordWaiver } from '../scripts/device-gate/record.mjs';
 
 const now = Date.parse('2026-11-28T12:00:00Z');
 const result = (over: Record<string, string> = {}) => ({ device: 'iPhone 17 Simulator, iOS-26-5', commit: 'abc',
@@ -100,4 +100,49 @@ test('real path: the EAS TestFlight hook passes the purchase by; submit-gate ref
   assert.doesNotMatch(after.out, /TESTFLIGHT_PURCHASE_UNRECORDED|DEVICE_RELEASE_GATE_PENDING/, after.out);
   assert.match(run(['--submit', '9']).out, /NAMED STOP \[TESTFLIGHT_PURCHASE_UNRECORDED\][^\n]*build 8, not build 9/);
   assert.equal(JSON.parse(readFileSync(join(dir, 'release/device-gate.json'), 'utf8')).purchase.build, '8');
+});
+
+// Her owner waiver (29 Nov 2026, "Yes, submit now"): the purchase check is waived for ONE named build only.
+const waived = (o: Record<string, unknown> = {}) => recordWaiver(simRecord(), { build: '14', by: 'Yes, submit now', date: '2026-11-29', version: '1.0', now: Date.parse('2026-11-29T12:00:00Z'), ...o });
+test('an owner waiver lets only its own build past the purchase check, and never marks the check passed', async () => {
+  const w = waived();
+  assert.equal(w.checks[PURCHASE_CHECK], false);
+  assert.equal(w.ownerWaiver.build, '14');
+  assert.deepEqual(await codes(w, { build: '14' }), []);
+  assert.deepEqual(await codes(w, { build: '15' }), ['TESTFLIGHT_PURCHASE_UNRECORDED'], 'a waiver for build 14 does not pass build 15');
+  assert.deepEqual(await codes(w, {}), ['TESTFLIGHT_PURCHASE_UNRECORDED'], 'no build named is never waived');
+  assert.deepEqual(await codes(simRecord(), { build: '14' }), ['TESTFLIGHT_PURCHASE_UNRECORDED'], 'no waiver still refuses');
+  for (const [k, v] of [['by', ''], ['by', '  '], ['build', '0'], ['date', '29 Nov'], ['check', 'item-26-refused']] as const) {
+    const bad = waived(); (bad.ownerWaiver as Record<string, unknown>)[k] = v;
+    assert.deepEqual(await codes(bad, { build: '14' }), ['TESTFLIGHT_PURCHASE_UNRECORDED'], `${k}=${v}`);
+  }
+  // A waiver covers only the purchase: a missing Simulator check still stops it.
+  const gap = waived(); gap.checks['wrong-phrase-changes-nothing'] = false;
+  assert.deepEqual(await codes(gap, { build: '14' }), ['DEVICE_RELEASE_GATE_PENDING']);
+});
+
+test('the recorder refuses a waiver without her words, a build or a date', () => {
+  for (const o of [{ by: '' }, { by: '   ' }, { by: undefined }, { build: undefined }, { build: 'fourteen' }, { date: '' }, { date: '2026-12-31' }])
+    assert.throws(() => waived(o), /WAIVER_NOT_RECORDED/, JSON.stringify(o));
+  assert.throws(() => recordWaiver(null, { build: '14', by: 'yes', date: '2026-11-29', version: '1.0' }), /SIMULATOR_GATE_NOT_RECORDED/);
+});
+
+test('real path: submit-gate prints the waiver loudly for its build and still refuses any other build', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-waiver-'));
+  for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
+  writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(simRecord(shipping)));
+  const env = { ...process.env, EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY: 'appl_x', EXPO_PUBLIC_KMP_REVENUECAT_ANDROID_KEY: 'goog_x', BOSS_OPEN_LOOPS_TOKEN: '' } as NodeJS.ProcessEnv;
+  delete env.EXPO_PUBLIC_KMP_PREVIEW;
+  const node = (script: string, args: string[]) => { const r = spawnSync(process.execPath, [script, ...args], { cwd: dir, env, encoding: 'utf8', timeout: 90_000 }); return { code: r.status, out: r.stdout + r.stderr }; };
+  const empty = node('scripts/device-gate/record.mjs', ['--owner-waiver', '--build', '14', '--by', '', '--date', '2026-11-29']);
+  assert.notEqual(empty.code, 0); assert.match(empty.out, /WAIVER_NOT_RECORDED/);
+  const rec = node('scripts/device-gate/record.mjs', ['--owner-waiver', '--build', '14', '--by', 'Yes, submit now', '--date', '2026-11-29']);
+  assert.equal(rec.code, 0, rec.out);
+  const ok = node('scripts/release-gate.mjs', ['--submit', '14']);
+  assert.match(ok.out, /PURCHASE NOT PROVEN — owner waiver: "Yes, submit now" \(build 14/, ok.out);
+  assert.doesNotMatch(ok.out, /TESTFLIGHT_PURCHASE_UNRECORDED/, ok.out);
+  const other = node('scripts/release-gate.mjs', ['--submit', '15']);
+  assert.equal(other.code, 2, other.out);
+  assert.match(other.out, /NAMED STOP \[TESTFLIGHT_PURCHASE_UNRECORDED\]/);
+  assert.doesNotMatch(other.out, /owner waiver: "/);
 });

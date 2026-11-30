@@ -3,6 +3,9 @@ export declare const PURCHASE_CHECK: string;
 export declare const SIMULATOR_CHECKS: string[];
 export interface PurchaseRecord { build?: unknown; date?: unknown; tappedBy?: unknown; restored?: unknown; how?: string }
 export declare function purchaseProblems(purchase: unknown, opts?: { build?: string; now?: number }): string[];
+export declare function waiverProblems(waiver: unknown, opts?: { build?: string; now?: number }): string[];
+export declare function waiverFor(device: unknown, build: string | undefined, now?: number): { check: string; build: string; by: string; date: string } | null;
+export declare function waiverLine(w: { build: string; by: string; date: string }): string;
 export declare const LIST_LIFETIME_USD: number;
 export declare const LEGAL_URLS: string[];
 export declare const SUPPORT_DOMAIN: string;
