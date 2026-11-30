@@ -15,6 +15,13 @@ etiquetas propias y PDF de un rango de fechas con portada.
 Solo para información. No es asesoría legal. KeepMyProof no es un bufete ni
 está afiliado al VA. No prepara, presenta ni evalúa un reclamo.
 
+## Campos de App Store (App Store fields)
+
+Nombre (Name, 30 caracteres máx.): KeepMyProof: bóveda privada
+Subtítulo (Subtitle, 30 caracteres máx.): Divorcio, herencia, sin cuenta
+Palabras clave (Keywords, 100 caracteres máx., separadas por comas): divorcio,custodia,manutención,herencia,testamento,ocultar fotos,álbum privado,cifrado,recibos
+Texto promocional (Promotional text, 170 caracteres máx.): Oculte fotos y documentos en una bóveda privada y ordene papeles de divorcio, custodia o herencia con listas, cifrados en este dispositivo. Sin cuenta ni anuncios.
+
 ## Privacidad (publicada en keepmyproof.com)
 
 Sus documentos, fotos, notas, fechas y listas se guardan cifrados en su dispositivo.
