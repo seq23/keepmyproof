@@ -26,8 +26,9 @@ export const HIGHEST_BUILT = 5;
 export const API = 'https://androidpublisher.googleapis.com/androidpublisher/v3/applications';
 export const UPLOAD = 'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications';
 const root = new URL('../../', import.meta.url);
-const LOCALES = { en: 'en-US', es: 'es-US', zh: 'zh-CN', ko: 'ko-KR' };
-export const SHOTS = ['store/play/phone-01.png', 'store/play/phone-02.png', 'store/play/phone-03.png'];
+export const LOCALES = { en: 'en-US', es: 'es-US', zh: 'zh-CN', ko: 'ko-KR' };
+/** Play's phone screenshots of one language, in order: store/play/<lang>/phone-01..08.png (docs/store-screenshots.md). */
+export const shotPaths = (lang) => Array.from({ length: 8 }, (_, i) => `store/play/${lang}/phone-${String(i + 1).padStart(2, '0')}.png`);
 
 /** Every reason <code> may not become the production release. `[]` = it may. */
 export function codeProblems(tracks, code) {
@@ -82,7 +83,7 @@ export function listingChanges(live, wanted) {
   return changes;
 }
 
-/** True when Play's phone screenshots for a locale are not exactly store/play/phone-0n.png, in order. */
+/** True when Play's phone screenshots for a locale are not exactly store/play/<lang>/phone-NN.png, in order. */
 export function shotsDiffer(liveHashes, fileHashes) {
   return liveHashes.length !== fileHashes.length || liveHashes.some((h, i) => h !== fileHashes[i]);
 }
@@ -124,7 +125,7 @@ async function read(call, id, files) {
   // Only languages Play already lists have their own screenshots; a new language shows the default one's.
   for (const locale of Object.values(LOCALES).filter(l => listings.some(x => x.language === l))) {
     const { images = [] } = await call('GET', `/${id}/listings/${locale}/phoneScreenshots`);
-    shots[locale] = shotsDiffer(images.map(i => i.sha256), files.shotHashes);
+    shots[locale] = shotsDiffer(images.map(i => i.sha256), files.shotHashes[locale] ?? []);
   }
   return { tracks, listings, details, shots };
 }
@@ -163,7 +164,7 @@ export async function run(mode, code, { call, gate = sendStops, files, log = con
       for (const [locale, differ] of Object.entries(shots)) {
         if (!differ) continue;
         await call('DELETE', `/${id}/listings/${locale}/phoneScreenshots`);
-        for (const bytes of files.shotBytes) await call('POST', '', bytes, { url: shotUploadUrl(id, locale), type: 'image/png' });
+        for (const bytes of files.shotBytes[locale] ?? []) await call('POST', '', bytes, { url: shotUploadUrl(id, locale), type: 'image/png' });
       }
       await call('PUT', `/${id}/tracks/production`, track);
     }
@@ -198,11 +199,12 @@ async function readBack(call, mode, code, files, log) {
 
 /** The repo files a run compares Play with. */
 export function repoFiles() {
-  const shotBytes = SHOTS.map(repoFile);
+  const shotBytes = Object.fromEntries(Object.entries(LOCALES).map(([lang, locale]) => [locale, shotPaths(lang).map(repoFile)]));
+  const shotHashes = Object.fromEntries(Object.entries(shotBytes).map(([locale, b]) => [locale, b.map(hash)]));
   return {
     wanted: JSON.parse(repoFile('store/google-play.json').toString('utf8')).listings,
     notes: JSON.parse(repoFile('store/play-release-notes.json').toString('utf8')),
-    shotBytes, shotHashes: shotBytes.map(hash), contactEmail: SITE.supportEmail,
+    shotBytes, shotHashes, contactEmail: SITE.supportEmail,
   };
 }
 
