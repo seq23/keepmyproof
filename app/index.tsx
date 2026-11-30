@@ -13,7 +13,7 @@ import { afterPaint } from '../src/core/paint';
 import { FREE_LIMIT, Vault, mayAdd, newestFirst, type Draft, type Replacement } from '../src/core/vault';
 import { BIO_NAME, bioKind, type BioKind } from '../src/core/bio';
 import { FileView } from '../src/viewer';
-import { buyResult, free, type Entitlement, type Product } from '../src/billing/provider';
+import { buyResult, free, withStoreCheck, type Entitlement, type Product } from '../src/billing/provider';
 import { purchases } from '../src/billing/revenuecat';
 import { ReviewCode } from '../src/billing/ReviewCode';
 import * as device from '../src/native/storage';
@@ -180,11 +180,13 @@ export default function App() {
     let r: ReturnType<typeof buyResult>;
     try { const next = await withoutSwitcherCover(() => billing.purchase(p.id)); setEnt(next); r = buyResult({ ent: next }); } catch (e) { r = buyResult({ error: e }); }
     const key = ({ plus:'plusThanks', notPlus:'buyNotPlus', cancelled:'buyCancelled', pending:'buyPending', owned:'buyOwned', mock:'mock', failed:'buyFailed' } as const)[r.result];
-    setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }), detail: r.detail });
+    const detail = r.detail ? withStoreCheck(r.detail, await billing.storeCheck().catch(() => '')) : '';
+    setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }), detail });
   }
   async function restorePlus() {
     try { const next = await withoutSwitcherCover(() => billing.restore()); setEnt(next); setStoreNote(next.plus ? { tone:'ok', text:t('restoredPurchases') } : { tone:'gold', text:t(noPurchaseKey(Platform.OS)) }); }
-    catch (e) { const r = buyResult({ error: e }); setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail: r.detail }); }
+    catch (e) { const r = buyResult({ error: e }); const detail = withStoreCheck(r.detail, await billing.storeCheck().catch(() => ''));
+      setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail }); }
   }
   const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
     {/* The store's raw answer in grey (codes and its message, no personal data): build 11 said only "cancelled". */}
