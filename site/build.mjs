@@ -215,7 +215,7 @@ function shellHtml({ lang, path, alt, title: titles, desc: rawDesc, descMore = [
   const langLinks = ALL_LANGS.filter((l) => l !== lang).map((l) => `<a class="lang" href="${alt?.[l] || pathOf('home', l)}" hreflang="${HREFLANG[l]}" lang="${HREFLANG[l]}">${LANG_NAME[l]}</a>`).join('');
   const graph = [
     { '@type': 'Organization', '@id': `${SITE.origin}/#organization`, name: SITE.name, url: `${SITE.origin}/`, logo: `${SITE.origin}/icon-512.png`, email: SITE.supportEmail, sameAs: ENTITY.sameAs,
-      parentOrganization: { '@type': 'Organization', '@id': SITE.parentOrg.id, name: SITE.parentOrg.name, url: SITE.parentOrg.url } },
+      parentOrganization: { '@type': 'Organization', '@id': SITE.parentOrg.id, name: SITE.parentOrg.name, legalName: SITE.parentOrg.legalName, url: SITE.parentOrg.url } },
     { '@type': 'WebPage', '@id': `${url(path)}#webpage`, url: url(path), name: title, description: desc, inLanguage: lang, dateModified: updated,
       isPartOf: { '@id': `${SITE.origin}/#website` }, publisher: { '@id': `${SITE.origin}/#organization` },
       ...(speakable ? { speakable: { '@type': 'SpeakableSpecification', cssSelector: ['.definition', '.answer', '.faq'] } } : {}) },
@@ -298,12 +298,16 @@ ${vaultSection(lang)}
   return page({ lang, id: 'home', title: c.homeTitle, desc: c.homeDesc(n), body, schema });
 }
 
+/** Who runs the site, by its legal name (owner ruling 29 Nov 2026), and where to write. withEntity=false where the page text already names it. */
+const operatorLine = (c, withEntity = true) => `<p>${withEntity ? `${esc(c.madeBy)} ${esc(c.legalEntity)}. ` : ''}${esc(c.mailLabel)} ${esc(SITE.parentOrg.mail)}</p>`;
+
 function legal(lang, id, paras) {
   const c = COPY[lang], key = id === 'terms' ? 'terms' : 'privacy';
   const body = `<p><a href="${pathOf('home', lang)}">${esc(c.back)}</a></p><h1>${esc(c[`${key}H1`])}</h1><p class="sub">${esc(c.updated)} <time datetime="${SITE.updated}">${fmtDate(lang)}</time></p>
 ${paras.map((p) => `<p>${esc(p)}</p>`).join('\n')}${key === 'privacy' && c.heardLine ? `\n<p>${esc(c.heardLine)}</p>` : ''}
 ${key === 'terms' ? `\n<p><a href="${pathOf('disclaimer', lang)}">${esc(c.nav.disclaimer)} ›</a></p>` : ''}
-<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p>`;
+<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p>
+${operatorLine(c, key !== 'terms')}`;
   return page({ lang, id, title: c[`${key}Title`], desc: c[`${key}Desc`], body });
 }
 
@@ -314,7 +318,8 @@ function disclaimer(lang) {
   const body = `<h1>${esc(d.h1)}</h1><p class="definition answer">${esc(d.answer)}</p><p class="sub">${esc(c.updated)} <time datetime="${DISCLAIMER_UPDATED}">${fmtDate(lang, DISCLAIMER_UPDATED)}</time></p>
 ${d.sections.map(([h, t, yes, no, xs]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>${yes ? `<div class="grid two"><div class="box"><h3>${esc(d.doH)}</h3>${list(yes)}</div><div class="box"><h3>${esc(d.neverH)}</h3>${list(no)}</div></div>` : ''}${xs?.length ? links(xs) : ''}`).join('\n')}
 <h2>${esc(d.helpH)}</h2>${links(d.help)}
-<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p>`;
+<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p>
+${operatorLine(c)}`;
   return page({ lang, id: 'disclaimer', title: [d.title], desc: d.desc, body });
 }
 const DISCLAIMER_UPDATED = '2026-11-13';
@@ -332,6 +337,7 @@ function about(lang) {
   const body = `<h1>${esc(a.h1)}</h1><p class="definition answer">${esc(a.answer)}</p>
 ${a.sections.map(([h, t, xs]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>${xs ? list(xs) : ''}`).join('\n')}
 <p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
+${operatorLine(c)}
 ${faqHtml(lang, a.faq)}`;
   return page({ lang, id: 'about', title: a.title, desc: a.desc, body, schema: [{ '@type': 'AboutPage', name: a.h1, about: { '@id': `${SITE.origin}/#organization` } }, faqSchema(lang, a.faq)] });
 }
