@@ -90,6 +90,8 @@ export const COPY = {
     privacyTitle: 'Privacy policy | KeepMyProof', privacyH1: 'Privacy policy', privacyDesc: 'How KeepMyProof handles your papers: encrypted on your phone, never received by us, no analytics or ads, purchases handled by your store.',
     supportTitle: 'Support | KeepMyProof', supportH1: 'Support', supportDesc: 'Get help with KeepMyProof: email support, backups and recovery phrases, and restoring a Plus purchase.',
     contactLine: 'Questions about these terms or your privacy? Email',
+    legalEntity: 'Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company',
+    mailLabel: 'Mail:',
     supportIntro: 'Email us and a person will reply. Please never send your papers, your passcode or your recovery phrase: we never need them.',
     supportEmailLabel: 'Email support',
     supportTopics: [
@@ -185,6 +187,8 @@ heardLine: 'La app puede preguntarle cómo supo de nosotros. Su respuesta se que
         privacyTitle: 'Política de privacidad | KeepMyProof', privacyH1: 'Política de privacidad', privacyDesc: 'Cómo KeepMyProof trata sus documentos: cifrados en su teléfono, nunca los recibimos, sin análisis ni anuncios, y las compras las maneja su tienda.',
     supportTitle: 'Ayuda | KeepMyProof', supportH1: 'Ayuda', supportDesc: 'Ayuda con KeepMyProof: correo de soporte, copias y frases de recuperación, y cómo restaurar una compra de Plus.',
     contactLine: '¿Preguntas sobre estos términos o su privacidad? Escriba a',
+    legalEntity: 'Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una compañía de responsabilidad limitada de Wyoming',
+    mailLabel: 'Dirección postal:',
     supportIntro: 'Escríbanos y una persona le responderá. Nunca envíe sus documentos, su código ni su frase de recuperación: nunca los necesitamos.',
     supportEmailLabel: 'Correo de ayuda',
     supportTopics: [

@@ -311,3 +311,18 @@ test('every image on every built page has real alt text or is marked decorative 
   }
   assert.ok(imgs > 0, 'no images seen');
 });
+
+// Owner ruling 29 Nov 2026: "the company for all of these apps is Redwood Reserve Holdings LLC ----spry labs is the d.b.a".
+test('every legal page names Redwood Reserve Holdings LLC (Spry Labs is its trade name) and the Wyoming mail address', () => {
+  const files = render();
+  const mail = 'Spry Labs (Redwood Reserve Holdings LLC), 30 N. Gould St, Ste R, Sheridan, WY 82801, USA';
+  const entity = { en: 'Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming limited liability company', es: 'Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una compañía de responsabilidad limitada de Wyoming' };
+  const pages = { en: ['terms.html', 'privacy.html', 'disclaimer.html', 'about.html'], es: ['es/terminos.html', 'es/privacidad.html', 'es/aviso-legal.html', 'es/acerca.html'] } as const;
+  for (const lang of ['en', 'es'] as const) for (const p of pages[lang]) {
+    const text = visible(files[p]).replace(/\s+/g, ' ');
+    assert.ok(text.includes(entity[lang]), `${p} names the legal company`);
+    assert.ok(text.includes(mail), `${p} shows the mail address`);
+  }
+  const org = graph(files['about.html']).find((n) => n.parentOrganization)?.parentOrganization ?? graph(files['index.html']).find((n) => n.parentOrganization)?.parentOrganization;
+  assert.equal(org?.legalName, 'Redwood Reserve Holdings LLC');
+});
