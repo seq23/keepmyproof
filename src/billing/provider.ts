@@ -13,6 +13,10 @@ export interface PurchasesProvider {
   appUserId(): Promise<string | null>;
   /** Plus as RevenueCat says right now, skipping the SDK's cached answer (after a review-code grant). */
   refresh(): Promise<Entitlement>;
+  /** One grey line about the phone's store, read after a cancelled or failed Buy/Restore: which StoreKit, whether the
+   *  phone may pay (Screen Time / restrictions) and the App Store country (none = not signed in to Media & Purchases).
+   *  '' where there is no store. */
+  storeCheck(): Promise<string>;
 }
 export const free: Entitlement = { plus: false };
 export class MockPurchases implements PurchasesProvider {
@@ -23,6 +27,31 @@ export class MockPurchases implements PurchasesProvider {
   async restore() { return { ...free }; }
   async appUserId(): Promise<string | null> { return null; }
   async refresh() { return { ...free }; }
+  async storeCheck() { return ''; }
+}
+
+/** StoreKit on iOS (build 13, 29 Nov 2026). Builds 9, 11 and 12 on her iPhone (iOS 26.6.2): Buy showed no Apple sheet
+ *  and came back "code 1 · PURCHASE_CANCELLED · Purchase was cancelled." with no store error under it. In
+ *  purchases-ios 5.99.0 (what react-native-purchases 10.16 ships) that bare error is what RevenueCat makes when
+ *  StoreKit 2's Product.purchase() itself returns .userCancelled (PurchasesOrchestrator, StoreKit2TransactionListener);
+ *  RevenueCat calls purchase(options:) with no confirmIn scene on iOS, so StoreKit picks the window itself.
+ *  StoreKit 1 (SKPaymentQueue) needs no scene and its errors carry SKErrorDomain plus the App Store's own reason,
+ *  which the grey line now shows. Android ignores the setting. */
+export const IOS_STOREKIT = 'STOREKIT_1' as const;
+export function purchasesConfig(os: string, apiKey: string) {
+  return { apiKey, diagnosticsEnabled: false, automaticDeviceIdentifierCollectionEnabled: false,
+    ...(os === 'ios' ? { storeKitVersion: IOS_STOREKIT } : {}) };
+}
+/** "StoreKit 1 · can pay yes · App Store USA": no account, name or ID, only the store's country. */
+export function storeCheckLine(os: string, canPay: boolean | null, country: string | null): string {
+  const store = os === 'ios' ? (IOS_STOREKIT === 'STOREKIT_1' ? 'StoreKit 1' : 'StoreKit 2') : 'Play';
+  const pay = canPay === null ? 'can pay unknown' : canPay ? 'can pay yes' : 'can pay NO';
+  const where = `${os === 'ios' ? 'App Store' : 'Play'} ${country && /^[A-Z]{2,3}$/.test(country) ? country : 'none'}`;
+  return [store, pay, where].join(' · ');
+}
+/** The grey line plus the store check, when there is a raw error to show at all. */
+export function withStoreCheck(detail: string, check: string): string {
+  return detail && check ? `${detail} · ${check}` : detail;
 }
 
 /** What a Buy tap ended as, so every outcome is said on screen (build 9 on TestFlight: after the Apple sign-in the
@@ -36,7 +65,7 @@ export type BuyResult = 'plus' | 'notPlus' | 'cancelled' | 'pending' | 'owned' |
 const field = (e: Record<string, unknown>, info: Record<string, unknown>, k: string) => {
   const v = info[k] ?? e[k]; return typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
 };
-/** "code 1 · PURCHASE_CANCELLED · <store message>", one line, at most 240 characters. */
+/** "code 1 · PURCHASE_CANCELLED · <message> · store SKErrorDomain 2: <message> · (domain) · keys …", one line, at most 400 characters. */
 export function rawStoreError(error: unknown): string {
   if (error === undefined || error === null) return 'no error object';
   const e = (typeof error === 'object' ? error : { message: String(error) }) as Record<string, unknown>;
@@ -44,9 +73,14 @@ export function rawStoreError(error: unknown): string {
   const code = field(e, info, 'code'), readable = field(e, info, 'readableErrorCode') || field(e, info, 'readable_error_code');
   const under = field(e, info, 'underlyingErrorMessage'), message = field(e, info, 'message');
   const domain = typeof e.domain === 'string' ? e.domain : '';
-  const parts = [code && `code ${code}`, readable, under || message, domain && `(${domain})`].filter(Boolean);
+  // purchases-hybrid-common ErrorContainer: the first non-RevenueCat underlying error (SKErrorDomain, AMSErrorDomain…).
+  const se = (info.storeError && typeof info.storeError === 'object' ? info.storeError : {}) as Record<string, unknown>;
+  const store = se.domain || se.code !== undefined ? `store ${[se.domain, se.code].filter(v => v !== undefined && v !== '').join(' ')}${typeof se.message === 'string' && se.message ? `: ${se.message}` : ''}` : '';
+  // The names of what the native error carried (never the values), so a missing field is visible too.
+  const keys = Object.keys(info).filter(k => k !== 'readable_error_code').sort();
+  const parts = [code && `code ${code}`, readable, under || message, store, domain && `(${domain})`, keys.length ? `keys ${keys.join(',')}` : ''].filter(Boolean);
   const line = (parts.length ? parts.join(' · ') : 'no code or message').replace(/\s+/g, ' ');
-  return line.length > 240 ? `${line.slice(0, 239)}…` : line;
+  return line.length > 400 ? `${line.slice(0, 399)}…` : line;
 }
 export function buyResult(outcome: { ent: Entitlement } | { error: unknown }): { result: BuyResult; code: string; detail: string } {
   if ('ent' in outcome) return { result: outcome.ent.plus ? 'plus' : 'notPlus', code: '', detail: '' };

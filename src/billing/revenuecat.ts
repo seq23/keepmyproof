@@ -1,12 +1,13 @@
 import { Platform } from 'react-native';
-import Purchases, { type CustomerInfo, type PurchasesPackage } from 'react-native-purchases';
-import { MockPurchases, acceptedKey, storeProducts, type Product, type Entitlement, type PurchasesProvider } from './provider';
+import Purchases, { type CustomerInfo, type PurchasesConfiguration, type PurchasesPackage } from 'react-native-purchases';
+import { MockPurchases, acceptedKey, purchasesConfig, storeCheckLine, storeProducts, type Product, type Entitlement, type PurchasesProvider } from './provider';
 const entitlement = (info: CustomerInfo): Entitlement => ({ plus: !!info.entitlements.active.plus });
 const LIST_OFFERING = 'default';
 class RevenueCat implements PurchasesProvider {
   readonly mode = 'sandbox';
   private packages = new Map<string, PurchasesPackage>();
-  constructor(key: string) { Purchases.configure({ apiKey: key, diagnosticsEnabled: false, automaticDeviceIdentifierCollectionEnabled: false }); }
+  // iOS uses StoreKit 1 (provider.ts purchasesConfig: why).
+  constructor(key: string) { Purchases.configure(purchasesConfig(Platform.OS, key) as PurchasesConfiguration); }
   async products(): Promise<Product[]> {
     // A network or StoreKit error comes out of getOfferings (shown as "Couldn't reach"); offerings that came
     // back without the Plus products throw STORE_PRODUCTS_MISSING from storeProducts.
@@ -22,6 +23,10 @@ class RevenueCat implements PurchasesProvider {
   async restore() { return entitlement(await Purchases.restorePurchases()); }
   async appUserId() { return Purchases.getAppUserID(); }
   async refresh() { await Purchases.invalidateCustomerInfoCache(); return entitlement(await Purchases.getCustomerInfo()); }
+  async storeCheck() {
+    const [pay, front] = await Promise.all([Purchases.canMakePayments().catch(() => null), Purchases.getStorefront().catch(() => null)]);
+    return storeCheckLine(Platform.OS, pay, front?.countryCode ?? null);
+  }
 }
 let provider: PurchasesProvider | undefined;
 export function purchases(): PurchasesProvider {

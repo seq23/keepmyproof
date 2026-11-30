@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
 import { AppLock, FREE_TRIES, LockError, createLock, waitAfter, type LockRecord, type LockStore } from '../src/core/lock';
 import { phrase, recoveryKey, equal, unb64 } from '../src/core/crypto';
-import { acceptedKey, buyResult, rawStoreError, MockPurchases, type Product } from '../src/billing/provider';
+import { acceptedKey, buyResult, rawStoreError, MockPurchases, purchasesConfig, storeCheckLine, withStoreCheck, type Product } from '../src/billing/provider';
+import { STOREKIT_VERSION } from '@revenuecat/purchases-typescript-internal';
 import { assemblePdf, exportHtml } from '../src/core/export';
 import { draft, fixture, fileDraft, random } from './helpers';
 
@@ -65,18 +66,48 @@ test('every Buy outcome is named: Plus on, bought but not on, cancelled, pending
 // details in userInfo (RNPurchases.m rejectPromiseWithBlock), Android on the error itself.
 test('a cancelled or failed Buy carries the raw store error: code, readableErrorCode, underlying message; pending, owned, preview and success carry none',()=>{
   const ios={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,readableErrorCode:'PURCHASE_CANCELLED',underlyingErrorMessage:'The operation couldn’t be completed. (AMSErrorDomain error 6.)',userCancelled:true}};
-  assert.deepEqual(buyResult({error:ios}),{result:'cancelled',code:'1',detail:'code 1 · PURCHASE_CANCELLED · The operation couldn’t be completed. (AMSErrorDomain error 6.) · (RevenueCat.ErrorCode)'});
+  assert.deepEqual(buyResult({error:ios}),{result:'cancelled',code:'1',detail:'code 1 · PURCHASE_CANCELLED · The operation couldn’t be completed. (AMSErrorDomain error 6.) · (RevenueCat.ErrorCode) · keys code,readableErrorCode,underlyingErrorMessage,userCancelled'});
   // iOS userCancelled lives only in userInfo: still cancelled even if the code were not '1'.
   assert.equal(buyResult({error:{code:'99',userInfo:{userCancelled:true}}}).result,'cancelled');
   const android={code:'2',message:'Store problem',readableErrorCode:'STORE_PROBLEM',underlyingErrorMessage:'Billing unavailable',userCancelled:false};
   assert.deepEqual(buyResult({error:android}),{result:'failed',code:'2',detail:'code 2 · STORE_PROBLEM · Billing unavailable'});
   // No underlying message: the store's own message stands in.
-  assert.equal(rawStoreError({code:'3',message:'Purchase not allowed',userInfo:{readableErrorCode:'PURCHASE_NOT_ALLOWED'}}),'code 3 · PURCHASE_NOT_ALLOWED · Purchase not allowed');
+  assert.equal(rawStoreError({code:'3',message:'Purchase not allowed',userInfo:{readableErrorCode:'PURCHASE_NOT_ALLOWED'}}),'code 3 · PURCHASE_NOT_ALLOWED · Purchase not allowed · keys readableErrorCode');
   for(const code of ['20','6'])assert.equal(buyResult({error:{...ios,code,userInfo:{...ios.userInfo,code:Number(code),userCancelled:false}}}).detail,'');
   assert.equal(buyResult({error:Error('REVENUECAT_KEY_MISSING')}).detail,'');
   // One line, capped: a long native message never floods the screen.
-  const long=rawStoreError({code:'2',userInfo:{underlyingErrorMessage:'x\n'.repeat(400)}});assert.ok(long.length<=240&&!long.includes('\n'));
+  const long=rawStoreError({code:'2',userInfo:{underlyingErrorMessage:'x\n'.repeat(400)}});assert.ok(long.length<=400&&!long.includes('\n'));
   assert.equal(rawStoreError('boom'),'boom');assert.equal(rawStoreError({}),'no code or message');
+});
+
+// Build 12 on her iPhone (29 Nov 2026, iOS 26.6.2): no Apple sheet, grey line "code 1 · PURCHASE_CANCELLED · Purchase was
+// cancelled. · (RevenueCat.ErrorCode)", nothing under it = StoreKit 2 itself answered userCancelled. Build 13: StoreKit 1
+// on iOS, and the grey line shows the store's own underlying error, the userInfo key names and a store check.
+test('iOS configures RevenueCat on StoreKit 1; Android leaves the StoreKit setting out; privacy settings kept',()=>{
+  const ios=purchasesConfig('ios','appl_x');
+  assert.equal(ios.storeKitVersion,STOREKIT_VERSION.STOREKIT_1);
+  assert.deepEqual({...ios,storeKitVersion:undefined},{apiKey:'appl_x',diagnosticsEnabled:false,automaticDeviceIdentifierCollectionEnabled:false,storeKitVersion:undefined});
+  assert.equal('storeKitVersion' in purchasesConfig('android','goog_x'),false);
+  assert.equal(purchasesConfig('android','goog_x').apiKey,'goog_x');
+});
+test('the grey line shows StoreKit 1\'s underlying store error and only the NAMES of userInfo keys',()=>{
+  const build12={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,message:'Purchase was cancelled.',underlyingErrorMessage:'',readableErrorCode:'PURCHASE_CANCELLED',readable_error_code:'PURCHASE_CANCELLED',userCancelled:true}};
+  assert.equal(buyResult({error:build12}).detail,'code 1 · PURCHASE_CANCELLED · Purchase was cancelled. · (RevenueCat.ErrorCode) · keys code,message,readableErrorCode,underlyingErrorMessage,userCancelled');
+  const sk1={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,readableErrorCode:'PURCHASE_CANCELLED',underlyingErrorMessage:'Cannot connect to iTunes Store',userCancelled:true,storeError:{code:2,domain:'SKErrorDomain',message:'Cannot connect to iTunes Store'},secretish:'VALUE-NEVER-SHOWN'}};
+  const d=buyResult({error:sk1}).detail;
+  assert.ok(d.includes('store SKErrorDomain 2: Cannot connect to iTunes Store'),d);
+  assert.ok(d.includes('keys code,readableErrorCode,secretish,storeError,underlyingErrorMessage,userCancelled'),d);
+  assert.ok(!d.includes('VALUE-NEVER-SHOWN'),'userInfo values outside the known fields are never shown');
+  assert.equal(rawStoreError({code:'2',userInfo:{storeError:{domain:'AMSErrorDomain',code:6}}}),'code 2 · store AMSErrorDomain 6 · keys storeError');
+});
+test('store check: StoreKit 1, whether the phone may pay, the App Store country or none; added only to a shown grey line',()=>{
+  assert.equal(storeCheckLine('ios',true,'USA'),'StoreKit 1 · can pay yes · App Store USA');
+  assert.equal(storeCheckLine('ios',false,null),'StoreKit 1 · can pay NO · App Store none');
+  assert.equal(storeCheckLine('ios',null,'not a code'),'StoreKit 1 · can pay unknown · App Store none');
+  assert.equal(storeCheckLine('android',true,'US'),'Play · can pay yes · Play US');
+  assert.equal(withStoreCheck('code 1','StoreKit 1 · can pay yes · App Store USA'),'code 1 · StoreKit 1 · can pay yes · App Store USA');
+  assert.equal(withStoreCheck('','StoreKit 1 · can pay yes · App Store USA'),'');
+  assert.equal(withStoreCheck('code 1',''),'code 1');
 });
 
 test('PDF includes full multipage original, photo, index metadata and dates above free cap; escapes user HTML',async()=>{
