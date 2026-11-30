@@ -56,7 +56,8 @@ material tomado o compartido sin el consentimiento de las personas que aparecen
 en él, ni nada que viole la ley donde vive. Usted es el único responsable de lo
 que guarda, por qué lo guarda y lo que hace con ello.
 
-Sus registros se quedan en su dispositivo. Spry Labs (Spry LLC), que hace KeepMyProof,
+Sus registros se quedan en su dispositivo. Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una
+compañía de responsabilidad limitada de Wyoming, que hace KeepMyProof,
 nunca recibe, aloja, ve, revisa ni comparte lo que guarda: no hay cuenta ni
 servidor de KeepMyProof con sus archivos, y las copias de seguridad van solo al
 almacenamiento que usted elige y controla. No podemos ver, revisar, recuperar ni

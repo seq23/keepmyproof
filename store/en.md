@@ -58,7 +58,8 @@ minor, material taken or shared without the consent of the people in it, or
 anything else that breaks the law where you live. You alone are responsible for
 what you store, why you store it and what you do with it.
 
-Your records stay on your device. Spry Labs (Spry LLC), which makes KeepMyProof, never
+Your records stay on your device. Spry Labs, the trade name of Redwood Reserve Holdings LLC, a Wyoming
+limited liability company, which makes KeepMyProof, never
 receives, hosts, views, reviews or shares what you store: there is no account
 and no KeepMyProof server holding your files, and backups go only to storage you
 choose and control. We cannot see, check, recover or remove your records, and
