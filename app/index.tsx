@@ -21,7 +21,7 @@ import * as files from '../src/native/files';
 import { cameraStep, photoTitle } from '../src/core/camera';
 import type { Picked } from '../src/native/files';
 import * as photos from '../src/native/photos';
-import { guardScreen } from '../src/native/screen';
+import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
 import { stateRulesUrl } from '../src/core/stateRules';
@@ -70,7 +70,7 @@ export default function App() {
   const [productsState, setProductsState] = useState<'loading'|'ready'|'failed'|'missing'>('loading');
   // What the last Buy or Restore tap ended as, said right under the button that was tapped (build 9: a cancelled
   // purchase said nothing, and a notice at the top of a long screen is out of sight).
-  const [storeNote, setStoreNote] = useState<{ tone: 'ok' | 'gold'; text: string } | null>(null);
+  const [storeNote, setStoreNote] = useState<{ tone: 'ok' | 'gold'; text: string; detail?: string } | null>(null);
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
@@ -178,15 +178,17 @@ export default function App() {
   /** Buy and Restore: every outcome is said under the button, and the screen stays put (on success it turns green). */
   async function buy(p: Product) {
     let r: ReturnType<typeof buyResult>;
-    try { const next = await billing.purchase(p.id); setEnt(next); r = buyResult({ ent: next }); } catch (e) { r = buyResult({ error: e }); }
+    try { const next = await withoutSwitcherCover(() => billing.purchase(p.id)); setEnt(next); r = buyResult({ ent: next }); } catch (e) { r = buyResult({ error: e }); }
     const key = ({ plus:'plusThanks', notPlus:'buyNotPlus', cancelled:'buyCancelled', pending:'buyPending', owned:'buyOwned', mock:'mock', failed:'buyFailed' } as const)[r.result];
-    setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }) });
+    setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }), detail: r.detail });
   }
   async function restorePlus() {
-    try { const next = await billing.restore(); setEnt(next); setStoreNote(next.plus ? { tone:'ok', text:t('restoredPurchases') } : { tone:'gold', text:t(noPurchaseKey(Platform.OS)) }); }
-    catch (e) { setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: buyResult({ error: e }).code }) }); }
+    try { const next = await withoutSwitcherCover(() => billing.restore()); setEnt(next); setStoreNote(next.plus ? { tone:'ok', text:t('restoredPurchases') } : { tone:'gold', text:t(noPurchaseKey(Platform.OS)) }); }
+    catch (e) { const r = buyResult({ error: e }); setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail: r.detail }); }
   }
-  const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P></Card>;
+  const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
+    {/* The store's raw answer in grey (codes and its message, no personal data): build 11 said only "cancelled". */}
+    {!!storeNote.detail && <P muted id="kmp-store-raw">{storeNote.detail}</P>}</Card>;
   const storeName = storeFor(Platform.OS);
   function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 

@@ -26,7 +26,14 @@ test('iOS never blocks screenshots or screen recording and keeps the app-switche
   assert.match(read('src/native/screen.android.ts'), /^\s*return ScreenCapture\.preventScreenCaptureAsync\(\);$/m);
   // The app calls it once when it starts, through the platform-neutral path (Metro picks screen.android.ts on Android).
   const app = read('app/index.tsx');
-  assert.match(app, /^import \{ guardScreen \} from '\.\.\/src\/native\/screen';$/m);
+  assert.match(app, /^import \{ guardScreen, withoutSwitcherCover \} from '\.\.\/src\/native\/screen';$/m);
+  // Build 11 (29 Nov 2026): the cover is paused only while Apple's sheet is up for Buy and Restore, and always put back.
+  const ios = read('src/native/screen.ts');
+  assert.match(ios, /if \(Platform\.OS !== 'ios'\) return job\(\);/);
+  assert.match(ios, /await ScreenCapture\.disableAppSwitcherProtectionAsync\(\)\.catch\(\(\) => \{\}\);\s*try \{ return await job\(\); \}\s*finally \{ await ScreenCapture\.enableAppSwitcherProtectionAsync\(1\)\.catch\(\(\) => \{\}\); \}/);
+  assert.match(read('src/native/screen.android.ts'), /withoutSwitcherCover<T>\(job: \(\) => Promise<T>\): Promise<T> \{ return job\(\); \}/);
+  assert.equal((app.match(/withoutSwitcherCover\(\(\) => billing\.(purchase\(p\.id\)|restore\(\))\)/g) ?? []).length, 2, 'Buy and Restore both run with the cover paused');
+  assert.equal((app.match(/withoutSwitcherCover\(/g) ?? []).length, 2, 'the cover is paused nowhere else');
   assert.match(app, /^\s*void guardScreen\(\)\.catch\(/m);
   assert.doesNotMatch(app, /expo-screen-capture/, 'app/index.tsx calls the capture module directly, past the platform files');
   // No config plugin turns a block on natively for iOS either.

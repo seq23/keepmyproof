@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { PDFDocument } from 'pdf-lib';
 import { AppLock, FREE_TRIES, LockError, createLock, waitAfter, type LockRecord, type LockStore } from '../src/core/lock';
 import { phrase, recoveryKey, equal, unb64 } from '../src/core/crypto';
-import { acceptedKey, buyResult, MockPurchases, type Product } from '../src/billing/provider';
+import { acceptedKey, buyResult, rawStoreError, MockPurchases, type Product } from '../src/billing/provider';
 import { assemblePdf, exportHtml } from '../src/core/export';
 import { draft, fixture, fileDraft, random } from './helpers';
 
@@ -48,16 +48,35 @@ test('mock purchases never grant Plus or charge; restore cannot manufacture purc
 // Build 9 on TestFlight: after the Apple sign-in the store answered "cancelled" and the screen said nothing. Every
 // outcome of a Buy tap now has its own words (app/index.tsx buy()).
 test('every Buy outcome is named: Plus on, bought but not on, cancelled, pending, already owned, preview, failed with its code',()=>{
-  assert.deepEqual(buyResult({ent:{plus:true}}),{result:'plus',code:''});
-  assert.deepEqual(buyResult({ent:{plus:false}}),{result:'notPlus',code:''});
+  assert.deepEqual(buyResult({ent:{plus:true}}),{result:'plus',code:'',detail:''});
+  assert.deepEqual(buyResult({ent:{plus:false}}),{result:'notPlus',code:'',detail:''});
   assert.equal(buyResult({error:{code:'1',userCancelled:true}}).result,'cancelled');
   assert.equal(buyResult({error:{code:'1'}}).result,'cancelled');
   assert.equal(buyResult({error:{code:'20',userCancelled:false}}).result,'pending');
   assert.equal(buyResult({error:{code:'6',userCancelled:false}}).result,'owned');
   assert.equal(buyResult({error:Error('REVENUECAT_KEY_MISSING')}).result,'mock');
-  assert.deepEqual(buyResult({error:{code:'2',userCancelled:false}}),{result:'failed',code:'2'});
-  assert.deepEqual(buyResult({error:Error('STORE_PRODUCTS_MISSING')}),{result:'failed',code:'STORE_PRODUCTS_MISSING'});
-  assert.deepEqual(buyResult({error:undefined}),{result:'failed',code:'unknown'});
+  assert.deepEqual(buyResult({error:{code:'2',userCancelled:false}}),{result:'failed',code:'2',detail:'code 2'});
+  assert.deepEqual(buyResult({error:Error('STORE_PRODUCTS_MISSING')}),{result:'failed',code:'STORE_PRODUCTS_MISSING',detail:'STORE_PRODUCTS_MISSING'});
+  assert.deepEqual(buyResult({error:undefined}),{result:'failed',code:'unknown',detail:'no error object'});
+});
+
+// Build 11 on TestFlight (29 Nov 2026): Buy showed no Apple sheet and said only "cancelled". The raw store answer is
+// now shown in grey under the button. Shapes below are what react-native-purchases 10.16 rejects with: iOS puts the
+// details in userInfo (RNPurchases.m rejectPromiseWithBlock), Android on the error itself.
+test('a cancelled or failed Buy carries the raw store error: code, readableErrorCode, underlying message; pending, owned, preview and success carry none',()=>{
+  const ios={code:'1',message:'Purchase was cancelled.',domain:'RevenueCat.ErrorCode',userInfo:{code:1,readableErrorCode:'PURCHASE_CANCELLED',underlyingErrorMessage:'The operation couldn’t be completed. (AMSErrorDomain error 6.)',userCancelled:true}};
+  assert.deepEqual(buyResult({error:ios}),{result:'cancelled',code:'1',detail:'code 1 · PURCHASE_CANCELLED · The operation couldn’t be completed. (AMSErrorDomain error 6.) · (RevenueCat.ErrorCode)'});
+  // iOS userCancelled lives only in userInfo: still cancelled even if the code were not '1'.
+  assert.equal(buyResult({error:{code:'99',userInfo:{userCancelled:true}}}).result,'cancelled');
+  const android={code:'2',message:'Store problem',readableErrorCode:'STORE_PROBLEM',underlyingErrorMessage:'Billing unavailable',userCancelled:false};
+  assert.deepEqual(buyResult({error:android}),{result:'failed',code:'2',detail:'code 2 · STORE_PROBLEM · Billing unavailable'});
+  // No underlying message: the store's own message stands in.
+  assert.equal(rawStoreError({code:'3',message:'Purchase not allowed',userInfo:{readableErrorCode:'PURCHASE_NOT_ALLOWED'}}),'code 3 · PURCHASE_NOT_ALLOWED · Purchase not allowed');
+  for(const code of ['20','6'])assert.equal(buyResult({error:{...ios,code,userInfo:{...ios.userInfo,code:Number(code),userCancelled:false}}}).detail,'');
+  assert.equal(buyResult({error:Error('REVENUECAT_KEY_MISSING')}).detail,'');
+  // One line, capped: a long native message never floods the screen.
+  const long=rawStoreError({code:'2',userInfo:{underlyingErrorMessage:'x\n'.repeat(400)}});assert.ok(long.length<=240&&!long.includes('\n'));
+  assert.equal(rawStoreError('boom'),'boom');assert.equal(rawStoreError({}),'no code or message');
 });
 
 test('PDF includes full multipage original, photo, index metadata and dates above free cap; escapes user HTML',async()=>{
