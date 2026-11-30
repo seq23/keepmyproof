@@ -16,8 +16,8 @@ export const COUNT = 10;
 /** Our language -> how its App Store localization starts (en-US, es-MX/es-ES, zh-Hans, ko). */
 export const LANGS = { en: 'en-', es: 'es-', zh: 'zh-Hans', ko: 'ko' };
 /** A language missing on Apple is added only when store/<lang>.md has its App Store fields (name, subtitle, keywords,
- *  promotional text); its description is the listing at the top of that file. es.md has no such fields: never added. */
-export const NEW_LOCALE = { zh: 'zh-Hans', ko: 'ko' };
+ *  promotional text); its description is the listing at the top of that file. es-MX is the Spanish most US Spanish speakers' stores show. */
+export const NEW_LOCALE = { es: 'es-MX', zh: 'zh-Hans', ko: 'ko' };
 /** The App Store text of one language from store/<lang>.md, or null when the file has no App Store fields.
  *  @param {string} md @param {string} lang
  *  @returns {{ name: string, subtitle: string, keywords: string, promotionalText: string, description: string } | null} */
@@ -80,7 +80,13 @@ async function upload(call, setId, f) {
   const { id, attributes } = res.data;
   for (const op of attributes.uploadOperations ?? []) {
     const headers = Object.fromEntries((op.requestHeaders ?? []).map(h => [h.name, h.value]));
-    const r = await fetch(op.url, { method: op.method, headers, body: f.bytes.subarray(op.offset, op.offset + op.length) });
+    // Apple's upload host drops connections now and then: up to 4 tries, then a named stop with the cause.
+    let r = null, cause = '';
+    for (let t = 1; t <= 4 && !r?.ok; t++) {
+      r = await fetch(op.url, { method: op.method, headers, body: f.bytes.subarray(op.offset, op.offset + op.length) }).catch(e => { cause = String(e?.cause?.code ?? e?.cause ?? e); return null; });
+      if (!r?.ok && t < 4) await new Promise(ok => setTimeout(ok, 3000 * t));
+    }
+    if (!r) throw Error(`NAMED STOP [ASC_UPLOAD] ${f.path} part at ${op.offset}: no answer after 4 tries (${cause})`);
     if (!r.ok) throw Error(`NAMED STOP [ASC_UPLOAD] ${f.path} part at ${op.offset}: HTTP ${r.status}`);
   }
   await call('PATCH', `/v1/appScreenshots/${id}`, { data: { type: 'appScreenshots', id, attributes: { uploaded: true, sourceFileChecksum: f.md5 } } });
