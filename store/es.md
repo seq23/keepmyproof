@@ -50,6 +50,31 @@ pueda poseer legalmente. No da asesoría legal, médica, fiscal ni sobre reclamo
 del VA. No calcula plazos ni predice el valor de un documento. La fecha del
 reloj del dispositivo registra cuándo lo guardó, no prueba cuándo pasó algo.
 
+Solo uso legal. Puede guardar solo material que sea legal tener y conservar.
+Nunca guarde material de abuso sexual infantil, nada que explote a un menor,
+material tomado o compartido sin el consentimiento de las personas que aparecen
+en él, ni nada que viole la ley donde vive. Usted es el único responsable de lo
+que guarda, por qué lo guarda y lo que hace con ello.
+
+Sus registros se quedan en su dispositivo. Spry Labs, el nombre comercial de Redwood Reserve Holdings LLC, una
+compañía de responsabilidad limitada de Wyoming, que hace KeepMyProof,
+nunca recibe, aloja, ve, revisa ni comparte lo que guarda: no hay cuenta ni
+servidor de KeepMyProof con sus archivos, y las copias de seguridad van solo al
+almacenamiento que usted elige y controla. No podemos ver, revisar, recuperar ni
+borrar sus registros, y guardar algo en la app no significa que lo conozcamos
+ni que lo aprobemos.
+
+Usted acepta cubrir a Spry Labs por cualquier reclamo, pérdida o costo que venga de
+lo que guarda o de que no cumpla estos términos o la ley. Cumplimos las
+solicitudes legales válidas y la ley; como sus registros nunca nos llegan, no
+tenemos ninguno que entregar.
+
+La app se ofrece tal como está, sin garantías de ningún tipo. En la máxima
+medida que permite la ley, Spry Labs no es responsable de pérdidas indirectas o
+consecuentes ni de la pérdida de registros, y su responsabilidad total se
+limita a lo que pagó por la app. Algunos lugares no permiten estos límites,
+así que se aplican solo en la medida que su ley local lo permita.
+
 El plan gratis permite 25 documentos. El límite solo impide añadir; sus documentos,
 PDF de carpetas completas, originales, copias y restauración siguen disponibles.
 Plus cuesta $39.99 una sola vez, de por vida: un solo pago, sin suscripción
