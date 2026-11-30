@@ -1,6 +1,6 @@
 # Reply to App Review (Resolution Center), KeepMyProof 1.0.1
 
-For the owner to send with the resubmission; an agent never sends it.
+Claude sends this (or an updated reply) in App Review when Apple writes back; the owner is hands-off (her words 29 Nov 2026: "id rather be handsoff on this").
 
 ---
 
