@@ -6,3 +6,6 @@ import * as ScreenCapture from 'expo-screen-capture';
 export function guardScreen(): Promise<void> {
   return ScreenCapture.preventScreenCaptureAsync();
 }
+
+/** Android has no app-switcher cover to pause (FLAG_SECURE stays on); same shape as screen.ts. */
+export function withoutSwitcherCover<T>(job: () => Promise<T>): Promise<T> { return job(); }

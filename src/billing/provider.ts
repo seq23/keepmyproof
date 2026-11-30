@@ -27,17 +27,37 @@ export class MockPurchases implements PurchasesProvider {
 
 /** What a Buy tap ended as, so every outcome is said on screen (build 9 on TestFlight: after the Apple sign-in the
  *  store answered "cancelled" and the screen said nothing). RevenueCat error codes: 1 cancelled, 6 already owned,
- *  20 payment pending (react-native-purchases PURCHASES_ERROR_CODE). */
+ *  20 payment pending (react-native-purchases PURCHASES_ERROR_CODE). On iOS the native bridge rejects with
+ *  code = the RevenueCat code and puts readableErrorCode, underlyingErrorMessage and userCancelled in `userInfo`
+ *  (RNPurchases.m rejectPromiseWithBlock); Android puts them on the error itself. Both are read.
+ *  `detail` is the raw store answer, shown in grey under the button when a buy is cancelled or fails (build 11:
+ *  no Apple sheet, instant "cancelled", nothing else to go on). It holds error codes and the store's message only. */
 export type BuyResult = 'plus' | 'notPlus' | 'cancelled' | 'pending' | 'owned' | 'mock' | 'failed';
-export function buyResult(outcome: { ent: Entitlement } | { error: unknown }): { result: BuyResult; code: string } {
-  if ('ent' in outcome) return { result: outcome.ent.plus ? 'plus' : 'notPlus', code: '' };
-  const e = (outcome.error ?? {}) as { code?: unknown; userCancelled?: unknown; message?: unknown };
+const field = (e: Record<string, unknown>, info: Record<string, unknown>, k: string) => {
+  const v = info[k] ?? e[k]; return typeof v === 'string' || typeof v === 'number' ? String(v).trim() : '';
+};
+/** "code 1 · PURCHASE_CANCELLED · <store message>", one line, at most 240 characters. */
+export function rawStoreError(error: unknown): string {
+  if (error === undefined || error === null) return 'no error object';
+  const e = (typeof error === 'object' ? error : { message: String(error) }) as Record<string, unknown>;
+  const info = (e.userInfo && typeof e.userInfo === 'object' ? e.userInfo : {}) as Record<string, unknown>;
+  const code = field(e, info, 'code'), readable = field(e, info, 'readableErrorCode') || field(e, info, 'readable_error_code');
+  const under = field(e, info, 'underlyingErrorMessage'), message = field(e, info, 'message');
+  const domain = typeof e.domain === 'string' ? e.domain : '';
+  const parts = [code && `code ${code}`, readable, under || message, domain && `(${domain})`].filter(Boolean);
+  const line = (parts.length ? parts.join(' · ') : 'no code or message').replace(/\s+/g, ' ');
+  return line.length > 240 ? `${line.slice(0, 239)}…` : line;
+}
+export function buyResult(outcome: { ent: Entitlement } | { error: unknown }): { result: BuyResult; code: string; detail: string } {
+  if ('ent' in outcome) return { result: outcome.ent.plus ? 'plus' : 'notPlus', code: '', detail: '' };
+  const e = (outcome.error ?? {}) as { code?: unknown; userCancelled?: unknown; message?: unknown; userInfo?: { userCancelled?: unknown } | null };
   const code = e.code === undefined || e.code === null ? String(e.message ?? 'unknown') : String(e.code);
-  if (e.message === 'REVENUECAT_KEY_MISSING') return { result: 'mock', code };
-  if (e.userCancelled === true || code === '1') return { result: 'cancelled', code };
-  if (code === '20') return { result: 'pending', code };
-  if (code === '6') return { result: 'owned', code };
-  return { result: 'failed', code };
+  const detail = rawStoreError(outcome.error);
+  if (e.message === 'REVENUECAT_KEY_MISSING') return { result: 'mock', code, detail: '' };
+  if (e.userCancelled === true || e.userInfo?.userCancelled === true || code === '1') return { result: 'cancelled', code, detail };
+  if (code === '20') return { result: 'pending', code, detail: '' };
+  if (code === '6') return { result: 'owned', code, detail: '' };
+  return { result: 'failed', code, detail };
 }
 
 /** Prices compared in cents: StoreKit's Decimal reaches JS as a double (19.99 can arrive as 19.990000000000002). */
