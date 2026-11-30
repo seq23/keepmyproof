@@ -8,7 +8,7 @@ const LIST_OFFERING = 'default';
 class RevenueCat implements PurchasesProvider {
   readonly mode = 'sandbox';
   private packages = new Map<string, PurchasesPackage>();
-  // iOS uses StoreKit 1 (provider.ts purchasesConfig: why).
+  // iOS uses StoreKit 2, set explicitly (provider.ts purchasesConfig: why).
   constructor(key: string) { Purchases.configure(purchasesConfig(Platform.OS, key) as PurchasesConfiguration); }
   async products(): Promise<Product[]> {
     // A network or StoreKit error comes out of getOfferings (shown as "Couldn't reach"); offerings that came

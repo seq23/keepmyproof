@@ -1875,6 +1875,12 @@ export const strings = {
     "这个 Google 账号没有 Plus 购买记录。您保存的内容没有任何改变。",
     "이 Google 계정에서 Plus 구매 내역을 찾지 못했어요. 보관한 것은 바뀌지 않았어요."
   ],
+  "storeDetails": [
+    "Details ›",
+    "Detalles ›",
+    "详情 ›",
+    "자세히 ›"
+  ],
   "restoreFailed": [
     "Couldn't check purchases with {store} (code {code}). Nothing you kept has changed. Try again.",
     "No se pudieron comprobar las compras con {store} (código {code}). Nada de lo que guardó cambió. Inténtelo de nuevo.",
