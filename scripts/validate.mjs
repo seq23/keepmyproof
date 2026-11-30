@@ -6,7 +6,19 @@ import { drift, FLOW, APP } from './lib/preview-flow.mjs';
 const registry=JSON.parse(readFileSync('validators.registry.json','utf8'));
 const files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(Boolean);
 if(!files.length)throw Error('NO_FILES');
-const texts=files.filter(f=>!f.endsWith('package-lock.json')&&!f.startsWith('assets/')).map(f=>[f,readFileSync(f,'utf8')]);
+// Pictures are not text: their compressed bytes read as utf8 throw up fake "emails" (random bytes around an @). So only
+// the text a picture can carry, its metadata chunks (imageMeta), goes through the same public-data checks as any file.
+const IMAGE=/\.(png|jpe?g)$/i;
+const images=files.filter(f=>IMAGE.test(f)&&!f.startsWith('assets/'));
+const texts=files.filter(f=>!f.endsWith('package-lock.json')&&!f.startsWith('assets/')&&!IMAGE.test(f)).map(f=>[f,readFileSync(f,'utf8')]);
+/** The text a picture carries: its PNG tEXt, iTXt, zTXt and eXIf chunks, or its JPEG APP1 (Exif, XMP) and COM segments. */
+function imageMeta(b){
+  const parts=[];
+  if(b.readUInt32BE(0)===0x89504e47){for(let i=8;i+8<=b.length;){const len=b.readUInt32BE(i),type=b.toString('latin1',i+4,i+8);if(['tEXt','iTXt','zTXt','eXIf'].includes(type))parts.push(b.toString('utf8',i+8,i+8+len));if(type==='IEND')break;i+=12+len;}}
+  else if(b[0]===0xff&&b[1]===0xd8){for(let i=2;i+4<=b.length&&b[i]===0xff;){const m=b[i+1],len=b.readUInt16BE(i+2);if(m===0xda||m===0xd9)break;if(m===0xe1||m===0xfe)parts.push(b.toString('utf8',i+4,i+2+len));i+=2+len;}}
+  else throw Error(`NOT_AN_IMAGE: ${b.length} bytes that are neither PNG nor JPEG`);
+  return parts.join('\n');
+}
 const app=texts.filter(([f])=>/^(src|app)\//.test(f));
 // Public business addresses the website shows on purpose: the app's own domain, and the Spry Labs
 // contact used until a keepmyproof.com mailbox exists (release gate SUPPORT_ADDRESS_NOT_ON_DOMAIN).
@@ -24,7 +36,7 @@ const reviewFetch=(f,node)=>{
 const checks={
   'public-data':()=>{
     const bad=[];
-    for(const [f,s] of texts){
+    for(const [f,s] of [...texts,...images.map(f=>[f,imageMeta(readFileSync(f))])]){
       if(/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\b(?:ghp_|gho_|github_pat_|sk_live_|sk_test_)[A-Za-z0-9_]{16,}|\bAKIA[A-Z0-9]{16}\b/.test(s))bad.push(f);
       const emails=s.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi)||[];
       if(emails.some(e=>!e.endsWith('@users.noreply.github.com')&&!e.endsWith('@example.invalid')&&!PUBLIC_ADDRESS(e)))bad.push(f);
