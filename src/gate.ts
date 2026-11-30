@@ -14,6 +14,8 @@
 //   pick            one line, a file name in inbox/: the next "choose a file" returns that file's text (no picker);
 //                   no pick file = the person cancelled
 //   outbox/<name>   what the share sheet would have been handed (a backup file), byte for byte
+//   plus            store screenshots only (scripts/store/shots.ts): while this file exists the app shows Plus as owned
+//                   (src/billing/revenuecat.ts), so the shots show the paid app without a purchase; nothing is bought
 //   arm             "<point> <n> <tag>": the n-th time the app reaches <point> after this arm, it writes at-<tag> and stops
 //                   there for good, so the host can kill it at that exact place (interrupted restore)
 import { Directory, File, Paths } from 'expo-file-system';
@@ -69,3 +71,6 @@ export async function at(point: string): Promise<void> {
   await file(`at-${tag}`).write(String(Date.now()));
   await new Promise<never>(() => {});
 }
+
+/** Store screenshots: Plus shown as owned while Documents/kmp-gate/plus exists (see `plus` above). */
+export const demoPlus = (): boolean => file('plus').exists;

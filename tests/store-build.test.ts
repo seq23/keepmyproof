@@ -84,9 +84,9 @@ test('the preview sample vault is reachable only through its build-time switch',
   assert.doesNotMatch(app, /from '\.\.\/src\/preview'/);
 });
 
-test('the device gate seam is reachable only through its build-time switch, from storage and files only', () => {
+test('the device gate seam is reachable only through its build-time switch, from storage, files and billing only', () => {
   const users = APP_FILES.filter(f => f !== 'src/gate.ts' && /['"](\.\.\/src|\.\.|\.)\/gate['"]/.test(read(f))).sort();
-  assert.deepEqual(users, ['src/native/files.ts', 'src/native/storage.ts']);
+  assert.deepEqual(users, ['src/billing/revenuecat.ts', 'src/native/files.ts', 'src/native/storage.ts']);
   for (const f of users) {
     const refs = [...read(f).matchAll(/[^\n]*['"]\.\.\/gate['"][^\n]*/g)].map(m => m[0]);
     assert.equal(refs.length, 1, refs.join('\n'));
