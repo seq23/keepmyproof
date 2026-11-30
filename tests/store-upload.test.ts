@@ -2,20 +2,22 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { storeFields, setMatches, localShots } from '../scripts/store/asc-shots.mjs';
+import { storeFields, setMatches, localShots, NEW_LOCALE } from '../scripts/store/asc-shots.mjs';
 import { run } from '../scripts/store/play-shots.mjs';
 
 // The 29 Nov 2026 screenshot upload: asc-shots.mjs (App Store) and play-shots.mjs (Google Play).
 const md = (l: string) => readFileSync(new URL(`../store/${l}.md`, import.meta.url), 'utf8');
 
 test('a new App Store language is added only from store/<lang>.md App Store fields, inside Apple limits', () => {
-  for (const l of ['zh', 'ko']) {
+  for (const l of ['es', 'zh', 'ko']) {
     const f = storeFields(md(l), l)!;
     assert.ok(f, l);
     assert.ok([...f.name].length <= 30 && [...f.subtitle].length <= 30 && [...f.keywords].length <= 100 && [...f.promotionalText].length <= 170, l);
     assert.ok(f.description.length > 200 && !f.description.includes('## '), `${l}: description is the listing only`);
   }
-  assert.equal(storeFields(md('es'), 'es'), null, 'es.md has no App Store fields: Spanish is never added from it');
+  assert.equal(NEW_LOCALE.es, 'es-MX', 'Spanish is added as es-MX');
+  assert.equal(storeFields(md('es').replace(/^Subtítulo .*\n/m, ''), 'es'), null, 'a listing missing one App Store field is never added');
+  assert.ok(!storeFields(md('es'), 'es')!.description.includes('Privacidad'), 'es: description stops before the Privacy section');
   assert.throws(() => storeFields(md('zh').replace(/(Subtitle[^：]*：).*/, '$1' + '长'.repeat(31)), 'zh'), /ASC_FIELD_TOO_LONG/);
 });
 
