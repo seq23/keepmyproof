@@ -37,6 +37,25 @@ export function purchaseProblems(purchase, { build, now = Date.now() } = {}) {
   if (purchase.restored !== true) out.push('Restore bringing Plus back is not recorded');
   return out;
 }
+// Her owner waiver (29 Nov 2026, "Yes, submit now"): TestFlight runs on her real Apple account, which fails every Buy
+// in every app, so the Buy + Restore could not be made. A waiver names ONE build and her words; it lets that build alone
+// past the purchase check, never marks the check passed, and is printed loudly each time it is used.
+/** Why a waiver does not cover submitting `build` ([] = it does). */
+export function waiverProblems(waiver, { build, now = Date.now() } = {}) {
+  const out = [];
+  if (!waiver || typeof waiver !== 'object') return ['no owner waiver is recorded'];
+  if (waiver.check !== PURCHASE_CHECK) out.push(`the waiver is not for ${PURCHASE_CHECK}`);
+  if (!/^[1-9]\d*$/.test(String(waiver.build ?? ''))) out.push('the waiver names no build number');
+  else if (String(waiver.build) !== String(build ?? '')) out.push(`the owner waiver is for build ${waiver.build}, not build ${build ?? '(none named)'}`);
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(String(waiver.date ?? '')) ? Date.parse(`${waiver.date}T00:00:00Z`) : NaN;
+  if (!Number.isFinite(day)) out.push('the waiver has no date (YYYY-MM-DD)');
+  else if (day > now + DAY) out.push(`the waiver is dated ${waiver.date}, in the future`);
+  if (typeof waiver.by !== 'string' || !waiver.by.trim()) out.push("the waiver does not quote the owner's words");
+  return out;
+}
+/** The owner waiver that lets `build` past an unproven purchase, or null. */
+export const waiverFor = (device, build, now = Date.now()) => waiverProblems(device?.ownerWaiver, { build, now }).length ? null : device.ownerWaiver;
+export const waiverLine = (w) => `PURCHASE NOT PROVEN — owner waiver: "${w.by}" (build ${w.build}, ${w.date})`;
 export const LIST_LIFETIME_USD = 39.99;
 export const LEGAL_URLS = ['https://keepmyproof.com/terms', 'https://keepmyproof.com/privacy'];
 export const SUPPORT_DOMAIN = 'keepmyproof.com';
@@ -107,7 +126,7 @@ export async function stops({ env, version, readJson, probe, supportEmail, mx, n
   if (stage === 'submit') {
     const why = purchaseProblems(device?.purchase, { build, now });
     if (device?.checks?.[PURCHASE_CHECK] !== true && !why.length) why.push(`${PURCHASE_CHECK} is not marked passed`);
-    if (why.length) stop('TESTFLIGHT_PURCHASE_UNRECORDED', `release/device-gate.json: ${why.join('; ')}; submitting waits for her TestFlight Buy + Restore on the build being submitted.`);
+    if (why.length && !waiverFor(device, build, now)) stop('TESTFLIGHT_PURCHASE_UNRECORDED', `release/device-gate.json: ${why.join('; ')}; submitting waits for her TestFlight Buy + Restore on the build being submitted.`);
   }
   const price = readJson('release/price-check.json');
   const checkedOn = Date.parse(price?.checkedOn ?? '');
@@ -193,11 +212,16 @@ async function main() {
   const build = submitBuild ?? readJson('release/device-gate.json')?.purchase?.build;
   const found = await stops({ env: process.env, version, readJson, probe, supportEmail: SITE.supportEmail, mx, stage, build });
   for (const s of found) console.log(`NAMED STOP [${s.code}] ${s.why}`);
+  // A build let past by her waiver says so loudly, and the gate neither raises nor clears the purchase row on Open
+  // Loops: the purchase is still unproven, so her row for the Buy + Restore stays as it is.
+  const device = readJson('release/device-gate.json');
+  const waived = stage === 'submit' && submitBuild && purchaseProblems(device?.purchase, { build: submitBuild }).length ? waiverFor(device, submitBuild) : null;
+  if (waived) console.log(`\n!!! ${waiverLine(waived)} !!!\n`);
   // Each stop is a row on Open Loops, closed by itself the day it clears (the daily report and every store build).
-  const known = knownHere(Boolean(process.env.EAS_BUILD), stage);
+  const known = knownHere(Boolean(process.env.EAS_BUILD), stage).filter(c => !waived || c !== 'TESTFLIGHT_PURCHASE_UNRECORDED');
   await reportToOpenLoops({ ...OPEN_LOOPS, known, stops: found.filter(s => known.includes(s.code)), words: STOP_WORDS });
   // --report (the daily workflow): the stops are the news, not a failure.
   if (found.length) { if (!report) process.exitCode = 2; return; }
-  console.log(submitBuild ? `release gate: ${version} (${submitBuild}) is clear to submit for review.` : stage === 'upload' ? `release gate: ${version} is clear for a store build (TestFlight upload).` : `release gate: ${version} is clear for a store build.`);
+  console.log(submitBuild ? `release gate: ${version} (${submitBuild}) is clear to submit for review${waived ? ' ON AN OWNER WAIVER (purchase not proven)' : ''}.` : stage === 'upload' ? `release gate: ${version} is clear for a store build (TestFlight upload).` : `release gate: ${version} is clear for a store build.`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e?.message ?? e); process.exitCode = 1; });

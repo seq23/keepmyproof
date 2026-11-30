@@ -33,5 +33,11 @@
     "item-26-refused": "a free vault at 25 items (4 made + 21 restored); Home's plan card read \"\"; Add opened the Plus page titled \"You've kept 25 items on the free plan\" and added nothing: Home 25 before and after a relaunch (tries: pass; evidence/item-26-refused/)",
     "store-sandbox-purchase-and-restore": "Pending: a TestFlight sandbox Buy + Restore on a real iPhone (record.mjs --purchase)."
   },
-  "storeBuild": "the store build (no seam) opened the gate build's vault after an update, added a PDF through the system file picker, backed up through the share sheet (5 items, every sha256 as saved), and on a new install restored that file through the picker with the 12 words: Home 5, and its next backup holds every file byte for byte (tries: pass; evidence/store-build-smoke/)"
+  "storeBuild": "the store build (no seam) opened the gate build's vault after an update, added a PDF through the system file picker, backed up through the share sheet (5 items, every sha256 as saved), and on a new install restored that file through the picker with the 12 words: Home 5, and its next backup holds every file byte for byte (tries: pass; evidence/store-build-smoke/)",
+  "ownerWaiver": {
+    "check": "store-sandbox-purchase-and-restore",
+    "build": "14",
+    "by": "Yes, submit now",
+    "date": "2026-11-29"
+  }
 }
