@@ -17,7 +17,7 @@ test('Android has an adaptive icon: a transparent 1024px foreground on the brand
 
 test('Play store art has the sizes Play requires and no transparency', () => {
   const want: [string, number, number][] = [['store/play/icon-512.png', 512, 512], ['store/play/feature-graphic.png', 1024, 500],
-    ['store/play/phone-01.png', 1080, 1920], ['store/play/phone-02.png', 1080, 1920], ['store/play/phone-03.png', 1080, 1920]];
+    ...['en', 'es', 'zh', 'ko'].flatMap(l => [1, 2, 3, 4, 5, 6, 7, 8].map(n => [`store/play/${l}/phone-0${n}.png`, 1080, 1920] as [string, number, number]))];
   for (const [p, w, h] of want) assert.deepEqual(png(p), { w, h, alpha: false }, p);
 });
 

@@ -3,12 +3,10 @@
 //                                  (background colour is app.config.ts android.adaptiveIcon.backgroundColor)
 //   store/play/icon-512.png        512 x 512 Play listing icon (the 1024 app icon, shrunk)
 //   store/play/feature-graphic.png 1024 x 500 in the brand
-//   store/play/phone-NN.png        1080 x 1920, from the approved App Store iPhone screenshots
-//                                  (1320 x 2868, downloaded from App Store Connect), cropped to 9:16; the
-//                                  passcode shot says "fingerprint", as the Android app does (src/core/bio.ts)
-//   node scripts/store/play-assets.mjs <dir with the iPhone screenshots 01.png 02.png 03.png>
+//   node scripts/store/play-assets.mjs
+// The phone screenshots are made by scripts/store/compose-shots.mjs (docs/store-screenshots.md).
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
+import { mkdtempSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 
@@ -33,7 +31,6 @@ function opaque(src, dest) {
   execFileSync('sips', ['-s', 'format', 'png', jpg, '--out', dest], { stdio: 'ignore' });
 }
 
-const shotsDir = process.argv[2];
 mkdirSync(join(ROOT, 'store/play'), { recursive: true });
 
 // Adaptive icon foreground: the seal at 46% of the canvas (about 69% of the visible 72/108 icon), well inside the 66/108 safe circle.
@@ -49,15 +46,5 @@ const fgr = shot('feature', 1024, 500, `<div style="width:1024px;height:500px;ba
 <div style="font:400 24px/1.3 Sans;margin-top:18px;opacity:.85">No account. Free for your first 25 items.</div></div></div>`);
 opaque(fgr, join(ROOT, 'store/play/feature-graphic.png'));
 
-if (!shotsDir) { console.log('play-assets: icons and feature graphic written; pass the iPhone screenshot dir for phone shots.'); process.exit(0); }
-// iPhone 1320 wide -> 1080 wide (scale 0.818); keep the top 1920 px (caption and the top of the screen).
-// Shot 2's small print names the iPhone's Face ID; on Android the app says fingerprint, so that line is re-set.
-const FIX = { '02': `<div style="position:absolute;left:110px;top:1377px;width:860px;height:200px;padding-left:9px;padding-top:6px;background:#F3F4F1;font:400 29.5px/1.5 Sans;color:#4A5053">After a few wrong guesses the app makes you wait, longer each time. It never erases your papers. Forgot the passcode? You can set a new one with fingerprint or your recovery phrase.</div>` };
-for (const n of ['01', '02', '03']) {
-  const src = join(resolve(shotsDir), `${n}.png`);
-  if (!existsSync(src)) throw Error(`NAMED STOP [PLAY_SHOT_SOURCE_MISSING] ${src}`);
-  const out = shot(`phone-${n}`, 1080, 1920, `<div style="position:relative;width:1080px;height:1920px;overflow:hidden;background:#F3F4F1"><img src="file://${src}" style="width:1080px;display:block">${FIX[n] ?? ''}</div>`);
-  opaque(out, join(ROOT, `store/play/phone-${n}.png`));
-}
 rmSync(tmp, { recursive: true, force: true });
-console.log('play-assets: adaptive icon, 512 icon, feature graphic and 3 phone screenshots written.');
+console.log('play-assets: adaptive icon, 512 icon and feature graphic written.');

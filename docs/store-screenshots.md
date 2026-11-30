@@ -13,8 +13,7 @@ iPad 13") and 8 for Google Play phones, in every listed language (EN, ES, ZH, KO
 | Google Play, phone | `store/play/<lang>/phone-01.png` … `-08` | 1080 x 1920 | 8 per language |
 | Google Play, feature graphic | `store/play/feature-graphic.png` | 1024 x 500 | 1 (unchanged) |
 
-The old 3-shot set (`store/app-store/iphone-0N.png`, `ipad-0N.png`, `store/play/phone-0N.png`) is what the stores have
-today; it stays until the new set is uploaded, then it is deleted.
+The old 3-shot set was replaced in both stores on 29 Nov 2026 and deleted from the repo.
 
 ## Storyboard (EN; translations in `scripts/store/shot-copy.mjs`)
 
@@ -57,4 +56,14 @@ and folders and dates for life's paperwork that no photo vault has**. Shot 10 sa
 The store build never carries any of this: the gate seam is folded out of every store bundle (`scripts/bundle-scan.ts`,
 `tests/store-build.test.ts`), and the release gate refuses a store build with `EXPO_PUBLIC_KMP_GATE` set.
 
-Uploading to App Store Connect and Google Play is a separate step she approves after seeing the set.
+## Uploading (her yes, 29 Nov 2026)
+
+Both read-only with `status`, write with `upload`; keys from the Boss OS vault (`cd ~/GitHub/boss-os && npm run -s vault:run -- node <repo>/scripts/store/<script> <mode>`).
+Neither submits for review, makes a release or changes a price.
+
+- **App Store:** `scripts/store/asc-shots.mjs` replaces the `APP_IPHONE_67` (6.9") and `APP_IPAD_PRO_3GEN_129` (13") sets on
+  the editable version (default 1.0.1) for every language, waits until Apple has processed each one (COMPLETE) and checks
+  MD5 and order. A language missing on Apple is added only from the App Store fields in `store/<lang>.md` (zh and ko have
+  them; es has none, so Spanish is not on the App Store yet).
+- **Google Play:** `scripts/store/play-shots.mjs` replaces the phone screenshots of every Play listing language in one edit
+  and reads them back by SHA-256. `play-release.mjs send` compares the same per-language sets.

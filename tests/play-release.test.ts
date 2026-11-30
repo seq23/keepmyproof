@@ -108,9 +108,12 @@ function fakePlay(o: { failOn?: (c: Call) => boolean; dropOnCommit?: boolean } =
   };
   return { store, edits, calls, call };
 }
-const shotBytes = [Buffer.from('one'), Buffer.from('two'), Buffer.from('three')];
+// Each language has its own set (store/play/<lang>/): different bytes per locale, so a mix-up cannot read back as right.
+const LOCS = ['en-US', 'es-US', 'zh-CN', 'ko-KR'];
+const shotBytes = Object.fromEntries(LOCS.map(l => [l, ['one', 'two', 'three'].map(x => Buffer.from(`${l}-${x}`))]));
+const shotHashes = Object.fromEntries(LOCS.map(l => [l, shotBytes[l]!.map(b => createHash('sha256').update(b).digest('hex'))]));
 const files = { wanted: play.listings, notes: JSON.parse(readFileSync(new URL('../store/play-release-notes.json', import.meta.url), 'utf8')),
-  shotBytes, shotHashes: shotBytes.map(b => createHash('sha256').update(b).digest('hex')), contactEmail: 'support@keepmyproof.com' };
+  shotBytes, shotHashes, contactEmail: 'support@keepmyproof.com' };
 const clear = async () => [];
 const quiet = { log: () => {} };
 const writes = (calls: Call[]) => calls.filter(([m, p, , o]) => m !== 'GET' && !(m === 'POST' && p === '' && !o?.url) && !(m === 'DELETE' && /^\/\d+$/.test(p)));
@@ -152,7 +155,7 @@ test('prepare then send: listing, contact email, screenshots (uploadType=media) 
   assert.deepEqual(p.store.tracks[0].releases.map((r: any) => [r.versionCodes[0], r.status]), [['6', 'completed']]);
   assert.equal(p.store.details.contactEmail, 'support@keepmyproof.com');
   assert.deepEqual(listingChanges(p.store.listings, play.listings), []);
-  for (const loc of ['en-US', 'es-US', 'zh-CN', 'ko-KR']) assert.deepEqual(p.store.shots[loc], files.shotHashes, loc);
+  for (const loc of LOCS) assert.deepEqual(p.store.shots[loc], files.shotHashes[loc], loc);
   const uploads = p.calls.filter(([m, u]) => m === 'POST' && u.startsWith('https://'));
   assert.equal(uploads.length, 12);
   for (const [, u, , o] of uploads) { assert.match(u, /^https:\/\/androidpublisher\.googleapis\.com\/upload\/androidpublisher\/v3\/applications\/com\.keepmyproof\.app\/edits\/\d+\/listings\/[a-zA-Z-]+\/phoneScreenshots\?uploadType=media$/); assert.equal(o?.type, 'image/png'); }
