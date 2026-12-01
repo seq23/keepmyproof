@@ -3,244 +3,244 @@
  "site": "https://keepmyproof.com",
  "urls": {
   "https://keepmyproof.com/about": {
-   "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
-  },
-  "https://keepmyproof.com/es/listas": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:27:16Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-07T05:18:50Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/listas": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T16:57:12Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T15:19:34Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-21T18:27:55Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T09:55:50Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-25T06:31:51Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/ko/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T00:43:54Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-23T08:15:19Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/checklists": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T08:11:51Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T11:31:53Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/zh/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T09:05:11Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-29T00:57:14Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/acerca": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T08:54:00Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/remove-photo-location": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T08:21:32Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/photos-to-dated-pdf": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:09:39Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/quitar-ubicacion-de-fotos": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:54:09Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/iep-evaluation-due-date-calculator": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:12:58Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/discrimination-filing-deadline-calculator": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:49:37Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "last_crawl": "2026-11-12T11:42:25Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/calculadora-plazo-denuncia-discriminacion": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T00:04:46Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/fotos-a-pdf-con-fecha": {
-   "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-07T14:06:47Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/calculadora-fecha-evaluacion-iep": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T14:10:46Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/creditor-claim-period-calculator": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T12:48:48Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T22:27:32Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/calculadora-plazo-reclamos-acreedores": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:35:42Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/calculadora-fecha-intencion-de-presentar-va": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:37:57Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/va-intent-to-file-date-calculator": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T14:35:55Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/co-parenting-log-printable": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T08:34:50Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/registro-de-crianza-para-imprimir": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T14:11:44Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:41:32Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/workplace-incident-log-printable": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T09:53:46Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/registro-de-incidentes-del-trabajo": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T15:05:49Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/iep-meeting-notes-printable": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T13:48:00Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/lista-de-tareas-del-albacea": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T08:16:22Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T06:07:45Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/tools/executor-task-list-printable": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T14:25:07Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:15:19Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T08:43:06Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/herramientas/notas-de-reunion-iep-para-imprimir": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:34:45Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/facts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T08:28:14Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-09T22:12:34Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/datos": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:23:58Z",
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-13T19:42:02Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/hide-screenshots-on-iphone": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T00:47:04Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/hide-documents-on-iphone": {
-   "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-07T02:12:33Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/hide-documents-on-android": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T02:17:32Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/hide-screenshots-on-android": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T03:29:22Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/remove-screenshots-from-camera-roll": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T10:11:57Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides/keep-screenshots-of-texts-private": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T02:26:47Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/private-document-vault": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T07:43:07Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/guides": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-06T22:17:05.114Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T08:03:55Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   },
   "https://keepmyproof.com/es/guias/ocultar-capturas-en-iphone": {
    "verdict": "NEUTRAL",
@@ -3866,28 +3866,10 @@
    "last_crawl": "2026-11-04T05:09:44Z",
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
-  "https://keepmyproof.com/divorce/residency-and-where-to-file/texas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T21:37:11Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
-  },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/utah": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:51:26Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
-  },
-  "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/texas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-07T12:29:34Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
-  },
-  "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/texas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T17:50:56Z",
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/utah": {
@@ -16075,16 +16057,676 @@
    "state": "URL is unknown to Google",
    "last_crawl": null,
    "inspected_at": "2026-11-23T22:43:47.454Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/north-dakota": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/ohio": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/dakota-del-norte": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/divorcio/custodia-de-los-hijos-y-planes/oregon": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-04T04:16:31Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/ohio": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/divorce/custody-and-parenting-plans/oregon": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T22:21:08Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/divorce/custody-and-parenting-plans/oregon": {
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-03T13:24:39Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/carolina-del-norte": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/oregon": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/oregon": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/rhode-island": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/south-carolina": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/carolina-del-sur": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/dakota-del-sur": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/south-dakota": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/rhode-island": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/texas": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/texas": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/vermont": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/vermont": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/virginia": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/virginia": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/washington": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/washington": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/wisconsin": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/wisconsin": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/security-deposit-return-deadline/wyoming": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/plazo-para-devolver-el-deposito-de-seguridad/wyoming": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/move-out-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/lista-para-mudarse": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/tenant/move-out-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/tenant/move-out-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/lista-de-entrada": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/tenant/move-in-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/tenant/move-in-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/normal-wear-and-tear-vs-damage": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/tenant/move-in-checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/desgaste-normal-o-dano": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/tenant/normal-wear-and-tear-vs-damage": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/tenant/normal-wear-and-tear-vs-damage": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/home-inventory": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/home-inventory": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/home-inventory/renters-insurance": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/home-inventory": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inventario-del-hogar/seguro-de-inquilino": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/home-inventory/renters-insurance": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inventario-del-hogar": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/home-inventory/renters-insurance": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inventario-del-hogar/lista": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/home-inventory/checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/home-inventory/checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/home-inventory/checklist": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/home-inventory/app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/inventario-del-hogar/app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/home-inventory/app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/home-inventory/app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/boveda": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T23:57:42Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T03:00:57Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T04:49:07Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/private-photo-vault-app": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T09:39:30Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/app-boveda-privada-de-fotos": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T04:06:13Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/private-photo-vault-app": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T06:40:05Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/private-photo-vault-app": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T11:07:51Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T14:32:49Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/hide-photos-on-iphone": {
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-07T00:06:03Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/hide-photos-on-iphone": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T09:11:01Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/ocultar-fotos-en-iphone": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T06:01:34Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/hide-photos-on-iphone": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T15:12:44Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/hide-photos-on-android": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/hide-photos-on-android": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T01:58:35Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/hide-photos-on-android": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T10:24:53Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/ocultar-fotos-en-android": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T10:06:40Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/boveda-secreta-de-fotos": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T10:04:07Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/secret-photo-vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T04:31:36Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/ocultar-fotos-del-carrete": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T22:39:30Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/hide-pictures-from-camera-roll": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T06:38:33Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/secret-photo-vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T16:58:18Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/hide-pictures-from-camera-roll": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T03:26:47Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/secret-photo-vault": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T13:03:50Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/hide-pictures-from-camera-roll": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T03:10:43Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/es/capturas-de-custodia-privadas": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T06:09:20Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/keep-custody-screenshots-private": {
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-07T04:36:30Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/zh/keep-custody-screenshots-private": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T05:01:47Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/ko/keep-custody-screenshots-private": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/certified-copy-of-death-certificate/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:18:11Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:14:08Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/can-you-get-a-consent-order-before-divorce/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/does-it-matter-who-asks-for-a-divorce-first/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T19:47:38Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/empty-hidden-folder-iphone-screenshot/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/georgia-labor-laws-for-minors/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-can-you-prove-a-hostile-work-environment/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-do-i-get-my-moms-death-certificate/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:22:14Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-many-days-a-week-can-a-minor-work/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-late-can-a-minor-work-on-a-school-night/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-many-hours-can-a-minor-work-during-the-summer/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-much-does-a-death-certificate-cost/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:26:18Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-many-hours-can-a-part-time-17-year-old-work/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-get-a-certified-copy-of-my-divorce-decree/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T00:30:21Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-hide-pictures-in-camera-roll/": {
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-divorce-documents-yourself/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-for-divorce-in-florida/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-for-divorce-in-massachusetts/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-09T00:00:33Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-for-divorce-in-missouri/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-08T20:50:56Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-for-divorce-in-virginia/": {
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
+   "last_crawl": "2026-11-07T03:14:38Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-prepare-for-divorce-in-texas/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T17:43:24Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/how-to-write-a-workplace-harassment-complaint-letter/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-09T00:09:36Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/what-are-discovery-documents-in-a-divorce/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/what-documentation-is-needed-for-a-divorce/": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-01T00:08:18.810Z"
+  },
+  "https://keepmyproof.com/questions/what-to-do-before-asking-for-a-divorce/": {
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-07T17:38:59Z",
+   "inspected_at": "2026-12-01T00:08:18.810Z"
   }
  },
  "property": "https://keepmyproof.com/",
- "generated_at": "2026-11-23T22:43:47.454Z",
- "sitemap_urls": 2780,
- "inspected": 2679,
+ "generated_at": "2026-12-01T00:08:18.810Z",
+ "sitemap_urls": 2786,
+ "inspected": 2786,
  "states": {
-  "URL is unknown to Google": 173,
-  "Submitted and indexed": 1399,
-  "Discovered - currently not indexed": 235,
-  "Crawled - currently not indexed": 872
+  "Submitted and indexed": 1387,
+  "Crawled - currently not indexed": 934,
+  "URL is unknown to Google": 231,
+  "Discovered - currently not indexed": 234
  }
 }
