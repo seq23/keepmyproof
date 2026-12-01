@@ -1,4 +1,53 @@
 {
   "schema": "search-loop-seeds-v1",
-  "seeds": {}
+  "seeds": {
+    "apartment dat deposit document move photo security": {
+      "query": "how to document apartment move in with dated photos for security deposit",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "app claim home insurance inventory": {
+      "query": "home inventory app for an insurance claim",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "app back deposit move photo security": {
+      "query": "app for move in photos to get your security deposit back",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-11-30"
+    },
+    "account app iphone no photo private vault": {
+      "query": "private photo vault app for iphone with no account",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"best\"",
+      "at": "2026-11-30"
+    },
+    "app case custody document evidence": {
+      "query": "app to document evidence for a custody case",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: off-audience: This page focuses on general evidence gathering and custody documentation, but the prompt's focus on rival tools and spe",
+      "at": "2026-11-30"
+    },
+    "app document environment hostile hr work": {
+      "query": "app to document a hostile work environment for hr",
+      "status": "queued",
+      "reason": "not written yet: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}",
+      "at": "2026-11-30"
+    },
+    "app document only phone photo pictur private stor vault": {
+      "query": "private photo vault app that stores pictures and documents only on my phone",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: invented: unsourced statistic \"If a service collects usage statistics or shares details with advertisers, it is\"",
+      "at": "2026-11-30"
+    },
+    "claim cloud disability medical organize phone record va without": {
+      "query": "organize va disability claim medical records on phone without cloud",
+      "status": "queued",
+      "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"court-ready\"",
+      "at": "2026-11-30"
+    }
+  }
 }

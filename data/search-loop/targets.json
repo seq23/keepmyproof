@@ -1,88 +1,195 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "keepmyproof.com",
-  "week": "2026-W48",
-  "generated_at": "2026-11-27T18:08:20.312Z",
+  "week": "2026-W49",
+  "generated_at": "2026-12-01T04:38:40.287Z",
   "sources": {
     "search_console": "ok: 1837 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 0 rows",
+    "bing_webmaster": "ok: 2 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 149 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 146 of 150 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "targets": [
     {
-      "query": "what is the safest way to keep important family documents private on my phone",
+      "query": "private photo vault app for iphone with no account",
       "variants": [],
       "signals": {
-        "words": 14,
-        "question": true,
-        "ai_miss": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
-      "ai_miss_ids": [
-        "014dbae3b624ee048de28f25b87cb76deadadbe2"
-      ],
+      "seed": {
+        "query": "private photo vault app for iphone with no account",
+        "wants": [
+          "no account",
+          "offline",
+          "encryption"
+        ],
+        "key": "account app iphone no photo private vault"
+      },
       "scores": {
-        "striking": 15,
+        "striking": 10,
         "can_be_one": 0
       },
-      "score": 15,
+      "score": 10,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "AI answer miss: ChatGPT, Gemini or AI Overviews answer this without the site and no page fits; built first",
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
         "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "how to hide pictures in camera roll",
-      "variants": [
-        "hide pictures from camera roll",
-        "can you hide pictures from camera roll"
-      ],
+      "query": "app to document evidence for a custody case",
+      "variants": [],
       "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 8.3,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/hide-pictures-from-camera-roll",
-        "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8.3,
-          "parts_rows": 4
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.69,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 7,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 7 thin or old, 0 answer the exact question"
-          ]
-        }
+        "words": 8,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "seed": {
+        "query": "app to document evidence for a custody case",
+        "wants": [
+          "private journal",
+          "screenshots",
+          "export"
+        ],
+        "key": "app case custody document evidence"
       },
       "scores": {
-        "striking": 77.5,
-        "can_be_one": 64.6
+        "striking": 10,
+        "can_be_one": 0
       },
-      "score": 64.6,
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "app to document a hostile work environment for hr",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "seed": {
+        "query": "app to document a hostile work environment for hr",
+        "wants": [
+          "dated incident log",
+          "export for HR"
+        ],
+        "key": "app document environment hostile hr work"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "private photo vault app that stores pictures and documents only on my phone",
+      "variants": [],
+      "signals": {
+        "words": 13,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "seed": {
+        "query": "private photo vault app that stores pictures and documents only on my phone",
+        "wants": [
+          "no account",
+          "no ads",
+          "offline",
+          "local storage"
+        ],
+        "key": "app document only phone photo pictur private stor vault"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "organize va disability claim medical records on phone without cloud",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "seed": {
+        "query": "organize va disability claim medical records on phone without cloud",
+        "wants": [
+          "no cloud",
+          "offline",
+          "document scanner"
+        ],
+        "key": "claim cloud disability medical organize phone record va without"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "40 disabled veteran benefits colorado",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 19.7,
+        "gsc_impressions": 3,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/colorado",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 4
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 36.7,
+        "can_be_one": 37
+      },
+      "score": 37,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8.3",
-        "weak top 10 (0.69): 0 directories, 1 forums, 0 off-target national, 7 thin or old, 0 answer the exact question",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -99,38 +206,75 @@
         "gsc_impressions": 6,
         "gsc_page": "https://keepmyproof.com/hide-pictures-from-camera-roll",
         "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8.3,
-          "parts_rows": 4
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.23,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 3,
-            "off_target_national": 0,
-            "thin_or_old": 7,
-            "exact_answer": 5
-          },
-          "reasons": [
-            "top 10: 0 directories, 3 forums, 0 off-target national, 7 thin or old, 5 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 74.4,
-        "can_be_one": 46.2
+        "can_be_one": 0
       },
       "score": 74.4,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (6 impressions)",
-        "can-be-#1 score 46.2 too (taken by the striking lane's turn)"
+        "already ranks 9 in Search Console (6 impressions)"
+      ]
+    },
+    {
+      "query": "arizona child labor laws 2026",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "boston va regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/massachusetts",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -150,32 +294,75 @@
           "parts_best_position": 8,
           "parts_rows": 20
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 63,
-        "can_be_one": 40.2
+        "can_be_one": 37
       },
-      "score": 40.2,
+      "score": 63,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (3 impressions)",
+        "can-be-#1 score 37 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "california child labor law notice",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 17.4,
+        "gsc_impressions": 7,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 44.9,
+        "can_be_one": 37
+      },
+      "score": 37,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 2 answer the exact question",
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "california va regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 20,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 34.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -194,267 +381,18 @@
           "parts_best_position": 8,
           "parts_rows": 1
         },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 61.3,
-        "can_be_one": 40.2
+        "can_be_one": 37
       },
-      "score": 40.2,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 8",
-        "weak top 10 (0.08): 0 directories, 0 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a teen work a week",
-      "variants": [
-        "how many hours can teens work a week"
-      ],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/tennessee",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 1,
-            "off_target_national": 0,
-            "thin_or_old": 1,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 59.5,
-        "can_be_one": 40.2
-      },
-      "score": 59.5,
+      "score": 61.3,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (2 impressions)",
-        "can-be-#1 score 40.2 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "40 disabled veteran benefits colorado",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 19.7,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/colorado",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 4
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 36.7,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "arizona child labor laws 2026",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how late can a 17 year old work on a school night",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 59.5,
-        "can_be_one": 0
-      },
-      "score": 59.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "boston va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/massachusetts",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "california child labor law notice",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 17.4,
-        "gsc_impressions": 7,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 44.9,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much do death certificates cost",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/idaho",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 59,
-        "can_be_one": 0
-      },
-      "score": 59,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "california va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 20,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 34.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
+        "already ranks 8 in Search Console (2 impressions)",
+        "can-be-#1 score 37 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -468,11 +406,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arkansas",
         "unanswered": {
           "words": 7,
-          "covered": 0.29,
+          "covered": 0.43,
           "parts_best_position": 6,
           "parts_rows": 51
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -484,28 +422,6 @@
       "reasons": [
         "no site page answers this 7-word question, and the site holds its parts at position 6",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what are the working hours for a 17 year old",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 59,
-        "can_be_one": 0
-      },
-      "score": 59,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
       ]
     },
     {
@@ -523,7 +439,7 @@
           "parts_best_position": 10,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 50.4,
@@ -538,57 +454,25 @@
       ]
     },
     {
-      "query": "child labor law hours",
+      "query": "how late can a 17 year old work on a school night",
       "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "where can i get a copy of my divorce papers",
-      "variants": [
-        "where can i get copy of divorce papers",
-        "where do you get a copy of your divorce papers"
-      ],
-      "signals": {
-        "words": 10,
+        "words": 12,
         "question": true,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/illinois",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_position": 9,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 59,
+        "striking": 59.5,
         "can_be_one": 0
       },
-      "score": 59,
+      "score": 59.5,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (2 impressions)"
       ]
     },
     {
@@ -602,11 +486,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/minnesota",
         "unanswered": {
           "words": 6,
-          "covered": 0,
+          "covered": 0.33,
           "parts_best_position": 8,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 48.5,
@@ -621,64 +505,6 @@
       ]
     },
     {
-      "query": "child labor laws in kansas",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 16,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 41.8,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "colorado small estate limit 2021",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 13.7,
-        "gsc_impressions": 26,
-        "gsc_page": "https://keepmyproof.com/executor/small-estate/colorado",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 58.7,
-        "can_be_one": 37
-      },
-      "score": 58.7,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 13.7 in Search Console (26 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
       "query": "child labor laws in north dakota",
       "variants": [],
       "signals": {
@@ -689,11 +515,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/north-dakota",
         "unanswered": {
           "words": 5,
-          "covered": 0,
+          "covered": 0.4,
           "parts_best_position": 8,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 37.6,
@@ -708,54 +534,27 @@
       ]
     },
     {
-      "query": "child labor laws in vermont",
-      "variants": [],
+      "query": "how many hours can a teen work a week",
+      "variants": [
+        "how many hours can teens work a week"
+      ],
       "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 20,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/vermont",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 32.2,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "can you work night shift at 17",
-      "variants": [],
-      "signals": {
-        "words": 7,
+        "words": 9,
         "question": true,
-        "gsc_position": 9.5,
+        "gsc_position": 9,
         "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/tennessee",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 58.6,
+        "striking": 59.5,
         "can_be_one": 0
       },
-      "score": 58.6,
+      "score": 59.5,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9.5 in Search Console (2 impressions)"
+        "already ranks 9 in Search Console (2 impressions)"
       ]
     },
     {
@@ -769,11 +568,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
         "unanswered": {
           "words": 5,
-          "covered": 0,
+          "covered": 0.4,
           "parts_best_position": 8,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 23.1,
@@ -802,7 +601,7 @@
           "parts_best_position": 8,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54,
@@ -817,26 +616,25 @@
       ]
     },
     {
-      "query": "free printable executor checklist",
+      "query": "how much do death certificates cost",
       "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
+        "words": 6,
+        "question": true,
+        "gsc_position": 8,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor-checklist",
-        "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/idaho",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 58.5,
+        "striking": 59,
         "can_be_one": 0
       },
-      "score": 58.5,
+      "score": 59,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
+        "already ranks 8 in Search Console (1 impressions)"
       ]
     },
     {
@@ -854,7 +652,7 @@
           "parts_best_position": 9.3,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 30.4,
@@ -869,6 +667,60 @@
       ]
     },
     {
+      "query": "colorado small estate limit 2021",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 13.7,
+        "gsc_impressions": 26,
+        "gsc_page": "https://keepmyproof.com/executor/small-estate/colorado",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 58.7,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "where can i get a copy of my divorce papers",
+      "variants": [
+        "where can i get copy of divorce papers",
+        "where do you get a copy of your divorce papers"
+      ],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/illinois",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 59,
+        "can_be_one": 0
+      },
+      "score": 59,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (1 impressions)"
+      ]
+    },
+    {
       "query": "colorado va regional office",
       "variants": [],
       "signals": {
@@ -879,11 +731,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/colorado",
         "unanswered": {
           "words": 4,
-          "covered": 0.25,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 48.5,
@@ -895,35 +747,6 @@
       "reasons": [
         "no site page answers this 4-word question, and the site holds its parts at position 5",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a teen work a day",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 6,
-          "parts_rows": 44
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.7,
-        "can_be_one": 37
-      },
-      "score": 57.7,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (2 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -941,7 +764,7 @@
           "parts_best_position": 9.3,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 15.8,
@@ -953,6 +776,28 @@
       "reasons": [
         "no site page answers this 4-word question, and the site holds its parts at position 9.3",
         "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "can you work night shift at 17",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "gsc_position": 9.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 58.6,
+        "can_be_one": 0
+      },
+      "score": 58.6,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9.5 in Search Console (2 impressions)"
       ]
     },
     {
@@ -970,7 +815,7 @@
           "parts_best_position": 7,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 46.7,
@@ -981,6 +826,115 @@
       "lane": "can_be_one",
       "reasons": [
         "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "department of veterans affairs phone number",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 29.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/virginia",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 17.2,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a teen work a day",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 57.7,
+        "can_be_one": 0
+      },
+      "score": 57.7,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (2 impressions)"
+      ]
+    },
+    {
+      "query": "disabled homestead exemption texas",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 21,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/texas",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 30.4,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "district of columbia divorce records",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 28,
+        "gsc_impressions": 3,
+        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/district-of-columbia",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 10,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 21.6,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 10",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -999,7 +953,7 @@
           "parts_best_position": 8,
           "parts_rows": 4
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 57.7,
@@ -1011,122 +965,6 @@
       "reasons": [
         "already ranks 10 in Search Console (2 impressions)",
         "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "department of veterans affairs phone number",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 29.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/virginia",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 17.2,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "disabled homestead exemption texas",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 21,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/texas",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how long can a teen work per week",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 8,
-          "parts_rows": 19
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 37
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "district of columbia divorce records",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/district-of-columbia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 21.6,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -1144,7 +982,7 @@
           "parts_best_position": 10,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 30.6,
@@ -1156,39 +994,6 @@
       "reasons": [
         "no site page answers this 4-word question, and the site holds its parts at position 10",
         "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a week can a 18 year old work",
-      "variants": [
-        "how many hours a week can an 18 year old work",
-        "how many hours can an 18 year old work a week",
-        "how many hours should a 18 year old work a week"
-      ],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 55
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 37
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
       ]
     },
     {
@@ -1206,7 +1011,7 @@
           "parts_best_position": 9,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54.5,
@@ -1221,123 +1026,7 @@
       ]
     },
     {
-      "query": "empty hidden folder iphone screenshot",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/guides/hide-screenshots-on-iphone",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a teen work per week",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.17,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 37
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "georgia child labor law notice",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 24,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 24.9,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "georgia labor laws for minors",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 25,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 23.1,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can i work at 15",
+      "query": "how long can a teen work per week",
       "variants": [],
       "signals": {
         "words": 8,
@@ -1346,12 +1035,12 @@
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
         "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 6,
-          "parts_rows": 41
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 8,
+          "parts_rows": 19
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 57.2,
@@ -1380,7 +1069,7 @@
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 30.9,
@@ -1395,31 +1084,31 @@
       ]
     },
     {
-      "query": "hour restrictions for 17 year olds",
+      "query": "how many hours is a teen allowed to work per week",
       "variants": [],
       "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 11,
+        "words": 11,
+        "question": true,
+        "gsc_position": 10,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/texas",
         "unanswered": {
-          "words": 5,
-          "covered": 0.4,
+          "words": 7,
+          "covered": 0.43,
           "parts_best_position": 6,
-          "parts_rows": 31
+          "parts_rows": 42
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 48.5,
+        "striking": 55.4,
         "can_be_one": 37
       },
       "score": 37,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
+        "no site page answers this 7-word question, and the site holds its parts at position 6",
         "people search it (autocomplete or impressions)"
       ]
     },
@@ -1434,7 +1123,7 @@
         "gsc_position": 9,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 57.2,
@@ -1445,822 +1134,6 @@
       "lane": "striking",
       "reasons": [
         "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how long can teens work a week",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8,
-          "parts_rows": 19
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many days a week can a minor work",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 7,
-          "parts_rows": 43
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how late can 16 year olds work",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/north-dakota",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a day can a 17 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 52
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a week can a 15 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 53
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours per week should a 16 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a week can a minor work during school",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 54
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can 17 year olds work a week",
-      "variants": [
-        "how many hours should a 17 year old work a week"
-      ],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 54
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how old do you have to be to work night shift",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 15 year old work on weekends",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 51
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 15 year old work while in school",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 8,
-          "covered": 0.38,
-          "parts_best_position": 6,
-          "parts_rows": 55
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 8-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to obtain a copy of your divorce decree",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/north-carolina",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 17 year old work in massachusetts",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 52
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 18 year old work while in school",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
-        "unanswered": {
-          "words": 8,
-          "covered": 0.38,
-          "parts_best_position": 6,
-          "parts_rows": 56
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 8-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what time can under 18s work till",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 37
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "how many hours can a highschool student work",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a minor work during the summer",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.33,
-          "parts_best_position": 6,
-          "parts_rows": 49
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "family training lee sc",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 7,
-        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/south-carolina",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 56.5,
-        "can_be_one": 0
-      },
-      "score": 56.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (7 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a minor work in kansas",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 6,
-          "parts_rows": 49
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a minor work in nebraska",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/nebraska",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 6,
-          "parts_rows": 49
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en nuevo mexico",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 56.3,
-        "can_be_one": 37
-      },
-      "score": 56.3,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (2 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "how many hours can a part time 17 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "unanswered": {
-          "words": 8,
-          "covered": 0.38,
-          "parts_best_position": 6,
-          "parts_rows": 56
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 8-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a teenager work per week",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.17,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 14 year old work",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 0
-      },
-      "score": 55.9,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can an 18 year old work while in high school",
-      "variants": [],
-      "signals": {
-        "words": 13,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "unanswered": {
-          "words": 9,
-          "covered": 0.33,
-          "parts_best_position": 6,
-          "parts_rows": 56
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 9-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can i work at 17 during school",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.33,
-          "parts_best_position": 6,
-          "parts_rows": 47
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much does a death certificate cost in florida",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/florida",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 0
-      },
-      "score": 55.9,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours is a teen allowed to work per week",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/texas",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.14,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much hours can a minor work a week",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.4,
-          "parts_best_position": 6,
-          "parts_rows": 51
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "print your own death certificate",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 14.8,
-        "gsc_impressions": 22,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/missouri",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.7,
-        "can_be_one": 0
-      },
-      "score": 55.7,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 14.8 in Search Console (22 impressions)"
       ]
     },
     {
@@ -2278,7 +1151,7 @@
           "parts_best_position": 6,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 41.3,
@@ -2309,7 +1182,7 @@
           "parts_best_position": 8,
           "parts_rows": 10
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -2324,34 +1197,25 @@
       ]
     },
     {
-      "query": "minimum wage in florida tipped",
-      "variants": [
-        "tipped minimum wage florida"
-      ],
+      "query": "how late can 16 year olds work",
+      "variants": [],
       "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 9.3,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/workplace/minimum-wage/florida",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 9.3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "words": 7,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/north-dakota",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.6,
-        "can_be_one": 37
+        "striking": 57.2,
+        "can_be_one": 0
       },
-      "score": 55.6,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9.3 in Search Console (3 impressions)",
-        "can-be-#1 score 37 too (taken by the striking lane's turn)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2369,7 +1233,7 @@
           "parts_best_position": 8,
           "parts_rows": 5
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -2398,7 +1262,7 @@
           "parts_best_position": 10,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 25.4,
@@ -2413,25 +1277,29 @@
       ]
     },
     {
-      "query": "can you get a copy of your divorce papers online",
-      "variants": [],
+      "query": "how many hours a week can a 18 year old work",
+      "variants": [
+        "how many hours a week can an 18 year old work",
+        "how many hours can an 18 year old work a week",
+        "how many hours should a 18 year old work a week"
+      ],
       "signals": {
-        "words": 10,
+        "words": 11,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/maine",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2445,11 +1313,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/arkansas",
         "unanswered": {
           "words": 5,
-          "covered": 0.2,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 46.7,
@@ -2478,7 +1346,7 @@
           "parts_best_position": 10,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 41.3,
@@ -2493,25 +1361,25 @@
       ]
     },
     {
-      "query": "how late can high school students work on a school night",
+      "query": "how many hours can a teen work per week",
       "variants": [],
       "signals": {
-        "words": 11,
+        "words": 9,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2525,11 +1393,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maryland",
         "unanswered": {
           "words": 5,
-          "covered": 0,
+          "covered": 0.4,
           "parts_best_position": 8,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 35.8,
@@ -2558,7 +1426,7 @@
           "parts_best_position": 7,
           "parts_rows": 1
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 21.3,
@@ -2573,25 +1441,25 @@
       ]
     },
     {
-      "query": "how long can a 15 year old work a day",
+      "query": "how many hours can i work at 15",
       "variants": [],
       "signals": {
-        "words": 10,
+        "words": 8,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2605,11 +1473,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
         "unanswered": {
           "words": 7,
-          "covered": 0.14,
+          "covered": 0.29,
           "parts_best_position": 6,
           "parts_rows": 46
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 52.2,
@@ -2634,11 +1502,11 @@
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maryland",
         "unanswered": {
           "words": 7,
-          "covered": 0.14,
+          "covered": 0.29,
           "parts_best_position": 6,
           "parts_rows": 46
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 48.5,
@@ -2653,25 +1521,25 @@
       ]
     },
     {
-      "query": "how long can a 17 year old work a day",
+      "query": "how many hours per week should a 16 year old work",
       "variants": [],
       "signals": {
-        "words": 10,
+        "words": 11,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2689,7 +1557,7 @@
           "parts_best_position": 8,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 50.4,
@@ -2704,54 +1572,56 @@
       ]
     },
     {
-      "query": "montana labor laws for minors",
-      "variants": [],
+      "query": "minimum wage in florida tipped",
+      "variants": [
+        "tipped minimum wage florida"
+      ],
       "signals": {
         "words": 5,
         "question": false,
-        "gsc_position": 17.3,
+        "gsc_position": 9.3,
         "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/montana",
+        "gsc_page": "https://keepmyproof.com/workplace/minimum-wage/florida",
         "unanswered": {
           "words": 4,
           "covered": 0.25,
-          "parts_best_position": 8,
+          "parts_best_position": 9.3,
           "parts_rows": 2
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 41.1,
+        "striking": 55.6,
         "can_be_one": 37
       },
       "score": 37,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "no site page answers this 4-word question, and the site holds its parts at position 9.3",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how many hours can 17 year old work",
+      "query": "how old do you have to be to work night shift",
       "variants": [],
       "signals": {
-        "words": 8,
+        "words": 11,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
       ]
     },
     {
@@ -2765,11 +1635,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/alabama",
         "unanswered": {
           "words": 4,
-          "covered": 0.25,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 50.9,
@@ -2794,11 +1664,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/oklahoma",
         "unanswered": {
           "words": 5,
-          "covered": 0.2,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 48.5,
@@ -2813,27 +1683,585 @@
       ]
     },
     {
-      "query": "how many hours can a 16 year old work",
-      "variants": [
-        "how many hours should a 16 year old work"
-      ],
+      "query": "how to obtain a copy of your divorce decree",
+      "variants": [],
       "signals": {
         "words": 9,
         "question": true,
-        "gsc_position": 10,
+        "gsc_position": 9,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/north-carolina",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 55.4,
+        "striking": 57.2,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 57.2,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "already ranks 9 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "nashville va regional office",
+      "variants": [
+        "va regional office nashville"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/tennessee",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "new orleans va regional office",
+      "variants": [
+        "va new orleans regional office"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 13.3,
+        "gsc_impressions": 4,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/louisiana",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 49.7,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "what time can under 18s work till",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
+        "unanswered": {
+          "words": 5,
+          "covered": 0.4,
+          "parts_best_position": 7,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 57.2,
+        "can_be_one": 37
+      },
+      "score": 57.2,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 9 in Search Console (1 impressions)",
+        "can-be-#1 score 37 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "new york child labor law notice",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 23,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
+        "unanswered": {
+          "words": 6,
+          "covered": 0.33,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 26.7,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "new york state disabled veterans property tax exemption",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "gsc_position": 19,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/new-york",
+        "unanswered": {
+          "words": 8,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 34,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 8-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "family training lee sc",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 7,
+        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/south-carolina",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 56.5,
+        "can_be_one": 0
+      },
+      "score": 56.5,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (7 impressions)"
+      ]
+    },
+    {
+      "query": "oakland va regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 19,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 34,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "ohio public death records",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 14,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/ohio",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 10,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 43.1,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 10",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "salario minimo en nuevo mexico",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 8
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 56.3,
+        "can_be_one": 37
+      },
+      "score": 56.3,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (2 impressions)",
+        "can-be-#1 score 37 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "oklahoma department of veterans affairs",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 19,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/oklahoma",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 34,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "parent training and information centers",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 12,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/florida",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 8.6,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 46.7,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 8.6",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a 14 year old work",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.9,
+        "can_be_one": 0
+      },
+      "score": 55.9,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (2 impressions)"
+      ]
+    },
+    {
+      "query": "phoenix va regional office",
+      "variants": [
+        "va regional office phoenix"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 12.6,
+        "gsc_impressions": 7,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/arizona",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 53.6,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "property tax exemption for disabled veterans",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 29,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/texas",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 15.8,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how much does a death certificate cost in florida",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/florida",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.9,
+        "can_be_one": 0
+      },
+      "score": 55.9,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (2 impressions)"
+      ]
+    },
+    {
+      "query": "property tax exemption for veterans",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/new-york",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "property taxes disabled veteran",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 26,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/illinois",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 21.3,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "print your own death certificate",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 14.8,
+        "gsc_impressions": 22,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/missouri",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.7,
+        "can_be_one": 0
+      },
+      "score": 55.7,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 14.8 in Search Console (22 impressions)"
+      ]
+    },
+    {
+      "query": "providence va regional office",
+      "variants": [
+        "va providence regional office"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 12.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/rhode-island",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.2,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "salario minimo en carolina del norte",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 20.8,
+        "gsc_impressions": 5,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte",
+        "unanswered": {
+          "words": 6,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 8
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 37.1,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -2851,10 +2279,148 @@
           "parts_best_position": 7,
           "parts_rows": 8
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
+        "can_be_one": 37
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8.5 in Search Console (2 impressions)",
+        "can-be-#1 score 37 too (taken by the striking lane's turn)"
+      ]
+    },
+    {
+      "query": "salario minimo en carolina del sur",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-sur",
+        "unanswered": {
+          "words": 6,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 8
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "salario minimo en la florida",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 24,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/florida",
+        "unanswered": {
+          "words": 5,
+          "covered": 0.2,
+          "parts_best_position": 7,
+          "parts_rows": 8
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 24.9,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "can you get a copy of your divorce papers online",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/maine",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "salario minimo en south carolina",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-sur",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 8
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "salario minimo nuevo mexico",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 9,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 6
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 52.2,
         "can_be_one": 37
       },
       "score": 37,
@@ -2866,24 +2432,286 @@
       ]
     },
     {
-      "query": "what is the maximum amount of hours a 15 year old can work",
+      "query": "how late can high school students work on a school night",
       "variants": [],
       "signals": {
-        "words": 13,
+        "words": 11,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "salario m nimo en norte carolina",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte",
+        "unanswered": {
+          "words": 6,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 5
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "salario m nimo en oklahoma",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/oklahoma",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 5
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how long can a 15 year old work a day",
+      "variants": [],
+      "signals": {
+        "words": 10,
         "question": true,
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 50
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "st petersburg va regional office",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/florida",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "state of ohio death records",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 19,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/ohio",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 10,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 34,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 10",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how long can a 17 year old work a day",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "sueldo minimo en pensilvania",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/pensilvania",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 5
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "texas va regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 23.7,
+        "gsc_impressions": 3,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/texas",
+        "unanswered": {
+          "words": 4,
+          "covered": 0.25,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 29.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a 15 year old work on weekends",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "u s department of veterans affairs regional office",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": false,
+        "gsc_position": 11.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/south-carolina",
+        "unanswered": {
+          "words": 7,
+          "covered": 0,
+          "parts_best_position": 6,
+          "parts_rows": 16
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 50,
         "can_be_one": 37
       },
       "score": 37,
@@ -2895,15 +2723,292 @@
       ]
     },
     {
-      "query": "how many hours can an 18 year old work",
+      "query": "va anchorage regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 18.3,
+        "gsc_impressions": 3,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/alaska",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 39.3,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a 15 year old work while in school",
+      "variants": [],
+      "signals": {
+        "words": 12,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "va baltimore regional office",
+      "variants": [
+        "va regional office baltimore"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 20,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/maryland",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 32.2,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "va buffalo regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 14,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/new-york",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 43.1,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a 16 year old work",
+      "variants": [
+        "how many hours should a 16 year old work"
+      ],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "va cleveland regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 10.7,
+        "gsc_impressions": 3,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/ohio",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 53.1,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "va denver regional office",
+      "variants": [
+        "va regional office denver"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 13,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/colorado",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 44.9,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a highschool student work",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "va detroit regional office",
+      "variants": [
+        "va regional office detroit"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/michigan",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.5,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "va hartford regional office",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 12.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/connecticut",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 17
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 48.2,
+        "can_be_one": 37
+      },
+      "score": 37,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how many hours can a teenager work per week",
       "variants": [],
       "signals": {
         "words": 9,
         "question": true,
         "gsc_position": 10,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -2927,11 +3032,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
         "unanswered": {
           "words": 5,
-          "covered": 0.2,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -2960,7 +3065,7 @@
           "parts_best_position": 8,
           "parts_rows": 9
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -2975,15 +3080,15 @@
       ]
     },
     {
-      "query": "how much is a certified copy of a death certificate",
+      "query": "how many hours can an 18 year old work",
       "variants": [],
       "signals": {
-        "words": 10,
+        "words": 9,
         "question": true,
         "gsc_position": 10,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/connecticut",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3011,7 +3116,7 @@
           "parts_best_position": 6,
           "parts_rows": 21
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3036,11 +3141,11 @@
         "gsc_page": "https://keepmyproof.com/va/va-regional-office/arizona",
         "unanswered": {
           "words": 5,
-          "covered": 0.2,
+          "covered": 0,
           "parts_best_position": 5,
           "parts_rows": 17
         },
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54.2,
@@ -3055,15 +3160,15 @@
       ]
     },
     {
-      "query": "how much is a copy of divorce papers",
+      "query": "how many hours can an 18 year old work while in high school",
       "variants": [],
       "signals": {
-        "words": 8,
+        "words": 13,
         "question": true,
         "gsc_position": 10,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/wisconsin",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3077,63 +3182,69 @@
       ]
     },
     {
-      "query": "phoenix va regional office",
-      "variants": [
-        "va regional office phoenix"
-      ],
+      "query": "how much hours can a minor work a week",
+      "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 12.6,
-        "gsc_impressions": 7,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/arizona",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "words": 9,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 53.6,
-        "can_be_one": 37
+        "striking": 55.4,
+        "can_be_one": 0
       },
-      "score": 37,
+      "score": 55.4,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
+        "already ranks 10 in Search Console (1 impressions)"
       ]
     },
     {
-      "query": "va cleveland regional office",
+      "query": "how much is a certified copy of a death certificate",
       "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10.7,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/ohio",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "words": 10,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/connecticut",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 53.1,
-        "can_be_one": 37
+        "striking": 55.4,
+        "can_be_one": 0
       },
-      "score": 37,
+      "score": 55.4,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
+        "already ranks 10 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "how much is a copy of divorce papers",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/wisconsin",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 10 in Search Console (1 impressions)"
       ]
     },
     {
@@ -3148,7 +3259,7 @@
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3159,64 +3270,6 @@
       "lane": "striking",
       "reasons": [
         "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "under 18 working hours",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 6,
-          "parts_rows": 41
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.7,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo nuevo mexico",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3228,7 +3281,7 @@
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/divorce/divorce-records/nevada",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3239,64 +3292,6 @@
       "lane": "striking",
       "reasons": [
         "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "under 18 how many hours can work",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 6,
-          "parts_rows": 42
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "veterans benefits administration regional office",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/oklahoma",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 6,
-          "parts_rows": 16
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 37
-      },
-      "score": 37,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
       ]
     },
     {
@@ -3308,7 +3303,7 @@
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3322,32 +3317,25 @@
       ]
     },
     {
-      "query": "va regional office connecticut",
+      "query": "what is the maximum amount of hours a 15 year old can work",
       "variants": [],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/connecticut",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 17
-        },
-        "top10": "not read: outside this run's top-10 budget"
+        "words": 13,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
-        "striking": 51.8,
-        "can_be_one": 37
+        "striking": 55.4,
+        "can_be_one": 0
       },
-      "score": 37,
+      "score": 55.4,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
+        "already ranks 10 in Search Console (1 impressions)"
       ]
     },
     {
@@ -3359,7 +3347,7 @@
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3381,7 +3369,7 @@
         "gsc_position": 10,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maryland",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 55.4,
@@ -3403,7 +3391,7 @@
         "gsc_position": 13,
         "gsc_impressions": 10,
         "gsc_page": "https://keepmyproof.com/divorce/custody-and-parenting-plans/arizona",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54.7,
@@ -3425,7 +3413,7 @@
         "gsc_position": 10,
         "gsc_impressions": 3,
         "gsc_page": "https://keepmyproof.com/divorce/child-support-guidelines/south-dakota",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54.4,
@@ -3439,6 +3427,28 @@
       ]
     },
     {
+      "query": "child labor law hours",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 54,
+        "can_be_one": 0
+      },
+      "score": 54,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 8 in Search Console (1 impressions)"
+      ]
+    },
+    {
       "query": "same day death certificate",
       "variants": [],
       "signals": {
@@ -3447,7 +3457,7 @@
         "gsc_position": 8,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/executor/death-certificates/new-york",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54,
@@ -3469,7 +3479,7 @@
         "gsc_position": 8,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 54,
@@ -3491,7 +3501,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/divorce/divorce-records/montana",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3513,7 +3523,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/executor/death-certificates/north-dakota",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3535,7 +3545,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kentucky",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3557,7 +3567,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/executor/death-certificates/washington",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3579,7 +3589,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3601,7 +3611,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3623,7 +3633,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3645,7 +3655,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3667,7 +3677,51 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 0
+      },
+      "score": 53.5,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "how long can teens work a week",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 0
+      },
+      "score": 53.5,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "how many hours a week can a 15 year old work",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3689,7 +3743,29 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 0
+      },
+      "score": 53.5,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "already ranks 11 in Search Console (1 impressions)"
+      ]
+    },
+    {
+      "query": "how many hours a week can a minor work during school",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3711,7 +3787,7 @@
         "gsc_position": 11,
         "gsc_impressions": 1,
         "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3725,15 +3801,15 @@
       ]
     },
     {
-      "query": "how much can minors work a week",
+      "query": "how many hours can a 18 year old work while in school",
       "variants": [],
       "signals": {
-        "words": 7,
+        "words": 12,
         "question": true,
         "gsc_position": 11,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3747,15 +3823,15 @@
       ]
     },
     {
-      "query": "how much hours can a 16 year old work",
+      "query": "how many hours can a minor work in kansas",
       "variants": [],
       "signals": {
         "words": 9,
         "question": true,
         "gsc_position": 11,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3769,147 +3845,15 @@
       ]
     },
     {
-      "query": "how much hours can a 16 year old work a week",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how to get a copy of divorce papers in illinois",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/illinois",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how to order a death certificate",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/ohio",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how to replace a death certificate",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/connecticut",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what hours can a minor work",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what is the latest time a 16 year old can work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what is the maximum hours a minor can work",
+      "query": "how many hours can a minor work in nebraska",
       "variants": [],
       "signals": {
         "words": 9,
         "question": true,
         "gsc_position": 11,
         "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/texas",
-        "top10": "not read: outside this run's top-10 budget"
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/nebraska",
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
       },
       "scores": {
         "striking": 53.5,
@@ -3920,148 +3864,26 @@
       "lane": "striking",
       "reasons": [
         "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what papers do i need to file for child custody",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/custody-and-parenting-plans/maine",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "where do i get a death certificate copy",
-      "variants": [
-        "where to get a death certificate copy"
-      ],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/new-hampshire",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "where to get death certificate near me",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/pennsylvania",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "maximum amount of hours a 16 year old can work",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "work limits for 16 year olds",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
       ]
     }
   ],
   "strengthen": [
     {
-      "query": "how many hours can a 17 year old work in massachusetts",
-      "page": "/questions/hour-restrictions-for-17-year-olds/",
-      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "score": 37,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "how many hours can 17 year olds work a week",
-      "page": "/questions/hour-restrictions-for-17-year-olds/",
-      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "score": 37,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "how many hours a day can a 17 year old work",
-      "page": "/questions/hour-restrictions-for-17-year-olds/",
-      "url": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "score": 37,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
+      "query": "what are the working hours for a 17 year old",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "gsc_position": 8,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california"
+      },
+      "scores": {
+        "striking": 59,
+        "can_be_one": 0
+      },
+      "score": 59,
+      "page": "/questions/hour-restrictions-for-17-year-olds/"
     },
     {
       "query": "how much for death certificate",
@@ -4081,6 +3903,61 @@
       "page": "/questions/how-much-does-a-death-certificate-cost/"
     },
     {
+      "query": "certificate of death",
+      "variants": [
+        "death certificate",
+        "how to get a death certificate"
+      ],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "gsc_position": 10.5,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/executor/death-certificates/pennsylvania",
+        "google_suggest": true
+      },
+      "scores": {
+        "striking": 56.8,
+        "can_be_one": 0
+      },
+      "score": 56.8,
+      "page": "/questions/certified-copy-of-death-certificate/"
+    },
+    {
+      "query": "how many hours a day can a 17 year old work",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
+      },
+      "scores": {
+        "striking": 55.9,
+        "can_be_one": 0
+      },
+      "score": 55.9,
+      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
+    },
+    {
+      "query": "how many hours can a 17 year old work in massachusetts",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 2,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
+      },
+      "scores": {
+        "striking": 55.9,
+        "can_be_one": 0
+      },
+      "score": 55.9,
+      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
+    },
+    {
       "query": "how can i get a copy of my divorce",
       "variants": [],
       "signals": {
@@ -4096,6 +3973,23 @@
       },
       "score": 55.4,
       "page": "/questions/how-to-get-a-certified-copy-of-my-divorce-decree/"
+    },
+    {
+      "query": "how many hours can 17 year old work",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
+      },
+      "scores": {
+        "striking": 55.4,
+        "can_be_one": 0
+      },
+      "score": 55.4,
+      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
     },
     {
       "query": "can i work night shift at 16",
@@ -4119,6 +4013,42 @@
       "page": "/questions/can-a-16-year-old-work-night-shifts/"
     },
     {
+      "query": "how many hours can 17 year olds work a week",
+      "variants": [
+        "how many hours should a 17 year old work a week"
+      ],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 0
+      },
+      "score": 53.5,
+      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
+    },
+    {
+      "query": "what hours can a minor work",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "gsc_position": 11,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
+      },
+      "scores": {
+        "striking": 53.5,
+        "can_be_one": 0
+      },
+      "score": 53.5,
+      "page": "/questions/how-many-hours-can-a-minor-work-during-the-summer/"
+    },
+    {
       "query": "copy of death certificate",
       "variants": [
         "how can i get a copy of a death certificate",
@@ -4138,25 +4068,6 @@
         "can_be_one": 0
       },
       "score": 50.4,
-      "page": "/questions/certified-copy-of-death-certificate/"
-    },
-    {
-      "query": "certificate of death",
-      "variants": [
-        "death certificate"
-      ],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 10.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/pennsylvania"
-      },
-      "scores": {
-        "striking": 41.8,
-        "can_be_one": 0
-      },
-      "score": 41.8,
       "page": "/questions/certified-copy-of-death-certificate/"
     },
     {
@@ -4198,83 +4109,6 @@
       },
       "score": 30,
       "page": "/questions/how-to-write-a-workplace-harassment-complaint-letter/"
-    },
-    {
-      "query": "how to get divorce documents",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/questions/how-to-prepare-divorce-documents-yourself/"
-    },
-    {
-      "query": "how to prepare for divorce",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/questions/how-to-prepare-divorce-documents-yourself/"
-    },
-    {
-      "query": "how to handle workplace harassment",
-      "variants": [
-        "how to deal with workplace harassment"
-      ],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 0
-      },
-      "score": 25,
-      "page": "/questions/how-to-write-a-workplace-harassment-complaint-letter/"
-    },
-    {
-      "query": "proving hostile work environment",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/questions/how-can-you-prove-a-hostile-work-environment/"
-    },
-    {
-      "query": "hostile environment at work",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "bing_suggest": true
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 0
-      },
-      "score": 20,
-      "page": "/questions/how-can-you-prove-a-hostile-work-environment/"
     }
   ]
 }

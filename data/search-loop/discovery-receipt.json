@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "keepmyproof.com",
-  "week": "2026-W48",
-  "generated_at": "2026-11-27T18:08:20.312Z",
+  "week": "2026-W49",
+  "generated_at": "2026-12-01T04:38:40.287Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,20 +19,20 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
-      "calls": 5,
-      "ok": 5,
+      "calls": 0,
+      "ok": 0,
       "failed": 0,
       "cost_usd": 0
     }
@@ -40,25 +40,25 @@
   "sources": {
     "search_console": "ok: 1837 rows",
     "comparison_pull": "ok: 0 row(s)",
-    "bing_webmaster": "ok: 0 rows",
+    "bing_webmaster": "ok: 2 rows",
     "easy_wins": "ok: 1 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 149 of 150 (free model)",
-    "top10": "ok: 5 top-10 read(s) via brave"
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 146 of 150 (free model)",
+    "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "seeds": {
     "planned": 234,
-    "asked": 40,
+    "asked": 77,
     "topics": 35,
     "topics_asked": 35,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 234 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 234 planned questions asked)"
   ],
-  "competition": "ok: 5 top-10 read(s) via brave",
+  "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
   "comparison": {
     "pulled": "ok: 0 row(s)",
     "candidates": 0,
@@ -70,8 +70,8 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 78,
-    "striking": 71,
+    "can_be_one": 73,
+    "striking": 73,
     "weights": {
       "neighbour": 35,
       "unanswered": 27,
@@ -80,15 +80,13 @@
     }
   },
   "counts": {
-    "candidates": 843,
-    "targets": 149,
-    "strengthen_candidates": 12,
+    "candidates": 651,
+    "targets": 146,
+    "strengthen_candidates": 13,
     "dropped_shared_audience": 0
   },
-  "ai_misses": {
-    "014dbae3b624ee048de28f25b87cb76deadadbe2": {
-      "action": "candidate",
-      "prompt": "what is the safest way to keep important family documents private on my phone"
-    }
+  "seeds_given": {
+    "configured": 8,
+    "queued": 5
   }
 }

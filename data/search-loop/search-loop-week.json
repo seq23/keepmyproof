@@ -1,16 +1,16 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W48",
+  "week": "2026-W49",
   "site": "keepmyproof.com",
-  "generated_at": "2026-11-29T21:40:31.899Z",
+  "generated_at": "2026-12-01T04:38:40.287Z",
   "state": "running",
   "published": 7,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 616,
+  "ai_bot_hits": 604,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
-  "wins": 1,
+  "wins": 0,
   "undone": 0,
   "merged": 1,
   "held_by_cap": 0,
@@ -35,20 +35,18 @@
     }
   ],
   "cap": {
-    "max_live_pages": 28,
+    "max_live_pages": 31,
     "live": 26,
-    "room": 2,
-    "why": "up from 25 to 28: Google impressions 6628 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-09-30..2026-10-27: the site had no impressions before 2026-10-28)"
+    "room": 5,
+    "why": "up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)"
   },
   "notes": [
-    "BUILD: \"california va regional office\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"georgia va regional office\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"how many hours can a 15 year old work on weekends\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"how many hours can a minor work in nebraska\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"how many hours can an 18 year old work while in high school\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD gate notes (not blocking): 2 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "reshape of /questions/how-many-hours-can-a-minor-work-during-the-summer/ left as it was: b4: the answer under the H1 defines nothing (\"X is ...\"); the writer cannot rewrite this lead in place; it changes when the page is strengthened",
-    "reshape of /questions/how-many-hours-can-a-part-time-17-year-old-work/ left as it was: b4: the answer under the H1 defines nothing (\"X is ...\"); the writer cannot rewrite this lead in place; it changes when the page is strengthened"
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "FIND top10: not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)",
+    "cap: up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)",
+    "BUILD: \"app to document a hostile work environment for hr\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
+    "BUILD published 0 of quota 5: 11 draft(s) failed the gate and were dropped; 1 got no answer from the free model and stay queued",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 27 -> 24.3 (0% of 6 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -69,7 +67,7 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 27,
+      "unanswered": 24.3,
       "weak_top10": 40,
       "demand": 10
     },
@@ -80,9 +78,16 @@
         "from": 30,
         "to": 27,
         "why": "0% of 5 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W49",
+        "signal": "unanswered",
+        "from": 27,
+        "to": 24.3,
+        "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "ok: 5 top-10 read(s) via brave"
+    "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "ai_misses": {
     "read": "ok",
@@ -107,7 +112,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 4
+    "could_not_tell": 3
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -120,41 +125,42 @@
     "built": [],
     "strengthened": [],
     "answered_by": [],
-    "refused": [],
-    "queued": [
-      {
-        "query": "private photo vault app for iphone with no account",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "app to document evidence for a custody case",
-        "reason": "FIND has not read this seed yet"
-      },
+    "refused": [
       {
         "query": "home inventory app for an insurance claim",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
         "query": "app for move in photos to get your security deposit back",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "app to document a hostile work environment for hr",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "private photo vault app that stores pictures and documents only on my phone",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
       {
         "query": "how to document apartment move in with dated photos for security deposit",
-        "reason": "FIND has not read this seed yet"
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      }
+    ],
+    "queued": [
+      {
+        "query": "private photo vault app for iphone with no account",
+        "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"best\""
+      },
+      {
+        "query": "app to document evidence for a custody case",
+        "reason": "dropped by the page gate, tried again later: off-audience: This page focuses on general evidence gathering and custody documentation, but the prompt's focus on rival tools and spe"
+      },
+      {
+        "query": "app to document a hostile work environment for hr",
+        "reason": "not written yet: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}"
+      },
+      {
+        "query": "private photo vault app that stores pictures and documents only on my phone",
+        "reason": "dropped by the page gate, tried again later: invented: unsourced statistic \"If a service collects usage statistics or shares details with advertisers, it is\""
       },
       {
         "query": "organize va disability claim medical records on phone without cloud",
-        "reason": "FIND has not read this seed yet"
+        "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"court-ready\""
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/46313445157"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/46577174264"
 }
