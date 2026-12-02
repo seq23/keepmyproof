@@ -1,0 +1,89 @@
+{
+  "h1": "How to contact the Maryland Department of Veterans Affairs",
+  "title_lead": "Maryland Department of Veterans Affairs",
+  "meta_description": "Find contact details for the Maryland Department of Veterans Affairs and learn how to keep your own personal copies of your service records safely.",
+  "direct_answer": "The Maryland Department of Veterans Affairs is a state agency that helps local service members connect with state benefits, burial services, and veteran homes. You can reach the department through its official state website or by phone to learn about programs and support services available in Maryland.",
+  "sections": [
+    {
+      "heading": "What the Maryland Department of Veterans Affairs does",
+      "paragraphs": [
+        "State agencies focus on local programs, such as state tax exemptions, veteran cemeteries, and specialized care facilities. Federal programs, such as disability compensation and pensions, run through the federal government rather than the state level. Knowing who handles your specific paperwork saves time when you need answers about benefits.",
+        "When you call or visit a state office, staff members often ask for proof of your military service. Having your records ready helps you answer questions about your dates of service and discharge status. Keep your papers organized so you can find them quickly during a phone call or an in-person appointment."
+      ],
+      "bullets": [
+        "Check official state contact pages for current office hours and locations.",
+        "Bring valid identification and your discharge paperwork to scheduled appointments.",
+        "Ask staff members which forms you need to complete for state-specific programs."
+      ]
+    },
+    {
+      "heading": "Finding your official military service records",
+      "paragraphs": [
+        "Before you request state benefits or file claims, you need your official military documents. The federal government keeps these files in central archives. You can request your records online through official archives websites by filling out the required forms and verifying your identity.",
+        "Once you receive your documents, store them where you can access them without relying on an internet connection. Physical copies can get lost or damaged in a move. Digital copies stored securely on your phone remain accessible when you visit an office or talk to an advisor on the phone."
+      ],
+      "bullets": [
+        "Request your DD214 or other discharge papers through official federal archives.",
+        "Store digital copies in a private phone app that locks with a passcode.",
+        "Keep a backup file in your own secure personal storage space."
+      ]
+    },
+    {
+      "heading": "Working with a free accredited representative",
+      "paragraphs": [
+        "Navigating military and veteran paperwork can feel overwhelming when you are dealing with complex rules. Free accredited representatives help veterans understand available programs and prepare their paperwork properly. These individuals complete specialized training to assist veterans without charging fees for their guidance.",
+        "You can find accredited representatives through official federal directories. Make sure to check credentials before sharing your personal information with anyone offering assistance. A trusted advisor helps you organize your documents so you can present your history clearly to state or federal agencies."
+      ],
+      "bullets": [
+        "Look up accredited representatives on official federal websites.",
+        "Confirm that your helper holds current accreditation before sharing files.",
+        "Keep your own copies of every document you submit to any agency."
+      ]
+    },
+    {
+      "heading": "Keeping your own papers secure on your phone",
+      "paragraphs": [
+        "KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots and notes you already have. Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it.",
+        "The app has seven folders with suggested checklists, including one for VA disability claim papers. Each item has two dates: the date it happened, which you enter, and the date it was saved on the phone. A folder becomes one PDF with an index.",
+        "KeepMyProof has no account, no ads and no analytics, and it never sends your papers to AI. Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own iCloud Drive or Google Drive. A recovery phrase you write down opens your backup on a new phone.",
+        "KeepMyProof is educational only: it is not legal advice, not a law firm, and not affiliated with the VA, any court or any school. KeepMyProof is not in the App Store or Google Play yet: it is coming soon to both. Get the free printable checklists."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Are state and federal veteran benefits the same thing?",
+      "a": "State veteran benefits come from local government programs like state parks and cemeteries, while federal benefits include disability pay and healthcare. Each level operates under different rules and requires separate paperwork, so check both systems to see what applies to your situation."
+    },
+    {
+      "q": "How do I prove my military service to an agency?",
+      "a": "Agencies usually ask for your official discharge document, commonly known as a DD214. Keep a digital copy of this paper on your phone so you can reference your dates of service and discharge type whenever an official asks for details."
+    },
+    {
+      "q": "Can someone else look at my private documents in the app?",
+      "a": "Your papers stay locked inside an encrypted space on your phone behind a passcode, Face ID, or fingerprint. Because the app has no online account, nobody else can access your stored records unless you hand them your unlocked phone."
+    },
+    {
+      "q": "What happens if I lose my phone?",
+      "a": "You can restore your encrypted backup file to a new device using a twelve-word recovery phrase that you wrote down during setup. Without that phrase, nobody can open your backup file on another device."
+    }
+  ],
+  "facts_heading": "Before you contact veterans offices",
+  "facts": [
+    {
+      "claim": "You can check official federal directories online to find accredited representatives who provide free assistance with your veteran paperwork.",
+      "source_url": "https://www.va.gov/resources/va-accredited-representative-faqs/",
+      "source_name": "U.S. Department of Veterans Affairs",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Official military service records and discharge papers can be requested directly through government archives websites.",
+      "source_url": "https://www.archives.gov/veterans/military-service-records",
+      "source_name": "National Archives",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

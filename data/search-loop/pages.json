@@ -176,7 +176,7 @@
         "what is considered a hostile work environment"
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -282,7 +282,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"Can I use photos of documents instead of originals\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -331,7 +331,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Are discovery documents public record?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -378,7 +378,7 @@
         "b5 FAQ answer is 62 words (aim 40-60): \"Do I need a lawyer before I file for divorce?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -436,7 +436,7 @@
           "near-duplicate of /site/questions/how-to-prepare-divorce-documents-yourself/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -484,7 +484,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Do I need a lawyer to get a consent order?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -533,7 +533,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"What if my spouse files in another state first?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -594,7 +594,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-texas/ (similarity 0.98)"
         ]
       },
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -654,7 +654,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-florida/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -713,7 +713,7 @@
         "b4 direct answer under the H1 is 32 words (aim 40-60)"
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -772,7 +772,7 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do I need a lawyer to file for divorce in Massachu\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -819,7 +819,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"How long should the letter be?\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -917,7 +917,7 @@
         ]
       },
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -992,7 +992,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I get a death certificate the same day?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -1065,7 +1065,7 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false,
       "winner": "2026-11-23"
     },
@@ -1129,7 +1129,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What if I need a copy for a VA disability claim?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -1194,7 +1194,7 @@
         "b5 FAQ answer is 64 words (aim 40-60): \"Can i request a death certificate by phone\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -1271,7 +1271,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-11-30",
+      "inspected_at": "2026-12-02",
       "indexed": false
     },
     {
@@ -1683,6 +1683,144 @@
         ]
       },
       "indexnow_at": "2026-11-30"
+    },
+    {
+      "slug": "app-to-document-a-hostile-work-environment-for-hr",
+      "query": "app to document a hostile work environment for hr",
+      "lane": "striking",
+      "seed": true,
+      "score": 10,
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ],
+      "signals": {
+        "words": 9,
+        "question": false,
+        "seed": true,
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "rel": "site/questions/app-to-document-a-hostile-work-environment-for-hr/index.html",
+      "route": "/questions/app-to-document-a-hostile-work-environment-for-hr/",
+      "url": "https://keepmyproof.com/questions/app-to-document-a-hostile-work-environment-for-hr/",
+      "published_at": "2026-12-02",
+      "status": "live",
+      "hash": "98ea0fa6c1491324725835e6201c2d437b4c2e35071100da5e6072dc3a4063b8",
+      "model": "free-route",
+      "facts": [
+        "https://www.eeoc.gov/harassment",
+        "https://www.eeoc.gov/time-limits-filing-charge",
+        "https://www.dol.gov/agencies/whd/contact/complaints"
+      ],
+      "linked_from": [
+        {
+          "rel": "site/questions/how-can-you-prove-a-hostile-work-environment/index.html",
+          "route": "/questions/how-can-you-prove-a-hostile-work-environment/",
+          "before_hash": "18bf7102120ede9c1f9f582eca6652c9d0d68b02560d66a480c29d5375b0990d",
+          "after_hash": "e63cf98a674170d3e5162566444f7026551b2f6d66c7b446eaacc4507c96312c"
+        }
+      ],
+      "checks": {},
+      "gate_notes": [
+        "b5 FAQ answer is 39 words (aim 40-60): \"Does KeepMyProof automatically record my work call\"",
+        "b5 FAQ answer is 39 words (aim 40-60): \"Can human resources view my files inside KeepMyPro\"",
+        "b5 FAQ answer is 33 words (aim 40-60): \"How many items can I store on the free plan?\"",
+        "b5 FAQ answer is 35 words (aim 40-60): \"Does KeepMyProof sync my work documents to a compu\"",
+        "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
+      ]
+    },
+    {
+      "slug": "maryland-department-of-veterans-affairs",
+      "query": "maryland department of veterans affairs",
+      "lane": "can_be_one",
+      "score": 37,
+      "scores": {
+        "striking": 21.3,
+        "can_be_one": 37
+      },
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 26,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/maryland",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 1
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "rel": "site/questions/maryland-department-of-veterans-affairs/index.html",
+      "route": "/questions/maryland-department-of-veterans-affairs/",
+      "url": "https://keepmyproof.com/questions/maryland-department-of-veterans-affairs/",
+      "published_at": "2026-12-02",
+      "status": "live",
+      "hash": "6017b21692d34af2e46e28101c3707f73c6d252df09bac6a8be4236a1ecbd97e",
+      "model": "free-route",
+      "facts": [
+        "https://www.va.gov/resources/va-accredited-representative-faqs/",
+        "https://www.archives.gov/veterans/military-service-records"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b5 FAQ answer is 39 words (aim 40-60): \"Can someone else look at my private documents in t\"",
+        "b5 FAQ answer is 34 words (aim 40-60): \"What happens if I lose my phone?\""
+      ]
+    },
+    {
+      "slug": "michigan-disabled-veteran-property-tax-exemption",
+      "query": "michigan disabled veteran property tax exemption",
+      "lane": "can_be_one",
+      "score": 37,
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 37
+      },
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 8",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/michigan",
+        "unanswered": {
+          "words": 6,
+          "covered": 0,
+          "parts_best_position": 8,
+          "parts_rows": 2
+        },
+        "top10": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+      },
+      "rel": "site/questions/michigan-disabled-veteran-property-tax-exemption/index.html",
+      "route": "/questions/michigan-disabled-veteran-property-tax-exemption/",
+      "url": "https://keepmyproof.com/questions/michigan-disabled-veteran-property-tax-exemption/",
+      "published_at": "2026-12-02",
+      "status": "live",
+      "hash": "aa45a53c30f5595e50704e19be436cc9704f7d2e298c43412aafde58c9f352d5",
+      "model": "free-route",
+      "facts": [
+        "https://www.archives.gov/veterans/military-service-records",
+        "https://www.va.gov/disability/how-to-file-claim/evidence-needed/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b5 FAQ answer is 37 words (aim 40-60): \"Where do I find my official military service recor\""
+      ]
     }
   ],
   "dropped": [
@@ -2667,6 +2805,62 @@
       "gate": 2,
       "reason": [
         "invented: unsourced statistic \"Unlike some states that maintain a centralized online database for all vital sta\""
+      ]
+    },
+    {
+      "query": "little rock va regional office",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search asks about a specific government office location, which is outside the scope of KeepMyProof as a private pho"
+      ]
+    },
+    {
+      "query": "manutenci n de hijos en california",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: The search term 'manutenci n de hijos en california' is in Spanish and refers to child support in California, while Keep"
+      ]
+    },
+    {
+      "query": "maryland child labor law notice",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search is about state labor standards and employment law notice requirements for youth workers, which falls outside"
+      ]
+    },
+    {
+      "query": "maximum hours allowed to work in a day under 18",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "minimum wage in florida tipped",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search is about employment and wage laws, which does not fit the divorce, workplace, VA, estate or IEP paper-gather"
+      ]
+    },
+    {
+      "query": "montgomery va regional office",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "off-audience: This search is for a specific VA regional office location rather than personal evidence organization or document keeping"
+      ]
+    },
+    {
+      "query": "nashville va regional office",
+      "at": "2026-12-02",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
       ]
     }
   ],

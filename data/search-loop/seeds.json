@@ -33,9 +33,11 @@
     },
     "app document environment hostile hr work": {
       "query": "app to document a hostile work environment for hr",
-      "status": "queued",
+      "status": "built",
       "reason": "not written yet: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}",
-      "at": "2026-11-30"
+      "at": "2026-12-02",
+      "url": "https://keepmyproof.com/questions/app-to-document-a-hostile-work-environment-for-hr/",
+      "route": "/questions/app-to-document-a-hostile-work-environment-for-hr/"
     },
     "app document only phone photo pictur private stor vault": {
       "query": "private photo vault app that stores pictures and documents only on my phone",
