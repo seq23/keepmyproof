@@ -1,0 +1,15 @@
+# check: item-26-refused
+# breaks: FREE_LIMIT raised above 25 so item #26 is not refused
+diff --git a/src/core/vault.ts b/src/core/vault.ts
+index b67c47c..a046119 100644
+--- a/src/core/vault.ts
++++ b/src/core/vault.ts
+@@ -2,7 +2,7 @@ import { b64, decode, hash, open, recoveryKey, seal, unb64, utf8, type Random }
+ import { calendarDay, happenedKey, happenedValue } from './dates';
+ import { clone, contentDigest, empty, validate, type Item, type Snapshot } from './model';
+ export interface AtomicStore { read(): Promise<string | null>; write(ciphertext: string): Promise<void> }
+-export const FREE_LIMIT = 25;
++export const FREE_LIMIT = 30;
+ export function mayAdd(count: number, plus: boolean): boolean { return plus || count < FREE_LIMIT; }
+ const day = happenedValue;
+ /** Sort key: the day it happened (the user's date, then the time if one was typed); with no date, the
