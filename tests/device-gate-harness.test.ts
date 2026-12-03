@@ -5,7 +5,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
 import { fileLabel, parseBoxes, parseCount, pickerOpen } from '../scripts/device-gate/checks';
-import { attempt, caught, decide, type Attempt } from '../scripts/device-gate/gate';
+import { attempt, caught, decide, type Attempt } from '@seq23/device-gate';
 import { copy } from '../src/strings';
 
 // AXe's describe-ui shape: frames in points, the testID as AXUniqueId.
@@ -91,16 +91,16 @@ test('a check\'s tries: pass only with no app failure; a failure twice is a susp
 test('a crash report of the app during a try is found and read as one line; an older one or another app\'s is not', async () => {
   const { mkdtempSync, writeFileSync: w, utimesSync } = await import('node:fs');
   const { join: j } = await import('node:path'); const { tmpdir } = await import('node:os');
-  const { crashReports, crashSummary } = await import('../scripts/device-gate/gate');
+  const { crashReports, crashSummary } = await import('../node_modules/@seq23/device-gate/src/gate');
   const d = mkdtempSync(j(tmpdir(), 'crash-')), now = Date.now();
   const body = { exception: { type: 'EXC_CRASH', signal: 'SIGABRT' }, faultingThread: 0, threads: [{ frames: [{ symbol: 'abort' }, { symbol: 'RCTFatal' }] }] };
   w(j(d, 'KeepMyProof-2026-11-28-194100.ips'), `{"app_name":"KeepMyProof"}\n${JSON.stringify(body)}`);
   w(j(d, 'Safari-2026-11-28-194100.ips'), '{}\n{}');
   w(j(d, 'KeepMyProof-2026-11-27-100000.ips'), '{}\n{}'); utimesSync(j(d, 'KeepMyProof-2026-11-27-100000.ips'), new Date(now - 86_400_000), new Date(now - 86_400_000));
-  const found = crashReports(now, d);
+  const found = crashReports(now, 'KeepMyProof', d);
   assert.deepEqual(found.map(f => f.split('/').pop()), ['KeepMyProof-2026-11-28-194100.ips']);
   assert.equal(crashSummary(found[0]!), 'EXC_CRASH | SIGABRT | abort < RCTFatal');
-  assert.deepEqual(crashReports(now, j(d, 'none')), []);
+  assert.deepEqual(crashReports(now, 'KeepMyProof', j(d, 'none')), []);
 });
 
 test('the file picker is read with OCR: a box from the top-left becomes its centre in points', () => {
@@ -172,7 +172,7 @@ test('a check walks past a miss and fails once at its end with every miss; a mis
   assert.deepEqual(attempt(() => 'clean', []), { result: 'pass', why: 'clean' });
   assert.equal(attempt(() => { throw new TestError('AXe blind'); }, []).result, 'not-run');
   // The mutation proof: a fail counts only when its why names every break the patch lists.
-  assert.equal(caught(a, ['items titled "Gate invented lease"', 'items titled "Gate invented photo"']), null);
-  assert.match(caught({ result: 'fail', why: '1 miss: 0 items titled "Gate invented lease"' }, ['Gate invented lease', 'Gate invented photo'])!, /without "Gate invented photo"/);
-  assert.equal(caught({ result: 'not-run', why: 'x' }, []), 'not-run');
+  assert.equal(caught([a], ['items titled "Gate invented lease"', 'items titled "Gate invented photo"']), true);
+  assert.equal(caught([{ result: 'fail', why: '1 miss: 0 items titled "Gate invented lease"' }], ['Gate invented lease', 'Gate invented photo']), false);
+  assert.equal(caught([{ result: 'not-run', why: 'x' }], []), false);
 });

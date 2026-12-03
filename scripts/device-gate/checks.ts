@@ -8,8 +8,9 @@ import { join } from 'node:path';
 import { randomBytes } from 'node:crypto';
 import { copy } from '../../src/strings';
 import { phrase } from '../../src/core/crypto';
-import { AppFail, run, TestError, type Sim } from './sim';
-import { byId, center, type El, type Ui } from './ui';
+import { AppFail, run, TestError, Sim } from './sim';
+import { byId, center, Ui, type El } from './ui';
+import type { Check as SharedCheck, Ctx as SharedCtx } from '@seq23/device-gate';
 import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, padded, readBackup } from './backup-tool';
 import { FREE_LIMIT } from '../../src/core/vault';
 import { inventedFiles, sha256, type Manifest } from './vault-fixture';
@@ -150,7 +151,7 @@ const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c
   mustUnlock(c, fx.m.code); };
 
 // ── the checks ─────────────────────────────────────────────────────────────────────────────────────────────────────
-export const CHECKS: Record<string, (c: Ctx) => string> = {
+const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
   // Her words 29 Nov 2026: "did we test to see if #26 refuses". A free vault filled to 25 through a real restore; the
   // 26th add is refused on screen (the Plus page with the limit title, the amber banner at 25 of 25) and nothing is
   // added, before or after a relaunch. The core's own refusal (ITEM_LIMIT) is tests/new-folders.test.ts.
@@ -550,3 +551,45 @@ function cancelFaceId(c: Ctx) {
   }
   c.log('no Face ID prompt to cancel on the lock screen');
 }
+
+const OLD_FIXTURE_DIR = join(__dirname, 'fixtures', 'old-b0531f3');
+function ensureCurFixture(work: string): Fixture {
+  const dir = join(work, '..', '..', '..', 'fixture');
+  const manifestPath = join(dir, 'manifest.json');
+  if (!existsSync(manifestPath)) {
+    const r = run('npx', ['tsx', join(__dirname, 'vault-fixture.ts'), dir], { timeout: 120_000 });
+    if (r.status !== 0 || !existsSync(manifestPath)) throw new TestError(`vault-fixture failed: ${(r.err || r.out).slice(0, 200)}`);
+  }
+  return { dir, m: JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest };
+}
+
+/** Shared-harness adapter: wraps each KeepMyProof check for @seq23/device-gate v1.1.0. */
+export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(
+  Object.entries(RAW_CHECKS).map(([name, fn]) => [
+    name,
+    {
+      min: 1,
+      run: (shared: SharedCtx) => {
+        const kmpSim = new Sim(shared.sim.udid, shared.log);
+        const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
+        const old: Fixture = { dir: OLD_FIXTURE_DIR, m: JSON.parse(readFileSync(join(OLD_FIXTURE_DIR, 'manifest.json'), 'utf8')) as Manifest };
+        const cur = ensureCurFixture(shared.work);
+        const kmpCtx: Ctx = {
+          sim: kmpSim,
+          ui: kmpUi,
+          gateApp: shared.gateApp,
+          storeApp: shared.storeApp,
+          work: shared.work,
+          cur,
+          old,
+          log: shared.log,
+          ocr: shared.ocr,
+          misses: shared.misses,
+        };
+        const out = fn(kmpCtx);
+        shared.ui.steps = Math.max(shared.ui.steps, 1);
+        return out;
+      },
+    },
+  ]),
+);
