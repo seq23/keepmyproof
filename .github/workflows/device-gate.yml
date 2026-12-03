@@ -28,7 +28,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   gate:
-    uses: seq23/device-gate/.github/workflows/gate.yml@fc27b091ed067249bd5b33ff67e18423f4cff006   # v1.1.0
+    uses: seq23/device-gate/.github/workflows/gate.yml@d659526f639c82400a25b4261d8f78e2b4891648   # v1.1.1
     with:
       app-name: KeepMyProof
       build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
