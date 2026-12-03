@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-02T12:24:29.607Z",
+  "generated_at": "2026-12-03T16:29:36.917Z",
   "state": "running",
-  "published": 10,
+  "published": 12,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 527,
+  "ai_bot_hits": 564,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 1,
-  "held_by_cap": 0,
+  "held_by_cap": 8,
   "redirected": [
     {
       "query": "how many hours a day can a 17 year old work",
@@ -36,16 +36,13 @@
   ],
   "cap": {
     "max_live_pages": 31,
-    "live": 29,
-    "room": 2,
+    "live": 31,
+    "room": 0,
     "why": "up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)"
   },
   "notes": [
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W48 (status not_read)); could not tell this run",
-    "BUILD: \"maximum hours allowed to work in a week under 18\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD: \"muskogee ok va regional office\" not written: product-claim check: the free model did not return {\"claims\":[{sentence, supported}]}; it stays queued for the next run",
-    "BUILD gate notes (not blocking): 3 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
-    "IndexNow: 3 new page(s) not live yet; submitted when they answer 200"
+    "BUILD held by the cap: 31 live engine page(s), cap 31 (up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)); 8 more page(s) today would have gone over it, those searches stay queued",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json"
   ],
   "lanes": {
     "ratio": {
@@ -53,7 +50,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 15,
+      "pages": 17,
       "measured": 6,
       "top3": 0,
       "hit_rate": 0
@@ -89,9 +86,9 @@
     "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W48 (status not_read)",
-    "week": "2026-W48",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W49",
+    "misses": 1,
     "strengthened": [],
     "new_candidates": [
       {
@@ -108,10 +105,14 @@
       {
         "id": "ea34474537a9bc3b6ec6d71d5338e95508f180a7",
         "reason": "not an engine page"
+      },
+      {
+        "id": "8223c02ec09e97355950794e19a7f470890d73fb",
+        "reason": "not an engine page"
       }
     ],
     "rejected": [],
-    "could_not_tell": 2
+    "could_not_tell": 1
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -163,5 +164,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/46880749551"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47151166023"
 }

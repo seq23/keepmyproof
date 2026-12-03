@@ -1,0 +1,81 @@
+{
+  "h1": "How many hours is a teen allowed to work per week?",
+  "title_lead": "Teenage work hour limits and rules",
+  "meta_description": "Federal and state laws limit how many hours teens can work per week based on their age and whether school is in session. Learn the rules for 14 to 17-year-olds.",
+  "direct_answer": "Teenage work hours are regulated by the Fair Labor Standards Act and state laws. For 14 and 15-year-olds, the limit is 18 hours during a school week and 40 hours when school is out. Teens aged 16 and 17 generally have no federal hourly limits, though many states set their own restrictions.",
+  "sections": [
+    {
+      "heading": "What are the limits for 14 and 15-year-olds?",
+      "paragraphs": [
+        "Federal law is very specific for younger teens to ensure work does not interfere with their education or health. When school is in session, these minors cannot work more than 3 hours on a school day or more than 18 hours in a total week. During summer breaks or school holidays, the limit increases to 8 hours per day and 40 hours per week. They are also restricted to working between 7 a.m. and 7 p.m., though this extends to 9 p.m. during the summer months.",
+        "It is important to keep your own records of these shifts if you believe a workplace is exceeding these limits. KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, and notes you already have. You can use it to save photos of your timecards or schedules. Everything you add is encrypted on the phone and locked behind an app passcode. This ensures your workplace evidence remains private and organized on your own device."
+      ],
+      "bullets": [
+        "Maximum 3 hours on a school day.",
+        "Maximum 18 hours during a school week.",
+        "Maximum 8 hours on a non-school day.",
+        "Maximum 40 hours during a non-school week.",
+        "Work must occur between 7 a.m. and 7 p.m. (9 p.m. in summer)."
+      ]
+    },
+    {
+      "heading": "Do 16 and 17-year-olds have hourly restrictions?",
+      "paragraphs": [
+        "Under federal law, there are no limits on the number of hours or the times of day that 16 and 17-year-olds may work. They can be scheduled for any number of hours, including overtime. However, they are still prohibited from performing jobs that the Department of Labor deems hazardous, such as operating certain power-driven machinery or handling explosives. While federal law is flexible for this age group, many states have passed their own laws that are stricter than the federal standard.",
+        "If you are a parent or a teen in a state with stricter rules, you might want to track hours to ensure compliance. KeepMyProof has a workplace evidence folder with suggested checklists to help you stay organized. It is not in the App Store or Google Play yet but is coming soon. The app has no account, no ads, and no analytics. It never sends your papers to AI, keeping your personal work history entirely under your control on your one phone."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How do state laws affect these weekly limits?",
+      "paragraphs": [
+        "When federal and state laws differ, the law that provides the most protection to the minor usually applies. Some states limit 16 and 17-year-olds to 20 or 28 hours per week during the school year, even though federal law allows more. Other states require specific work permits or certificates that must be signed by a parent and a school official before the teen can start their first day of employment.",
+        "You can save a photo of your work permit or your state's labor law poster within the app. KeepMyProof is educational only and is not legal advice or a law firm. It provides a secure vault for the documents you are allowed to have. Your papers leave the phone only when you send a PDF yourself or save your encrypted backup file where you choose. This makes it easier to keep your employment documents in one place without syncing them to a cloud service."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "How should you document your work hours?",
+      "paragraphs": [
+        "Keeping a personal log of your start and end times is a practical way to monitor your weekly totals. You can take screenshots of digital schedules or photos of paper time sheets. If you encounter a problem at work regarding your hours, having your own dated records can be helpful for your own reference. Each item you save in KeepMyProof has two dates: the date the work happened, which you enter, and the date the record was saved.",
+        "The app is free for the first 25 items, and adding stops at 25 while viewing and exporting remain free. If you need more space, KeepMyProof Plus adds unlimited items for a one-time fee. You can turn a folder into one PDF with an index to see your entire work history at once. This is a private way to keep your evidence without it appearing in your phone's main camera roll or being visible to others who might handle your phone."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "How many days a week can a minor work?",
+      "a": "Federal law does not set a specific limit on the number of days per week a minor can work, but the total weekly hours must stay within legal limits. Some states require at least one full day of rest every seven days. You should check your specific state labor department rules."
+    },
+    {
+      "q": "How many hours can a minor work during the summer?",
+      "a": "During summer break, 14 and 15-year-olds can work up to 40 hours per week and 8 hours per day. For those 16 and older, federal law does not limit summer hours at all. State laws may still apply, so it is important to verify local regulations for your specific age."
+    },
+    {
+      "q": "How many hours can a part-time 17-year-old work?",
+      "a": "A 17-year-old has no federal hourly limits and can work full-time or part-time hours. However, their school may have attendance requirements that limit their availability. Many states also impose their own night-work restrictions or maximum weekly hours for 17-year-olds to ensure they have enough time for their high school studies."
+    },
+    {
+      "q": "What happens if a teen works too many hours?",
+      "a": "If an employer schedules a minor for more hours than the law allows, they may face significant fines and penalties from the Department of Labor. The teen is not typically in legal trouble, but the business must change the schedule to follow the rules. Keeping your own time logs helps identify these issues."
+    }
+  ],
+  "facts_heading": "Before you check your work schedule",
+  "facts": [
+    {
+      "claim": "Minors aged 14 and 15 are limited to 18 hours of work during any week when school is in session.",
+      "source_url": "https://www.dol.gov/agencies/whd/overtime",
+      "source_name": "U.S. Department of Labor",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "Employers must follow the stricter standard if a state law regarding child labor differs from the federal Fair Labor Standards Act.",
+      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
+      "source_name": "U.S. Department of Labor",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}

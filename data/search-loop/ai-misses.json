@@ -19,6 +19,14 @@
         "page_url": "https://keepmyproof.com/questions/do-screenshots-count-as-evidence",
         "at": "2026-11-27"
       }
+    },
+    "2026-W49": {
+      "8223c02ec09e97355950794e19a7f470890d73fb": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://keepmyproof.com/questions/what-to-do-when-a-parent-dies",
+        "at": "2026-12-03"
+      }
     }
   },
   "reads": [
@@ -84,6 +92,13 @@
       "status": "could_not_tell",
       "week": "2026-W48",
       "reason": "Boss OS did not read AI answers in 2026-W48 (status not_read)"
+    },
+    {
+      "at": "2026-12-03T16:29:36.917Z",
+      "status": "read",
+      "week": "2026-W49",
+      "misses": 1,
+      "rejected": 0
     }
   ]
 }
