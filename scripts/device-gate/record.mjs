@@ -9,7 +9,7 @@
 //      node scripts/device-gate/record.mjs --owner-waiver --build <n> --by "<her words>" --date <YYYY-MM-DD>
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { DEVICE_CHECKS, SIMULATOR_CHECKS, PURCHASE_CHECK, purchaseProblems, waiverProblems, waiverLine } from '../release-gate.mjs';
-import { SMOKE } from './result.mjs';
+const SMOKE = 'store-build-smoke';
 
 /** @param {any} result @param {{ run: string, version: string | undefined }} o */
 export function record(result, { run, version }) {

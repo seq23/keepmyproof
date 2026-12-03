@@ -26,7 +26,7 @@ test('every grouped check has its code in checks.ts and checks.ts has no check o
   assert.deepEqual(Object.keys(CHECKS).sort(), [...ALL].sort());
   const wf = readFileSync('.github/workflows/device-gate.yml', 'utf8');
   assert.match(wf, /seq23\/device-gate\/\.github\/workflows\/gate\.yml@[0-9a-f]{40}/, 'workflow pins shared device-gate by commit SHA');
-  assert.match(wf, /# v1\.1\.0/);
+  assert.match(wf, /# v1\.1\.1/);
   assert.match(wf, /schedule:/);
   assert.match(wf, /workflow_dispatch:/);
   assert.doesNotMatch(wf, /pull_request:/);
