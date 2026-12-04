@@ -7,3 +7,7 @@ Read AGENTS.md first: it holds the working rules for this repository.
 - Website: `site/` (static, Cloudflare Pages). Landing pages and the /vault hub: `site/landings.mjs`.
   Identity and sameAs: `site/data/entity.json`.
 - Search data: `data/search-console/` is written daily by `.github/workflows/search-console-daily.yml`.
+
+## Company brain
+
+Read `~/Brains/keepmyproof.md` (this app's facts, priorities, voice and settled decisions) and `~/Brains/spry.md` (what every Spry Labs app shares) before any work. New business facts go to the brain via Boss OS, not into this repo or memory. Repo how-tos stay in `docs/`.
