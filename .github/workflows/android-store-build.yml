@@ -1,7 +1,8 @@
 name: Android internal build
 # Manual only. Builds the Play App Bundle (.aab) on a free GitHub Ubuntu runner with `eas build --local`
 # (no EAS cloud minutes), signs it with the upload key EAS already holds (fetched via EXPO_TOKEN), and
-# sends it to the Play INTERNAL testing track as a DRAFT (eas.json submit.internal). Nothing goes to
+# sends it to the Play INTERNAL testing track as a DRAFT with the Play Developer API (scripts/store/play-internal-upload.mjs,
+# not Expo's submission queue, which held versionCode 9 for over an hour on 4 Dec 2026). Nothing goes to
 # production or review. The .aab is never uploaded as an artifact: the repo is public.
 on:
   workflow_dispatch:
@@ -57,8 +58,10 @@ jobs:
         run: |
           [ -n "$SA" ] || { echo "NAMED STOP [SECRET_MISSING] GOOGLE_PLAY_UPLOAD_SA_JSON is not set"; exit 2; }
           umask 077; printf '%s' "$SA" > play-sa.json
-      - name: Submit to Play internal track (draft)
-        run: npx --yes eas-cli@latest submit --platform android --profile internal --path app.aab --non-interactive
+      - name: Upload to Play internal track (draft)
+        env:
+          GOOGLE_PLAY_UPLOAD_SA_JSON: ${{ secrets.GOOGLE_PLAY_UPLOAD_SA_JSON }}
+        run: node scripts/store/play-internal-upload.mjs "${{ steps.version.outputs.code }}" app.aab
       - name: Prove the draft is on the internal track
         run: node scripts/store/play-track-check.mjs play-sa.json "$PACKAGE" "${{ steps.version.outputs.code }}"
       - name: Remove Play service account key

@@ -148,7 +148,7 @@ export async function stops({ env, version, readJson, probe, supportEmail, mx, n
  *  iOS has no tester-only binary: every store-distribution build is uploaded to App Store Connect, and the build
  *  App Review gets is one of them (ios-store-build.yml builds "testflight"; Apple's 5.6 rejection was of such a
  *  build). So every iOS store build, whatever its profile name, gets the full gate. The one tester build is
- *  Android "internal": a draft on Play's internal testing track (eas.json submit.internal), never in Play review.
+ *  Android "internal": a draft on Play's internal testing track (scripts/store/play-internal-upload.mjs), never in Play review.
  *  Builds for internal distribution (development, preview) never reach a store and get none. A profile eas.json
  *  does not name, or an eas.json that cannot be read, gets the full gate: an unknown build is never let through. */
 export const BETA_PROFILES = { internal: 'android' };
