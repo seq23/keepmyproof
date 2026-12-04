@@ -74,10 +74,13 @@ export function readPage(html) {
   const main = html.slice(html.indexOf('<main'));
   const h1 = m1(/<h1[^>]*>([\s\S]*?)<\/h1>/, main), answer = m1(/<p class="definition answer">([\s\S]*?)<\/p>/, main);
   if (!h1 || !answer) return null;
-  // The page's own checklist: the first plain list whose items are not links.
+  // The page's own list: on a checklist page the first plain list whose items are not links; on a state
+  // page its sourced facts (<ul class="facts">), each without its "[n]" source mark. State pages have had
+  // no plain checklist since 25 Nov 2026 (#81 moved it to the hub), and reading only plain lists left
+  // 7 pages in the queue and nothing posted from 25 Nov to 3 Dec (run 47162960073).
   let bullets = [];
-  for (const [, inner] of main.matchAll(/<ul>([\s\S]*?)<\/ul>/g)) {
-    const items = [...inner.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1]);
+  for (const [, inner] of main.matchAll(/<ul(?: class="facts")?>([\s\S]*?)<\/ul>/g)) {
+    const items = [...inner.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(x => x[1].replace(/\s*<a\b[^>]*>\[\d+\]<\/a>/g, ''));
     if (items.length >= 3 && !items.some(i => /<a\b/.test(i))) { bullets = items.map(text).slice(0, 5); break; }
   }
   if (bullets.length < 3) return null;
@@ -117,11 +120,13 @@ export function queue(dist, hubs) {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export function postHtml(p) {
-  const lead = p.kind === 'state' ? 'Papers people often keep for this:' : 'What to gather:';
+  // A state page's answer is built from its own facts, so a fact the answer already says is not listed again.
+  const bullets = p.bullets.filter(b => !p.answer.includes(b));
+  const lead = p.kind === 'state' ? 'Also from the official sources:' : 'What to gather:';
   return [
     `<p>${esc(p.answer)}</p>`,
-    `<p><strong>${lead}</strong></p>`,
-    `<ul>${p.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>`,
+    bullets.length ? `<p><strong>${lead}</strong></p>` : '',
+    bullets.length ? `<ul>${bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : '',
     p.sources.length ? `<p>Facts from official sources: ${esc(p.sources.join('; '))}${p.checked ? ` (checked ${esc(p.checked)})` : ''}.</p>` : '',
     '<p><em>Educational only. Not legal advice.</em></p>',
     `<p><a href="${esc(p.url)}">Read the full guide on KeepMyProof</a></p>`,
@@ -249,6 +254,9 @@ export async function main({ argv = process.argv.slice(2), env = process.env, ht
   for (const r of rows) {
     if (r.state === 'post_refused') { log(`NAMED STOP [SYNDICATE_POST_REFUSED] ${r.lane}: ${r.error}`); fail = 1; }
     if (r.state === 'posting' && r.unposted && r.room && !r.posted) { log(`NAMED STOP [SYNDICATE_POSTED_NOTHING] ${r.lane}: ${r.unposted} pages waiting, room ${r.room}, nothing posted`); fail = 1; }
+    // Set up, with room today, and every queued page already posted: the lane has run dry (or the queue
+    // stopped reading pages), never a quiet green day.
+    if (r.state === 'posting' && r.unposted === 0 && r.room) { log(`NAMED STOP [SYNDICATE_QUEUE_EMPTY] ${r.lane}: all ${pages.length} queued pages already posted, room ${r.room}, nothing left to post`); fail = 1; }
   }
   return fail;
 }
