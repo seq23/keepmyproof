@@ -1,6 +1,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { runLane, SECRETS, WPCOM_SITE, type Page } from '../scripts/syndicate.mjs';
+import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { main, postHtml, readPage, runLane, SECRETS, WPCOM_SITE, type Page } from '../scripts/syndicate.mjs';
 
 const page = (n: number): Page => ({ url: `https://keepmyproof.com/divorce/x/state-${n}`, path: `/divorce/x/state-${n}`, title: `Guide ${n}`,
   answer: 'Invented answer for a test page.', bullets: ['One', 'Two', 'Three'], sources: [], checked: null, kind: 'state', folder: 'divorce' });
@@ -70,4 +73,45 @@ test('wordpress: a 500 is still a refused post (red run), not a token stop', asy
   const r = await runLane('wordpress', { pages, ledger, env: { KMP_WPCOM_ACCESS_TOKEN: 't' }, http: f.http as any, now: new Date('2026-11-09T15:00:00Z'), dry: false });
   assert.equal(r.state, 'post_refused');
   assert.equal(r.stop, undefined);
+});
+
+// A built state page in the shape site/build.mjs writes since 25 Nov 2026 (#81): its only list of plain
+// text is the sourced facts (<ul class="facts">, each with a "[n]" source mark); every plain <ul> is links.
+const statePage = (path = '/divorce/child-support-guidelines/ohio') => `<html><head><link rel="canonical" href="https://keepmyproof.com${path}"></head><body>
+<main><nav class="crumbs"><a href="/">Home</a></nav><h1>How child support works in Ohio</h1>
+<p class="definition answer">Ohio child support ends at 18. Support continues up to age 19 in high school.</p>
+<h2>What the official sources say</h2><ul class="facts"><li>Ohio child support ends at 18. <a href="https://court.example/a" rel="noopener" aria-label="Court A">[1]</a></li><li>Support continues up to age 19 in high school. <a href="https://court.example/a" rel="noopener" aria-label="Court A">[1]</a></li><li>The worksheet divides cash medical support by income share. <a href="https://court.example/b" rel="noopener" aria-label="Court B">[2]</a></li></ul>
+<p class="sub">Sources:</p><ol class="sources"><li><a href="https://court.example/a">Court A</a></li><li><a href="https://court.example/b">Court B</a></li></ol>
+<h2>More for Ohio</h2><ul><li><a href="/divorce/custody-and-parenting-plans/ohio">Custody in Ohio</a></li><li><a href="/divorce/divorce-records/ohio">Divorce records in Ohio</a></li><li><a href="/divorce-document-checklist">Checklist</a></li></ul>
+<ul class="links"><li><a href="/divorce/child-support-guidelines/indiana">Indiana</a></li></ul></main></body></html>`;
+
+test('a built state page is queued: its sourced facts are the list, without the [n] marks (run 47162960073: 7 pages, nothing posted)', () => {
+  const p = readPage(statePage());
+  assert.ok(p, 'the state page was not read as a guide');
+  assert.equal(p.kind, 'state');
+  assert.equal(p.folder, 'divorce');
+  assert.deepEqual(p.bullets, ['Ohio child support ends at 18.', 'Support continues up to age 19 in high school.', 'The worksheet divides cash medical support by income share.']);
+  assert.deepEqual(p.sources, ['Court A', 'Court B']);
+});
+
+test('a post never lists a fact its opening answer already says', () => {
+  const html = postHtml(readPage(statePage())!);
+  assert.equal(html.split('Ohio child support ends at 18.').length - 1, 1, html);
+  assert.match(html, /<li>The worksheet divides cash medical support by income share\.<\/li>/);
+  assert.ok(!/\[\d\]/.test(html), 'a [n] source mark reached the post');
+});
+
+test('a lane set up with room today and every queued page already posted exits 1 by name, never a quiet green day', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-synd-')), dist = join(dir, 'dist'), ledgerPath = join(dir, 'ledger.json');
+  mkdirSync(join(dist, 'divorce/child-support-guidelines'), { recursive: true });
+  writeFileSync(join(dist, 'divorce/child-support-guidelines/ohio.html'), statePage());
+  const url = 'https://keepmyproof.com/divorce/child-support-guidelines/ohio';
+  writeFileSync(ledgerPath, JSON.stringify(['blogger', 'wordpress'].map(lane => ({ lane, url, day: '2026-11-24', at: '2026-11-24T15:00:00Z', id: 'x' }))));
+  const env = Object.fromEntries([...SECRETS.blogger, ...SECRETS.wordpress].map(k => [k, 'set']));
+  const f = fakeHttp(), lines: string[] = [];
+  const code = await main({ argv: [], env, http: f.http as any, now: new Date('2026-12-03T17:29:00Z'), dist, ledgerPath, log: (l: string) => lines.push(l) });
+  assert.equal(code, 1, lines.join('\n'));
+  assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] blogger')), lines.join('\n'));
+  assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] wordpress')), lines.join('\n'));
+  assert.equal(f.posts().length, 0);
 });
