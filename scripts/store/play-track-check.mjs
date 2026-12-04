@@ -1,4 +1,4 @@
-// After `eas submit` (Android, profile "internal"): prove the upload really reached Play, read-only.
+// After play-internal-upload.mjs (android-store-build.yml): prove the upload really reached Play, read-only.
 // Passes only when this versionCode is a DRAFT release on the internal track and on no other track
 // (production, closed or open testing). Opens a throwaway edit to read the tracks, then deletes it.
 // Usage: node scripts/store/play-track-check.mjs <service-account.json> <package> <versionCode>
