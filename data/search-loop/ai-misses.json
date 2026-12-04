@@ -26,6 +26,17 @@
         "reason": "not an engine page",
         "page_url": "https://keepmyproof.com/questions/what-to-do-when-a-parent-dies",
         "at": "2026-12-03"
+      },
+      "04273560044fa39e1f5546147e6c2803086080d7": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://keepmyproof.com/questions/do-screenshots-count-as-evidence",
+        "at": "2026-12-04"
+      },
+      "1f923504bb0b88f7b30cde94bec7d88b4c76174c": {
+        "action": "strengthened",
+        "page_url": "https://keepmyproof.com/questions/what-documentation-is-needed-for-a-divorce/",
+        "at": "2026-12-04"
       }
     }
   },
@@ -98,6 +109,13 @@
       "status": "read",
       "week": "2026-W49",
       "misses": 1,
+      "rejected": 0
+    },
+    {
+      "at": "2026-12-04T21:57:17.591Z",
+      "status": "read",
+      "week": "2026-W49",
+      "misses": 3,
       "rejected": 0
     }
   ]

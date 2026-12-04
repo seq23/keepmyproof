@@ -67,6 +67,15 @@
         "Controlled access for attorney or agent",
         "Regular updates as new documents arrive"
       ]
+    },
+    {
+      "heading": "How can an app help you keep divorce papers secure and private?",
+      "paragraphs": [
+        "Going through a divorce means collecting tax forms, bank statements, and text messages that show what is happening. Keeping these papers safe on your phone helps you stay ready when your lawyer asks for specific records. You need a secure place that only you can open, without relying on shared family folders or cloud drives that others might see.",
+        "KeepMyProof is a private vault for photos and documents that sits as a normal locked app on your home screen. Your papers stay encrypted on this one phone, which means they do not sync or open on any other device. If you use an iPhone, you can choose to remove the original from your standard photo library after importing, though your phone will ask to confirm and keep the file in Recently Deleted for thirty days. On Android, you delete the original yourself in your gallery app, because KeepMyProof never deletes your original files automatically.",
+        "Organizing your records early prevents last-minute scrambling when deadlines approach. You can group documents by category, such as property deeds, income records, or communication logs, so you can find them instantly. Keeping your files in a dedicated vault protects your privacy and ensures your important proof remains right where you need it throughout your case. Read the [disclaimer](https://keepmyproof.com/disclaimer) before you begin, and explore the [vault hub](https://keepmyproof.com/vault) to learn more about how your files are stored."
+      ],
+      "bullets": []
     }
   ],
   "faq": [
@@ -85,6 +94,10 @@
     {
       "q": "Can I use photos of documents instead of originals?",
       "a": "Clear, legible photos or scans are usually acceptable for attorney review and negotiation. Courts may require certified copies of vital records like birth or marriage certificates. Always verify local rules for filing."
+    },
+    {
+      "q": "What app can I use to keep evidence organized during a divorce?",
+      "a": "You can use KeepMyProof, which is a private vault for photos and documents that acts as a normal locked app on your home screen. It keeps your files encrypted on this one phone without syncing to other devices, helping you keep your records safe, private, and easy to find when needed."
     }
   ],
   "facts": [

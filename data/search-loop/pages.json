@@ -37,6 +37,18 @@
           "checkpoint": "w2",
           "lane": "striking",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-04",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": true,
+          "checkpoint": "w4",
+          "lane": "striking",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -176,7 +188,7 @@
         "what is considered a hostile work environment"
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -282,8 +294,23 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"Can I use photos of documents instead of originals\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
-      "indexed": false
+      "inspected_at": "2026-12-04",
+      "indexed": false,
+      "modified_at": "2026-12-04",
+      "strengthen": {
+        "at": "2026-12-04",
+        "before_hash": "7af3208484fad95ae4ae8bab7a7e2147f48f42c70a2179eb0524aa41f18b51aa",
+        "after_hash": "1f78a3658af5c145813c7eb4ec5f14dab6080f3d381144636bcc276e042629c6",
+        "baseline_position": null,
+        "queries": [
+          "What app can I use to keep evidence organized during a divorce?"
+        ],
+        "trigger": "ai_miss",
+        "ai_miss_ids": [
+          "1f923504bb0b88f7b30cde94bec7d88b4c76174c"
+        ],
+        "week": "2026-W49"
+      }
     },
     {
       "slug": "what-are-discovery-documents-in-a-divorce",
@@ -331,7 +358,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Are discovery documents public record?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -378,7 +405,7 @@
         "b5 FAQ answer is 62 words (aim 40-60): \"Do I need a lawyer before I file for divorce?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -436,7 +463,7 @@
           "near-duplicate of /site/questions/how-to-prepare-divorce-documents-yourself/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -484,7 +511,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Do I need a lawyer to get a consent order?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -533,7 +560,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"What if my spouse files in another state first?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -594,7 +621,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-texas/ (similarity 0.98)"
         ]
       },
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -654,7 +681,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-florida/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -713,7 +740,7 @@
         "b4 direct answer under the H1 is 32 words (aim 40-60)"
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -772,7 +799,7 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do I need a lawyer to file for divorce in Massachu\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -819,7 +846,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"How long should the letter be?\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -917,7 +944,7 @@
         ]
       },
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -992,7 +1019,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I get a death certificate the same day?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -1065,7 +1092,7 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false,
       "winner": "2026-11-23"
     },
@@ -1129,7 +1156,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What if I need a copy for a VA disability claim?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -1194,7 +1221,7 @@
         "b5 FAQ answer is 64 words (aim 40-60): \"Can i request a death certificate by phone\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -1271,7 +1298,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-03",
+      "inspected_at": "2026-12-04",
       "indexed": false
     },
     {
@@ -1880,7 +1907,8 @@
       "checks": {},
       "gate_notes": [
         "b1 title does not put the search first"
-      ]
+      ],
+      "indexnow_at": "2026-12-04"
     },
     {
       "slug": "maximum-hours-allowed-to-work-in-a-week-under-18",
@@ -1928,7 +1956,8 @@
           "after_hash": "f0791f3f4d16a56181a87b32ec880ae5049f882fb7b2eec41268acff89f7ee14"
         }
       ],
-      "checks": {}
+      "checks": {},
+      "indexnow_at": "2026-12-04"
     }
   ],
   "dropped": [
