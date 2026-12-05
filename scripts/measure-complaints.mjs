@@ -60,17 +60,41 @@ export function countThemes(reviews) {
   return counts;
 }
 
-async function reviewsOf(id) {
+/**
+ * Up to 3 pages of an app's most recent reviews. A refused page (not 2xx) or an EMPTY FIRST PAGE is a feed
+ * that was not read, never "0 recent reviews": 1 Dec 2026 every one of the 7 feeds came back with nothing,
+ * the old code counted that as 0 reviews each (SAMPLE_TOO_SMALL) and the month went unmeasured. Each page
+ * is tried 3 times with a pause; still nothing → throws, and main() names it FEED_UNREAD with the reason.
+ */
+export async function reviewsOf(id, { fetchImpl = fetch, pause = (ms) => new Promise((r) => setTimeout(r, ms)), tries = 3 } = {}) {
   const out = [];
   for (let page = 1; page <= 3; page++) {
-    const r = await fetch(`https://itunes.apple.com/us/rss/customerreviews/page=${page}/id=${id}/sortby=mostrecent/json`, { signal: AbortSignal.timeout(20000) });
-    if (!r.ok) break;
-    const entries = (await r.json())?.feed?.entry || [];
-    const list = (Array.isArray(entries) ? entries : [entries]).filter((e) => e['im:rating']);
+    let list = null, why = '';
+    for (let t = 1; t <= tries && !list; t++) {
+      if (t > 1) await pause(5000 * t);
+      try {
+        const r = await fetchImpl(`https://itunes.apple.com/us/rss/customerreviews/page=${page}/id=${id}/sortby=mostrecent/json`, { signal: AbortSignal.timeout(20000) });
+        if (!r.ok) { why = `Apple answered ${r.status}`; continue; }
+        const entries = (await r.json())?.feed?.entry || [];
+        const got = (Array.isArray(entries) ? entries : [entries]).filter((e) => e['im:rating']);
+        if (got.length || page > 1) list = got; else why = 'the feed answered with no reviews';
+      } catch (e) { why = String(e?.message ?? e).slice(0, 80); }
+    }
+    if (!list) {
+      if (page === 1) throw new Error(`${why} (${tries} tries)`);
+      break; // a later page that will not load: keep the pages already read
+    }
     if (!list.length) break;
     out.push(...list.map((e) => ({ title: e.title?.label || '', body: e.content?.label || '' })));
   }
   return out;
+}
+
+/** Apps whose feed was not read this month keep last month's measured row (its own dated sample), so a
+ * page that was live never vanishes because Apple's feed blinked. Pure. */
+export function keepUnread(rows, prevApps = [], unreadSlugs = []) {
+  const have = new Set(rows.map((r) => r.slug));
+  return [...rows, ...prevApps.filter((a) => unreadSlugs.includes(a.slug) && !have.has(a.slug))];
 }
 
 /**
@@ -84,10 +108,10 @@ export function carryFirstMeasured(rows, prevApps = [], today) {
 }
 
 async function main() {
-  const today = new Date().toISOString().slice(0, 10), rows = [], stops = [];
+  const today = new Date().toISOString().slice(0, 10), rows = [], stops = [], unread = [];
   for (const c of COMPETITORS) {
     let reviews = [];
-    try { reviews = await reviewsOf(c.id); } catch (e) { stops.push(`NAMED STOP [FEED_UNREAD] ${c.name}: ${e.message}`); continue; }
+    try { reviews = await reviewsOf(c.id); } catch (e) { stops.push(`NAMED STOP [FEED_UNREAD] ${c.name}: ${e.message}`); unread.push(c.slug); continue; }
     if (reviews.length < MIN_SAMPLE) { stops.push(`NAMED STOP [SAMPLE_TOO_SMALL] ${c.name}: ${reviews.length} recent reviews (< ${MIN_SAMPLE}); no page`); continue; }
     rows.push({ ...c, measured: today, sample: reviews.length, counts: countThemes(reviews),
       store_url: `https://apps.apple.com/us/app/id${c.id}`, feed_url: `https://itunes.apple.com/us/rss/customerreviews/id=${c.id}/sortby=mostrecent/json` });
@@ -96,9 +120,10 @@ async function main() {
   if (!rows.length) { console.error('NAMED STOP [NO_REVIEWS_READ] no competitor feed could be read'); process.exit(2); }
   const file = join(ROOT, 'site', 'data', 'alternatives.json');
   const prev = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
-  rows.splice(0, rows.length, ...carryFirstMeasured(rows, prev?.apps, today));
+  rows.splice(0, rows.length, ...keepUnread(carryFirstMeasured(rows, prev?.apps, today), prev?.apps, unread));
   writeFileSync(file, JSON.stringify({ schema: 'kmp-alternatives-v1', method: 'Apple public reviews feed, US store, up to the 150 most recent reviews per app; a review counts as lost data only when it names what was lost (photos, videos or files; or messages and records) within four words of a loss word such as lost, gone or deleted, so \"bugs are gone\" or \"the price has gone up\" do not count; a price complaint names the subscription, price, charges or a refund. Rules: scripts/measure-complaints.mjs.', apps: rows, stops }, null, 1) + '\n');
   for (const r of rows) console.log(`${r.name}: ${r.sample} reviews, lost ${r.counts.lost} (files ${r.counts.lost_files}, messages ${r.counts.lost_messages}), price ${r.counts.price}`);
   if (prev) console.log(`previous run: ${prev.apps.map((a) => a.measured).join(',')}`);
+  console.log(`RESULT measured ${rows.filter((r) => r.measured === today).length} of ${COMPETITORS.length} apps; ${stops.filter((x) => x.includes('SAMPLE_TOO_SMALL')).length} too few reviews; ${unread.length} feed(s) not read, kept at last month's numbers`);
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
