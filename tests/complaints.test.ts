@@ -2,7 +2,7 @@
 // (review of #66, 21 Nov 2026: a bare lost|gone match counted "BUGS ARE GONE" and "the price has gone up").
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { countThemes } from '../scripts/measure-complaints.mjs';
+import { countThemes, reviewsOf, keepUnread } from '../scripts/measure-complaints.mjs';
 
 const r = (body: string) => ({ title: '', body });
 const NOT_LOSS = [
@@ -34,4 +34,33 @@ test('lost photos or files and lost messages are counted, each under what was lo
   for (const p of FILES) { const c = countThemes([r(p)]); assert.equal(c.lost_files, 1, p); assert.equal(c.lost, 1, p); }
   for (const p of MESSAGES) { const c = countThemes([r(p)]); assert.equal(c.lost_messages, 1, p); assert.equal(c.lost, 1, p); }
   assert.equal(countThemes([r('All my photos and messages are gone.')]).lost, 1);
+});
+
+// 1 Dec 2026 the monthly watch failed: all 7 feeds came back with nothing and each was counted as "0 recent
+// reviews". A feed that answers nothing or refuses is NOT READ (it throws → FEED_UNREAD), after 3 tries.
+const entry = (n: number) => Array.from({ length: n }, (_, i) => ({ 'im:rating': { label: '5' }, title: { label: `t${i}` }, content: { label: 'b' } }));
+const feed = (entries: unknown[]) => ({ ok: true, status: 200, json: async () => ({ feed: { entry: entries } }) });
+const noPause = async () => {};
+const read = reviewsOf as unknown as (id: number, o: Record<string, unknown>) => Promise<unknown[]>;
+test('an empty first page is not read: retried, then refused, never 0 reviews', async () => {
+  let calls = 0;
+  await assert.rejects(read(1, { fetchImpl: async () => { calls++; return feed([]); }, pause: noPause }), /no reviews \(3 tries\)/);
+  assert.equal(calls, 3);
+});
+test('a refused feed is not read', async () => {
+  await assert.rejects(read(1, { fetchImpl: async () => ({ ok: false, status: 503, json: async () => ({}) }), pause: noPause }), /503/);
+});
+test('a feed that answers on the second try is read', async () => {
+  let calls = 0;
+  const got = await read(1, { fetchImpl: async (u: string | URL | Request) => { calls++; return String(u).includes('page=1/') && calls === 1 ? feed([]) : String(u).includes('page=1/') ? feed(entry(50)) : feed([]); }, pause: noPause });
+  assert.equal(got.length, 50);
+});
+test('a later page that will not load keeps the pages already read', async () => {
+  const got = await read(1, { fetchImpl: async (u: string | URL | Request) => (String(u).includes('page=1/') ? feed(entry(50)) : { ok: false, status: 500, json: async () => ({}) }), pause: noPause });
+  assert.equal(got.length, 50);
+});
+test("an app whose feed was not read keeps last month's row; a read app is replaced", () => {
+  const prev = [{ slug: 'a', measured: '2026-11-01' }, { slug: 'b', measured: '2026-11-01' }, { slug: 'c', measured: '2026-11-01' }];
+  const out = keepUnread([{ slug: 'a', measured: '2026-12-01' }], prev, ['b']);
+  assert.deepEqual(out.map((r: { slug: string; measured: string }) => `${r.slug}@${r.measured}`), ['a@2026-12-01', 'b@2026-11-01']);
 });
