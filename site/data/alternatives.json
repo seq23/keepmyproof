@@ -8,13 +8,13 @@
    "app": "Secret Photo Vault: Keepsafe",
    "id": 510873505,
    "kind": "photo vault",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
-    "lost_files": 18,
+    "lost_files": 16,
     "lost_messages": 0,
     "price": 7,
-    "lost": 18
+    "lost": 16
    },
    "store_url": "https://apps.apple.com/us/app/id510873505",
    "feed_url": "https://itunes.apple.com/us/rss/customerreviews/id=510873505/sortby=mostrecent/json",
@@ -26,13 +26,13 @@
    "app": "Private Photo Vault - Pic Safe",
    "id": 417571834,
    "kind": "photo vault",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
-    "lost_files": 1,
+    "lost_files": 0,
     "lost_messages": 0,
-    "price": 3,
-    "lost": 1
+    "price": 7,
+    "lost": 0
    },
    "store_url": "https://apps.apple.com/us/app/id417571834",
    "feed_url": "https://itunes.apple.com/us/rss/customerreviews/id=417571834/sortby=mostrecent/json",
@@ -44,7 +44,7 @@
    "app": "Timestamp It - Proof Camera",
    "id": 327756085,
    "kind": "timestamp camera",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
     "lost_files": 0,
@@ -62,12 +62,12 @@
    "app": "AppClose",
    "id": 1019290876,
    "kind": "co-parenting app",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
     "lost_files": 0,
     "lost_messages": 2,
-    "price": 51,
+    "price": 49,
     "lost": 2
    },
    "store_url": "https://apps.apple.com/us/app/id1019290876",
@@ -80,12 +80,12 @@
    "app": "OurFamilyWizard Co-Parent App",
    "id": 497405393,
    "kind": "co-parenting app",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
     "lost_files": 0,
     "lost_messages": 0,
-    "price": 23,
+    "price": 26,
     "lost": 0
    },
    "store_url": "https://apps.apple.com/us/app/id497405393",
@@ -98,7 +98,7 @@
    "app": "TalkingParents: Co-Parent App",
    "id": 1092220726,
    "kind": "co-parenting app",
-   "measured": "2026-11-21",
+   "measured": "2026-12-05",
    "sample": 150,
    "counts": {
     "lost_files": 1,
