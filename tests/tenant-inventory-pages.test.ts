@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderAll } from '../site/build.mjs';
 import { htmlText } from '../site/lib/gate.mjs';
+import { STATES } from '../site/lib/states.mjs';
 import { TENANT_LANDINGS, CHECKED } from '../site/landings-tenant.mjs';
 
 const { files } = renderAll();
@@ -26,14 +27,23 @@ test('every state deposit deadline page quotes an official source with the date 
   assert.ok(states.length >= 25, `only ${states.length} state pages`);
   const verified = JSON.parse(readFileSync('site/data/verified/tenant.json', 'utf8'));
   // A source the weekly re-check could not reach keeps its last verified read as a NAMED NOTE
-  // (FETCH_FAILED_KEPT, "kept from <day>"). That stays fine for 14 days; an older kept read, or any
-  // other stop, still goes red here.
-  const now = Date.now();
+  // (FETCH_FAILED_KEPT, "kept from <day>"). Several state sites refuse GitHub's runners, so a kept read
+  // can age; that is never a CI failure (a wall-clock limit here turned every unrelated PR red on day 15).
+  // What must hold instead: the state page shows that source's own older "Checked <day>", and the
+  // headline never claims a newer check than its oldest source. Any other stop still goes red here.
+  const kept = new Map<string, string>();
   const bad = (verified.stops as string[]).filter((s) => {
-    const m = s.match(/^NAMED NOTE \[FETCH_FAILED_KEPT\] .*\(kept from (\d{4}-\d{2}-\d{2})\)$/);
-    return !m || now - Date.parse(m[1] + 'T00:00:00Z') > 14 * 86_400_000;
+    const m = s.match(/^NAMED NOTE \[FETCH_FAILED_KEPT\] tenant\/security-deposit-return-deadline\/([A-Z]{2})#\d+: .*\(kept from (\d{4}-\d{2}-\d{2})\)$/);
+    if (m) kept.set(m[1], m[2]);
+    return !m;
   });
   assert.deepEqual(bad, []);
+  const long = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  for (const [code, day] of kept) {
+    const t = htmlText(files[`tenant/security-deposit-return-deadline/${STATES[code].slug.en}.html`] as string);
+    assert.match(t, new RegExp(`Checked ${long(day)}`), `${code}: kept source does not show its own date ${day}`);
+    assert.match(t, new RegExp(`Sources checked ${long(day)}`), `${code}: headline claims a newer check than its kept source (${day})`);
+  }
   for (const f of states) {
     const t = htmlText(files[f] as string);
     assert.match(t, /Sources checked [A-Z][a-z]+ \d{1,2}, 2026/, f);
