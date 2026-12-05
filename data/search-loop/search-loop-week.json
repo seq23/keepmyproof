@@ -2,38 +2,19 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-04T21:57:17.591Z",
+  "generated_at": "2026-12-05T21:51:11.215Z",
   "state": "running",
-  "published": 12,
+  "published": 7,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 592,
+  "ai_bot_hits": 600,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 18,
-  "redirected": [
-    {
-      "query": "how many hours a day can a 17 year old work",
-      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "how many hours can 17 year olds work a week",
-      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
-    },
-    {
-      "query": "how many hours can a 17 year old work in massachusetts",
-      "strengthen": "https://keepmyproof.com/questions/hour-restrictions-for-17-year-olds/",
-      "matched_by": "high token overlap (0.63 >= 0.6)",
-      "at": "2026-11-28"
-    }
-  ],
+  "held_by_cap": 28,
+  "redirected": [],
   "cap": {
     "max_live_pages": 31,
     "live": 31,
@@ -41,8 +22,7 @@
     "why": "up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)"
   },
   "notes": [
-    "BUILD held by the cap: 31 live engine page(s), cap 31 (up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)); 10 more page(s) today would have gone over it, those searches stay queued",
-    "AI misses: strengthened /questions/what-documentation-is-needed-for-a-divorce/ for 1 AI answer miss(es)"
+    "BUILD held by the cap: 31 live engine page(s), cap 31 (up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)); 10 more page(s) today would have gone over it, those searches stay queued"
   ],
   "lanes": {
     "ratio": {
@@ -160,5 +140,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47433487599"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47573494189"
 }
