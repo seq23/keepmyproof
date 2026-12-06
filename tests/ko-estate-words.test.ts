@@ -3,6 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderAll } from '../site/build.mjs';
+import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { factKey } from '../site/lib/gate.mjs';
 
 const answer = (s: string) => /<p class="definition answer">(.*?)<\/p>/.exec(s)![1];
@@ -42,7 +43,7 @@ test('no live Korean state page carries a sentence written in Chinese', () => {
   const ko = pages.filter((p: any) => p.state?.lang === 'ko');
   assert.ok(ko.length > 100, `only ${ko.length} Korean state pages`);
   for (const p of ko) for (const li of /<ul class="facts">([\s\S]*?)<\/ul>/.exec(files[p.file])![1].split('</li>')) {
-    const t = li.replace(/<[^>]+>/g, ''), hangul = (t.match(/\p{Script=Hangul}/gu) || []).length, han = (t.match(/\p{Script=Han}/gu) || []).length;
+    const t = extractHtmlText(li, { skipElements: ['script', 'style'], tagJoiner: '', skipJoiner: '', commentJoiner: '' }), hangul = (t.match(/\p{Script=Hangul}/gu) || []).length, han = (t.match(/\p{Script=Han}/gu) || []).length;
     if (t.trim()) assert.ok(hangul > han, `${p.path}: "${t.trim().slice(0, 40)}"`);
   }
 });
