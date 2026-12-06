@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W49",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-05T21:51:11.215Z",
+  "generated_at": "2026-12-06T21:46:51.236Z",
   "state": "running",
-  "published": 7,
+  "published": 5,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 600,
+  "ai_bot_hits": 601,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 28,
+  "held_by_cap": 38,
   "redirected": [],
   "cap": {
     "max_live_pages": 31,
@@ -140,5 +140,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47573494189"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47705979117"
 }
