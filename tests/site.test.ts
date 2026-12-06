@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SITE, PAGES } from '../site/config.mjs';
 import { render, renderAll, legalSections, questionGate } from '../site/build.mjs';
+import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { fixture } from './site-fixture';
 import { approvedListPrice } from '../src/billing/provider';
 import { FREE_LIMIT } from '../src/core/vault';
@@ -10,7 +11,7 @@ import topics from '../topics.json';
 
 const html = (files: Record<string, string>) => Object.entries(files).filter(([p]) => p.endsWith('.html') && p !== '404.html');
 const decode = (s: string) => s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
-const visible = (s: string) => decode(s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, '').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ');
+const visible = (s: string) => decode(extractHtmlText(s, { skipElements: ['script', 'style', 'head'], tagJoiner: ' ', skipJoiner: '', commentJoiner: ' ' })).replace(/\s+/g, ' ');
 const graph = (s: string) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(s)![1])['@graph'] as any[];
 const fileOf = (path: string) => (path.endsWith('/') ? `${path}index.html` : `${path}.html`).slice(1);
 

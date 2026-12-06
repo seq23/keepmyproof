@@ -87,7 +87,9 @@
           const box = document.createElement('div'); box.className = 'box';
           const p = document.createElement('p'); p.textContent = lang === 'es' ? r.es : r.en; box.appendChild(p);
           for (const x of r.d) { const q = document.createElement('p'); q.className = 'price'; q.textContent = x.kind === 'calendar' ? t(L.result, { n: x.n, unit: L.units[x.unit], date: fmt(add(start, x.n, x.unit)) }) : t(L.notCalendar, { n: x.n, kind: L.kinds[x.kind] }); box.appendChild(q); }
-          const s = document.createElement('p'); s.className = 'sub'; const a = document.createElement('a'); a.href = r.src; a.rel = 'noopener'; a.textContent = r.name; s.append(L.source, ' ', a, `. ${L.checked} ${r.on}.`); box.appendChild(s);
+          const s = document.createElement('p'); s.className = 'sub'; const a = document.createElement('a');
+          try { const u = new URL(String(r.src ?? ''), location.origin); if (u.protocol === 'https:' || u.protocol === 'http:') a.href = u.href; } catch { /* ignore invalid source URL */ }
+          a.rel = 'noopener'; a.textContent = r.name; s.append(L.source, ' ', a, `. ${L.checked} ${r.on}.`); box.appendChild(s);
           out.appendChild(box);
         }
         const n = document.createElement('p'); n.className = 'sub'; n.textContent = L.notAdvice; out.appendChild(n);

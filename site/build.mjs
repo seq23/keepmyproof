@@ -195,7 +195,8 @@ const TITLE_PADS = { en: [' | Private papers app'], es: [' | App privada de pape
  * when every paid price is in the page's visible text (today the home and facts pages, which carry "What it costs");
  * everywhere else the app node stays, without offers, so no page claims a price it does not print.
  */
-const visibleText = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/g, ' ').replace(/<[^>]+>/g, ' ');
+import { extractHtmlText } from './lib/html-text.mjs';
+const visibleText = (h) => extractHtmlText(h, { skipElements: ['script', 'style'], tagJoiner: ' ', skipJoiner: ' ' });
 export function offersShown(node, body) {
   if (!node?.offers) return node;
   const text = visibleText(body);
@@ -613,7 +614,10 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
           const tailDesc = { en: ` From official ${S} sources.`, es: ` Fuentes oficiales de ${S}, Estados Unidos.`, zh: `（美国${S}官方来源）`, ko: ` (미국 ${S} 공식 출처)` }[l];
           let desc = `${claims[0]}${tailDesc}`;
-          if (desc.length > 160) desc = `${claims[0].slice(0, 155 - tailDesc.length).replace(l === 'zh' ? /$/ : /\s+\S*$/, '')}…${tailDesc}`;
+          if (desc.length > 160) {
+            const clipped = claims[0].slice(0, 155 - tailDesc.length);
+            desc = `${l === 'zh' ? clipped : clipped.replace(/\s+\S*$/, '')}…${tailDesc}`;
+          }
           const names = [...new Set(facts.map((f) => f.source_name))]; const srcs = bySource(facts);
           // The FAQ names each publisher once; the full source titles are already in the
           // numbered sources list (four "U.S. Department of Education, IDEA regulations, 34 CFR"

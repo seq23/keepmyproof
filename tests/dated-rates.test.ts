@@ -4,9 +4,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderAll, loadFacts } from '../site/build.mjs';
 import { factKey, factProblems } from '../site/lib/gate.mjs';
+import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { SITE } from '../site/config.mjs';
 
-const visible = (s: string) => s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<head>[\s\S]*?<\/head>/g, '').replace(/<[^>]+>/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
+const visible = (s: string) => extractHtmlText(s, { skipElements: ['script', 'style', 'head'], tagJoiner: ' ', skipJoiner: '', commentJoiner: ' ' }).replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const graph = (s: string) => JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(s)![1])['@graph'] as any[];
 
 // Invented sources on example.gov: a national table read on 2 Nov 2026, and the state's own notice of a 2027 rate.

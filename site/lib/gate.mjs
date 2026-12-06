@@ -32,10 +32,13 @@ const decodeOnce = (s) => String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m,
 });
 /** Entities decoded until stable (two rounds: some pages double-encode, e.g. &amp;dollar; for $). */
 export const decode = (s) => { const once = decodeOnce(s); return once === String(s) ? once : decodeOnce(once); };
+import { extractHtmlText } from './html-text.mjs';
+
+const INLINE_SOURCE_TAGS = ['a', 'b', 'i', 'em', 'strong', 'span', 'abbr', 'sup', 'sub', 'u', 'small', 'mark', 'code'];
 /** Visible-ish text of an HTML page (scripts, styles and tags removed, entities decoded). */
-export const htmlText = (html, joiner = ' ') => decode(String(html).replace(/<(script|style|noscript)[\s\S]*?<\/\1>/gi, ' ').replace(/<!--[\s\S]*?-->/g, ' ').replace(/<[^>]+>/g, joiner));
+export const htmlText = (html, joiner = ' ', inlineTags = []) => decode(extractHtmlText(html, { skipElements: ['script', 'style', 'noscript'], inlineTags, tagJoiner: joiner, skipJoiner: ' ', commentJoiner: ' ' }));
 /** Source text for quote matching: tags as spaces (quotes across table cells) and inline tags removed. */
-export const sourceText = (html) => `${htmlText(html)}\n${htmlText(String(html).replace(/<\/?(?:a|b|i|em|strong|span|abbr|sup|sub|u|small|mark|code)\b[^>]*>/gi, ''))}`;
+export const sourceText = (html) => `${htmlText(html)}\n${htmlText(html, ' ', INLINE_SOURCE_TAGS)}`;
 /** Whitespace-, case-, quote- and dash-insensitive form. */
 export const norm = (s) => String(s).normalize('NFKC').replace(/[‘’‚′`´]/g, "'").replace(/[“”„″]/g, '"').replace(/[‐-―−]/g, '-').replace(/­/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 /** Same words in the same order, punctuation ignored (a fallback for typographic differences). */
@@ -91,7 +94,7 @@ export function rateProblems(f) {
   const p = [];
   if (!kindsOf(f).length || kindsOf(f).some((k) => !/^[a-z]+(?:-[a-z]+)*$/.test(k))) p.push(['RATE_SHAPE', `kind ${JSON.stringify(r.kind)}`]);
   if (!/^\d{1,3}(?:,\d{3})*(?:\.\d{2,3})?$/.test(String(r.usd))) p.push(['RATE_SHAPE', `usd ${r.usd}`]);
-  else for (const [k, t] of [['claim_en', f.claim_en], ['claim_es', f.claim_es], ['quote', f.quote]]) if (!new RegExp(`\\$\\s?${String(r.usd).replace(/[.,]/g, '\\$&')}(?!\\d)`).test(t)) p.push(['RATE_NOT_STATED', `$${r.usd} is not in ${k}`]);
+  else for (const [k, t] of [['claim_en', f.claim_en], ['claim_es', f.claim_es], ['quote', f.quote]]) if (!new RegExp(`\\$\\s?${String(r.usd).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`).test(t)) p.push(['RATE_NOT_STATED', `$${r.usd} is not in ${k}`]);
   for (const d of ['from', 'until']) if (r[d] !== undefined && !ISO.test(r[d])) p.push(['RATE_SHAPE', `${d} ${r[d]}`]);
   if (ISO.test(r.from || '')) for (const k of ['claim_en', 'claim_es']) if (!f[k].includes(r.from.slice(0, 4))) p.push(['RATE_UNDATED_CLAIM', `${k} does not name ${r.from.slice(0, 4)}`]);
   return p;
