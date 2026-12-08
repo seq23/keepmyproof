@@ -15,7 +15,7 @@ BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
   - Landlord, lease, receipt & warranty records
 • Two dates on every item: write down the date something happened right next to the date you saved it.
 • Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.
-• Encrypted backup you control: save an encrypted backup copy to your own cloud drive using a one-time 12-word recovery phrase.
+• 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.
 
 ZERO CLOUD. ZERO ACCOUNT. ZERO SUBSCRIPTION.
 • No account, no ads, no analytics, and no tracking SDKs.
