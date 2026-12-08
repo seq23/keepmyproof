@@ -8,9 +8,9 @@
 export const LANGS = ['en', 'es', 'zh', 'ko'];
 export const SHOTS = [
   { n: '01', screen: 'home', head: {
-      en: 'Your private vault for photos and papers.', es: 'Tu bóveda privada para fotos y papeles.',
+      en: 'Hidden camera roll & private photo vault.', es: 'Carrete oculto y bóveda privada de fotos.',
       zh: '照片和文件的|私人保险库。', ko: '사진과 서류를 위한 나만의 비밀 금고.' },
-    sub: { en: 'Locked, encrypted and kept on your phone.', es: 'Bajo llave, cifrada y guardada en tu teléfono.',
+    sub: { en: 'Locked, encrypted offline. 12-word recovery phrase.', es: 'Bajo llave, cifrada sin nube. Frase de 12 palabras.',
       zh: '上锁、加密，只存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에만 보관.' } },
   { n: '02', screen: 'private', head: {
       en: 'Your phone becomes the vault.', es: 'Tu teléfono se convierte en tu bóveda.',
