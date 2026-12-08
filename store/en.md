@@ -1,11 +1,11 @@
 # KeepMyProof
 
-Hide photos, pictures, and sensitive documents in a locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
+Hide photos and pictures in a hidden camera roll and locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
 
-Nothing you keep in KeepMyProof shows up in your photo gallery. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
+Nothing you keep in KeepMyProof shows up in your main photo gallery or camera roll. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
 
-BUILT FOR BOTH PRIVATE PHOTO STORAGE & DATED EVIDENCE LOGS
-• Hide photos & pictures: move sensitive photos and screenshots out of your main gallery into an encrypted private picture vault.
+BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
+• Hidden camera roll & photo vault: move sensitive photos, pictures, and screenshots out of your main gallery into an encrypted private picture vault.
 • Organize photos, files, and notes in seven folders with suggested checklists — plus a Private folder for anything else:
   - Custody, divorce & co-parenting records
   - Workplace & HR incident logs
@@ -28,7 +28,7 @@ Educational and organizational tool only. Not legal, medical, tax, or VA claim a
 
 ## App Store promotional text
 
-Hide photos, pictures & docs in a locked offline photo vault—kept out of your camera roll. Dated log for custody, HR, IEP, VA & receipts. Free for 25 items; $39.99 once.
+Hidden camera roll & locked offline photo vault—kept out of your main Photos. Dated log for custody, HR, IEP, VA & receipts. Free for 25 items; $39.99 once for life.
 
 ## Privacy (published on keepmyproof.com)
 
