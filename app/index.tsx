@@ -21,6 +21,7 @@ import * as files from '../src/native/files';
 import { cameraStep, photoTitle } from '../src/core/camera';
 import type { Picked } from '../src/native/files';
 import * as photos from '../src/native/photos';
+import * as review from '../src/native/review';
 import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
@@ -278,6 +279,8 @@ export default function App() {
     if (ask) setOffer({ assetIds, itemIds:savedIds });
     // "How did you hear about KeepMyProof?" comes after the first save, not before it (finding 18).
     else if (first && heard === null) { setHeardFrom('folder'); navigate('heard'); }
+    // The one native rating ask follows a real win (>= 3 saved items), never on app open (src/core/ratingPrompt.ts).
+    else if (!editing) void review.askForRatingAfterWin({ kind: 'save', itemCount: vault.snapshot().items.length });
   }
   async function pick(replace: boolean) {
     const got = await files.pickAttachment(draft.kind === 'photo', draft.kind === 'photo' && !replace); if (!got?.length) return;
@@ -494,6 +497,7 @@ export default function App() {
       const from = fromNow(), to = toNow(), cover = coverNow();
       const items = vault.items(folder, { ids:selected, from:selection && from ? dateBoundary(from,false):undefined, to:selection && to ? dateBoundary(to,true):undefined }, ent.plus);
       await share(() => files.sharePdf(items,{title,madeOn:new Date().toISOString(),lang,cover:selection ? cover:undefined,history:withHistory}));
+      void review.askForRatingAfterWin({ kind: 'pdf' });
     }, 'workingPdf'), false, true)}{btn('saveOriginals', doRun(async () => share(() => files.shareOriginals(vault.items(folder, { ids:selected }, ent.plus)))))}
     {upsell(ent.plus) && <><P muted>{t('plusPdf')}</P>{plusLink(true)}</>}</>;
   else if (screen === 'backup') body = <><P heading>{t('backup')}</P>

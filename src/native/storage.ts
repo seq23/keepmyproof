@@ -11,6 +11,7 @@ import { Vault, startInstall, type InstallStore } from '../core/vault';
 import { isLang, type Lang } from '../core/model';
 import type { PrefStore } from '../core/original';
 import type { HeardStore } from '../core/heard';
+import type { RatingStore } from '../core/ratingPrompt';
 import { Platform } from 'react-native';
 import { keepOutOfBackup } from '../core/backup';
 import { excludeFromBackup } from './backup';
@@ -23,7 +24,7 @@ const options: SecureStore.SecureStoreOptions = { keychainAccessible: SecureStor
 // Keychain write waits for it, so a language picked on the first screen is never wiped by it.
 let launchDone: Promise<unknown> = Promise.resolve();
 const write = async (key: string, value: string, opts = options) => { await launchDone; await SecureStore.setItemAsync(key, value, opts); };
-const AUTH = 'kmp-lock-v1', KEY = 'kmp-key-v1', BIO = 'kmp-bio-v1', LANG = 'kmp-lang-v1', REMOVE = 'kmp-remove-original-v1', HEARD = 'kmp-heard-v1';
+const AUTH = 'kmp-lock-v1', KEY = 'kmp-key-v1', BIO = 'kmp-bio-v1', LANG = 'kmp-lang-v1', REMOVE = 'kmp-remove-original-v1', HEARD = 'kmp-heard-v1', RATING = 'kmp-rating-v1';
 /** The language picked on the first screen or in Settings. null = follow the phone's language. */
 export const langChoice = {
   read: async (): Promise<Lang | null> => { const v = await SecureStore.getItemAsync(LANG, options); return isLang(v) ? v : null; },
@@ -38,6 +39,11 @@ export const removePrefStore: PrefStore = {
 export const heardStore: HeardStore = {
   read: () => SecureStore.getItemAsync(HEARD, options),
   write: async v => { await write(HEARD, v); },
+};
+/** When and on which version the native store rating sheet was last asked (src/core/ratingPrompt.ts). Kept on this phone only. */
+export const ratingStore: RatingStore = {
+  read: () => SecureStore.getItemAsync(RATING, options),
+  write: async v => { await write(RATING, v); },
 };
 let db: SQLite.SQLiteDatabase | undefined;
 export async function database(): Promise<InstallStore & { erase(): Promise<void> }> {
@@ -75,7 +81,7 @@ export const locks: LockStore = {
   write: async value => { await SecureStore.setItemAsync(AUTH, JSON.stringify(value), options); },
 };
 export const appLock = new AppLock(locks);
-const KEYS = [BIO, KEY, AUTH, HEARD, REMOVE, LANG];
+const KEYS = [BIO, KEY, AUTH, HEARD, REMOVE, LANG, RATING];
 async function forgetKeychain() { for (const k of KEYS) await SecureStore.deleteItemAsync(k, options); }
 /** iOS keeps Keychain entries after the app is deleted, but deletes the app's own files. The vault file
  *  not being there yet means this is a new install: any passcode, key or setting left in the Keychain
