@@ -3143,6 +3143,22 @@
       "reason": [
         "the answer was not the JSON object asked for, with every key filled"
       ]
+    },
+    {
+      "query": "where do you get a death certificate when someone dies",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "the answer was not the JSON object asked for, with every key filled"
+      ]
+    },
+    {
+      "query": "what va regional office am i associated with",
+      "at": "2026-12-07",
+      "gate": 2,
+      "reason": [
+        "product claim: \"KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots, and notes you already have for your VA disabilit\" is not in the site's product facts (The facts state KeepMyProof is a general-purpose app for keeping copies of papers, photos, screenshots, and notes a pers); say only what product.facts says about KeepMyProof"
+      ]
     }
   ],
   "redirected": [

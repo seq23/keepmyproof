@@ -1,12 +1,12 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-06T21:46:51.236Z",
-  "state": "running",
+  "generated_at": "2026-12-08T03:28:33.288Z",
+  "state": "slow",
   "published": 5,
   "indexed": 1,
-  "pace": 10,
+  "pace": 3,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
   "ai_bot_hits": 601,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
@@ -16,13 +16,18 @@
   "held_by_cap": 38,
   "redirected": [],
   "cap": {
-    "max_live_pages": 31,
+    "max_live_pages": 35,
     "live": 31,
-    "room": 0,
-    "why": "up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)"
+    "room": 4,
+    "why": "up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before"
   },
   "notes": [
-    "BUILD held by the cap: 31 live engine page(s), cap 31 (up from 28 to 31: Google impressions 6634 in the last 28 days beat 0 in the 28 before (Search Console has no rows for 2026-10-04..2026-10-31: the site had no impressions before 2026-11-01)); 10 more page(s) today would have gone over it, those searches stay queued"
+    "cap: up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before",
+    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3-ultra-550b-a55b:free:timeout, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
+    "BUILD stopped early: the free model route failed twice in a row",
+    "BUILD published 0 of quota 3: 2 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
+    "CHECK runs weekly in mode=slow; last ran 2026-12-06",
+    "NAMED NOTE [NO_FREE_MODEL] every free model lane is out; 0 of 3 page(s) published, the searches stay queued for the next run (run 1 in a row since 2026-12-08T03:28:33.288Z) — every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried"
   ],
   "lanes": {
     "ratio": {
@@ -63,7 +68,7 @@
         "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
       }
     ],
-    "competition": "not read: Brave free budget used (this site's share for today or this month; at most 50/month, the fleet stays under 70% of the free credit)"
+    "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
     "read": "ok",
@@ -85,6 +90,10 @@
       {
         "id": "04273560044fa39e1f5546147e6c2803086080d7",
         "reason": "not an engine page"
+      },
+      {
+        "id": "1f923504bb0b88f7b30cde94bec7d88b4c76174c",
+        "reason": "CHECK runs weekly in mode=slow and did not run today"
       }
     ],
     "rejected": [],
@@ -95,6 +104,26 @@
     "candidates": 0,
     "confirmed": 0,
     "queued": []
+  },
+  "zero_published": {
+    "runs": 1,
+    "since": "2026-12-08T03:28:33.288Z",
+    "quota": 3,
+    "reasons": [
+      {
+        "reason": "no answer from the free model",
+        "count": 1
+      },
+      {
+        "reason": "product claim: \"…\" is not in the site's product facts",
+        "count": 1
+      },
+      {
+        "reason": "the answer was not the JSON object asked for, with every key filled",
+        "count": 1
+      }
+    ],
+    "red": false
   },
   "seeds": {
     "configured": 8,
@@ -124,21 +153,21 @@
     "queued": [
       {
         "query": "private photo vault app for iphone with no account",
-        "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"best\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "app to document evidence for a custody case",
-        "reason": "dropped by the page gate, tried again later: off-audience: This page focuses on general evidence gathering and custody documentation, but the prompt's focus on rival tools and spe"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "private photo vault app that stores pictures and documents only on my phone",
-        "reason": "dropped by the page gate, tried again later: invented: unsourced statistic \"If a service collects usage statistics or shares details with advertisers, it is\""
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "organize va disability claim medical records on phone without cloud",
-        "reason": "dropped by the page gate, tried again later: a claim this site never makes: \"court-ready\""
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47705979117"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47979039469"
 }
