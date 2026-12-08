@@ -2,7 +2,7 @@
 
 Hide photos, pictures, and sensitive documents in a locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
 
-Nothing you keep in KeepMyProof shows up in your photo gallery. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on your phone.
+Nothing you keep in KeepMyProof shows up in your photo gallery. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
 
 BUILT FOR BOTH PRIVATE PHOTO STORAGE & DATED EVIDENCE LOGS
 • Hide photos & pictures: move sensitive photos and screenshots out of your main gallery into an encrypted private picture vault.
