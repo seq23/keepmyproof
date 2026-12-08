@@ -1,22 +1,34 @@
 # KeepMyProof
 
-Hide your photos and documents in a private vault on this device.
+Hide photos and pictures in a hidden camera roll and locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
 
-Organize photos, files and notes in seven folders with suggested checklists,
-plus a Private folder for anything else.
-Write down the date something happened, next to the date you saved it. Make a PDF,
-save original files, and back up an encrypted copy to your own cloud drive.
+Nothing you keep in KeepMyProof shows up in your main photo gallery or camera roll. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
 
-No account. No ads. No analytics. Free for your first 25 items. Opening your
-papers, full-folder PDFs, originals, backup and restore stay free. Plus adds
-unlimited items, custom folders and tags, and PDFs of a date range with a cover page.
+BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
+• Hidden camera roll & photo vault: move sensitive photos, pictures, and screenshots out of your main gallery into an encrypted private picture vault.
+• Organize photos, files, and notes in seven folders with suggested checklists — plus a Private folder for anything else:
+  - Custody, divorce & co-parenting records
+  - Workplace & HR incident logs
+  - School IEP & special education records
+  - VA disability & service documentation
+  - Estate, executor & family paperwork
+  - Landlord, lease, receipt & warranty records
+• Two dates on every item: write down the date something happened right next to the date you saved it.
+• Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.
+• 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.
 
-Educational only. Not legal advice. KeepMyProof is not a law firm and is not
-affiliated with the VA. It does not prepare, file or judge a claim.
+ZERO CLOUD. ZERO ACCOUNT. ZERO SUBSCRIPTION.
+• No account, no ads, no analytics, and no tracking SDKs.
+• Nothing in your vault is ever uploaded to our servers or sent to any AI service.
+• Free for your first 25 items. Opening your papers, full-folder PDFs, original file exports, encrypted backup, and restore stay free forever.
+• KeepMyProof Plus is $39.99 once, for life — one payment, no subscription, no renewal. Unlocks unlimited items, custom folders and tags, and date-range PDFs with a cover page.
+
+IMPORTANT NOTICE
+Educational and organizational tool only. Not legal, medical, tax, or VA claim advice. KeepMyProof is not a law firm and is not affiliated with the VA. It does not prepare, file, or judge a claim. Your device's save date is a record of saving, not proof that an event happened.
 
 ## App Store promotional text
 
-Hide your photos and documents in a private vault: locked, encrypted, no account, no ads. Plus dated folders and checklists for your papers.
+Hidden camera roll & locked offline photo vault—kept out of your main Photos. Dated log for custody, HR, IEP, VA & receipts. Free for 25 items; $39.99 once for life.
 
 ## Privacy (published on keepmyproof.com)
 
