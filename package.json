@@ -9,7 +9,7 @@
     "android": "expo run:android",
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
-    "validate": "node scripts/validate.mjs",
+    "validate": "node scripts/validate.mjs && node node_modules/search-loop/bin/model-call-check.mjs",
     "check": "npm run typecheck && npm test && npm run validate",
     "release-gate": "node scripts/release-gate.mjs",
     "eas-build-pre-install": "node scripts/release-gate.mjs --if-store-build",
@@ -59,6 +59,7 @@
     "@seq23/device-gate": "github:seq23/device-gate#v1.1.0",
     "@types/node": "^24.0.0",
     "@types/react": "~19.3.0",
+    "search-loop": "github:seq23/search-loop#v1.22.0",
     "tsx": "^4.21.0",
     "typescript": "~6.0.3"
   },
