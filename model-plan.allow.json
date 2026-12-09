@@ -1,0 +1,5 @@
+{
+  "allow": [
+    { "glob": "site/data/translations/**/*.json", "group": "D", "reason": "recorded translations: each file's models field names the plan model that wrote it, data not a caller" }
+  ]
+}

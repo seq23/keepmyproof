@@ -141,8 +141,8 @@ What it publishes, and from where:
   publishes only with ≥3 verified facts, ≥2 of them state-specific (a claim no other
   state's page repeats; a state office's name and contact details count once),
   and no banned claim word (`site/lib/gate.mjs`). Spanish twins always; Chinese
-  for divorce and Korean for executor once `scripts/translate-facts.mjs` (free
-  OpenRouter models only) has translated the facts. A translation that changes a
+  for divorce and Korean for executor once `scripts/translate-facts.mjs` (the model
+  plan's $0 lanes only) has translated the facts. A translation that changes a
   number or leaves English words untranslated never publishes.
 - Free tools (`/tools`, `/es/herramientas`; all in the browser, nothing uploaded):
   photo location removal and redaction, photos into one dated PDF, deadline

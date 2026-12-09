@@ -1,39 +1,39 @@
-// Translates verified facts into Chinese (divorce) and Korean (executor) for US readers, through
-// OpenRouter ":free" models only ($0: a response with a non-zero usage.cost stops the run). Writes
+// Translates verified facts into Chinese (divorce) and Korean (executor) for US readers, through the
+// one model plan (boss-os chains.json) read by search-loop's free reader: kind 4 (public writing in bulk),
+// $0 lanes only (a reported cost or an off-plan model throws PaidCostError and stops the run). Writes
 // site/data/translations/<folder>/<subtopic>.<lang>.json, keyed by fact key (launched without a native reader: owner ruling 2 Nov 2026).
 // Every translation must keep exactly the numbers of the English claim and pass the banned-word gate,
 // or that fact stays untranslated (and the page may not publish in that language: the gate decides).
-//   OPENROUTER_API_KEY=… node scripts/translate-facts.mjs --folder divorce --lang zh
-// Exit 2 = NAMED STOP [NO_FREE_MODEL] / [SECRET_MISSING_OPENROUTER_API_KEY] / [NOTHING_TRANSLATED].
+//   cd ~/GitHub/boss-os && npm run -s vault:run -- node <repo>/scripts/translate-facts.mjs --folder divorce --lang zh
+// Exit 2 = NAMED STOP [FREE_MODEL_KEY_MISSING] / [MODEL_PLAN_UNREADABLE] / [NOTHING_TRANSLATED];
+// a batch no $0 lane answers is NAMED STOP [NO_FREE_MODEL] for that batch (left untranslated).
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { readFactsFiles } from './verify-facts.mjs';
 import { factKey, bannedWord, factProblems, untranslated } from '../site/lib/gate.mjs';
+import { freeRead } from 'search-loop/free-reader';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
-// The $0 model list lives in config/llm_routing.json (docs/cost/zero-paid-llm.md); only ':free' ids are used.
-const ROUTING = JSON.parse(readFileSync(new URL('../config/llm_routing.json', import.meta.url), 'utf8'));
-const MODELS = (process.env.KMP_FREE_MODELS ? process.env.KMP_FREE_MODELS.split(',') : ROUTING.models.map((m) => m.id)).filter((m) => m.endsWith(':free'));
+// Which models run is the model plan, never this repo: kind 4 = public writing in bulk (verified
+// public facts, no personal text). config/llm_routing.json keeps only the $0 policy.
+export const PLAN_KIND = 4;
+const SETUP_STOPS = new Set(['MODEL_PLAN_UNREADABLE', 'FREE_MODEL_KEY_MISSING', 'UNKNOWN_KIND', 'KIND_NOT_SERVED']);
 const LANG = { zh: 'Simplified Chinese (zh-Hans) for Chinese speakers living in the United States', ko: 'Korean for Korean speakers living in the United States' };
 const nums = (s) => (String(s).match(/\d+(?:[.,]\d+)*/g) || []).map((n) => n.replace(/,/g, '')).sort().join('|');
 
-async function ask(messages) {
-  const dead = new Set();
-  for (let round = 0; round < 3; round++) for (const model of MODELS) {
-    if (dead.has(model)) continue;
-    try {
-      const r = await fetch('https://openrouter.ai/api/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(90000),
-        headers: { authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, 'content-type': 'application/json' },
-        body: JSON.stringify({ model, messages, temperature: 0.2, reasoning: { enabled: false }, usage: { include: true } }) });
-      if (r.status === 404 || r.status === 403 || r.status === 400) { dead.add(model); continue; }
-      if (!r.ok) continue;
-      const j = await r.json();
-      if (Number(j.usage?.cost || 0) > 0) throw Error(`NAMED STOP [PAID_MODEL] ${model} reported cost ${j.usage.cost}`);
-      const text = j.choices?.[0]?.message?.content || '';
-      const m = /\{[\s\S]*\}/.exec(text);
-      if (m) return { model, out: JSON.parse(m[0]) };
-    } catch (e) { if (/PAID_MODEL/.test(e.message)) throw e; }
+// One translation through the plan. Returns { model, out } with the parsed JSON, or null when no
+// $0 lane gave usable JSON (two reads). A setup stop (no plan, no key) throws: nothing can run.
+// PaidCostError from the reader is never caught here.
+export async function ask(messages, { read = freeRead } = {}) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const r = await read({ kind: PLAN_KIND, messages, temperature: 0.2, maxTokens: 4096 });
+    if (!r.ok) {
+      if (SETUP_STOPS.has(r.stop)) throw Object.assign(new Error(`NAMED STOP [${r.stop}] ${r.reason}`), { exitCode: 2 });
+      return null;
+    }
+    const m = /\{[\s\S]*\}/.exec(r.text || '');
+    try { if (m) return { model: r.model, out: JSON.parse(m[0]) }; } catch { /* not JSON: ask once more */ }
   }
   return null;
 }
@@ -41,7 +41,6 @@ async function ask(messages) {
 async function main() {
   const a = process.argv.slice(2), folder = a[a.indexOf('--folder') + 1], lang = a[a.indexOf('--lang') + 1];
   if (!LANG[lang] || !folder) { console.error('usage: --folder <folder> --lang zh|ko'); process.exit(1); }
-  if (!process.env.OPENROUTER_API_KEY) { console.error('NAMED STOP [SECRET_MISSING_OPENROUTER_API_KEY]'); process.exit(2); }
   const verified = JSON.parse(readFileSync(join(ROOT, 'site', 'data', 'verified', `${folder}.json`), 'utf8')).facts;
   const outDir = join(ROOT, 'site', 'data', 'translations', folder); mkdirSync(outDir, { recursive: true });
   let total = 0;
@@ -72,4 +71,4 @@ async function main() {
   }
   if (!total && !process.argv.includes('--allow-none')) { console.error('NAMED STOP [NOTHING_TRANSLATED]'); process.exit(2); }
 }
-if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(e.exitCode || 1); });
