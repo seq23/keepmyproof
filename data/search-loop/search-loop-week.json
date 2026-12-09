@@ -2,32 +2,52 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-08T03:28:33.288Z",
-  "state": "slow",
-  "published": 5,
+  "generated_at": "2026-12-09T00:38:54.945Z",
+  "state": "running",
+  "published": 9,
   "indexed": 1,
-  "pace": 3,
+  "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 601,
+  "ai_bot_hits": 792,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 38,
-  "redirected": [],
+  "held_by_cap": 44,
+  "redirected": [
+    {
+      "query": "oakland va regional office",
+      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "phoenix va regional office",
+      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "providence va regional office",
+      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    }
+  ],
   "cap": {
     "max_live_pages": 35,
-    "live": 31,
-    "room": 4,
+    "live": 35,
+    "room": 0,
     "why": "up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before"
   },
   "notes": [
-    "cap: up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before",
-    "NAMED NOTE [FREE_MODEL_RATE_LIMITED] the free model route is rate-limited or exhausted (every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3-ultra-550b-a55b:free:timeout, openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried); this run dropped itself to slow for today",
-    "BUILD stopped early: the free model route failed twice in a row",
-    "BUILD published 0 of quota 3: 2 draft(s) failed the gate and were dropped; 0 got no answer from the free model and stay queued",
-    "CHECK runs weekly in mode=slow; last ran 2026-12-06",
-    "NAMED NOTE [NO_FREE_MODEL] every free model lane is out; 0 of 3 page(s) published, the searches stay queued for the next run (run 1 in a row since 2026-12-08T03:28:33.288Z) — every $0 lane of kind 4 is out — gemini_free:gemini-3.8-flash: request refused (HTTP 400) (skipped this run); openrouter_free:nvidia/nemotron-3-ultra-550b-a55b:free: timed out after 90s (skipped this run) (openrouter_free:nemotron-3.5-super-vl:free:empty); nothing was generated and no paid model was tried"
+    "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before); 6 more page(s) today would have gone over it, those searches stay queued",
+    "BUILD distinct gate: 3 search(es) had the same intent as an existing page and became strengthen briefs, not new pages (pages.json \"redirected\")",
+    "BUILD gate notes (not blocking): 1 published page(s) are outside a length or style aim; each is listed under gate_notes in pages.json",
+    "IndexNow: 4 new page(s) not live yet; submitted when they answer 200",
+    "reshape of /questions/salario-minimo-en-carolina-del-norte/ left as it was: b4: the answer under the H1 defines nothing (\"X is ...\"); the writer cannot rewrite this lead in place; it changes when the page is strengthened",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 8 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 24.3 -> 21.9 (0% of 6 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -35,7 +55,7 @@
       "striking": 1
     },
     "can_be_one": {
-      "pages": 17,
+      "pages": 21,
       "measured": 6,
       "top3": 0,
       "hit_rate": 0
@@ -48,7 +68,7 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 24.3,
+      "unanswered": 21.9,
       "weak_top10": 40,
       "demand": 10
     },
@@ -65,6 +85,13 @@
         "signal": "unanswered",
         "from": 27,
         "to": 24.3,
+        "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W50",
+        "signal": "unanswered",
+        "from": 24.3,
+        "to": 21.9,
         "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
       }
     ],
@@ -90,10 +117,6 @@
       {
         "id": "04273560044fa39e1f5546147e6c2803086080d7",
         "reason": "not an engine page"
-      },
-      {
-        "id": "1f923504bb0b88f7b30cde94bec7d88b4c76174c",
-        "reason": "CHECK runs weekly in mode=slow and did not run today"
       }
     ],
     "rejected": [],
@@ -104,26 +127,6 @@
     "candidates": 0,
     "confirmed": 0,
     "queued": []
-  },
-  "zero_published": {
-    "runs": 1,
-    "since": "2026-12-08T03:28:33.288Z",
-    "quota": 3,
-    "reasons": [
-      {
-        "reason": "no answer from the free model",
-        "count": 1
-      },
-      {
-        "reason": "product claim: \"…\" is not in the site's product facts",
-        "count": 1
-      },
-      {
-        "reason": "the answer was not the JSON object asked for, with every key filled",
-        "count": 1
-      }
-    ],
-    "red": false
   },
   "seeds": {
     "configured": 8,
@@ -169,5 +172,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/47979039469"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/48197852529"
 }

@@ -200,7 +200,7 @@
         "what is considered a hostile work environment"
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -318,7 +318,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"Can I use photos of documents instead of originals\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false,
       "modified_at": "2026-12-04",
       "strengthen": {
@@ -394,7 +394,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Are discovery documents public record?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -453,7 +453,7 @@
         "b5 FAQ answer is 62 words (aim 40-60): \"Do I need a lawyer before I file for divorce?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -523,7 +523,7 @@
           "near-duplicate of /site/questions/how-to-prepare-divorce-documents-yourself/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -583,8 +583,12 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Do I need a lawyer to get a consent order?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
-      "indexed": false
+      "inspected_at": "2026-12-08",
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-08",
+        "changes": []
+      }
     },
     {
       "slug": "does-it-matter-who-asks-for-a-divorce-first",
@@ -644,7 +648,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"What if my spouse files in another state first?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -717,7 +721,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-texas/ (similarity 0.98)"
         ]
       },
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -789,7 +793,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-florida/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -860,7 +864,7 @@
         "b4 direct answer under the H1 is 32 words (aim 40-60)"
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -931,7 +935,7 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do I need a lawyer to file for divorce in Massachu\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -990,7 +994,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"How long should the letter be?\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -1066,6 +1070,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 13,
+          "position": 61.8,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1088,7 +1104,7 @@
         ]
       },
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -1157,13 +1173,25 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 24,
+          "position": 52,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I get a death certificate the same day?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -1217,6 +1245,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 43,
+          "position": 8.6,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1236,7 +1276,7 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false,
       "winner": "2026-11-23"
     },
@@ -1291,6 +1331,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1300,7 +1352,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What if I need a copy for a VA disability claim?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -1354,6 +1406,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1365,7 +1429,7 @@
         "b5 FAQ answer is 64 words (aim 40-60): \"Can i request a death certificate by phone\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -1426,6 +1490,18 @@
           "checkpoint": "w2",
           "lane": "can_be_one",
           "top3": false
+        },
+        "w4": {
+          "at": "2026-12-08",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w4",
+          "lane": "can_be_one",
+          "top3": false
         }
       },
       "gate_notes": [
@@ -1442,7 +1518,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-06",
+      "inspected_at": "2026-12-08",
       "indexed": false
     },
     {
@@ -2102,6 +2178,187 @@
       ],
       "checks": {},
       "indexnow_at": "2026-12-04"
+    },
+    {
+      "slug": "nashville-va-regional-office",
+      "query": "nashville va regional office",
+      "lane": "can_be_one",
+      "score": 34.3,
+      "scores": {
+        "striking": 50.4,
+        "can_be_one": 34.3
+      },
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "gsc_position": 10,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/tennessee",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 8
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/questions/nashville-va-regional-office/index.html",
+      "route": "/questions/nashville-va-regional-office/",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "a85abea8764f445da634cc166bb75d755375714dd766d859f7c3dd0a07f476a6",
+      "model": "free-route",
+      "facts": [
+        "https://www.va.gov/resources/va-accredited-representative-faqs/",
+        "https://www.va.gov/disability/how-to-file-claim/evidence-needed/"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "extra_queries": [
+        "oakland va regional office",
+        "phoenix va regional office",
+        "providence va regional office"
+      ]
+    },
+    {
+      "slug": "new-orleans-va-regional-office",
+      "query": "new orleans va regional office",
+      "lane": "can_be_one",
+      "score": 34.3,
+      "scores": {
+        "striking": 49.7,
+        "can_be_one": 34.3
+      },
+      "reasons": [
+        "no site page answers this 5-word question, and the site holds its parts at position 5",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 13.3,
+        "gsc_impressions": 4,
+        "gsc_page": "https://keepmyproof.com/va/va-regional-office/louisiana",
+        "unanswered": {
+          "words": 5,
+          "covered": 0,
+          "parts_best_position": 5,
+          "parts_rows": 8
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/questions/new-orleans-va-regional-office/index.html",
+      "route": "/questions/new-orleans-va-regional-office/",
+      "url": "https://keepmyproof.com/questions/new-orleans-va-regional-office/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "c9c3b7cf1cf68f9ff1049517070d8edae31463afb1e45dfb0dbca310a416c8a5",
+      "model": "free-route",
+      "facts": [
+        "https://www.va.gov/resources/va-accredited-representative-faqs/",
+        "https://www.va.gov/disability/how-to-file-claim/evidence-needed/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "parent-training-and-information-centers",
+      "query": "parent training and information centers",
+      "lane": "can_be_one",
+      "score": 34.3,
+      "scores": {
+        "striking": 46.7,
+        "can_be_one": 34.3
+      },
+      "reasons": [
+        "no site page answers this 4-word question, and the site holds its parts at position 8.6",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "gsc_position": 12,
+        "gsc_impressions": 1,
+        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/florida",
+        "unanswered": {
+          "words": 4,
+          "covered": 0,
+          "parts_best_position": 8.6,
+          "parts_rows": 1
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/questions/parent-training-and-information-centers/index.html",
+      "route": "/questions/parent-training-and-information-centers/",
+      "url": "https://keepmyproof.com/questions/parent-training-and-information-centers/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "7715beeb6260e061d2338ff2d7a1e5f62a7826a03bf885f027b93bf0fcd4c93f",
+      "model": "free-route",
+      "facts": [
+        "https://www.ecfr.gov/current/title-34/subtitle-B/chapter-III/part-300",
+        "https://www.parentcenterhub.org/iep-overview/"
+      ],
+      "linked_from": [],
+      "checks": {}
+    },
+    {
+      "slug": "salario-minimo-en-carolina-del-norte",
+      "query": "salario minimo en carolina del norte",
+      "lane": "can_be_one",
+      "score": 34.3,
+      "scores": {
+        "striking": 31.5,
+        "can_be_one": 34.3
+      },
+      "reasons": [
+        "no site page answers this 6-word question, and the site holds its parts at position 7",
+        "people search it (autocomplete or impressions)"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "gsc_position": 23.3,
+        "gsc_impressions": 4,
+        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte",
+        "unanswered": {
+          "words": 6,
+          "covered": 0,
+          "parts_best_position": 7,
+          "parts_rows": 6
+        },
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "rel": "site/questions/salario-minimo-en-carolina-del-norte/index.html",
+      "route": "/questions/salario-minimo-en-carolina-del-norte/",
+      "url": "https://keepmyproof.com/questions/salario-minimo-en-carolina-del-norte/",
+      "published_at": "2026-12-08",
+      "status": "live",
+      "hash": "55fc8df7e11c238f6cce114561a16956900cc8b49d1e394b7778fef9ae9ab67b",
+      "model": "free-route",
+      "facts": [
+        "https://www.dol.gov/agencies/whd/minimum-wage/state",
+        "https://www.dol.gov/agencies/whd/contact/complaints"
+      ],
+      "linked_from": [],
+      "checks": {},
+      "gate_notes": [
+        "b4 direct answer does not define: \"X is ...\""
+      ],
+      "reshaped": {
+        "v": 2,
+        "at": "2026-12-08",
+        "fixed": [],
+        "left": [
+          "b4: the answer under the H1 defines nothing (\"X is ...\")",
+          "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
+        ]
+      }
     }
   ],
   "dropped": [
@@ -3159,6 +3416,23 @@
       "reason": [
         "product claim: \"KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots, and notes you already have for your VA disabilit\" is not in the site's product facts (The facts state KeepMyProof is a general-purpose app for keeping copies of papers, photos, screenshots, and notes a pers); say only what product.facts says about KeepMyProof"
       ]
+    },
+    {
+      "query": "where are divorce records kept",
+      "at": "2026-12-08",
+      "gate": 2,
+      "reason": [
+        "a claim this site never makes: \"court-ready\"",
+        "a claim this site never makes: \"admissible\""
+      ]
+    },
+    {
+      "query": "salario minimo en nuevo mexico",
+      "at": "2026-12-08",
+      "gate": 2,
+      "reason": [
+        "a claim this site never makes: \"admissible\""
+      ]
     }
   ],
   "redirected": [
@@ -3220,6 +3494,36 @@
       "kind": "engine",
       "matched_by": "high token overlap (0.63 >= 0.6)",
       "matched_text": "Hour Restrictions for 17 Year Olds at Work",
+      "stage": "search"
+    },
+    {
+      "query": "oakland va regional office",
+      "at": "2026-12-08",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "route": "/questions/nashville-va-regional-office/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "nashville va regional office",
+      "stage": "search"
+    },
+    {
+      "query": "phoenix va regional office",
+      "at": "2026-12-08",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "route": "/questions/nashville-va-regional-office/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "nashville va regional office",
+      "stage": "search"
+    },
+    {
+      "query": "providence va regional office",
+      "at": "2026-12-08",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "route": "/questions/nashville-va-regional-office/",
+      "kind": "engine",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "matched_text": "nashville va regional office",
       "stage": "search"
     }
   ]

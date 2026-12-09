@@ -1,9 +1,9 @@
 {
   "schema": "search-loop-lane-weights-v1",
-  "week": "2026-W49",
+  "week": "2026-W50",
   "weights": {
     "neighbour": 35,
-    "unanswered": 24.3,
+    "unanswered": 21.9,
     "weak_top10": 40,
     "demand": 10
   },
@@ -20,6 +20,13 @@
       "signal": "unanswered",
       "from": 27,
       "to": 24.3,
+      "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
+    },
+    {
+      "week": "2026-W50",
+      "signal": "unanswered",
+      "from": 24.3,
+      "to": 21.9,
       "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
     }
   ]

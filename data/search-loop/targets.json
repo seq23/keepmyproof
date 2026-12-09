@@ -3873,6 +3873,33 @@
   ],
   "strengthen": [
     {
+      "query": "providence va regional office",
+      "page": "/questions/nashville-va-regional-office/",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "score": 34.3,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "phoenix va regional office",
+      "page": "/questions/nashville-va-regional-office/",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "score": 34.3,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
+      "query": "oakland va regional office",
+      "page": "/questions/nashville-va-regional-office/",
+      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
+      "score": 34.3,
+      "from": "distinct-gate",
+      "matched_by": "high token overlap (0.60 >= 0.6)",
+      "at": "2026-12-08"
+    },
+    {
       "query": "how many hours can a teen work a week",
       "variants": [
         "how many hours can teens work a week"

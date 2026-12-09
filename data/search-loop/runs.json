@@ -1,34 +1,4 @@
 {
-  "last_check": "2026-12-06",
-  "history": [],
-  "no_free_model": {
-    "since": "2026-12-08T03:28:33.288Z",
-    "runs": 1,
-    "last_at": "2026-12-08T03:28:33.288Z"
-  },
-  "zero_published": {
-    "since": "2026-12-08T03:28:33.288Z",
-    "runs": 1,
-    "last_at": "2026-12-08T03:28:33.288Z",
-    "quota": 3,
-    "drop_reasons": {
-      "the answer was not the JSON object asked for, with every key filled": 1,
-      "product claim: \"…\" is not in the site's product facts": 1,
-      "no answer from the free model": 1
-    },
-    "reasons": [
-      {
-        "reason": "no answer from the free model",
-        "count": 1
-      },
-      {
-        "reason": "product claim: \"…\" is not in the site's product facts",
-        "count": 1
-      },
-      {
-        "reason": "the answer was not the JSON object asked for, with every key filled",
-        "count": 1
-      }
-    ]
-  }
+  "last_check": "2026-12-08",
+  "history": []
 }

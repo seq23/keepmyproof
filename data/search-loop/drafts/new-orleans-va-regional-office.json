@@ -1,0 +1,81 @@
+{
+  "h1": "How do I contact the New Orleans VA Regional Office?",
+  "title_lead": "New Orleans VA Regional Office",
+  "meta_description": "Find official contact information for the New Orleans VA Regional Office and learn how to organize your disability claim documents securely on your phone.",
+  "direct_answer": "The New Orleans VA Regional Office is a Department of Veterans Affairs facility that processes disability claims and provides services for veterans. KeepMyProof is not affiliated with the VA. If you are gathering evidence for a claim, you can use our private vault app to organize your personal documents securely.",
+  "sections": [
+    {
+      "heading": "Managing your VA disability claim documents",
+      "paragraphs": [
+        "Preparing for a VA disability claim involves gathering many documents, such as service records, medical reports, and personal statements. Keeping these papers organized is important for your own peace of mind. KeepMyProof is a private phone app designed to help you store copies of these files in one place. Everything you add is encrypted on your phone and locked behind your own passcode, Face ID, or fingerprint. You remain in control of your data, as the app does not sync to the cloud or share your files with anyone.",
+        "The app includes a dedicated folder with a suggested checklist for VA disability claim papers. You can add photos of your documents or import files directly into the vault. Because the app does not have an account or analytics, your information stays private. You can create a PDF of your folder at any time to review your collection. Remember that KeepMyProof does not prepare, file, or judge your claim, and it does not contact the VA on your behalf."
+      ],
+      "bullets": [
+        "Store photos and files securely on your device",
+        "Use the built-in VA disability checklist",
+        "Lock your vault with a passcode or biometrics",
+        "Create a PDF index of your saved documents",
+        "Keep your data private with no account required"
+      ]
+    },
+    {
+      "heading": "Working with a VA-accredited representative",
+      "paragraphs": [
+        "Navigating the VA system can be complex, and many veterans choose to work with a professional to help them understand their options. A VA-accredited representative is trained to assist with claims and can provide guidance based on your specific situation. These representatives are recognized by the VA and can help you prepare your application correctly. It is a good practice to look for someone who is officially accredited to ensure they meet the necessary standards for assisting with federal benefits.",
+        "You can find a list of accredited representatives through the official VA website. These professionals are experienced in the requirements for various types of claims and can help you identify what evidence is needed. KeepMyProof is educational only and does not provide legal advice or claim assistance. Always verify the credentials of anyone helping you with your paperwork. By keeping your documents organized in a secure app, you can easily share the necessary information with your chosen representative when you are ready."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Understanding your privacy and data security",
+      "paragraphs": [
+        "When you store sensitive personal information on your phone, security is a top priority. KeepMyProof ensures that your papers stay encrypted on your device. The app does not use cloud storage, meaning your files are not kept in iCloud or Google Drive. The only copy of your data outside of the app is an encrypted backup file that you choose to save yourself. You are responsible for keeping your 12-word recovery phrase safe, as it is the only way to open your backup on a new phone.",
+        "The app is designed as a normal, locked tool on your home screen. It is not a hidden or disguised vault. Because the app does not have a computer or web version, your records are only accessible through the app on your phone. This approach helps you maintain physical control over your documentation. If you need to send a file to a representative or the VA, you can export it from the app yourself. This keeps you in charge of who sees your personal information."
+      ],
+      "bullets": []
+    },
+    {
+      "heading": "Getting started with your document vault",
+      "paragraphs": [
+        "Getting organized is a step toward managing your affairs with more confidence. Whether you are tracking medical appointments, service records, or correspondence, having a clear system helps. KeepMyProof provides a simple way to track the dates of your documents and keep them in labeled folders. Each item you add shows the date it happened and the date it was saved. This can help you keep a clear timeline of your evidence as you prepare for your next steps.",
+        "The app is free for the first 25 items, allowing you to test the features and see if it meets your needs. If you require more space, KeepMyProof Plus offers unlimited items and additional customization for a one-time cost. There are no subscriptions or hidden fees. By focusing on your own records, you can feel more prepared when meeting with your accredited representative. Start by gathering your papers and using the checklists provided in the app to ensure you have what you need."
+      ],
+      "bullets": []
+    }
+  ],
+  "faq": [
+    {
+      "q": "Does KeepMyProof contact the VA for me?",
+      "a": "No. KeepMyProof is not affiliated with the VA and does not contact the VA, schools, employers, or courts for you. The app is a private tool for you to store and organize your own copies of papers, photos, and notes on your phone."
+    },
+    {
+      "q": "Can I use the app to file my disability claim?",
+      "a": "No. KeepMyProof does not prepare, file, rate, or judge any claims. It is an educational tool for organizing your personal documents. For help with filing a claim, please visit VA.gov to find a free, VA-accredited representative who can assist you with the official process."
+    },
+    {
+      "q": "Are my documents stored in the cloud?",
+      "a": "No. Your papers stay encrypted on your phone. The app does not sync to the cloud, and it does not use iCloud or Google Drive. The only copy of your data elsewhere is an encrypted backup file that you choose to save in a location you control."
+    },
+    {
+      "q": "Is this app hidden on my phone?",
+      "a": "No. KeepMyProof is a normal, locked app on your home screen. It is not hidden, disguised, or undetectable. It uses your phone's standard security, such as a passcode, Face ID, or a fingerprint, to keep your documents private and accessible only to you."
+    }
+  ],
+  "facts_heading": "Official resources for your claim",
+  "facts": [
+    {
+      "claim": "You can search for a free, VA-accredited representative to assist with your claim on the official VA website.",
+      "source_url": "https://www.va.gov/resources/va-accredited-representative-faqs/",
+      "source_name": "U.S. Department of Veterans Affairs",
+      "verified": true,
+      "checked_status": 200
+    },
+    {
+      "claim": "The VA provides detailed guidance on the types of evidence needed to support a disability claim.",
+      "source_url": "https://www.va.gov/disability/how-to-file-claim/evidence-needed/",
+      "source_name": "U.S. Department of Veterans Affairs",
+      "verified": true,
+      "checked_status": 200
+    }
+  ]
+}
