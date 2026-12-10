@@ -10,7 +10,7 @@ import { copy } from '../../src/strings';
 import { phrase } from '../../src/core/crypto';
 import { AppFail, run, TestError, Sim } from './sim';
 import { byId, center, Ui, type El } from './ui';
-import type { Check as SharedCheck, Ctx as SharedCtx } from '@seq23/device-gate';
+import { waitLines, type Check as SharedCheck, type Ctx as SharedCtx, type Line } from '@seq23/device-gate';
 import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, padded, readBackup } from './backup-tool';
 import { FREE_LIMIT } from '../../src/core/vault';
 import { inventedFiles, sha256, type Manifest } from './vault-fixture';
@@ -24,7 +24,9 @@ export interface Fixture { dir: string; m: Manifest }
 export interface Ctx { sim: Sim; ui: Ui; gateApp: string; storeApp: string; work: string; cur: Fixture; old: Fixture; log: (s: string) => void; ocr: string;
   /** Expectations missed where the check could walk on (her rule 28 Nov 2026: get every error in one go). The check
    *  walks on and fails at its end with all of them (gate.ts attempt). */
-  misses: string[] }
+  misses: string[];
+  /** The shared harness's own context, for its OCR of other processes' views (waitLines). */
+  shared: SharedCtx }
 // Copied from: approvalprep apps/mobile/scripts/device-gate/checks.ts @ ad94aaae (miss; soft is want's shape for a step).
 /** A miss the check can walk on from: noted, and the check fails at its end with every miss. A step the next one
  *  needs (the screen it is on, a button it taps, the vault open, an untouched vault for the next cut) stays a throw. */
@@ -387,6 +389,7 @@ const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
     c.ui.tap('kmp-save');
     const e = c.ui.settled(els => (onScreen(els, 'folder') && 'saved') || (onScreen(els, 'heard') && 'saved') || byId(els, 'kmp-error')?.text, 60_000, 'the save');
     if (e !== 'saved') throw new AppFail(`saving the picked file: "${e}"`);
+    closeRatingSheet(c);
     if (onScreen(c.ui.tree(), 'folder')) c.ui.tap('kmp-back');
     expectCount(c, 5, 'after adding a file through the picker');
     const want = { items: [...m.items, { title: 'Gate smoke paper', kind: 'file', filename: 'gate-smoke-paper.pdf', sha256: sha256(smoke) }] };
@@ -407,6 +410,25 @@ const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
 };
 
 // ── system screens the gate build replaces and the store smoke check uses for real ─────────────────────────────────
+/** iOS's own rating sheet (SKStoreReviewController, asked by src/core/ratingPrompt.ts after a save that makes 3+ items):
+ *  its "Not Now" line, only when the sheet's title is on screen too, so the app's own Plus screen "Not now" never
+ *  reads as the sheet. Read with OCR, since Apple draws the sheet in another process. */
+export function ratingSheet(lines: Line[]) {
+  if (!lines.some(l => /^Enjoying .+\?$/.test(l.text))) return undefined;
+  return lines.find(l => l.text === 'Not Now');
+}
+/** The store build asks for a rating after the smoke's save (Home 5, first ask of this version): the sheet sits over the
+ *  folder and takes every tap (gate run 48425493271, store-build-smoke final.png: "Enjoying KeepMyProof?" over the
+ *  folder; six taps on Back reached nothing). Closed with its own Not Now, as a person would; a sheet that stays open is
+ *  a TestError. iOS decides itself whether to show it, so none in 20 s is logged and the walk goes on. */
+function closeRatingSheet(c: Ctx) {
+  const lines = waitLines(c.shared, 'rating', l => !!ratingSheet(l), 20_000);
+  if (!lines) { c.log('no iOS rating sheet after the save (iOS decides whether to show it)'); return; }
+  const nn = ratingSheet(lines)!;
+  c.ui.touchPoint(Math.round(nn.x + nn.w / 2), Math.round(nn.y + nn.h / 2), 'rating-not-now');
+  if (!waitLines(c.shared, 'rating-closed', l => !ratingSheet(l), 15_000)) throw new TestError('iOS\'s rating sheet stayed open after Not Now (rating-closed-*.png)');
+  c.log('iOS\'s rating sheet after the save: closed with Not Now');
+}
 function walk(d: string): string[] { return readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]); }
 /** Files › On My iPhone, where the system picker looks. */
 function filesDir(c: Ctx): string {
@@ -585,6 +607,7 @@ export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(
           log: shared.log,
           ocr: shared.ocr,
           misses: shared.misses,
+          shared,
         };
         const out = fn(kmpCtx);
         shared.ui.steps = Math.max(shared.ui.steps, 1);

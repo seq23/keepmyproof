@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
-import { fileLabel, parseBoxes, parseCount, pickerOpen } from '../scripts/device-gate/checks';
+import { fileLabel, parseBoxes, parseCount, pickerOpen, ratingSheet } from '../scripts/device-gate/checks';
+import { ocrLines } from '@seq23/device-gate';
 import { attempt, caught, decide, type Attempt } from '@seq23/device-gate';
 import { copy } from '../src/strings';
 
@@ -175,4 +176,28 @@ test('a check walks past a miss and fails once at its end with every miss; a mis
   assert.equal(caught([a], ['items titled "Gate invented lease"', 'items titled "Gate invented photo"']), true);
   assert.equal(caught([{ result: 'fail', why: '1 miss: 0 items titled "Gate invented lease"' }], ['Gate invented lease', 'Gate invented photo']), false);
   assert.equal(caught([{ result: 'not-run', why: 'x' }], []), false);
+});
+
+// OCR (src/ocr.swift --boxes) of gate run 48425493271's store-build-smoke try-1 final.png: iOS's rating sheet over the
+// folder after the save, which took six taps on Back.
+const RATING_OCR = [
+  '0.3407 0.1090 0.3123 0.0161\t< Back to Home',
+  '0.0379 0.2121 0.7855 0.0161\tStart with whatever you have. Every line is optional.',
+  '0.1767 0.4752 0.4700 0.0206\tEnjoying KeepMyProof?',
+  '0.1735 0.5072 0.6309 0.0175\tTap a star to rate it on the App Store.',
+  '0.4163 0.6377 0.1675 0.0167\tNot Now',
+  '0.3274 0.7342 0.3390 0.0248\t+ Add something',
+].join('\n');
+
+test('iOS\'s rating sheet is found by its title and its Not Now, and its Not Now is tapped where OCR read it', () => {
+  const lines = ocrLines(RATING_OCR, 402, 874);
+  const nn = ratingSheet(lines);
+  assert.ok(nn, 'the sheet on the failing run\'s screen is seen');
+  assert.equal(nn.text, 'Not Now');
+  // The tap lands inside the Not Now button of the 402 x 874 pt screen (button centre ~201,564).
+  assert.ok(Math.abs(nn.x + nn.w / 2 - 201) < 10 && Math.abs(nn.y + nn.h / 2 - 564) < 15, `tap at ${nn.x + nn.w / 2},${nn.y + nn.h / 2}`);
+  // The app's own Plus screen says "Not now" with no sheet title: never read as the sheet.
+  assert.equal(ratingSheet(ocrLines('0.4 0.9 0.2 0.02\tNot now\n0.4 0.95 0.2 0.02\tNot Now', 402, 874)), undefined);
+  // The folder with the sheet gone: nothing to close.
+  assert.equal(ratingSheet(ocrLines(RATING_OCR.split('\n').filter(l => !/Enjoying|Tap a star|Not Now/.test(l)).join('\n'), 402, 874)), undefined);
 });
