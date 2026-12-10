@@ -1,3 +1,5 @@
+import { Parser } from 'htmlparser2';
+
 /**
  * HTML plain-text extractor on htmlparser2 (a maintained tokenizer; engfix #136 replaced the hand-written one).
  * Skips comments and the full contents of `skipElements` (case-insensitively),
@@ -8,8 +10,6 @@
  * @param {{ skipElements?: string[], inlineTags?: string[], tagJoiner?: string, skipJoiner?: string, commentJoiner?: string }} [options]
  * @returns {string}
  */
-import { Parser } from 'htmlparser2';
-
 export function extractHtmlText(
   html,
   {
