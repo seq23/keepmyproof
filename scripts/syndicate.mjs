@@ -1,11 +1,10 @@
-// SYNDICATION: KeepMyProof's own Blogger blog and WordPress.com blog each get a short summary of
-// one KeepMyProof page a day, linking back to the page. No one signs in after the one-time setup
+// SYNDICATION: KeepMyProof's own WordPress.com blog gets a short summary of one KeepMyProof page a
+// day, linking back to the page. (The Blogger lane was retired 10 Dec 2026: its owner account was
+// deleted and Google removed keepmyproof.blogspot.com with it; that address can never be reused.)
+// No one signs in after the one-time setup
 // (scripts/syndication-setup.mjs). Run by .github/workflows/syndicate.yml after the site build.
 //
 // Lanes
-//   blogger    Blogger API v3 posts.insert. Every run trades the stored Google refresh token
-//              (KMP_BLOGGER_REFRESH_TOKEN, from a consent screen set to "In production", so it does
-//              not expire after 7 days) for a one-hour access token held in memory only.
 //   wordpress  WordPress.com REST v1.1 posts/new on keepmyproof.wordpress.com, sent with ONE stored
 //              bearer token (KMP_WPCOM_ACCESS_TOKEN) from WordPress.com's authorization-code flow,
 //              made by ~/bin/wpcom-connect.mjs kmp. WordPress.com tokens from that flow do not expire.
@@ -18,22 +17,21 @@
 //   check date when the page has them, "Educational only. Not legal advice.", and "Read the full
 //   guide on KeepMyProof" linking to the canonical URL. A post whose text trips the site's banned
 //   claim words (site/lib/gate.mjs) is never sent. Neither platform lets a free blog set
-//   rel=canonical (Blogger's API has no field; WordPress.com free sites ignore it), so the visible
+//   rel=canonical (WordPress.com free sites ignore it), so the visible
 //   link back is the canonical signal.
 //
 // Which pages: English only (Spanish, Chinese and Korean wait), the five folder checklists first,
 // then the state pages taken one folder at a time in turn (divorce first), so every folder leads.
 //
 // Limits: at most 1 post a day (Central) per platform; the ledger (data/syndication-ledger.json)
-// means a page never goes to the same platform twice.
+// means a page never goes to the same platform twice. Its old Blogger rows stay as history.
 //
 // Rule 0: one `OUTPUT syndicate …` census line every run. Missing secrets = NAMED STOP
-// KMP_BLOGGER_NOT_SET_UP / KMP_WORDPRESS_NOT_SET_UP; a refused sign-in = KMP_BLOGGER_AUTH_FAILED /
-// WPCOM_TOKEN_REFUSED (WordPress.com answered 401/403 to the stored token). Each is one Open Loops row (BOSS_OPEN_LOOPS_TOKEN intake, never an
-// email), closed the first run it clears; exit 0, the next day's run retries. A lane that is set
+// KMP_WORDPRESS_NOT_SET_UP; a refused sign-in = WPCOM_TOKEN_REFUSED (WordPress.com answered 401/403 to the stored token). Each is one Open Loops row (BOSS_OPEN_LOOPS_TOKEN intake, never an
+// email), closed the first run it clears (the retired Blogger codes are closed on every run); exit 0, the next day's run retries. A lane that is set
 // up, has pages and room, and posts nothing exits 1. No pages found at all exits 1.
 //
-//   node scripts/syndicate.mjs [--lane blogger|wordpress|all] [--dry-run]
+//   node scripts/syndicate.mjs [--lane wordpress|all] [--dry-run]
 import { readFileSync, writeFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -46,19 +44,17 @@ export const WPCOM_SITE = 'keepmyproof.wordpress.com';
 export const DAILY_CAP = 1;
 export const FOLDERS = ['divorce', 'workplace', 'va', 'executor', 'iep'];
 export const SECRETS = {
-  blogger: ['KMP_BLOGGER_CLIENT_ID', 'KMP_BLOGGER_CLIENT_SECRET', 'KMP_BLOGGER_REFRESH_TOKEN', 'KMP_BLOGGER_BLOG_ID'],
   wordpress: ['KMP_WPCOM_ACCESS_TOKEN'],
 };
-const SETUP = 'cd ~/GitHub/boss-os && npm run -s vault:run -- node ~/GitHub/keepmyproof/scripts/syndication-setup.mjs';
 const MIRROR = 'cd ~/GitHub/boss-os && npm run -s vault:run -- node ~/GitHub/keepmyproof/scripts/mirror-syndication-secrets.mjs';
 const WPCOM_CONNECT = `rerun ~/bin/wpcom-connect.mjs kmp (cd ~/GitHub/boss-os && npm run -s vault:run -- node ~/bin/wpcom-connect.mjs kmp), then copy the token to GitHub: ${MIRROR}`;
 export const STOP_WORDS = {
-  KMP_BLOGGER_NOT_SET_UP: { title: 'KeepMyProof: Blogger auto-posting is not set up', next_step: `Enable the Blogger API and publish the consent screen in the rclone client's Google Cloud project, then run: ${SETUP} blogger` },
-  KMP_BLOGGER_AUTH_FAILED: { title: 'KeepMyProof: Google refused the Blogger sign-in', next_step: `The saved Blogger sign-in was refused (revoked, or the consent screen is back in Testing). Run again: ${SETUP} blogger` },
   KMP_WORDPRESS_NOT_SET_UP: { title: 'KeepMyProof: WordPress.com auto-posting is not set up', next_step: `No KMP_WPCOM_ACCESS_TOKEN secret yet: ${WPCOM_CONNECT}` },
   WPCOM_TOKEN_REFUSED: { title: 'KeepMyProof: WordPress.com refused the saved posting token', next_step: `The stored KMP_WPCOM_ACCESS_TOKEN was refused (revoked or for the wrong account): ${WPCOM_CONNECT}` },
 };
-export const OPEN_LOOPS = { repo: 'seq23/keepmyproof', business: 'spry', finish: 'KeepMyProof guides post to its Blogger and WordPress.com blogs by themselves, 1 a day each' };
+export const OPEN_LOOPS = { repo: 'seq23/keepmyproof', business: 'spry', finish: 'KeepMyProof guides post to its WordPress.com blog by themselves, 1 a day' };
+// Stops of the retired Blogger lane: reported cleared on every run, so a row left open closes itself.
+export const RETIRED_STOPS = ['KMP_BLOGGER_NOT_SET_UP', 'KMP_BLOGGER_AUTH_FAILED'];
 
 // ── reading the built site ────────────────────────────────────────────────────
 
@@ -156,21 +152,6 @@ async function call(http, method, url, { json, form, token } = {}) {
 // ── lanes ─────────────────────────────────────────────────────────────────────
 
 const LANES = {
-  blogger: {
-    stopPrefix: 'KMP_BLOGGER',
-    stops: ['KMP_BLOGGER_NOT_SET_UP', 'KMP_BLOGGER_AUTH_FAILED'],
-    authFailed: 'KMP_BLOGGER_AUTH_FAILED',
-    async token(env, http) {
-      return (await call(http, 'POST', 'https://oauth2.googleapis.com/token', { form: {
-        client_id: env.KMP_BLOGGER_CLIENT_ID, client_secret: env.KMP_BLOGGER_CLIENT_SECRET,
-        refresh_token: env.KMP_BLOGGER_REFRESH_TOKEN, grant_type: 'refresh_token' } })).access_token;
-    },
-    async post(env, http, token, p) {
-      const res = await call(http, 'POST', `https://www.googleapis.com/blogger/v3/blogs/${encodeURIComponent(env.KMP_BLOGGER_BLOG_ID)}/posts/`, {
-        token, json: { kind: 'blogger#post', title: p.title, content: postHtml(p), labels: ['KeepMyProof', p.folder ?? 'checklists'] } });
-      return res.url || res.id;
-    },
-  },
   wordpress: {
     stopPrefix: 'KMP_WORDPRESS',
     stops: ['KMP_WORDPRESS_NOT_SET_UP', 'WPCOM_TOKEN_REFUSED'],
@@ -228,9 +209,7 @@ export async function runLane(lane, { pages, ledger, env, http, now, dry }) {
 export async function main({ argv = process.argv.slice(2), env = process.env, http = fetch, now = new Date(),
   dist = join(ROOT, 'site/dist'), ledgerPath = join(ROOT, 'data/syndication-ledger.json'), log = console.log } = {}) {
   const laneArg = argv.includes('--lane') ? argv[argv.indexOf('--lane') + 1] : 'all';
-  // Blogger retired 10 Dec 2026: its owner account (st@time-2-read.com) was deleted and Google removed
-  // keepmyproof.blogspot.com with it; the address can never be reused. 'all' is WordPress.com only.
-  const lanes = laneArg === 'all' ? ['wordpress'] : [laneArg];
+  const lanes = laneArg === 'all' ? Object.keys(LANES) : [laneArg];
   if (!lanes.every(l => LANES[l])) { log(`NAMED STOP [SYNDICATE_BAD_LANE] ${laneArg}`); return 1; }
   const dry = argv.includes('--dry-run') || /^(1|true|yes)$/i.test(env.SYNDICATION_DRY_RUN ?? '');
   if (!existsSync(dist)) { log(`NAMED STOP [SYNDICATE_NO_SITE] ${relative(ROOT, dist)} is missing: run node site/build.mjs first`); return 1; }
@@ -242,7 +221,7 @@ export async function main({ argv = process.argv.slice(2), env = process.env, ht
   const stops = rows.filter(r => r.stop).map(r => r.stop);
   if (!dry) {
     writeFileSync(ledgerPath, JSON.stringify(ledger, null, 2) + '\n');
-    const known = lanes.flatMap(l => LANES[l].stops);
+    const known = [...lanes.flatMap(l => LANES[l].stops), ...RETIRED_STOPS];
     await reportToOpenLoops({ ...OPEN_LOOPS, known, stops, words: STOP_WORDS },
       { token: env.BOSS_OPEN_LOOPS_TOKEN, fetchImpl: http, log });
   }

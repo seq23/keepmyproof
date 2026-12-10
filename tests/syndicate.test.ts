@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { main, postHtml, readPage, runLane, SECRETS, WPCOM_SITE, type Page } from '../scripts/syndicate.mjs';
+import { main, postHtml, readPage, runLane, RETIRED_STOPS, SECRETS, WPCOM_SITE, type Page } from '../scripts/syndicate.mjs';
 
 const page = (n: number): Page => ({ url: `https://keepmyproof.com/divorce/x/state-${n}`, path: `/divorce/x/state-${n}`, title: `Guide ${n}`,
   answer: 'Invented answer for a test page.', bullets: ['One', 'Two', 'Three'], sources: [], checked: null, kind: 'state', folder: 'divorce' });
@@ -19,14 +19,14 @@ function fakeHttp(status = 200) {
   return { http, posts: () => calls.filter(c => !/token/.test(c.url)), calls };
 }
 
-for (const lane of ['blogger', 'wordpress'] as const) {
+for (const lane of ['wordpress'] as const) {
   test(`${lane}: missing secret is a named stop with no network; then 1 a day, never the same page twice`, async () => {
     const env = Object.fromEntries(SECRETS[lane].map(k => [k, 'set']));
     const day1 = new Date('2026-11-09T15:00:00Z'), day1late = new Date('2026-11-10T04:00:00Z'), day2 = new Date('2026-11-10T15:00:00Z');
 
     const none = fakeHttp(), ledger: any[] = [];
     const stop = await runLane(lane, { pages, ledger, env: { ...env, [SECRETS[lane][0]!]: '' }, http: none.http as any, now: day1, dry: false });
-    assert.equal(stop.stop?.code, lane === 'blogger' ? 'KMP_BLOGGER_NOT_SET_UP' : 'KMP_WORDPRESS_NOT_SET_UP');
+    assert.equal(stop.stop?.code, 'KMP_WORDPRESS_NOT_SET_UP');
     assert.equal(none.calls.length, 0);
     assert.equal(ledger.length, 0);
 
@@ -107,11 +107,29 @@ test('a lane set up with room today and every queued page already posted exits 1
   writeFileSync(join(dist, 'divorce/child-support-guidelines/ohio.html'), statePage());
   const url = 'https://keepmyproof.com/divorce/child-support-guidelines/ohio';
   writeFileSync(ledgerPath, JSON.stringify(['blogger', 'wordpress'].map(lane => ({ lane, url, day: '2026-11-24', at: '2026-11-24T15:00:00Z', id: 'x' }))));
-  const env = Object.fromEntries([...SECRETS.blogger, ...SECRETS.wordpress].map(k => [k, 'set']));
+  const env = Object.fromEntries(SECRETS.wordpress.map(k => [k, 'set']));
   const f = fakeHttp(), lines: string[] = [];
   const code = await main({ argv: [], env, http: f.http as any, now: new Date('2026-12-03T17:29:00Z'), dist, ledgerPath, log: (l: string) => lines.push(l) });
   assert.equal(code, 1, lines.join('\n'));
   assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] wordpress')), lines.join('\n'));
-  assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] wordpress')), lines.join('\n'));
   assert.equal(f.posts().length, 0);
+});
+
+test('Blogger is retired: a full run never calls Google even with old Blogger secrets, closes its old rows, and --lane blogger is refused', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-synd-')), dist = join(dir, 'dist'), ledgerPath = join(dir, 'ledger.json');
+  mkdirSync(join(dist, 'divorce/child-support-guidelines'), { recursive: true });
+  writeFileSync(join(dist, 'divorce/child-support-guidelines/ohio.html'), statePage());
+  const env = { KMP_WPCOM_ACCESS_TOKEN: 'set', BOSS_OPEN_LOOPS_TOKEN: 'set', KMP_BLOGGER_CLIENT_ID: 'set', KMP_BLOGGER_CLIENT_SECRET: 'set', KMP_BLOGGER_REFRESH_TOKEN: 'set', KMP_BLOGGER_BLOG_ID: 'set' };
+  const f = fakeHttp(), lines: string[] = [];
+  const code = await main({ argv: [], env, http: f.http as any, now: new Date('2026-12-11T15:00:00Z'), dist, ledgerPath, log: (l: string) => lines.push(l) });
+  assert.equal(code, 0, lines.join('\n'));
+  assert.ok(!f.calls.some(c => /google/i.test(c.url)), f.calls.map(c => c.url).join('\n'));
+  assert.equal(f.calls.filter(c => c.url.includes('wordpress.com')).length, 1);
+  const cleared = f.calls.filter(c => c.url.includes('open-loops')).map(c => JSON.parse(c.body!)).filter(b => b.cleared).map(b => b.stop);
+  for (const code of RETIRED_STOPS) assert.ok(cleared.includes(code), `${code} not closed: ${cleared}`);
+
+  const g = fakeHttp(), out: string[] = [];
+  assert.equal(await main({ argv: ['--lane', 'blogger'], env, http: g.http as any, dist, ledgerPath, log: (l: string) => out.push(l) }), 1);
+  assert.ok(out.some(l => l.startsWith('NAMED STOP [SYNDICATE_BAD_LANE] blogger')), out.join('\n'));
+  assert.equal(g.calls.length, 0);
 });

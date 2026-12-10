@@ -1,16 +1,15 @@
-// Copy the Blogger and WordPress.com posting secrets from the Boss OS vault into this repo's GitHub
+// Copy the WordPress.com posting secret from the Boss OS vault into this repo's GitHub
 // secrets. Run on the Mac, through the vault, so values travel vault -> env -> stdin only:
 //
 //   cd ~/GitHub/boss-os && npm run -s vault:run -- node ~/GitHub/keepmyproof/scripts/mirror-syndication-secrets.mjs
 //
 // Each value is piped into `gh secret set NAME` on stdin: never an argument, never printed. A name
 // the vault does not hold yet is listed and skipped, so it can run after any part of the setup.
-// (scripts/syndication-setup.mjs already mirrors what it saves; this is for a re-mirror.)
 import { spawnSync } from 'node:child_process';
 import { SECRETS } from './syndicate.mjs';
 
 const REPO = 'seq23/keepmyproof';
-const NAMES = [...SECRETS.blogger, ...SECRETS.wordpress, 'BOSS_OPEN_LOOPS_TOKEN'];
+const NAMES = [...SECRETS.wordpress, 'BOSS_OPEN_LOOPS_TOKEN'];
 const set = [], absent = [], failed = [];
 for (const name of NAMES) {
   const value = (process.env[name] ?? '').trim();
