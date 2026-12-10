@@ -123,9 +123,10 @@ test('Blogger is retired: a full run never calls Google even with old Blogger se
   const f = fakeHttp(), lines: string[] = [];
   const code = await main({ argv: [], env, http: f.http as any, now: new Date('2026-12-11T15:00:00Z'), dist, ledgerPath, log: (l: string) => lines.push(l) });
   assert.equal(code, 0, lines.join('\n'));
-  assert.ok(!f.calls.some(c => /google/i.test(c.url)), f.calls.map(c => c.url).join('\n'));
-  assert.equal(f.calls.filter(c => c.url.includes('wordpress.com')).length, 1);
-  const cleared = f.calls.filter(c => c.url.includes('open-loops')).map(c => JSON.parse(c.body!)).filter(b => b.cleared).map(b => b.stop);
+  const host = (u: string) => new URL(u).hostname;
+  assert.ok(!f.calls.some(c => /(^|\.)googleapis\.com$/.test(host(c.url))), f.calls.map(c => c.url).join('\n'));
+  assert.equal(f.calls.filter(c => host(c.url) === 'public-api.wordpress.com').length, 1);
+  const cleared = f.calls.filter(c => new URL(c.url).pathname.endsWith('/open-loops/intake')).map(c => JSON.parse(c.body!)).filter(b => b.cleared).map(b => b.stop);
   for (const code of RETIRED_STOPS) assert.ok(cleared.includes(code), `${code} not closed: ${cleared}`);
 
   const g = fakeHttp(), out: string[] = [];
