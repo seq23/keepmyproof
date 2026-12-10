@@ -111,7 +111,7 @@ test('a lane set up with room today and every queued page already posted exits 1
   const f = fakeHttp(), lines: string[] = [];
   const code = await main({ argv: [], env, http: f.http as any, now: new Date('2026-12-03T17:29:00Z'), dist, ledgerPath, log: (l: string) => lines.push(l) });
   assert.equal(code, 1, lines.join('\n'));
-  assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] blogger')), lines.join('\n'));
+  assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] wordpress')), lines.join('\n'));
   assert.ok(lines.some(l => l.startsWith('NAMED STOP [SYNDICATE_QUEUE_EMPTY] wordpress')), lines.join('\n'));
   assert.equal(f.posts().length, 0);
 });

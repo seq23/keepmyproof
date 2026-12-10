@@ -228,7 +228,9 @@ export async function runLane(lane, { pages, ledger, env, http, now, dry }) {
 export async function main({ argv = process.argv.slice(2), env = process.env, http = fetch, now = new Date(),
   dist = join(ROOT, 'site/dist'), ledgerPath = join(ROOT, 'data/syndication-ledger.json'), log = console.log } = {}) {
   const laneArg = argv.includes('--lane') ? argv[argv.indexOf('--lane') + 1] : 'all';
-  const lanes = laneArg === 'all' ? ['blogger', 'wordpress'] : [laneArg];
+  // Blogger retired 10 Dec 2026: its owner account (st@time-2-read.com) was deleted and Google removed
+  // keepmyproof.blogspot.com with it; the address can never be reused. 'all' is WordPress.com only.
+  const lanes = laneArg === 'all' ? ['wordpress'] : [laneArg];
   if (!lanes.every(l => LANES[l])) { log(`NAMED STOP [SYNDICATE_BAD_LANE] ${laneArg}`); return 1; }
   const dry = argv.includes('--dry-run') || /^(1|true|yes)$/i.test(env.SYNDICATION_DRY_RUN ?? '');
   if (!existsSync(dist)) { log(`NAMED STOP [SYNDICATE_NO_SITE] ${relative(ROOT, dist)} is missing: run node site/build.mjs first`); return 1; }
