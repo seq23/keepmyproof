@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-10T04:59:35.207Z",
+  "generated_at": "2026-12-11T07:05:00.135Z",
   "state": "running",
-  "published": 6,
+  "published": 4,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 714,
+  "ai_bot_hits": 781,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 54,
+  "held_by_cap": 46,
   "redirected": [
     {
       "query": "oakland va regional office",
@@ -43,8 +43,8 @@
   "notes": [
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "REFRESH: /questions/does-it-matter-who-asks-for-a-divorce-first/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 10 page(s) due, 1 checked, 0 changed"
+    "REFRESH: /questions/how-can-you-prove-a-hostile-work-environment/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 16 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -98,26 +98,11 @@
     "read": "not read: Boss OS did not read AI answers in 2026-W49 (status not_read)",
     "week": "2026-W49",
     "misses": 0,
-    "strengthened": [
-      {
-        "id": "1f923504bb0b88f7b30cde94bec7d88b4c76174c",
-        "page_url": "https://keepmyproof.com/questions/what-documentation-is-needed-for-a-divorce/",
-        "at": "2026-12-04"
-      }
-    ],
+    "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "8223c02ec09e97355950794e19a7f470890d73fb",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "04273560044fa39e1f5546147e6c2803086080d7",
-        "reason": "not an engine page"
-      }
-    ],
+    "skipped": [],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -169,5 +154,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/48476079237"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/48733364344"
 }
