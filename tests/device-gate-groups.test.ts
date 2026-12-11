@@ -27,9 +27,27 @@ test('every grouped check has its code in checks.ts and checks.ts has no check o
   const wf = readFileSync('.github/workflows/device-gate.yml', 'utf8');
   assert.match(wf, /seq23\/device-gate\/\.github\/workflows\/gate\.yml@[0-9a-f]{40}/, 'workflow pins shared device-gate by commit SHA');
   assert.match(wf, /# v1\.1\.1/);
-  assert.match(wf, /schedule:/);
   assert.match(wf, /workflow_dispatch:/);
-  assert.doesNotMatch(wf, /pull_request:/);
+});
+
+// Her ruling 10 Dec 2026: the gate runs when the app changes (a pull request or a merge to main touching it), never
+// on a timer over unchanged code; each trigger's paths must cover every build path, or an app change goes unproven.
+test('the device gate runs on app changes, never on a timer', () => {
+  const wf = readFileSync('.github/workflows/device-gate.yml', 'utf8');
+  const on = wf.slice(wf.indexOf('\non:'), wf.search(/\n(permissions|concurrency|jobs):/));
+  assert.doesNotMatch(on, /^\s*schedule:/m, 'no daily run of unchanged code');
+  const pathsOf = (trigger: string) => {
+    const block = on.split(new RegExp(`^  ${trigger}:\\n`, 'm'))[1]?.split(/^  \S/m)[0] ?? '';
+    return { block, paths: [...block.matchAll(/^\s+- '([^']+)'/gm)].map(m => m[1]) };
+  };
+  const buildPaths = wf.match(/^\s+build-paths: (.+)$/m)![1].split(/\s+/);
+  const covers = (paths: string[], p: string) => paths.includes(p) || paths.includes(`${p}/**`);
+  for (const trigger of ['pull_request', 'push']) {
+    const { paths } = pathsOf(trigger);
+    for (const p of [...buildPaths, 'scripts/device-gate', '.github/workflows/device-gate.yml'])
+      assert.ok(covers(paths, p), `${trigger} paths miss ${p}`);
+  }
+  assert.match(pathsOf('push').block, /branches: \[main, 'device-gate\/mutate\*\*'\]/);
 });
 
 const tsv = (rows: [string, string][]) => rows.map(([c, v]) => `${c}\t${v}\tevidence`).join('\n') + '\n';
