@@ -1,10 +1,11 @@
-name: Blogger and WordPress.com posts
-# One KeepMyProof guide a day to its own Blogger blog and its own WordPress.com blog: a short summary
-# linking back to the guide (scripts/syndicate.mjs). Caps: 1 a day per platform; the ledger
-# data/syndication-ledger.json means a page never posts twice. Missing secrets are the named stops
-# KMP_BLOGGER_NOT_SET_UP / KMP_WORDPRESS_NOT_SET_UP: one Open Loops row each, exit 0, the next day
-# retries. WordPress.com answering 401/403 to the stored KMP_WPCOM_ACCESS_TOKEN is WPCOM_TOKEN_REFUSED
-# (fix: rerun ~/bin/wpcom-connect.mjs kmp). A lane that is set up and posts nothing it could have posted turns the run red.
+name: WordPress.com posts
+# One KeepMyProof guide a day to its WordPress.com blog: a short summary linking back to the guide
+# (scripts/syndicate.mjs). Cap: 1 a day; the ledger data/syndication-ledger.json means a page never
+# posts twice. The Blogger lane was retired 10 Dec 2026 (account and blog gone); its old ledger rows
+# stay as history. A missing token is the named stop KMP_WORDPRESS_NOT_SET_UP: one Open Loops row,
+# exit 0, the next day retries. WordPress.com answering 401/403 to KMP_WPCOM_ACCESS_TOKEN is
+# WPCOM_TOKEN_REFUSED (fix: rerun ~/bin/wpcom-connect.mjs kmp). A lane that is set up and posts
+# nothing it could have posted turns the run red.
 # Set SYNDICATION_DRY_RUN=true (repository variable) to see what would post without posting.
 on:
   schedule:
@@ -27,15 +28,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build the site (plain Node, no install)
+      - run: npm ci --no-audit --no-fund
+      - name: Build the site
         run: cd site && node build.mjs | tail -1
-      - name: Post the next guide to each blog
+      - name: Post the next guide to WordPress.com
         env:
           SYNDICATION_DRY_RUN: ${{ vars.SYNDICATION_DRY_RUN || 'false' }}
-          KMP_BLOGGER_CLIENT_ID: ${{ secrets.KMP_BLOGGER_CLIENT_ID }}
-          KMP_BLOGGER_CLIENT_SECRET: ${{ secrets.KMP_BLOGGER_CLIENT_SECRET }}
-          KMP_BLOGGER_REFRESH_TOKEN: ${{ secrets.KMP_BLOGGER_REFRESH_TOKEN }}
-          KMP_BLOGGER_BLOG_ID: ${{ secrets.KMP_BLOGGER_BLOG_ID }}
           KMP_WPCOM_ACCESS_TOKEN: ${{ secrets.KMP_WPCOM_ACCESS_TOKEN }}
           BOSS_OPEN_LOOPS_TOKEN: ${{ secrets.BOSS_OPEN_LOOPS_TOKEN }}
         run: node scripts/syndicate.mjs
@@ -46,7 +44,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/syndication-ledger.json
           git diff --cached --quiet && { echo "NAMED NOTE [NO_CHANGE] nothing posted, ledger unchanged"; exit 0; }
-          git commit -q -m "syndication: Blogger and WordPress.com ledger"
+          git commit -q -m "syndication: WordPress.com ledger"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 10; done
           echo "NAMED STOP [PUSH_FAILED] could not push data/syndication-ledger.json after 3 tries"; exit 1
       - name: Send confirmed receipts to the growth ledger
