@@ -27,7 +27,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Build the site (plain Node, no install)
+      - run: npm ci --no-audit --no-fund
+      - name: Build the site
         run: cd site && node build.mjs | tail -1
       - name: Post the next guide to each blog
         env:
