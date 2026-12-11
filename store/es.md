@@ -57,6 +57,8 @@ pueda poseer legalmente. No da asesoría legal, médica, fiscal ni sobre reclamo
 del VA. No calcula plazos ni predice el valor de un documento. La fecha del
 reloj del dispositivo registra cuándo lo guardó, no prueba cuándo pasó algo.
 
+No se promete ningún resultado: si un documento ayuda en un reclamo, caso, beneficio o disputa lo deciden otros, nunca KeepMyProof.
+
 Solo uso legal. Puede guardar solo material que sea legal tener y conservar.
 Nunca guarde material de abuso sexual infantil, nada que explote a un menor,
 material tomado o compartido sin el consentimiento de las personas que aparecen

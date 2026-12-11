@@ -64,6 +64,8 @@ are allowed to possess. It provides no legal, medical, tax or VA claim advice,
 no calculated deadlines, and no prediction about the value of a record. Your
 device's save date is a record of saving, not proof that an event happened.
 
+No result is promised: whether a record helps in any claim, case, benefit or dispute is decided by others, never by KeepMyProof.
+
 Lawful use only. You may store only material that is legal for you to have
 and to keep. Never store child sexual abuse material, anything that exploits a
 minor, material taken or shared without the consent of the people in it, or
