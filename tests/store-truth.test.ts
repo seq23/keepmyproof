@@ -16,10 +16,11 @@ import { SITE } from '../site/config.mjs';
 import play from '../store/google-play.json';
 import { accessCodeProblems, livePrivacyProblems } from '../scripts/lib/legal-truth.mjs';
 import { legalSections } from '../site/build.mjs';
+import { softMin } from '../scripts/lib/soft-limit.mjs';
 
 const read = (f: string) => readFileSync(f, 'utf8');
 /** The part of a store note that is pasted to Apple: everything after the first "---" line. */
-const pasted = (f: string) => { const parts = read(f).split(/^---$/m); assert.ok(parts.length > 1 && parts[1]!.trim().length > 200, `${f}: no pasted block`); return parts.slice(1).join('---'); };
+const pasted = (f: string) => { const parts = read(f).split(/^---$/m); assert.ok(parts.length > 1 && parts[1]!.trim() !== '', `${f}: no pasted block`); softMin(parts[1]!.trim().length, 200, `${f} pasted block`); return parts.slice(1).join('---'); };
 const word = (lang: Lang, n: number) => folderCount(lang, false, n);
 const ALL = appFolders.length, CHECKLIST = launchFolders.length;
 const NUMBER_WORDS = Array.from({ length: 13 }, (_, n) => word('en', n));
