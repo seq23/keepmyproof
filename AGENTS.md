@@ -5,6 +5,9 @@ personal contacts, customer records or private business data.
 Read README.md and docs/architecture.md before changing data or billing paths.
 Keep approved EN/ES/ZH/KO copy in src/strings.ts and topic definitions in topics.json.
 Run `npm run check` once for typecheck, behavior tests and the safety runner.
+Staging before production (docs/STAGING.md): the first PR that adds server code (a new Pages Function,
+server module, D1 migration, Worker or wrangler config) builds the staging copy and the Actions release in the
+same PR; nothing deploys a Worker or production by command (tests/staging-rule.test.ts).
 For behavior fixes, demonstrate the regression by breaking the fix, seeing the
 relevant test fail, and restoring it. Never pin prose in tests.
 No analytics, accounts, automatic sharing, store submission or paid operations.
