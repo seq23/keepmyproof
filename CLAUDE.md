@@ -1,6 +1,7 @@
 # keepmyproof
 
 Read AGENTS.md first: it holds the working rules for this repository.
+Read [DESIGN.md](DESIGN.md) before changing any app screen or website page.
 
 - Model use: nothing paid. Every model call goes through the one model plan (boss-os
   `src/shared/models/chains.json`) via `search-loop/free-reader`, $0 lanes only; no model id is
