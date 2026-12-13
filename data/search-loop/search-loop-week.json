@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W50",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-12T07:02:03.339Z",
+  "generated_at": "2026-12-13T05:35:19.052Z",
   "state": "running",
   "published": 4,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 764,
+  "ai_bot_hits": 797,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 46,
+  "held_by_cap": 56,
   "redirected": [
     {
       "query": "oakland va regional office",
@@ -43,7 +43,7 @@
   "notes": [
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 15 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 14 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -101,7 +101,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -110,7 +110,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 8,
+    "configured": 11,
     "built": [
       {
         "query": "app to document a hostile work environment for hr",
@@ -150,8 +150,20 @@
       {
         "query": "organize va disability claim medical records on phone without cloud",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "how to document apartment condition at move in to get security deposit back",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "home inventory app for insurance claim receipts and photos no subscription",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "private app to log workplace incidents with dates for hr",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/48944730529"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49072343402"
 }

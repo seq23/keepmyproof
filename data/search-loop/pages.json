@@ -465,7 +465,11 @@
       ],
       "indexnow_at": "2026-11-08",
       "inspected_at": "2026-12-12",
-      "indexed": false
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-12",
+        "changes": []
+      }
     },
     {
       "slug": "how-to-prepare-divorce-documents-yourself",
