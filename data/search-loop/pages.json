@@ -200,7 +200,7 @@
         "what is considered a hostile work environment"
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-11",
@@ -325,7 +325,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"Can I use photos of documents instead of originals\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "modified_at": "2026-12-04",
       "strengthen": {
@@ -401,7 +401,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Are discovery documents public record?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-12",
@@ -464,7 +464,7 @@
         "b5 FAQ answer is 62 words (aim 40-60): \"Do I need a lawyer before I file for divorce?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-12",
@@ -538,7 +538,7 @@
           "near-duplicate of /site/questions/how-to-prepare-divorce-documents-yourself/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -598,7 +598,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Do I need a lawyer to get a consent order?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-08",
@@ -663,7 +663,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"What if my spouse files in another state first?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-09",
@@ -743,7 +743,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-texas/ (similarity 0.98)"
         ]
       },
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -815,7 +815,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-florida/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -886,7 +886,7 @@
         "b4 direct answer under the H1 is 32 words (aim 40-60)"
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -957,8 +957,15 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do I need a lawyer to file for divorce in Massachu\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-12",
-      "indexed": false
+      "inspected_at": "2026-12-13",
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-13",
+        "changes": [],
+        "left": [
+          "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"massachusetts is a two party consent state for recording conversations...\", the page does not)"
+        ]
+      }
     },
     {
       "slug": "how-to-write-a-workplace-harassment-complaint-letter",
@@ -1016,7 +1023,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"How long should the letter be?\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1126,7 +1133,7 @@
         ]
       },
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1213,7 +1220,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I get a death certificate the same day?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1298,7 +1305,7 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false,
       "winner": "2026-11-23"
     },
@@ -1374,7 +1381,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What if I need a copy for a VA disability claim?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1451,7 +1458,7 @@
         "b5 FAQ answer is 64 words (aim 40-60): \"Can i request a death certificate by phone\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1540,7 +1547,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1613,7 +1620,7 @@
         }
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1676,7 +1683,7 @@
         "b5 FAQ answer is 35 words (aim 40-60): \"How do I remove the original photo after adding it\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1739,7 +1746,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"How do I report a child labor violation?\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1814,7 +1821,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1890,7 +1897,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-12",
+      "inspected_at": "2026-12-13",
       "indexed": false
     },
     {
@@ -1945,7 +1952,20 @@
           "after_hash": "e61d7fa1912ccc6f66d0b8986197f8caba16517b219a3ae183a71a576266d5f8"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-13",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\""
       ],
@@ -1958,7 +1978,9 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "indexnow_at": "2026-11-30"
+      "indexnow_at": "2026-11-30",
+      "inspected_at": "2026-12-13",
+      "indexed": false
     },
     {
       "slug": "how-many-hours-can-a-part-time-17-year-old-work",
@@ -2012,7 +2034,20 @@
           "after_hash": "8f0488ffa67bde70d257252b60cad0693fa9257f74a4bd3b16ef675ae389f3ad"
         }
       ],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-13",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\"",
         "b5 FAQ answer is 38 words (aim 40-60): \"Can my employer schedule me during school hours?\""
@@ -2026,7 +2061,9 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "indexnow_at": "2026-11-30"
+      "indexnow_at": "2026-11-30",
+      "inspected_at": "2026-12-13",
+      "indexed": false
     },
     {
       "slug": "app-to-document-a-hostile-work-environment-for-hr",
