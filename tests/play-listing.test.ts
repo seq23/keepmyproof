@@ -63,3 +63,8 @@ test('the Chinese and Korean App Store fields are filled, in Apple limits, in th
     for (const k of field('Keywords').split(',')) assert.ok(!indexed.includes(k), `${lang}: keyword ${k} repeats the name or subtitle`);
   }
 });
+
+// "Private Photo Vault" is a rival's registered US trademark (reg. 4797941; trademark check, 14 Dec 2026).
+test("no store title or short description uses the rival's registered name", () => {
+  for (const [lang, l] of Object.entries(play.listings)) assert.doesNotMatch(`${l.title} | ${l.short}`, /private\s+photo\s+vault/i, lang);
+});
