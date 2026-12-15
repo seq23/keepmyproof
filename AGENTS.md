@@ -16,3 +16,7 @@ src/billing/review.android.ts (Google Play's reviewer; Android bundle only); bac
 Every build behaves the same: no screenshot block, no review-only or remote-switched feature on iOS. The one
 server-set thing is which store prices RevenueCat offers (the launch-week lifetime card, store/review-notes.md).
 Keep one safety runner; register every check in validators.registry.json.
+
+## Docs first
+
+Before using a library, framework, API or cloud service, read its current official docs for the version in this repo's lockfile or pins: the vendor's docs site, its `llms.txt` or `--help`; for Anthropic and Claude docs, the Claude Docs MCP when it is connected. Never write against memory of an API. Cite the doc URL in the PR body.
