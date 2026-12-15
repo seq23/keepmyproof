@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "keepmyproof.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-08T03:28:33.288Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T11:21:30.976Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -38,17 +38,17 @@
     }
   },
   "sources": {
-    "search_console": "ok: 1401 rows",
+    "search_console": "ok: 14 rows",
     "comparison_pull": "ok: 0 row(s)",
     "bing_webmaster": "ok: 7 rows",
-    "easy_wins": "ok: 1 easy win(s) in Search Console",
+    "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 141 of 150 (free model)",
+    "relevance_screen": "ok: kept 115 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 241,
+    "planned": 252,
     "asked": 40,
     "topics": 35,
     "topics_asked": 35,
@@ -56,7 +56,7 @@
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 241 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (40 of 252 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
@@ -70,23 +70,23 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 68,
-    "striking": 73,
+    "can_be_one": 5,
+    "striking": 110,
     "weights": {
       "neighbour": 35,
-      "unanswered": 24.3,
+      "unanswered": 21.9,
       "weak_top10": 40,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 791,
-    "targets": 141,
-    "strengthen_candidates": 26,
+    "candidates": 546,
+    "targets": 115,
+    "strengthen_candidates": 9,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 8,
+    "configured": 11,
     "queued": 4
   }
 }

@@ -1,50 +1,33 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W50",
+  "week": "2026-W51",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-14T04:58:41.599Z",
+  "generated_at": "2026-12-15T11:21:30.976Z",
   "state": "running",
-  "published": 4,
+  "published": 0,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 838,
+  "ai_bot_hits": 665,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 56,
-  "redirected": [
-    {
-      "query": "oakland va regional office",
-      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "phoenix va regional office",
-      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "providence va regional office",
-      "strengthen": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    }
-  ],
+  "held_by_cap": 60,
+  "redirected": [],
   "cap": {
-    "max_live_pages": 35,
+    "max_live_pages": 31,
     "live": 35,
     "room": 0,
-    "why": "up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before"
+    "why": "down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before"
   },
   "notes": [
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "BUILD held by the cap: 35 live engine page(s), cap 35 (up from 31 to 35: Google impressions 3738 in the last 28 days beat 2900 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "REFRESH: /questions/how-to-prepare-for-divorce-in-massachusetts/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 13 page(s) due, 1 checked, 0 changed"
+    "cap: down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before",
+    "BUILD held by the cap: 35 live engine page(s), cap 31 (down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "REFRESH: /questions/how-to-prepare-for-divorce-in-missouri/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 21.9 -> 19.7 (0% of 13 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -65,7 +48,7 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 21.9,
+      "unanswered": 19.7,
       "weak_top10": 40,
       "demand": 10
     },
@@ -90,6 +73,13 @@
         "from": 24.3,
         "to": 21.9,
         "why": "0% of 6 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W51",
+        "signal": "unanswered",
+        "from": 21.9,
+        "to": 19.7,
+        "why": "0% of 13 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
@@ -102,7 +92,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 6
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -123,6 +113,10 @@
     "answered_by": [],
     "refused": [
       {
+        "query": "private photo vault app for iphone with no account",
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
         "query": "home inventory app for an insurance claim",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       },
@@ -133,13 +127,17 @@
       {
         "query": "how to document apartment move in with dated photos for security deposit",
         "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
+        "query": "how to document apartment condition at move in to get security deposit back",
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+      },
+      {
+        "query": "home inventory app for insurance claim receipts and photos no subscription",
+        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
       }
     ],
     "queued": [
-      {
-        "query": "private photo vault app for iphone with no account",
-        "reason": "on this week's list for BUILD"
-      },
       {
         "query": "app to document evidence for a custody case",
         "reason": "on this week's list for BUILD"
@@ -153,18 +151,10 @@
         "reason": "on this week's list for BUILD"
       },
       {
-        "query": "how to document apartment condition at move in to get security deposit back",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
-        "query": "home inventory app for insurance claim receipts and photos no subscription",
-        "reason": "FIND has not read this seed yet"
-      },
-      {
         "query": "private app to log workplace incidents with dates for hr",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49216003286"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49528335170"
 }

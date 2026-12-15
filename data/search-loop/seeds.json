@@ -5,31 +5,31 @@
       "query": "how to document apartment move in with dated photos for security deposit",
       "status": "refused",
       "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app claim home insurance inventory": {
       "query": "home inventory app for an insurance claim",
       "status": "refused",
       "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app back deposit move photo security": {
       "query": "app for move in photos to get your security deposit back",
       "status": "refused",
       "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "account app iphone no photo private vault": {
       "query": "private photo vault app for iphone with no account",
-      "status": "queued",
-      "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-12-15"
     },
     "app case custody document evidence": {
       "query": "app to document evidence for a custody case",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "app document environment hostile hr work": {
       "query": "app to document a hostile work environment for hr",
@@ -43,13 +43,31 @@
       "query": "private photo vault app that stores pictures and documents only on my phone",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
     },
     "claim cloud disability medical organize phone record va without": {
       "query": "organize va disability claim medical records on phone without cloud",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-07"
+      "at": "2026-12-15"
+    },
+    "apartment back condition deposit document move security": {
+      "query": "how to document apartment condition at move in to get security deposit back",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-12-15"
+    },
+    "app claim home insurance inventory no photo receipt subscription": {
+      "query": "home inventory app for insurance claim receipts and photos no subscription",
+      "status": "refused",
+      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
+      "at": "2026-12-15"
+    },
+    "app dat hr incident log private workplace": {
+      "query": "private app to log workplace incidents with dates for hr",
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-15"
     }
   }
 }

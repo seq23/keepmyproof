@@ -1,49 +1,19 @@
 {
   "schema": "search-loop-targets-v1",
   "site": "keepmyproof.com",
-  "week": "2026-W50",
-  "generated_at": "2026-12-08T03:28:33.288Z",
+  "week": "2026-W51",
+  "generated_at": "2026-12-15T11:21:30.976Z",
   "sources": {
-    "search_console": "ok: 1401 rows",
+    "search_console": "ok: 14 rows",
     "comparison_pull": "ok: 0 row(s)",
     "bing_webmaster": "ok: 7 rows",
-    "easy_wins": "ok: 1 easy win(s) in Search Console",
+    "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
     "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 141 of 150 (free model)",
+    "relevance_screen": "ok: kept 115 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "targets": [
-    {
-      "query": "private photo vault app for iphone with no account",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": false,
-        "seed": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "seed": {
-        "query": "private photo vault app for iphone with no account",
-        "wants": [
-          "no account",
-          "offline",
-          "encryption"
-        ],
-        "key": "account app iphone no photo private vault"
-      },
-      "scores": {
-        "striking": 10,
-        "can_be_one": 0
-      },
-      "score": 10,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
-        "autocomplete demand (google/bing)"
-      ]
-    },
     {
       "query": "app to document evidence for a custody case",
       "variants": [],
@@ -136,875 +106,339 @@
       ]
     },
     {
-      "query": "where do you get a death certificate when someone dies",
+      "query": "private app to log workplace incidents with dates for hr",
       "variants": [],
       "signals": {
         "words": 10,
+        "question": false,
+        "seed": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "seed": {
+        "query": "private app to log workplace incidents with dates for hr",
+        "wants": [
+          "private",
+          "dated log",
+          "export"
+        ],
+        "key": "app dat hr incident log private workplace"
+      },
+      "scores": {
+        "striking": 10,
+        "can_be_one": 0
+      },
+      "score": 10,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "hand-given search (config seeds): a search ChatGPT runs before it recommends an app here; built after comparison searches, before priority topics",
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for an iep meeting as a parent",
+      "variants": [
+        "how can parents prepare for an iep meeting"
+      ],
+      "signals": {
+        "words": 10,
         "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/montana",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.4,
-          "parts_best_position": 6,
-          "parts_rows": 16
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.23,
+          "weakness": 0.38,
           "counts": {
             "results": 10,
             "directories": 1,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
-            "thin_or_old": 3,
-            "exact_answer": 0
+            "thin_or_old": 2,
+            "exact_answer": 1
           },
           "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question"
+            "top 10: 1 directories, 1 forums, 0 off-target national, 2 thin or old, 1 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 55.4,
-        "can_be_one": 43.5
+        "striking": 45,
+        "can_be_one": 25.2
       },
-      "score": 43.5,
+      "score": 25.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 6",
-        "weak top 10 (0.23): 1 directories, 0 forums, 0 off-target national, 3 thin or old, 0 answer the exact question",
+        "weak top 10 (0.38): 1 directories, 1 forums, 0 off-target national, 2 thin or old, 1 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "hide photos from camera roll",
-      "variants": [
-        "how to hide photos in camera roll",
-        "how do i hide photos from my camera roll"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 6,
-        "gsc_page": "https://keepmyproof.com/hide-pictures-from-camera-roll",
-        "google_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 74.4,
-        "can_be_one": 0
-      },
-      "score": 74.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (6 impressions)"
-      ]
-    },
-    {
-      "query": "what va regional office am i associated with",
+      "query": "how to document workplace harassment",
       "variants": [],
       "signals": {
-        "words": 8,
+        "words": 5,
         "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
           "weakness": 0.15,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 1,
+            "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 1,
-            "exact_answer": 0
+            "exact_answer": 7
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 7 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 55.4,
-        "can_be_one": 40.3
+        "striking": 45,
+        "can_be_one": 16
       },
-      "score": 40.3,
+      "score": 45,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 score 16 too (taken by the striking lane's turn)"
       ]
     },
     {
-      "query": "where are divorce records kept",
+      "query": "how to prepare for an iep meeting",
       "variants": [],
       "signals": {
-        "words": 5,
+        "words": 7,
         "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/ohio",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0.15,
+          "weakness": 0.31,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 2,
-            "exact_answer": 0
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 1 forums, 0 off-target national, 2 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 2 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 57.7,
-        "can_be_one": 40.3
+        "striking": 45,
+        "can_be_one": 22.4
       },
-      "score": 40.3,
+      "score": 22.4,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 2 thin or old, 0 answer the exact question",
+        "weak top 10 (0.31): 0 directories, 1 forums, 0 off-target national, 2 thin or old, 4 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how late can a 17 year old work on a school night",
+      "query": "how to get a nexus letter",
       "variants": [],
       "signals": {
-        "words": 12,
+        "words": 6,
         "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 59.5,
-        "can_be_one": 0
-      },
-      "score": 59.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "how do i get copies of my divorce papers",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/ohio",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.33,
-          "parts_best_position": 8,
-          "parts_rows": 14
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 2
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 59,
-        "can_be_one": 37.5
-      },
-      "score": 37.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8",
-        "weak top 10 (0.08): 1 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en nuevo mexico",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0.08,
-          "counts": {
-            "results": 10,
-            "directories": 1,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 1 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 37.5
-      },
-      "score": 37.5,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "weak top 10 (0.08): 1 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "can you work night shift at 17",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 9.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 58.6,
-        "can_be_one": 0
-      },
-      "score": 58.6,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9.5 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "boston va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/massachusetts",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "california va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 20,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 34.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "free printable executor checklist",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor-checklist",
+        "google_suggest": true,
         "bing_suggest": true,
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 58.5,
-        "can_be_one": 0
-      },
-      "score": 58.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "can minors work more than 8 hours a day",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arkansas",
-        "unanswered": {
-          "words": 7,
-          "covered": 0.43,
-          "parts_best_position": 6,
-          "parts_rows": 41
-        },
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.23,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
+            "thin_or_old": 1,
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 53.5,
-        "can_be_one": 34.3
+        "striking": 45,
+        "can_be_one": 19.2
       },
-      "score": 34.3,
+      "score": 19.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 7-word question, and the site holds its parts at position 6",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
+        "weak top 10 (0.23): 0 directories, 1 forums, 0 off-target national, 1 thin or old, 4 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "cartas de defunci n",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "can a minor work overnight",
-      "variants": [
-        "can minors work overnight"
-      ],
-      "signals": {
-        "words": 5,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "colorado minimum wage withholding",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 21,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/minimum-wage/colorado",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 9.3,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 9.3",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "district of columbia divorce records",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/district-of-columbia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 21.6,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how late can 16 year olds work",
+      "query": "how to write a workplace harassment statement",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/north-dakota",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "divorce records las vegas",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 23.3,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/nevada",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30.2,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "georgia va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 22,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/georgia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30.9,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how long can a teen work per week",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how to get a death certificate new port richey",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 19,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/florida",
-        "unanswered": {
-          "words": 6,
-          "covered": 0.4,
-          "parts_best_position": 6,
-          "parts_rows": 15
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 41.3,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to get a work permit at 15",
-      "variants": [
-        "how to get your work permit at 15"
-      ],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.33,
-          "parts_best_position": 9,
-          "parts_rows": 7
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
             "forums": 0,
             "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
+            "thin_or_old": 1,
+            "exact_answer": 1
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 1 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 53.5,
-        "can_be_one": 34.3
+        "striking": 45,
+        "can_be_one": 13.2
       },
-      "score": 34.3,
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
+      ]
+    },
+    {
+      "query": "how to get a nexus letter for free",
+      "variants": [
+        "how to get a free nexus letter"
+      ],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.23,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 2,
+            "off_target_national": 0,
+            "thin_or_old": 2,
+            "exact_answer": 3
+          },
+          "reasons": [
+            "top 10: 0 directories, 2 forums, 0 off-target national, 2 thin or old, 3 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 19.2
+      },
+      "score": 19.2,
       "kind": "new",
       "lane": "can_be_one",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 9",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
+        "weak top 10 (0.23): 0 directories, 2 forums, 0 off-target national, 2 thin or old, 3 answer the exact question",
         "people search it (autocomplete or impressions)"
       ]
     },
     {
-      "query": "how many hours a week can a 18 year old work",
-      "variants": [
-        "how many hours a week can an 18 year old work",
-        "how many hours can an 18 year old work a week",
-        "how many hours should a 18 year old work a week"
-      ],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how to get a work permit in texas",
+      "query": "how to get a nexus letter from a doctor",
       "variants": [],
       "signals": {
-        "words": 8,
+        "words": 9,
         "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/texas",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.33,
-          "parts_best_position": 9,
-          "parts_rows": 3
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.15,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 16
+      },
+      "score": 16,
+      "kind": "new",
+      "lane": "can_be_one",
+      "reasons": [
+        "weak top 10 (0.15): 0 directories, 1 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
+        "people search it (autocomplete or impressions)"
+      ]
+    },
+    {
+      "query": "how to get a nexus letter for va disability",
+      "variants": [
+        "how to get a nexus letter va disability"
+      ],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 0,
             "exact_answer": 2
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 2 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 53.5,
-        "can_be_one": 34.3
+        "striking": 45,
+        "can_be_one": 13.2
       },
-      "score": 34.3,
+      "score": 45,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 9",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 2 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
       ]
     },
     {
-      "query": "illinois divorce records online",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/illinois",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 2
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 17.6,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can i work at 15",
-      "variants": [],
+      "query": "how to get a nexus letter for va",
+      "variants": [
+        "how to get a nexus letter for the va"
+      ],
       "signals": {
         "words": 8,
         "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "manutenci n de hijos en california",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 15,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/divorcio/como-funciona-la-manutencion-de-los-hijos/california",
-        "unanswered": {
-          "words": 6,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 41.3,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "minimum wage in florida tipped",
-      "variants": [
-        "tipped minimum wage florida"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 9.3,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/workplace/minimum-wage/florida",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 9.3,
-          "parts_rows": 2
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
           "weakness": 0,
@@ -1014,1438 +448,181 @@
             "forums": 0,
             "off_target_national": 0,
             "thin_or_old": 0,
-            "exact_answer": 5
+            "exact_answer": 4
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question"
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 4 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 55.6,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 9.3",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 5 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours per week should a 16 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
+        "striking": 45,
         "can_be_one": 0
       },
-      "score": 57.2,
+      "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
       ]
     },
     {
-      "query": "montgomery va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 14,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/alabama",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 43.1,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "nashville va regional office",
-      "variants": [
-        "va regional office nashville"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/tennessee",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how old do you have to be to work night shift",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "new orleans va regional office",
-      "variants": [
-        "va new orleans regional office"
-      ],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 13.3,
-        "gsc_impressions": 4,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/louisiana",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 49.7,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "oakland va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 19,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 34,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to obtain a copy of your divorce decree",
+      "query": "how to get a nexus letter for sleep apnea",
       "variants": [],
       "signals": {
         "words": 9,
         "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/north-carolina",
-        "top10": "not read: outside this run's top-10 budget"
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 3
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 1 thin or old, 3 answer the exact question"
+          ]
+        }
       },
       "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
+        "striking": 45,
+        "can_be_one": 13.2
       },
-      "score": 57.2,
+      "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
       ]
     },
     {
-      "query": "parent training and information centers",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 12,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/florida",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 8.6,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 46.7,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8.6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "phoenix va regional office",
+      "query": "how to get a nexus letter for a va claim",
       "variants": [
-        "va regional office phoenix"
+        "how to get a nexus letter for va claim"
       ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 13,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/arizona",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 44.9,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what time can under 18s work till",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "providence va regional office",
-      "variants": [
-        "va providence regional office"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 12.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/rhode-island",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.2,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en carolina del norte",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 23.3,
-        "gsc_impressions": 4,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte",
-        "unanswered": {
-          "words": 6,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 31.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "family training lee sc",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10.2,
-        "gsc_impressions": 5,
-        "gsc_page": "https://keepmyproof.com/iep/parent-training-center/south-carolina",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 56.3,
-        "can_be_one": 0
-      },
-      "score": 56.3,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10.2 in Search Console (5 impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en carolina del sur",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-sur",
-        "unanswered": {
-          "words": 6,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en la florida",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 24,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/florida",
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 24.9,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 14 year old work",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 0
-      },
-      "score": 55.9,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en oklahoma",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/oklahoma",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario minimo en pensilvania",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/pensilvania",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 7",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "where can you get a workers permit",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arkansas",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.33,
-          "parts_best_position": 9,
-          "parts_rows": 4
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 34.3
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)",
-        "can-be-#1 score 34.3 too (taken by the striking lane's turn)"
-      ]
-    },
-    {
-      "query": "salario minimo en south carolina",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-sur",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 6
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "salario m nimo en norte carolina",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte",
-        "unanswered": {
-          "words": 6,
-          "covered": 0,
-          "parts_best_position": 7,
-          "parts_rows": 5
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 7",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "can you get a copy of your divorce papers online",
-      "variants": [],
       "signals": {
         "words": 10,
         "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/maine",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "texas va regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 23.7,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/texas",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 29.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va anchorage regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 14,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/alaska",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how late can high school students work on a school night",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va baltimore regional office",
-      "variants": [
-        "va regional office baltimore"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 20,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/maryland",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 32.2,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va cleveland regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/ohio",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how long can a 15 year old work a day",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va detroit regional office",
-      "variants": [
-        "va regional office detroit"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/michigan",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va hartford regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 16,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/connecticut",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 39.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how long can a 17 year old work a day",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va newark regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 14,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/new-jersey",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 45.4,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va regional office albuquerque",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 14,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/new-mexico",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 43.1,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 15 year old work on weekends",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va regional office chicago",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/illinois",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 50,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va regional office connecticut",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 13,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/connecticut",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 44.9,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 15 year old work while in school",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va regional office delaware",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 12,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/delaware",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 49.1,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va regional office new york",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 19,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/new-york",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 34,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 16 year old work",
-      "variants": [
-        "how many hours should a 16 year old work"
-      ],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va regional office newark nj",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 12,
-        "gsc_impressions": 3,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/new-jersey",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
-          "weakness": 0,
+          "weakness": 0.08,
           "counts": {
             "results": 10,
             "directories": 0,
-            "forums": 0,
-            "off_target_national": 0,
-            "thin_or_old": 0,
-            "exact_answer": 0
-          },
-          "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
-          ]
-        }
-      },
-      "scores": {
-        "striking": 50.7,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va regional office san diego",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 27,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/california",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 19.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a highschool student work",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "va regional office sioux falls",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/south-dakota",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": {
-          "provider": "brave",
-          "weakness": 0,
-          "counts": {
-            "results": 10,
-            "directories": 0,
-            "forums": 0,
+            "forums": 1,
             "off_target_national": 0,
             "thin_or_old": 0,
             "exact_answer": 3
           },
           "reasons": [
-            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
+            "top 10: 0 directories, 1 forums, 0 off-target national, 0 thin or old, 3 answer the exact question"
           ]
         }
       },
       "scores": {
-        "striking": 54,
-        "can_be_one": 34.3
+        "striking": 45,
+        "can_be_one": 13.2
       },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 3 answer the exact question",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "va togus regional office",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/maine",
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a teenager work per week",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
+      "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
       ]
     },
     {
-      "query": "washington state divorce records",
-      "variants": [],
+      "query": "what to bring to a c p exam",
+      "variants": [
+        "what to bring to c and p exam"
+      ],
       "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 26,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/washington",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 21.3,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "washington state veterans administration",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 28,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/washington",
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 9,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 17.6,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 9",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can an 18 year old work",
-      "variants": [],
-      "signals": {
-        "words": 9,
+        "words": 8,
         "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0.08,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 1,
+            "off_target_national": 0,
+            "thin_or_old": 1,
+            "exact_answer": 5
+          },
+          "reasons": [
+            "top 10: 0 directories, 1 forums, 0 off-target national, 1 thin or old, 5 answer the exact question"
+          ]
+        }
       },
       "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
+        "striking": 45,
+        "can_be_one": 13.2
       },
-      "score": 55.4,
+      "score": 45,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (13.2 < 15)"
       ]
     },
     {
-      "query": "where is the va regional office near me",
+      "query": "what to do when someone dies checklist",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 8
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 8 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "what to do when someone dies checklist pdf",
       "variants": [],
       "signals": {
         "words": 8,
         "question": true,
-        "gsc_position": 12,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/va-regional-office/alabama",
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 8
-        },
+        "google_suggest": true,
+        "bing_suggest": true,
         "top10": {
           "provider": "brave",
           "weakness": 0,
@@ -2463,16 +640,137 @@
         }
       },
       "scores": {
-        "striking": 51.7,
-        "can_be_one": 34.3
+        "striking": 45,
+        "can_be_one": 0
       },
-      "score": 34.3,
+      "score": 45,
       "kind": "new",
-      "lane": "can_be_one",
+      "lane": "striking",
       "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "weak top 10 (0): 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "how to close a deceased persons bank account",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": {
+          "provider": "brave",
+          "weakness": 0,
+          "counts": {
+            "results": 10,
+            "directories": 0,
+            "forums": 0,
+            "off_target_national": 0,
+            "thin_or_old": 0,
+            "exact_answer": 0
+          },
+          "reasons": [
+            "top 10: 0 directories, 0 forums, 0 off-target national, 0 thin or old, 0 answer the exact question"
+          ]
+        }
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)",
+        "can-be-#1 evidence too thin (0 < 15)"
+      ]
+    },
+    {
+      "query": "how to prepare for first iep meeting",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide files on iphone",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide folders on iphone",
+      "variants": [
+        "how to hide a folder on iphone"
+      ],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 45,
+        "can_be_one": 0
+      },
+      "score": 45,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "va disability claim checklist",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -2485,530 +783,284 @@
         "question": false,
         "google_suggest": true,
         "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 1
-        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can an 18 year old work while in high school",
-      "variants": [],
-      "signals": {
-        "words": 13,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "va disability benefits percentage checklist",
+      "query": "buddy statement for va claim",
+      "variants": [
+        "va claim buddy statement examples"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "buddy statement for va claim example",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "buddy statement form for va claim",
+      "variants": [
+        "buddy statement form va claim"
+      ],
+      "signals": {
+        "words": 6,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "executor of estate checklist",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "executor of will checklist",
+      "variants": [
+        "checklist for an executor of a will",
+        "executor of wills checklist",
+        "checklist for executors of wills"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "documents needed after a death",
+      "variants": [
+        "documents needed after death",
+        "what documents are needed after death"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "legal documents needed after death",
+      "variants": [
+        "what legal documents are needed after a death"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "iep binder for parents",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "iep meeting checklist for parents",
       "variants": [],
       "signals": {
         "words": 5,
         "question": false,
         "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 6,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 6",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "complete list of va disability claims",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
         "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 1
-        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how much is a certified copy of a death certificate",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/connecticut",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
+        "striking": 40,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "va list of disabilities to claim",
+      "query": "iep meeting checklist pdf",
       "variants": [],
       "signals": {
-        "words": 6,
+        "words": 4,
         "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 5,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "where can i get a nexus letter",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
         "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.33,
-          "parts_best_position": 10,
-          "parts_rows": 2
-        },
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 30,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "how to order a death certificate",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
+        "striking": 40,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "what to do when someone dies checklist pdf",
+      "query": "private photo vault app",
       "variants": [],
       "signals": {
-        "words": 8,
-        "question": true,
+        "words": 4,
+        "question": false,
         "google_suggest": true,
         "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 45,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what to do when someone dies checklist usa",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what do i need to get a copy of my divorce decree",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/nevada",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
+        "striking": 40,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "what documents do you need when someone dies",
-      "variants": [],
+      "query": "hide photos on iphone",
+      "variants": [
+        "can you hide photos on iphone"
+      ],
       "signals": {
-        "words": 8,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "documents needed after someone dies",
-      "variants": [],
-      "signals": {
-        "words": 5,
+        "words": 4,
         "question": false,
         "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 25,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what is the legal amount of hours a 16 year old can work",
-      "variants": [],
-      "signals": {
-        "words": 13,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
+        "striking": 40,
         "can_be_one": 0
       },
-      "score": 55.4,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what legal documents do you need when someone dies",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "google_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0.2,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 30,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what paperwork is needed when someone dies",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 25,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "what time can a minor work till on a school night",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maryland",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "closing a bank account after someone dies",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 6,
-          "covered": 0.17,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 6-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "access to bank accounts when someone dies",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "child custody and criminal records in arizona",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "gsc_position": 13,
-        "gsc_impressions": 10,
-        "gsc_page": "https://keepmyproof.com/divorce/custody-and-parenting-plans/arizona",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54.7,
-        "can_be_one": 0
-      },
-      "score": 54.7,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 13 in Search Console (10 impressions)"
-      ]
-    },
-    {
-      "query": "accessing bank accounts when someone dies",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "bing_suggest": true,
-        "unanswered": {
-          "words": 5,
-          "covered": 0,
-          "parts_best_position": 10,
-          "parts_rows": 1
-        },
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 20,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 5-word question, and the site holds its parts at position 10",
-        "people search it (autocomplete or impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
@@ -3021,1156 +1073,1597 @@
         "question": false,
         "google_suggest": true,
         "bing_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8.5,
-          "parts_rows": 2
-        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 40,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8.5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "print your own death certificate",
-      "variants": [],
-      "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 14.3,
-        "gsc_impressions": 15,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/missouri",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54.5,
         "can_be_one": 0
       },
-      "score": 54.5,
+      "score": 40,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 14.3 in Search Console (15 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "hide photos on iphone 17",
+      "query": "hide photos on android",
+      "variants": [
+        "how to hide photos on android",
+        "can you hide photos on android"
+      ],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "hide photos on android phone",
+      "variants": [
+        "how do i hide photos on my android phone"
+      ],
+      "signals": {
+        "words": 5,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "secret photo vault app",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 40,
+        "can_be_one": 0
+      },
+      "score": 40,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce in california",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce in illinois",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce in michigan",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce in colorado",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "co parenting journal",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document missed visitation",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prove adultery in nc",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prove adultery in court",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prove adultery in divorce case",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what proof do you need to prove adultery",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prove adultery",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document workplace bullying",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document workplace abuse",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document harassment at work",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to write a workplace harassment report",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document sexual harassment at work",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how hard is it to prove hostile work environment",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get unpaid wages",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to do before quitting a job you hate",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to know before quitting your job",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to get a nexus letter for tinnitus",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to obtain nexus letter",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "where can i get a nexus letter",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "va disability evidence",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to do when someone dies checklist usa",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what documents do you need when someone dies",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what legal documents do you need when someone dies",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to close a deceased persons bank account online",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how do i close a deceased persons bank account without probate",
+      "variants": [],
+      "signals": {
+        "words": 11,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to access a deceased persons bank account",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to claim a deceased persons bank account",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to freeze a deceased persons bank account",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to bring to an iep meeting as a parent",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for an ard meeting as a parent",
+      "variants": [],
+      "signals": {
+        "words": 10,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for an ard meeting",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for an initial iep meeting",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for my childs iep meeting",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "iep meeting checklist",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "secret photo vault",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "photo locker app",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide pics from camera roll",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how do i hide photos from my camera roll",
+      "variants": [],
+      "signals": {
+        "words": 9,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide screenshots in gallery",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide screenshots",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide documents on iphone",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide files on iphone from search",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide files on iphone search bar",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide files on iphone 11",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to hide files on iphone 7",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "what to store important documents in",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "google_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "private vault app",
+      "variants": [],
+      "signals": {
+        "words": 3,
+        "question": false,
+        "google_suggest": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 30,
+        "can_be_one": 0
+      },
+      "score": 30,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "documents to gather before divorce",
       "variants": [],
       "signals": {
         "words": 5,
         "question": false,
         "google_suggest": true,
-        "unanswered": {
-          "words": 4,
-          "covered": 0.25,
-          "parts_best_position": 8.5,
-          "parts_rows": 2
-        },
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
         "striking": 25,
-        "can_be_one": 34.3
-      },
-      "score": 34.3,
-      "kind": "new",
-      "lane": "can_be_one",
-      "reasons": [
-        "no site page answers this 4-word question, and the site holds its parts at position 8.5",
-        "people search it (autocomplete or impressions)"
-      ]
-    },
-    {
-      "query": "same day death certificate",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54,
         "can_be_one": 0
       },
-      "score": 54,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "until what time can a minor work",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 0
-      },
-      "score": 54,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "whats the latest a minor can work on a school night",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": false,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 54,
-        "can_be_one": 0
-      },
-      "score": 54,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 8 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "department of child support",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 9.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/divorce/child-support-guidelines/south-dakota",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.6,
-        "can_be_one": 0
-      },
-      "score": 53.6,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9.5 in Search Console (2 impressions)"
-      ]
-    },
-    {
-      "query": "can i get a copy of my divorce decree online",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/montana",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "can you make a copy of a death certificate",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/washington",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how late can a 16 year old work on a school night",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how late can a minor work on a weekend",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how long are minors allowed to work",
+      "query": "what documents to present for a divorce",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kansas",
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 53.5,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 53.5,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "how long can a 15 year old work a week",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how long can a 16 year old work a day",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how long can teens work a week",
+      "query": "what documents do i need for divorce",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 53.5,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 53.5,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "how many hours a week can a 15 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a week can a 16 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours a week can a minor work during school",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 16 year old work in a day",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a 18 year old work while in school",
-      "variants": [],
-      "signals": {
-        "words": 12,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can a minor work in nebraska",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/nebraska",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how many hours can i work at 17 during school",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how much can minors work a week",
+      "query": "what paperwork is needed for a divorce",
       "variants": [],
       "signals": {
         "words": 7,
         "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 53.5,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 53.5,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "how much does a death certificate cost in florida",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/florida",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how much hours can a 16 year old work",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "how much hours can a 16 year old work a week",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what is the latest time a 16 year old can work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what is the maximum hours a minor can work",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/texas",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "what papers do i need to file for child custody",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/custody-and-parenting-plans/maine",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "where can you get a death certificate",
-      "variants": [
-        "where to get death certificate"
-      ],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/north-carolina",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "where do i get a death certificate copy",
-      "variants": [
-        "where to get a death certificate copy"
-      ],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/new-hampshire",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 11 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "maximum amount of hours a 16 year old can work",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "under 18 how many hours can work",
-      "variants": [],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "work limits for 16 year olds",
+      "query": "what divorce papers do i need",
       "variants": [],
       "signals": {
         "words": 6,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts",
-        "top10": "not read: outside this run's top-10 budget"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "kind": "new",
-      "lane": "striking",
-      "reasons": [
-        "already ranks 9 in Search Console (1 impressions)"
-      ]
-    },
-    {
-      "query": "where can i get a copy of my divorce certificate",
-      "variants": [],
-      "signals": {
-        "words": 10,
         "question": true,
-        "gsc_position": 12,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/ohio",
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 51.7,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 51.7,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 12 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "where can i get a copy of my divorce papers",
+      "query": "how to prepare for divorce court",
       "variants": [],
       "signals": {
-        "words": 10,
+        "words": 6,
         "question": true,
-        "gsc_position": 12,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/north-carolina",
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 51.7,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 51.7,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 12 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "colorado small estate limit 2021",
+      "query": "how to prepare for divorce men",
       "variants": [],
       "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 15,
-        "gsc_impressions": 11,
-        "gsc_page": "https://keepmyproof.com/executor/small-estate/colorado",
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 51.6,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 51.6,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 15 in Search Console (11 impressions)"
+        "autocomplete demand (google/bing)"
       ]
     },
     {
-      "query": "copy of my divorce papers",
+      "query": "how to prepare for divorce mediation",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce as a woman",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce as a man",
+      "variants": [],
+      "signals": {
+        "words": 8,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce trial",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce pretrial",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to prepare for divorce hearing",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "can text messages be subpoenaed for divorce",
       "variants": [
-        "get a copy of divorce papers",
-        "how to get a copy of divorce papers",
-        "how to get a copy of my divorce papers",
-        "how to get a copy of your divorce papers",
-        "how to get copy of divorce papers"
+        "subpoena text messages divorce"
       ],
       "signals": {
-        "words": 5,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/nevada",
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
         "top10": "not read: outside this run's top-10 budget"
       },
       "scores": {
-        "striking": 50.4,
+        "striking": 25,
         "can_be_one": 0
       },
-      "score": 50.4,
+      "score": 25,
       "kind": "new",
       "lane": "striking",
       "reasons": [
-        "already ranks 10 in Search Console (1 impressions)"
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save my text messages",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save a text message conversation",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save text messages to file",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to permanently save text messages",
+      "variants": [],
+      "signals": {
+        "words": 6,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to download and save text messages",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "can a divorce lawyer subpoena text messages",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save a voice text message",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save an entire text conversation",
+      "variants": [],
+      "signals": {
+        "words": 7,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to save messages",
+      "variants": [],
+      "signals": {
+        "words": 4,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
+      ]
+    },
+    {
+      "query": "how to document text messages",
+      "variants": [],
+      "signals": {
+        "words": 5,
+        "question": true,
+        "bing_suggest": true,
+        "top10": "not read: outside this run's top-10 budget"
+      },
+      "scores": {
+        "striking": 25,
+        "can_be_one": 0
+      },
+      "score": 25,
+      "kind": "new",
+      "lane": "striking",
+      "reasons": [
+        "autocomplete demand (google/bing)"
       ]
     }
   ],
   "strengthen": [
-    {
-      "query": "providence va regional office",
-      "page": "/questions/nashville-va-regional-office/",
-      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "score": 34.3,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "phoenix va regional office",
-      "page": "/questions/nashville-va-regional-office/",
-      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "score": 34.3,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "oakland va regional office",
-      "page": "/questions/nashville-va-regional-office/",
-      "url": "https://keepmyproof.com/questions/nashville-va-regional-office/",
-      "score": 34.3,
-      "from": "distinct-gate",
-      "matched_by": "high token overlap (0.60 >= 0.6)",
-      "at": "2026-12-08"
-    },
-    {
-      "query": "how many hours can a teen work a week",
-      "variants": [
-        "how many hours can teens work a week"
-      ],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/tennessee"
-      },
-      "scores": {
-        "striking": 59.5,
-        "can_be_one": 0
-      },
-      "score": 59.5,
-      "page": "/questions/how-many-hours-is-a-teen-allowed-to-work-per-week/"
-    },
-    {
-      "query": "what are the working hours for a 17 year old",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": true,
-        "gsc_position": 8,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california"
-      },
-      "scores": {
-        "striking": 59,
-        "can_be_one": 0
-      },
-      "score": 59,
-      "page": "/questions/hour-restrictions-for-17-year-olds/"
-    },
-    {
-      "query": "how many hours can a teen work per week",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia"
-      },
-      "scores": {
-        "striking": 57.2,
-        "can_be_one": 0
-      },
-      "score": 57.2,
-      "page": "/questions/how-many-hours-is-a-teen-allowed-to-work-per-week/"
-    },
-    {
-      "query": "how many hours a day can a 17 year old work",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 0
-      },
-      "score": 55.9,
-      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
-    },
-    {
-      "query": "how many hours can a 17 year old work in massachusetts",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
-      },
-      "scores": {
-        "striking": 55.9,
-        "can_be_one": 0
-      },
-      "score": 55.9,
-      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
-    },
-    {
-      "query": "how can i get a copy of my divorce",
-      "variants": [],
-      "signals": {
-        "words": 9,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/massachusetts"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "page": "/questions/how-to-get-a-certified-copy-of-my-divorce-decree/"
-    },
-    {
-      "query": "how many hours can 17 year old work",
-      "variants": [],
-      "signals": {
-        "words": 8,
-        "question": true,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
-      },
-      "scores": {
-        "striking": 55.4,
-        "can_be_one": 0
-      },
-      "score": 55.4,
-      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
-    },
-    {
-      "query": "can i work night shift at 16",
-      "variants": [
-        "can you work a night shift at 16",
-        "can you work night shift at 16",
-        "can you work night shifts at 16"
-      ],
-      "signals": {
-        "words": 7,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/questions/can-a-16-year-old-work-night-shifts/"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "page": "/questions/can-a-16-year-old-work-night-shifts/"
-    },
-    {
-      "query": "how many hours should a 17 year old work a week",
-      "variants": [],
-      "signals": {
-        "words": 11,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "page": "/questions/how-many-hours-can-a-part-time-17-year-old-work/"
-    },
-    {
-      "query": "what hours can a minor work",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": true,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts"
-      },
-      "scores": {
-        "striking": 53.5,
-        "can_be_one": 0
-      },
-      "score": 53.5,
-      "page": "/questions/how-many-hours-can-a-minor-work-during-the-summer/"
-    },
-    {
-      "query": "under 18 working hours",
-      "variants": [],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california"
-      },
-      "scores": {
-        "striking": 52.7,
-        "can_be_one": 0
-      },
-      "score": 52.7,
-      "page": "/questions/maximum-hours-allowed-to-work-in-a-week-under-18/"
-    },
-    {
-      "query": "maximum hours allowed to work in a day under 18",
-      "variants": [],
-      "signals": {
-        "words": 10,
-        "question": false,
-        "gsc_position": 9,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-york"
-      },
-      "scores": {
-        "striking": 52.2,
-        "can_be_one": 0
-      },
-      "score": 52.2,
-      "page": "/questions/maximum-hours-allowed-to-work-in-a-week-under-18/"
-    },
-    {
-      "query": "copy of death certificate",
-      "variants": [
-        "how can i get a copy of a death certificate",
-        "how can i get copy of death certificate",
-        "how do i get a copy of a death certificate",
-        "how do you get a copy of a death certificate"
-      ],
-      "signals": {
-        "words": 4,
-        "question": false,
-        "gsc_position": 10,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/ohio"
-      },
-      "scores": {
-        "striking": 50.4,
-        "can_be_one": 0
-      },
-      "score": 50.4,
-      "page": "/questions/certified-copy-of-death-certificate/"
-    },
-    {
-      "query": "get a copy of my divorce decree",
-      "variants": [
-        "how do i get copy of divorce decree",
-        "how to get a copy of divorce decree",
-        "how to get a copy of my divorce decree",
-        "how to get a copy of your divorce decree",
-        "how to get a divorce decree copy"
-      ],
-      "signals": {
-        "words": 7,
-        "question": false,
-        "gsc_position": 11,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/divorce/divorce-records/alabama"
-      },
-      "scores": {
-        "striking": 48.5,
-        "can_be_one": 0
-      },
-      "score": 48.5,
-      "page": "/questions/how-to-get-a-certified-copy-of-my-divorce-decree/"
-    },
-    {
-      "query": "death certificate",
-      "variants": [],
-      "signals": {
-        "words": 2,
-        "question": false,
-        "gsc_position": 10.5,
-        "gsc_impressions": 2,
-        "gsc_page": "https://keepmyproof.com/executor/death-certificates/pennsylvania"
-      },
-      "scores": {
-        "striking": 41.8,
-        "can_be_one": 0
-      },
-      "score": 41.8,
-      "page": "/questions/certified-copy-of-death-certificate/"
-    },
     {
       "query": "how to write a workplace harassment complaint",
       "variants": [],
@@ -4185,23 +2678,6 @@
       },
       "score": 30,
       "page": "/questions/how-to-write-a-workplace-harassment-complaint-letter/"
-    },
-    {
-      "query": "veterans affairs maryland",
-      "variants": [],
-      "signals": {
-        "words": 3,
-        "question": false,
-        "gsc_position": 18,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/state-veterans-affairs-office/maryland"
-      },
-      "scores": {
-        "striking": 25.8,
-        "can_be_one": 0
-      },
-      "score": 25.8,
-      "page": "/questions/maryland-department-of-veterans-affairs/"
     },
     {
       "query": "how to get divorce documents",
@@ -4326,23 +2802,6 @@
       },
       "score": 20,
       "page": "/questions/app-to-document-a-hostile-work-environment-for-hr/"
-    },
-    {
-      "query": "property tax exemption for disabled veterans",
-      "variants": [],
-      "signals": {
-        "words": 6,
-        "question": false,
-        "gsc_position": 29,
-        "gsc_impressions": 1,
-        "gsc_page": "https://keepmyproof.com/va/disabled-veteran-property-tax/texas"
-      },
-      "scores": {
-        "striking": 15.8,
-        "can_be_one": 0
-      },
-      "score": 15.8,
-      "page": "/questions/michigan-disabled-veteran-property-tax-exemption/"
     }
   ]
 }
