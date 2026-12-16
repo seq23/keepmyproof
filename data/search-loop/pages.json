@@ -1393,7 +1393,14 @@
       ],
       "indexnow_at": "2026-11-10",
       "inspected_at": "2026-12-16",
-      "indexed": false
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-16",
+        "changes": [],
+        "left": [
+          "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"a certified copy of a death certificate is an official government docu...\", the page does not)"
+        ]
+      }
     },
     {
       "slug": "how-do-i-get-my-moms-death-certificate",

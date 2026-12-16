@@ -2,18 +2,18 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-16T06:56:59.018Z",
+  "generated_at": "2026-12-16T22:09:30.668Z",
   "state": "running",
   "published": 0,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 801,
+  "ai_bot_hits": 692,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 60,
+  "held_by_cap": 70,
   "redirected": [],
   "cap": {
     "max_live_pages": 31,
@@ -24,7 +24,8 @@
   "notes": [
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
     "BUILD held by the cap: 35 live engine page(s), cap 31 (down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 11 page(s) due, 1 checked, 0 changed"
+    "REFRESH: /questions/certified-copy-of-death-certificate/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 10 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -89,7 +90,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 6
+    "could_not_tell": 7
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -153,5 +154,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49739269644"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49917302116"
 }
