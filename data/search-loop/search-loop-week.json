@@ -2,13 +2,13 @@
   "schema": "search-loop-week-v1",
   "week": "2026-W51",
   "site": "keepmyproof.com",
-  "generated_at": "2026-12-15T11:21:30.976Z",
+  "generated_at": "2026-12-16T06:56:59.018Z",
   "state": "running",
   "published": 0,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 665,
+  "ai_bot_hits": 801,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -23,11 +23,8 @@
   },
   "notes": [
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W49 (status not_read)); could not tell this run",
-    "cap: down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before",
     "BUILD held by the cap: 35 live engine page(s), cap 31 (down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "REFRESH: /questions/how-to-prepare-for-divorce-in-missouri/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 12 page(s) due, 1 checked, 0 changed",
-    "CHECK learning: can-be-#1 weight \"unanswered\" 21.9 -> 19.7 (0% of 13 can-be-#1 pages picked on it reached the top 3)"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 11 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -36,13 +33,13 @@
     },
     "can_be_one": {
       "pages": 21,
-      "measured": 13,
+      "measured": 15,
       "top3": 0,
       "hit_rate": 0
     },
     "striking": {
       "pages": 17,
-      "measured": 14,
+      "measured": 15,
       "top3": 0,
       "hit_rate": 0
     },
@@ -156,5 +153,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49528335170"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/49739269644"
 }
