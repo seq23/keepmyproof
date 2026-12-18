@@ -38,6 +38,20 @@
         "page_url": "https://keepmyproof.com/questions/what-documentation-is-needed-for-a-divorce/",
         "at": "2026-12-04"
       }
+    },
+    "2026-W51": {
+      "8223c02ec09e97355950794e19a7f470890d73fb": {
+        "action": "skipped",
+        "reason": "not an engine page",
+        "page_url": "https://keepmyproof.com/questions/what-to-do-when-a-parent-dies",
+        "at": "2026-12-18"
+      },
+      "1f923504bb0b88f7b30cde94bec7d88b4c76174c": {
+        "action": "skipped",
+        "page_url": "https://keepmyproof.com/questions/what-documentation-is-needed-for-a-divorce/",
+        "at": "2026-12-18",
+        "reason": "failed the gate, left as it was: b5 FAQ answer is 27 words (aim 40-60): \"What app can I use to keep evidence organized duri\""
+      }
     }
   },
   "reads": [
@@ -199,6 +213,13 @@
       "status": "could_not_tell",
       "week": "2026-W49",
       "reason": "Boss OS did not read AI answers in 2026-W49 (status not_read)"
+    },
+    {
+      "at": "2026-12-18T18:48:02.268Z",
+      "status": "read",
+      "week": "2026-W51",
+      "misses": 2,
+      "rejected": 0
     }
   ]
 }

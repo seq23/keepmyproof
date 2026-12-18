@@ -200,7 +200,7 @@
         "what is considered a hostile work environment"
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-11",
@@ -325,7 +325,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"Can I use photos of documents instead of originals\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "modified_at": "2026-12-04",
       "strengthen": {
@@ -340,7 +340,15 @@
         "ai_miss_ids": [
           "1f923504bb0b88f7b30cde94bec7d88b4c76174c"
         ],
-        "week": "2026-W49"
+        "week": "2026-W49",
+        "verdict": {
+          "at": "2026-12-18",
+          "kept": true,
+          "still_missed": [
+            "1f923504bb0b88f7b30cde94bec7d88b4c76174c"
+          ],
+          "week": "2026-W51"
+        }
       }
     },
     {
@@ -401,7 +409,7 @@
         "b5 FAQ answer is 39 words (aim 40-60): \"Are discovery documents public record?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-12",
@@ -464,7 +472,7 @@
         "b5 FAQ answer is 62 words (aim 40-60): \"Do I need a lawyer before I file for divorce?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-12",
@@ -538,7 +546,7 @@
           "near-duplicate of /site/questions/how-to-prepare-divorce-documents-yourself/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -598,7 +606,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Do I need a lawyer to get a consent order?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-08",
@@ -663,7 +671,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"What if my spouse files in another state first?\""
       ],
       "indexnow_at": "2026-11-08",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-09",
@@ -743,7 +751,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-texas/ (similarity 0.98)"
         ]
       },
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -815,7 +823,7 @@
           "near-duplicate of /site/questions/how-to-prepare-for-divorce-in-florida/ (similarity 0.97)"
         ]
       },
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -886,7 +894,7 @@
         "b4 direct answer under the H1 is 32 words (aim 40-60)"
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-15",
@@ -964,7 +972,7 @@
         "b5 FAQ answer is 36 words (aim 40-60): \"Do I need a lawyer to file for divorce in Massachu\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-13",
@@ -1030,7 +1038,7 @@
         "b5 FAQ answer is 32 words (aim 40-60): \"How long should the letter be?\""
       ],
       "indexnow_at": "2026-11-09",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-16",
@@ -1144,7 +1152,7 @@
         ]
       },
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1231,8 +1239,12 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Can I get a death certificate the same day?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-17",
-      "indexed": false
+      "inspected_at": "2026-12-18",
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-18",
+        "changes": []
+      }
     },
     {
       "slug": "can-a-16-year-old-work-night-shifts",
@@ -1316,7 +1328,7 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "winner": "2026-11-23"
     },
@@ -1392,7 +1404,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What if I need a copy for a VA disability claim?\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-16",
@@ -1476,7 +1488,7 @@
         "b5 FAQ answer is 64 words (aim 40-60): \"Can i request a death certificate by phone\""
       ],
       "indexnow_at": "2026-11-10",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-17",
@@ -1572,7 +1584,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1645,7 +1657,7 @@
         }
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1708,7 +1720,7 @@
         "b5 FAQ answer is 35 words (aim 40-60): \"How do I remove the original photo after adding it\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1771,7 +1783,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"How do I report a child labor violation?\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1846,7 +1858,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -1922,7 +1934,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2004,7 +2016,7 @@
         ]
       },
       "indexnow_at": "2026-11-30",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2087,7 +2099,7 @@
         ]
       },
       "indexnow_at": "2026-11-30",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2152,7 +2164,7 @@
         "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2213,7 +2225,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What happens if I lose my phone?\""
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2273,7 +2285,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Where do I find my official military service recor\""
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2346,7 +2358,7 @@
         "b1 title does not put the search first"
       ],
       "indexnow_at": "2026-12-04",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
@@ -2410,7 +2422,7 @@
         }
       },
       "indexnow_at": "2026-12-04",
-      "inspected_at": "2026-12-17",
+      "inspected_at": "2026-12-18",
       "indexed": false
     },
     {
