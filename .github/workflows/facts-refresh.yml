@@ -23,6 +23,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+          cache: npm
+      - name: Install locked dependencies for the facts verifier
+        run: npm ci
+      - name: Verify the facts parser and publication gate offline
+        run: npx --no-install tsx --test tests/facts-gate.test.ts
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: node scripts/verify-facts.mjs --keep-on-fetch-error
       - name: Commit changed checks
