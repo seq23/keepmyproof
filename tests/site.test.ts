@@ -76,8 +76,8 @@ test('before launch: "coming soon to Google Play", no store link, no install lin
   const listPrices = ['0', SITE.prices.lifetimeUSD];
   let apps = 0, withOffer = 0, noOffer = 0;
   for (const [p, s] of html(before.files)) {
-    // Competitor pages cite competitors' App Store pages; no page may link to a store for our own app.
-    assert.ok(!/play\.google\.com|apps\.apple\.com\/[^"]*keepmyproof|class="btn" href="https:\/\/apps\.apple/.test(s), p);
+    // Competitor pages cite competitors' store listings (App Store, Google Play); no page may link to a store for our own app.
+    assert.ok(!/play\.google\.com\/store\/apps\/details\?id=com\.keepmyproof|apps\.apple\.com\/[^"]*keepmyproof|class="btn" href="https:\/\/apps\.apple/.test(s), p);
     for (const app of graph(s).filter((n) => /Application$/.test(n['@type']))) {
       assert.ok(!app.installUrl && !app.aggregateRating && !app.review, `${p} app schema`);
       if (app['@type'] !== 'SoftwareApplication') { assert.ok(!app.offers, `${p} tool schema has no offers`); continue; }

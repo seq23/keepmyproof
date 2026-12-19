@@ -2,31 +2,186 @@
   "_about": "What a co-parenting app costs, from its own pricing page, with the date it was read. Plain facts only: no review quotes, no reviewer names, nominative names. Rendered on /alternatives/<slug>. Re-read when alternatives.json is re-measured.",
   "plans": {
     "talkingparents": {
-      "checked": "2026-11-21",
+      "checked": "2026-12-19",
       "url": "https://talkingparents.com/pricing",
       "en": [
-        "Its pricing page says \"You need a paid subscription to use the TalkingParents app\", with a 30-day free trial.",
-        "It lists three plans: Essentials at $7, Enhanced at $16 and Ultimate at $32 a month, with a lower price if paid yearly.",
-        "It says parents facing financial hardship and survivors of domestic violence may qualify for a fee waiver."
+        "Its pricing page says \"You need a paid subscription to use the TalkingParents app\". A 30-day free trial is listed on the Enhanced and Ultimate plans, not on Essentials.",
+        "It lists three plans: Essentials at $7, Enhanced at $16 and Ultimate at $32 a month, with an \"Annual (Save 8%)\" option.",
+        "It says it offers fee waivers and discounts to co-parents facing financial hardship, survivors of domestic violence, military members and first responders."
       ],
       "es": [
-        "Su página de precios dice \"You need a paid subscription to use the TalkingParents app\" (se necesita una suscripción de pago), con una prueba gratis de 30 días.",
-        "Muestra tres planes: Essentials a $7, Enhanced a $16 y Ultimate a $32 al mes, con un precio menor si se paga al año.",
-        "Dice que los padres con dificultades económicas y los sobrevivientes de violencia doméstica pueden recibir una exención de pago."
+        "Su página de precios dice \"You need a paid subscription to use the TalkingParents app\" (se necesita una suscripción de pago). La prueba gratis de 30 días aparece en los planes Enhanced y Ultimate, no en Essentials.",
+        "Muestra tres planes: Essentials a $7, Enhanced a $16 y Ultimate a $32 al mes, con una opción \"Annual (Save 8%)\" (anual, 8% menos).",
+        "Dice que ofrece exenciones de pago y descuentos a padres con dificultades económicas, sobrevivientes de violencia doméstica, militares y primeros respondientes."
       ]
     },
     "ourfamilywizard": {
-      "checked": "2026-11-21",
+      "checked": "2026-12-19",
       "url": "https://www.ourfamilywizard.com/pricing",
       "en": [
-        "Its pricing page lists four plans billed yearly: $110, Essentials at $149.99, Premium at $216 and Max at $299.88, with lower prices for two years.",
+        "Its pricing page lists four plans billed yearly: Choose your own at $110, Essentials at $149.99, Premium at $216 and Max at $299.88, with two-year prices of $220, $276, $396 and $551.76.",
         "It says each parent needs their own subscription, and that one parent may pay for the other.",
-        "It says it offers fee waivers to parents in financial need."
+        "It says it offers free or discounted subscriptions to parents in financial need, and a greatly reduced rate for military families."
       ],
       "es": [
-        "Su página de precios muestra cuatro planes anuales: $110, Essentials a $149.99, Premium a $216 y Max a $299.88, con precios menores por dos años.",
+        "Su página de precios muestra cuatro planes anuales: Choose your own a $110, Essentials a $149.99, Premium a $216 y Max a $299.88, con precios a dos años de $220, $276, $396 y $551.76.",
         "Dice que cada padre necesita su propia suscripción y que un padre puede pagar la del otro.",
-        "Dice que ofrece exenciones de pago a padres con necesidad económica."
+        "Dice que ofrece suscripciones gratis o con descuento a padres con necesidad económica, y una tarifa muy reducida para familias militares."
+      ]
+    }
+  },
+  "promo": {
+    "_about": "Pages for people who search \"<app> promo code\". Every line is the app's own words from its own page or store listing, with the date it was read (GET only). KeepMyProof sells no discount code and these pages never offer one. Rendered by alternativePages in site/build.mjs; copy in PROMO in site/copy.mjs. Re-read before each deploy that touches a price.",
+    "ourfamilywizard": {
+      "name": "OurFamilyWizard",
+      "path": "/ourfamilywizard-promo-code",
+      "kind": "coparent",
+      "checked": "2026-12-19",
+      "official": [
+        {
+          "text": "It says: \"We offer free or discounted subscriptions to parents in financial need.\"",
+          "url": "https://www.ourfamilywizard.com/pricing",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "Its fee waiver page says: \"If an OurFamilyWizard subscription is out of your budget, you might qualify for a free subscription.\"",
+          "url": "https://www.ourfamilywizard.com/fee-waiver-program",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "It says: \"We provide subscriptions at a greatly reduced rate for military families.\" It also has a page for its Military Family Discount.",
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing/military-families",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "It says: \"You will each need to have your own subscriptions, but you are able to pay for your co-parent if you would like.\"",
+          "url": "https://www.ourfamilywizard.com/pricing",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "It lists a full refund within the first 30 days of a plan, and says \"Refund policies vary by platform.\"",
+          "url": "https://www.ourfamilywizard.com/pricing",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "We found no promo-code box and no free trial on its pricing page.",
+          "url": "https://www.ourfamilywizard.com/pricing",
+          "read": "2026-12-19"
+        }
+      ],
+      "rows": [
+        {
+          "h": "Price",
+          "them": {
+            "text": "four plans billed yearly: Choose your own at $110, Essentials at $149.99, Premium at $216 and Max at $299.88. Two-year prices are $220, $276, $396 and $551.76.",
+            "url": "https://www.ourfamilywizard.com/pricing",
+            "read": "2026-12-19"
+          },
+          "kmp": "price"
+        },
+        {
+          "h": "Accounts and subscriptions",
+          "them": {
+            "text": "each parent needs their own subscription; one parent may pay for the other.",
+            "url": "https://www.ourfamilywizard.com/pricing",
+            "read": "2026-12-19"
+          },
+          "kmp": "privacy"
+        }
+      ]
+    },
+    "keepsafe": {
+      "name": "Keepsafe",
+      "path": "/keepsafe-promo-code",
+      "kind": "vault",
+      "checked": "2026-12-19",
+      "official": [
+        {
+          "text": "Its Google Play listing, \"Private Photo Vault - Keepsafe\", says it contains ads and offers in-app purchases from $0.99 to $299.99 per item.",
+          "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
+          "read": "2026-12-19"
+        }
+      ],
+      "rows": [
+        {
+          "h": "Price",
+          "them": {
+            "text": "its Google Play listing says it has in-app purchases from $0.99 to $299.99 per item.",
+            "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
+            "read": "2026-12-19"
+          },
+          "kmp": "price"
+        },
+        {
+          "h": "Ads",
+          "them": {
+            "text": "its Google Play listing says it contains ads.",
+            "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
+            "read": "2026-12-19"
+          },
+          "kmp": "privacy"
+        }
+      ]
+    },
+    "vaultaire": {
+      "name": "Vaultaire",
+      "path": "/vaultaire-promo-code",
+      "kind": "vault",
+      "checked": "2026-12-19",
+      "official": [
+        {
+          "text": "Its App Store listing says it is free to download. In-app purchases listed: Pro Weekly $1.99, Pro Monthly $5.99, Pro Annual $19.99, Pro Lifetime $39.99, Family Annual $49.99 and Family Lifetime $99.99.",
+          "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
+          "read": "2026-12-19"
+        }
+      ],
+      "rows": [
+        {
+          "h": "Price",
+          "them": {
+            "text": "free to download, with in-app purchases from Pro Weekly at $1.99 to Pro Lifetime at $39.99, and Family plans at $49.99 a year or $99.99 once.",
+            "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
+            "read": "2026-12-19"
+          },
+          "kmp": "price"
+        },
+        {
+          "h": "iPhone and Android",
+          "them": {
+            "text": "“an iPhone and iPad app”",
+            "url": "https://vaultaire.app/about/",
+            "read": "2026-12-19"
+          },
+          "kmp": "platform"
+        },
+        {
+          "h": "Account",
+          "them": {
+            "text": "“Free tier. No account required.”",
+            "url": "https://vaultaire.app/about/",
+            "read": "2026-12-19"
+          },
+          "kmp": "privacy"
+        }
+      ],
+      "appleOnly": true
+    },
+    "talkingparents": {
+      "name": "TalkingParents",
+      "section": true,
+      "kind": "coparent",
+      "checked": "2026-12-19",
+      "official": [
+        {
+          "text": "It says: \"You need a paid subscription to use the TalkingParents app, however, we do offer fee waivers and discounts to co-parents facing financial hardship, survivors of domestic violence, military members, and first responders.\"",
+          "url": "https://talkingparents.com/pricing",
+          "read": "2026-12-19"
+        },
+        {
+          "text": "Its 30-day free trial is listed on the Enhanced ($16) and Ultimate ($32) plans only, not on Essentials ($7).",
+          "url": "https://talkingparents.com/pricing",
+          "read": "2026-12-19"
+        }
       ]
     }
   }
