@@ -248,3 +248,41 @@ export const COMPARE = {
     llmsH: 'Comparisons (each app described from its own pages, linked and dated)',
   },
 };
+
+/**
+ * "<app> promo code" pages (her go 19 Dec 2026). KeepMyProof sells no discount code: the offer is the free
+ * limit, and every fact about the other app is its own words from data/alternative-plans.json `promo`, linked and dated.
+ * English only. Prices and the free limit come from config, never typed here.
+ */
+export const PROMO = {
+  en: {
+    lbl: 'Promo code',
+    title: (n, kind) => kind === 'coparent'
+      ? [`${n} promo code? Ways to pay less, and a free option for your papers`, `${n} promo code? Ways to pay less`, `${n} promo code?`]
+      : [`${n} promo code? What it costs, and a free option`, `${n} promo code? What it costs`, `${n} promo code?`],
+    h1: (n) => `${n} promo code?`,
+    desc: (n, kind) => kind === 'coparent'
+      ? `Is there a ${n} promo code? This is not one. Here is what ${n} says about paying less, with links, and a free way to keep your own photos and documents.`
+      : `Is there a ${n} promo code? This is not one. Here is what ${n} costs, from its own page, and a free way to keep your photos and documents.`,
+    lead: (n) => `No. This is not ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} code, and we don't sell ${n}. KeepMyProof is a separate app that keeps your own photos, screenshots and documents private on your phone, with a fingerprint and two dates on every file.`,
+    affil: (n) => `KeepMyProof is not affiliated with or endorsed by ${n}.`,
+    offer: (free) => `Free up to ${free} items. No code needed.`,
+    iphone: (n) => `Looking on an iPhone? ${n} is on the App Store today. KeepMyProof is coming soon to the App Store, and is on Google Play for Android now.`,
+    court: (n) => `If a court order or your lawyer names ${n}, use ${n}. KeepMyProof does not message, call or schedule with the other parent, and it does not replace an app a court has ordered.`,
+    payLessH: (n) => `Ways to pay less for ${n}`,
+    costH: (n) => `What ${n} costs`,
+    officialNote: (n, d) => `These are ${n}'s own words, read on ${d}. Prices and terms change, so check ${n}'s page for today's version.`,
+    source: (d) => `Source, read ${d}`,
+    sideH: (n) => `${n} and KeepMyProof, side by side`,
+    keepsH: 'What KeepMyProof keeps',
+    keeps: (hides, finger, pdf, n, price) => [hides, finger, pdf, `Free for your first ${n} items. Viewing, PDFs, export, backup and restore never lock. Plus is $${price} once, for life, with no subscription.`],
+    notH: 'What KeepMyProof does not do',
+    not: ['It does not message, call or schedule with the other parent.', 'It does not replace an app a court has ordered.', 'It does not say what a court will accept. Ask a lawyer.'],
+    moreH: 'More',
+    more: { alt: (n) => `Alternatives to ${n}`, cmp: (n) => `KeepMyProof vs ${n}` },
+    checked: (n, d) => `We read ${n}'s own pages on ${d}. Apps change their prices, so check ${n}'s page for today's version.`,
+    tm: (n) => `${n} is a name that belongs to its owner. KeepMyProof is not affiliated with or endorsed by ${n}.`,
+    tpH: 'Paying less for TalkingParents',
+    llmsH: 'Promo-code pages (what each app says about paying less, linked and dated; KeepMyProof has no code and is free up to the limit)',
+  },
+};

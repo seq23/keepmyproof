@@ -60,6 +60,6 @@ test('facts about other apps say when they were read, and the app is never claim
   assert.doesNotMatch(app, /download (it )?now|available now on the app store/i);
   for (const slug of ['talkingparents', 'ourfamilywizard']) {
     const alt = htmlText(files[`alternatives/${slug}.html`] as string);
-    assert.match(alt, /own pricing page, read on November 21, 2026/, slug);
+    assert.match(alt, /own pricing page, read on December 19, 2026/, slug);
   }
 });

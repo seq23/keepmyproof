@@ -10,7 +10,7 @@ import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PAGES } from './config.mjs';
 import { OPERATING_SYSTEMS, storeLine, storeStatus } from './lib/stores.mjs';
-import { COPY, COMPARE } from './copy.mjs';
+import { COPY, COMPARE, PROMO } from './copy.mjs';
 import { folderNames } from './lib/folders.mjs';
 import { CC, FOLDERS, FACTS_PAGE, ALT } from './cluster-copy.mjs';
 import { COPY_CJK, CC_CJK, STATES_CJK, HUBS_CJK, LANG_NAME, HREFLANG, koSearchWords, koFormalOnce } from './copy-cjk.mjs';
@@ -723,7 +723,7 @@ function alternativePages(add) {
   const file = join(HERE, 'data', 'alternatives.json');
   if (!existsSync(file)) return ['NAMED STOP [ALTERNATIVES_UNMEASURED] run scripts/measure-complaints.mjs'];
   const data = readJson(file), apps = data.apps || [];
-  const planFile = join(HERE, 'data', 'alternative-plans.json'), plans = existsSync(planFile) ? readJson(planFile).plans : {};
+  const planFile = join(HERE, 'data', 'alternative-plans.json'), planData = existsSync(planFile) ? readJson(planFile) : {}, plans = planData.plans || {}, promo = planData.promo || {};
   for (const l of LANGS) {
     const a = ALT[l], c = CC[l], idx = pathOf('alternatives', l), pre = l === 'en' ? '/alternatives/' : '/es/alternativas/';
     for (const app of apps) {
@@ -733,7 +733,7 @@ function alternativePages(add) {
 <h2>${esc(a.reviewsH)}</h2><p>${esc(a.reviews(app, d))} <a href="${esc(app.store_url)}" rel="noopener nofollow">${esc(a.source)}</a></p>
 <details><summary>${esc(a.method)}</summary><p>${esc(data.method)}</p></details>
 ${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p class="sub">${esc(a.planChecked(app, fmtDate(l, plans[app.slug].checked)))} <a href="${esc(plans[app.slug].url)}" rel="noopener nofollow">${esc(a.planSource)}</a></p>` : ''}
-<h2>${esc(a.handlesH)}</h2>${list(a.handles(SITE.freeItems, SITE.prices))}
+${l === 'en' && promo[app.slug]?.section ? promoSection(promo[app.slug]) : ''}<h2>${esc(a.handlesH)}</h2>${list(a.handles(SITE.freeItems, SITE.prices))}
 <h2>${esc(a.suitsH(app))}</h2><p>${esc(a.suits[app.kind])}</p>${storeBlock(l)}
 <p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('facts', l)}">${esc(COPY[l].nav.facts)}</a> · <a href="${guidePath(VAULT_GUIDE, l)}">${esc(VAULT_GUIDE[l].h1)}</a></p>
 <p class="sub">${esc(a.tm(app))}</p>`;
@@ -743,15 +743,45 @@ ${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p 
     const body = `<h1>${esc(c.altIndexH1)}</h1><p>${esc(c.altIndexDesc)}</p><ul>${apps.map((app) => `<li><a href="${pre}${app.slug}">${esc((a.link ?? a.h1)(app))}</a></li>`).join('')}</ul>`;
     add({ path: idx, alt: { en: pathOf('alternatives', 'en'), es: pathOf('alternatives', 'es') }, group: 'core', html: page({ lang: l, id: 'alternatives', title: c.altIndexTitle, desc: c.altIndexDesc, body }) });
   }
+  promoPages(add, promo, apps);
   return [];
+}
+
+// ---------- "<app> promo code" pages ----------
+
+const capFirst = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const promoOfficial = (p) => `<ul>${p.official.map((x) => `<li>${esc(x.text)} <a href="${esc(x.url)}" rel="noopener nofollow">${esc(PROMO.en.source(fmtDate('en', x.read)))}</a></li>`).join('')}</ul>`;
+/** The promo block inside an existing /alternatives page (TalkingParents). */
+const promoSection = (p) => `<h2>${esc(PROMO.en.tpH)}</h2>${promoOfficial(p)}<p class="sub">${esc(PROMO.en.officialNote(p.name, fmtDate('en', p.checked)))}</p>`;
+const PROMO_KMP = { price: () => COMPARE.en.rows.price.kmp(SITE.freeItems, SITE.prices), privacy: () => COMPARE.en.rows.privacy.kmp(), platform: () => storeLine('en') };
+
+function promoPages(add, promo, altApps) {
+  const t = PROMO.en, l = 'en', cmpApps = existsSync(join(HERE, 'data', 'compare.json')) && comparePublished() ? readJson(join(HERE, 'data', 'compare.json')).apps : [];
+  for (const [slug, p] of Object.entries(promo)) {
+    if (slug.startsWith('_') || p.section) continue;
+    const n = p.name, path = p.path, cr = COMPARE.en.rows, reads = [...p.official.map((x) => x.read), ...p.rows.map((x) => x.them.read)].sort();
+    const row = (x) => `<div class="cmp" data-row="${esc(x.kmp)}"><h3>${esc(x.h)}</h3><p><span class="who">KeepMyProof:</span> ${esc(PROMO_KMP[x.kmp]())}</p><p><span class="who">${esc(n)}:</span> ${esc(capFirst(x.them.text))}${/[.!?”]$/.test(x.them.text) ? '' : '.'}</p><p class="sub"><a href="${esc(x.them.url)}" rel="noopener nofollow">${esc(t.source(fmtDate(l, x.them.read)))}</a></p></div>`;
+    const more = [altApps.some((a) => a.slug === slug) && [`/alternatives/${slug}`, t.more.alt(n)], cmpApps.some((a) => a.slug === slug) && [`${COMPARE_PRE}${compareSlug({ slug })}/`, t.more.cmp(n)]].filter(Boolean);
+    const body = `${CMP_CSS}<p class="lbl">${esc(t.lbl)}</p><h1>${esc(t.h1(n))}</h1><p class="definition answer" data-promo-lead>${esc(t.lead(n))}</p><p data-affil>${esc(t.affil(n))}</p>
+${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}<p><strong>${esc(t.offer(SITE.freeItems))}</strong></p>${storeBlock(l)}
+${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(p.kind === 'coparent' ? t.payLessH(n) : t.costH(n))}</h2>${promoOfficial(p)}<p class="sub">${esc(t.officialNote(n, fmtDate(l, p.checked)))}</p>
+<h2>${esc(t.sideH(n))}</h2>
+${p.rows.map(row).join('\n')}
+<h2>${esc(t.keepsH)}</h2>${list(t.keeps(cr.hides.kmp().replace(/^Yes\.\s*/, ''), cr.fingerprint.kmp(), cr.pdf.kmp(), SITE.freeItems, SITE.prices.lifetimeUSD))}
+${p.kind === 'coparent' ? `<h2>${esc(t.notH)}</h2>${list(t.not)}` : ''}${more.length ? `<p>${more.map(([h, x]) => `<a href="${esc(h)}">${esc(x)}</a>`).join(' · ')}</p>` : ''}
+<p class="sub">${esc(t.checked(n, fmtDate(l, p.checked)))}</p><p class="sub">${esc(CC[l].notAdvice)}</p><p class="sub">${esc(t.tm(n))}</p>`;
+    const alt = { en: path };
+    add({ path, alt, group: 'core', updated: p.checked, promo: slug, html: shell({ lang: l, path, alt, updated: p.checked, title: t.title(n, p.kind), desc: t.desc(n, p.kind), body, crumbs: [{ name: t.h1(n), path }],
+      schema: [article(l, path, t.title(n, p.kind)[1], t.desc(n, p.kind), reads[0], p.checked, [...new Set([...p.official.map((x) => x.url), ...p.rows.map((x) => x.them.url)])].map((u) => ({ name: n, url: u }))), appSchema(l)] }) });
+  }
 }
 
 // ---------- "KeepMyProof vs <app>" pages ----------
 
-/** The hold switch: the comparison pages publish with the iPhone launch, the day SITE.stores.appStore is set
- * (her ruling 29 Nov 2026: held until KeepMyProof is on the App Store). Until then they are in no built file,
- * sitemap or llms file. */
-export const comparePublished = () => Boolean(SITE.stores.appStore);
+/** The comparison pages publish as soon as the app is in any store (her ruling 19 Dec 2026, replacing the 29 Nov hold until the App Store).
+ * Store buttons and lines come from SITE.stores as they are, so an iPhone visitor is told the App Store is still to come.
+ * With no store live they are in no built file, sitemap or llms file. */
+export const comparePublished = () => Boolean(SITE.stores.googlePlay || SITE.stores.appStore);
 export const COMPARE_PRE = '/compare/';
 export const compareSlug = (app) => `keepmyproof-vs-${app.slug}`;
 const CMP_CSS = '<style>.cmp{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:12px 0;background:var(--card)}.cmp h3{margin:0 0 8px}.cmp p{margin:6px 0}.cmp .who{font-weight:700}</style>';
@@ -1097,7 +1127,9 @@ export function renderAll(input = loadFacts()) {
   const census = Object.keys(FOLDERS).map((k) => `- ${hubs[FOLDERS[k].topic].en.h1}: ${pages.filter((p) => p.state?.folder === k && p.state.lang === 'en').length} state pages in English, ${pages.filter((p) => p.state?.folder === k && p.state.lang === 'es').length} in Spanish${STATE_LANGS[k] ? `, ${pages.filter((p) => p.state?.folder === k && p.state.lang === STATE_LANGS[k][0]).length} in ${LANG_NAME[STATE_LANGS[k][0]]}` : ''}${(model[k] || []).length ? ` ([by state](${url(FOLDERS[k].path.en)}))` : ''}`).join('\n');
   const cmp = pages.filter((p) => p.compare);
   const cmpLinks = cmp.length ? `- [${COMPARE.en.indexH1}](${url(COMPARE_PRE)}): ${COMPARE.en.llmsH}\n${cmp.map((p) => `- [${COMPARE.en.link({ name: readJson(join(HERE, 'data', 'compare.json')).apps.find((a) => a.slug === p.compare).name })}](${url(p.path)})`).join('\n')}\n` : '';
-  files['llms.txt'] = `# KeepMyProof\n\n> ${COPY.en.factSentence(SITE.freeItems)}\n\n${COPY.en.llms}\n\nStatus: ${storeLine('en')}\nPrice: free for the first ${SITE.freeItems} items (adding stops at the limit; viewing, PDFs, export, backup and restore never lock). KeepMyProof Plus: US $${SITE.prices.lifetimeUSD} once for life, no subscription; unlimited items, own folders and tags, PDFs of a date range with a cover page.\nEducational only. Not legal advice. Not a law firm. Not affiliated with the VA.\nMade by ${SITE.parentOrg.name} (${SITE.parentOrg.url}).\n\n## Folders and suggested checklists\n\n${fl}\n\n## State-by-state pages (facts from official sources, each linked and dated)\n\n${census}\n\n## Pages\n\n- [Home](${url('/')}): what the app does, folders, privacy, price, questions\n- [KeepMyProof facts](${url(pathOf('facts', 'en'))}): one page of plain facts about the app\n- [Free printable checklists](${url(pathOf('checklists', 'en'))}): ${Object.keys(FOLDERS).length} one-page PDFs in English, Spanish, Chinese and Korean, no email\n- [Alternatives](${url(pathOf('alternatives', 'en'))}): compared on counted, dated review complaints\n- [Guides](${url(pathOf('guides', 'en'))}): hide screenshots and documents on iPhone and Android (steps from Apple and Google help pages), and a vault for papers, not just pictures\n- [Private vault for photos and documents](${url(VAULT_HUB.path.en)}): ${VAULT_HUB.en.answer}\n${LANDINGS.map((x) => `- [${x.en.h1}](${url(x.path.en)})`).join('\n')}\n${cmpLinks}- [About](${url('/about')}): who makes KeepMyProof and how the pages are checked\n- [Inicio en español](${url('/es/')})\n- [中文](${url(pathOf('home', 'zh'))}): folder guides, checklists and divorce state pages in Simplified Chinese\n- [한국어](${url(pathOf('home', 'ko'))}): folder guides, checklists and executor state pages in Korean\n- [Terms](${url('/terms')})\n- [Privacy](${url('/privacy')})\n- [Disclaimer](${url('/disclaimer')}): ${DISCLAIMER.en.answer}\n- [Support](${url('/support')}): ${SITE.supportEmail}\n- [Every published page, with its answer](${url('/llms-full.txt')})\n- [Sitemap](${url('/sitemap.xml')})\n`;
+  const promoPg = pages.filter((p) => p.promo);
+  const promoLinks = promoPg.length ? `- Promo codes: ${PROMO.en.llmsH}\n${promoPg.map((p) => `- [${PROMO.en.h1(readJson(join(HERE, 'data', 'alternative-plans.json')).promo[p.promo].name)}](${url(p.path)})`).join('\n')}\n` : '';
+  files['llms.txt'] = `# KeepMyProof\n\n> ${COPY.en.factSentence(SITE.freeItems)}\n\n${COPY.en.llms}\n\nStatus: ${storeLine('en')}\nPrice: free for the first ${SITE.freeItems} items (adding stops at the limit; viewing, PDFs, export, backup and restore never lock). KeepMyProof Plus: US $${SITE.prices.lifetimeUSD} once for life, no subscription; unlimited items, own folders and tags, PDFs of a date range with a cover page.\nEducational only. Not legal advice. Not a law firm. Not affiliated with the VA.\nMade by ${SITE.parentOrg.name} (${SITE.parentOrg.url}).\n\n## Folders and suggested checklists\n\n${fl}\n\n## State-by-state pages (facts from official sources, each linked and dated)\n\n${census}\n\n## Pages\n\n- [Home](${url('/')}): what the app does, folders, privacy, price, questions\n- [KeepMyProof facts](${url(pathOf('facts', 'en'))}): one page of plain facts about the app\n- [Free printable checklists](${url(pathOf('checklists', 'en'))}): ${Object.keys(FOLDERS).length} one-page PDFs in English, Spanish, Chinese and Korean, no email\n- [Alternatives](${url(pathOf('alternatives', 'en'))}): compared on counted, dated review complaints\n- [Guides](${url(pathOf('guides', 'en'))}): hide screenshots and documents on iPhone and Android (steps from Apple and Google help pages), and a vault for papers, not just pictures\n- [Private vault for photos and documents](${url(VAULT_HUB.path.en)}): ${VAULT_HUB.en.answer}\n${LANDINGS.map((x) => `- [${x.en.h1}](${url(x.path.en)})`).join('\n')}\n${cmpLinks}${promoLinks}- [About](${url('/about')}): who makes KeepMyProof and how the pages are checked\n- [Inicio en español](${url('/es/')})\n- [中文](${url(pathOf('home', 'zh'))}): folder guides, checklists and divorce state pages in Simplified Chinese\n- [한국어](${url(pathOf('home', 'ko'))}): folder guides, checklists and executor state pages in Korean\n- [Terms](${url('/terms')})\n- [Privacy](${url('/privacy')})\n- [Disclaimer](${url('/disclaimer')}): ${DISCLAIMER.en.answer}\n- [Support](${url('/support')}): ${SITE.supportEmail}\n- [Every published page, with its answer](${url('/llms-full.txt')})\n- [Sitemap](${url('/sitemap.xml')})\n`;
   files['llms-full.txt'] = llmsFull(pages, files);
   files['site.webmanifest'] = JSON.stringify({ name: SITE.name, short_name: SITE.name, start_url: '/', display: 'browser', background_color: "#F3F4F1", theme_color: "#0B6E4F",
     icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2);

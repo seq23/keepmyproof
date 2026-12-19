@@ -11,15 +11,18 @@ import { softMin } from '../scripts/lib/soft-limit.mjs';
 const DATA = JSON.parse(readFileSync(new URL('../site/data/compare.json', import.meta.url), 'utf8'));
 const IPHONE = 'https://apps.apple.com/us/app/keepmyproof/id6834891698';
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
-const withStores = <T>(appStore: string | null, fn: () => T): T => {
+const PLAY = 'https://play.google.com/store/apps/details?id=com.keepmyproof.app';
+const withStores = <T>(appStore: string | null, fn: () => T, googlePlay: string | null = PLAY): T => {
   const saved = { ...SITE.stores };
-  try { (SITE.stores as any).appStore = appStore; return fn(); } finally { Object.assign(SITE.stores, saved); }
+  try { (SITE.stores as any).appStore = appStore; (SITE.stores as any).googlePlay = googlePlay; return fn(); } finally { Object.assign(SITE.stores, saved); }
 };
-const held = withStores(null, () => renderAll(fixture()));
-const live = withStores(IPHONE, () => renderAll(fixture()));
+// No store live: the pages stay out. Google Play live, App Store still to come (the truth since her ruling of 19 Dec 2026): the pages publish.
+const held = withStores(null, () => renderAll(fixture()), null);
+const live = withStores(null, () => renderAll(fixture()));
+const liveBoth = withStores(IPHONE, () => renderAll(fixture()));
 const cmpFiles = (files: Record<string, string>) => Object.keys(files).filter((f) => f.startsWith('compare/'));
 
-test('before the iPhone launch no comparison page is in any built file, sitemap, llms.txt or llms-full.txt', () => {
+test('with no store live no comparison page is in any built file, sitemap, llms.txt or llms-full.txt', () => {
   assert.equal(cmpFiles(held.files).length, 0, 'no compare/ file in dist');
   assert.equal(held.pages.filter((p: any) => p.group === 'compare').length, 0, 'no compare page in the page list');
   for (const [f, s] of Object.entries(held.files)) {
@@ -29,7 +32,7 @@ test('before the iPhone launch no comparison page is in any built file, sitemap,
   assert.ok(!('sitemap-compare.xml' in held.files), 'no compare sitemap');
 });
 
-test('at the iPhone launch every comparison page and the index are in dist, the sitemap, llms.txt and llms-full.txt', () => {
+test('with Google Play live every comparison page and the index are in dist, the sitemap, llms.txt and llms-full.txt', () => {
   const paths = [...DATA.apps.map((a: any) => `/compare/${compareSlug(a)}/`), '/compare/'];
   assert.equal(cmpFiles(live.files).length, paths.length);
   const sm = live.files['sitemap-compare.xml'];
