@@ -257,16 +257,21 @@ export const COMPARE = {
 export const PROMO = {
   en: {
     lbl: 'Promo code',
-    title: (n, kind) => kind === 'coparent'
-      ? [`${n} promo code? Ways to pay less, and a free option for your papers`, `${n} promo code? Ways to pay less`, `${n} promo code?`]
-      : [`${n} promo code? What it costs, and a free option`, `${n} promo code? What it costs`, `${n} promo code?`],
-    h1: (n) => `${n} promo code?`,
-    desc: (n, kind) => kind === 'coparent'
-      ? `Is there a ${n} promo code? This is not one. Here is what ${n} says about paying less, with links, and a free way to keep your own photos and documents.`
-      : `Is there a ${n} promo code? This is not one. Here is what ${n} costs, from its own page, and a free way to keep your photos and documents.`,
-    lead: (n) => `No. This is not ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} code, and we don't sell ${n}. KeepMyProof is a separate app that keeps your own photos, screenshots and documents private on your phone, with a fingerprint and two dates on every file.`,
-    affil: (n) => `KeepMyProof is not affiliated with or endorsed by ${n}.`,
+    // Offer-led (her ruling 19 Dec 2026): title keeps the search words, H1 and first line sell our biggest point,
+    // and one small-print line carries "not their code" + "not affiliated". Prices and the free limit come from config.
+    title: (n, kind, free, price) => kind === 'coparent'
+      ? [`${n} promo code? Skip it: keep your records free, or $${price} once`, `${n} promo code? Skip it: free, or $${price} once`, `${n} promo code? Skip it`]
+      : [`${n} promo code? Skip it: a private vault, free for ${free} items`, `${n} promo code? Skip it: a free private vault`, `${n} promo code? Skip it`],
+    crumb: (n) => `${n} promo code?`,
+    // One quantified reason to switch (her direction 19 Dec 2026): the rival fact is `hook` in the data, its figures
+    // are in that page's own dated, linked sources (tests/promo-pages.test.ts checks every figure); ours come from config.
+    h1: (n, kind, free, price, hook) => `${hook} KeepMyProof: free for ${free} items, ${kind === 'coparent' ? '' : 'no ads, '}then $${price} once.`,
+    desc: (n, kind, free, price) => `Skip the ${n} promo code: KeepMyProof is free for your first ${free} items, no code needed, then Plus is $${price} once. A separate app, not affiliated with ${n}.`,
     offer: (free) => `Free up to ${free} items. No code needed.`,
+    lead: (n, kind, free, price) => kind === 'coparent'
+      ? `If you outgrow that, Plus is $${price} once, for life: no yearly bill. Your own photos, screenshots and papers stay private on your phone, each with a fingerprint and two dates.`
+      : `If you outgrow that, Plus is $${price} once, for life: no subscription. Your photos and documents stay private on your phone, with no account and no ads, and you can always export everything.`,
+    affil: (n) => `Not ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} code: we don't sell ${n} codes, and KeepMyProof is not affiliated with or endorsed by ${n}.`,
     iphone: (n) => `Looking on an iPhone? ${n} is on the App Store today. KeepMyProof is coming soon to the App Store, and is on Google Play for Android now.`,
     court: (n) => `If a court order or your lawyer names ${n}, use ${n}. KeepMyProof does not message, call or schedule with the other parent, and it does not replace an app a court has ordered.`,
     payLessH: (n) => `Ways to pay less for ${n}`,

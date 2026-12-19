@@ -21,21 +21,34 @@ const file = (path: string) => r.files[`${path.slice(1)}.html`] as string;
 const text = (h: string) => h.replace(/<style>.*?<\/style>/gs, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const main = (h: string) => text(h.slice(h.indexOf('<h1'), h.indexOf('</main>'))).trim();
 
-test('the three promo pages exist, and line 1 says it is not their code', () => {
+test('the three promo pages exist, the H1 sells our offer, and the title keeps the search words', () => {
   assert.deepEqual(PROMO.map(([k]) => k).sort(), ['keepsafe', 'ourfamilywizard', 'vaultaire']);
+  const price = SITE.prices.lifetimeUSD, free = SITE.freeItems;
   for (const [, p] of PROMO) {
     const h = file(p.path);
     assert.ok(h, `${p.path} built`);
-    assert.match(main(h), new RegExp(`^${p.name} promo code\\? No\\. This is not an? ${p.name} code, and we don't sell ${p.name}\\.`), p.path);
+    const h1 = text(h.slice(h.indexOf('<h1'), h.indexOf('</h1>'))).trim();
+    assert.ok(h1.startsWith(p.hook) && h1.includes(`KeepMyProof: free for ${free} items`) && h1.includes(`then $${price} once.`), `${p.path} H1 is one rival fact, then our offer: ${h1}`);
+    const sourced = [...p.official, ...p.rows.map((y: any) => y.them)].map((x: any) => x.text).join(' ');
+    for (const fig of p.hook.match(/\$[\d.,]+\d/g) ?? []) assert.ok(sourced.includes(fig), `${p.path} H1 figure ${fig} is in the page's dated, linked sources`);
+    assert.ok(/\$\d/.test(p.hook), `${p.path} H1 carries a number`);
+    assert.match(main(h), /^.{0,200}Free up to \d+ items\. No code needed\./, `${p.path} offer is the first line after the H1`);
+    assert.match(h.match(/<title>(.*?)<\/title>/)![1], new RegExp(`^${p.name} promo code\\? Skip it`), `${p.path} title keeps the search words`);
   }
 });
 
-test('the not-affiliated line and the free offer are on the first screen, before the store button', () => {
+test('one small-print line carries "not their code" and "not affiliated", in the first screen after the Play button', () => {
   for (const [, p] of PROMO) {
-    const m = main(file(p.path));
-    const affil = m.indexOf(`not affiliated with or endorsed by ${p.name}`), offer = m.indexOf(`Free up to ${SITE.freeItems} items. No code needed.`), btn = m.indexOf('Open in Google Play');
-    assert.ok(affil > 0 && affil < 700, `${p.path} not-affiliated line near the top (${affil})`);
-    assert.ok(offer > 0 && offer < btn, `${p.path} offer before the Play button`);
+    const h = file(p.path), m = main(h);
+    assert.equal((h.match(/data-affil/g) ?? []).length, 1, `${p.path} exactly one disclosure line (merged, not two)`);
+    assert.match(h, /<p class="sub fine" data-affil>/, `${p.path} small class`);
+    const small = h.match(/<p class="sub fine" data-affil>(.*?)<\/p>/)![1];
+    assert.ok(small.includes(`${p.name} code: we don&#39;t sell ${p.name} codes`) || small.includes(`${p.name} code: we don't sell ${p.name} codes`), `${p.path} says not their code`);
+    assert.ok(small.includes(`not affiliated with or endorsed by ${p.name}`), `${p.path} says not affiliated`);
+    const affil = m.indexOf('not affiliated with or endorsed by'), offer = m.indexOf(`Free up to ${SITE.freeItems} items. No code needed.`), btn = m.indexOf('Open in Google Play');
+    assert.ok(offer >= 0 && offer < btn && btn < affil, `${p.path} order: offer, Play button, small line`);
+    assert.ok(affil < 900, `${p.path} small line is in the first screen (${affil} chars in)`);
+    assert.match(h, /\.fine\{font-size:12px/, `${p.path} the fine class is styled small`);
     assert.ok(file(p.path).includes(`href="${PLAY}"`), `${p.path} reaches Google Play in one tap`);
   }
 });
