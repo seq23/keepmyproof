@@ -34,6 +34,7 @@
     "_about": "Pages for people who search \"<app> promo code\". Every line is the app's own words from its own page or store listing, with the date it was read (GET only). KeepMyProof sells no discount code and these pages never offer one. Rendered by alternativePages in site/build.mjs; copy in PROMO in site/copy.mjs. Re-read before each deploy that touches a price.",
     "ourfamilywizard": {
       "name": "OurFamilyWizard",
+      "hook": "OurFamilyWizard is $110 to $299.88 a year.",
       "path": "/ourfamilywizard-promo-code",
       "kind": "coparent",
       "checked": "2026-12-19",
@@ -92,6 +93,7 @@
     },
     "keepsafe": {
       "name": "Keepsafe",
+      "hook": "Keepsafe has ads and in-app purchases up to $299.99.",
       "path": "/keepsafe-promo-code",
       "kind": "vault",
       "checked": "2026-12-19",
@@ -125,6 +127,7 @@
     },
     "vaultaire": {
       "name": "Vaultaire",
+      "hook": "Vaultaire Pro starts at $1.99 a week.",
       "path": "/vaultaire-promo-code",
       "kind": "vault",
       "checked": "2026-12-19",
