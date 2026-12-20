@@ -9,6 +9,10 @@ const FLOORS: Record<string, (v: number[]) => boolean> = {
   'cross-spawn': ([a, b, c]) => a > 7 || (a === 7 && (b > 1 || (b === 1 && c >= 0))),
   glob: ([a, b, c]) => a > 14 || (a === 14 && (b > 0 || (b === 0 && c >= 6))),
   minimatch: ([a, b, c]) => a > 11 || (a === 11 && (b > 0 || (b === 0 && c >= 8))),
+  semver: ([a, b, c]) =>
+    a > 7 ||
+    (a === 7 && (b > 8 || (b === 8 && c >= 6))) ||
+    (a === 6 && (b > 3 || (b === 3 && c >= 2))),
   terser: ([a, b, c]) => a > 5 || (a === 5 && (b > 51 || (b === 51 && c >= 3))),
   ws: ([a, b, c]) =>
     a > 8 ||
@@ -65,6 +69,11 @@ test('lockfile keeps Dependabot security floors patched', () => {
   };
   assert.deepEqual(checkLockfile(lock.packages ?? {}), []);
   assert.throws(() => checkLockfile({}), /Rule 0/);
+  assert.throws(() => checkLockfile({ 'node_modules/unrelated': { version: '1.0.0' } }), /zero target packages/);
+  assert.deepEqual(checkLockfile({
+    'node_modules/semver': { version: '7.8.5' },
+    'node_modules/parent/node_modules/semver': { version: '6.3.1' },
+  }), ['node_modules/semver@7.8.5', 'node_modules/parent/node_modules/semver@6.3.1']);
   assert.deepEqual(checkLockfile({ 'node_modules/cross-spawn': { version: '7.0.6' } }), [
     'node_modules/cross-spawn@7.0.6',
   ]);
