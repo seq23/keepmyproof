@@ -330,6 +330,39 @@
         "dated log",
         "export"
       ]
+    },
+    {
+      "query": "app for time stamped move out photos to dispute security deposit",
+      "wants": [
+        "timestamp",
+        "photos",
+        "export"
+      ]
+    },
+    {
+      "query": "home inventory app one time purchase stores receipts and photos offline",
+      "wants": [
+        "one-time purchase",
+        "offline",
+        "no cloud",
+        "receipts"
+      ]
+    },
+    {
+      "query": "private app to log dated notes and screenshots of coworker harassment",
+      "wants": [
+        "private",
+        "dated notes",
+        "screenshots"
+      ]
+    },
+    {
+      "query": "how to keep dated record of missed pickups and co-parent texts for lawyer",
+      "wants": [
+        "dated log",
+        "texts",
+        "export"
+      ]
     }
   ],
   "product": {
