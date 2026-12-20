@@ -3,13 +3,13 @@
   "week": "2026-W51",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-19T18:17:37.256Z",
+  "generated_at": "2026-12-20T18:15:13.634Z",
   "state": "running",
   "published": 0,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 5765,
+  "ai_bot_hits": 5733,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -24,7 +24,7 @@
   },
   "notes": [
     "BUILD held by the cap: 35 live engine page(s), cap 31 (down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 7 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 6 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -98,7 +98,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 5
+    "could_not_tell": 4
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -107,7 +107,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 11,
+    "configured": 15,
     "built": [
       {
         "query": "app to document a hostile work environment for hr",
@@ -159,8 +159,24 @@
       {
         "query": "private app to log workplace incidents with dates for hr",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "app for time stamped move out photos to dispute security deposit",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "home inventory app one time purchase stores receipts and photos offline",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "private app to log dated notes and screenshots of coworker harassment",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "how to keep dated record of missed pickups and co parent texts for lawyer",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/50522513930"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/50661787336"
 }
