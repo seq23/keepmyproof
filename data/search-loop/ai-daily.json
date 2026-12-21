@@ -583,6 +583,17 @@
           "GPTBot (OpenAI training)": 19
         }
       }
+    },
+    "2026-12-21": {
+      "ai_visitors_not_read": "this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+      "ai_bot_hits": {
+        "total": 181,
+        "by_bot": {
+          "Amazonbot": 177,
+          "OAI-SearchBot (ChatGPT search)": 3,
+          "GPTBot (OpenAI training)": 1
+        }
+      }
     }
   }
 }

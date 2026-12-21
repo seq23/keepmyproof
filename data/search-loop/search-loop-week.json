@@ -1,30 +1,34 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W51",
+  "week": "2026-W52",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-20T18:15:13.634Z",
+  "generated_at": "2026-12-21T22:01:05.940Z",
   "state": "running",
   "published": 0,
   "indexed": 1,
   "pace": 10,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 5733,
+  "ai_bot_hits": 5914,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 70,
+  "held_by_cap": 80,
   "redirected": [],
   "cap": {
-    "max_live_pages": 31,
+    "max_live_pages": 27,
     "live": 35,
     "room": 0,
-    "why": "down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before"
+    "why": "down from 31 to 27: Google impressions fell to 19 in the last 28 days from 6625 in the 28 before"
   },
   "notes": [
-    "BUILD held by the cap: 35 live engine page(s), cap 31 (down from 35 to 31: Google impressions fell to 23 in the last 28 days from 6617 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 6 page(s) due, 1 checked, 0 changed"
+    "FIND api.bing.com: not read: unavailable after 3 failures (last http 204)",
+    "cap: down from 31 to 27: Google impressions fell to 19 in the last 28 days from 6625 in the 28 before",
+    "BUILD held by the cap: 35 live engine page(s), cap 27 (down from 31 to 27: Google impressions fell to 19 in the last 28 days from 6625 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
+    "REFRESH: /questions/how-to-get-a-certified-copy-of-my-divorce-decree/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 5 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 19.7 -> 17.7 (0% of 17 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -45,7 +49,7 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 19.7,
+      "unanswered": 17.7,
       "weak_top10": 40,
       "demand": 10
     },
@@ -77,6 +81,13 @@
         "from": 21.9,
         "to": 19.7,
         "why": "0% of 13 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W52",
+        "signal": "unanswered",
+        "from": 19.7,
+        "to": 17.7,
+        "why": "0% of 17 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
@@ -117,35 +128,22 @@
     ],
     "strengthened": [],
     "answered_by": [],
-    "refused": [
+    "refused": [],
+    "queued": [
       {
         "query": "private photo vault app for iphone with no account",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+        "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "app to document evidence for a custody case",
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "home inventory app for an insurance claim",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "app for move in photos to get your security deposit back",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      },
-      {
-        "query": "how to document apartment move in with dated photos for security deposit",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      },
-      {
-        "query": "how to document apartment condition at move in to get security deposit back",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      },
-      {
-        "query": "home inventory app for insurance claim receipts and photos no subscription",
-        "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)"
-      }
-    ],
-    "queued": [
-      {
-        "query": "app to document evidence for a custody case",
         "reason": "on this week's list for BUILD"
       },
       {
@@ -153,7 +151,19 @@
         "reason": "on this week's list for BUILD"
       },
       {
+        "query": "how to document apartment move in with dated photos for security deposit",
+        "reason": "on this week's list for BUILD"
+      },
+      {
         "query": "organize va disability claim medical records on phone without cloud",
+        "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "how to document apartment condition at move in to get security deposit back",
+        "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "home inventory app for insurance claim receipts and photos no subscription",
         "reason": "on this week's list for BUILD"
       },
       {
@@ -162,21 +172,21 @@
       },
       {
         "query": "app for time stamped move out photos to dispute security deposit",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "home inventory app one time purchase stores receipts and photos offline",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "private app to log dated notes and screenshots of coworker harassment",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       },
       {
         "query": "how to keep dated record of missed pickups and co parent texts for lawyer",
-        "reason": "FIND has not read this seed yet"
+        "reason": "on this week's list for BUILD"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/50661787336"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/50909309151"
 }

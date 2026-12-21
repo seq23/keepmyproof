@@ -3,33 +3,33 @@
   "seeds": {
     "apartment dat deposit document move photo security": {
       "query": "how to document apartment move in with dated photos for security deposit",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "app claim home insurance inventory": {
       "query": "home inventory app for an insurance claim",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "app back deposit move photo security": {
       "query": "app for move in photos to get your security deposit back",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "account app iphone no photo private vault": {
       "query": "private photo vault app for iphone with no account",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "app case custody document evidence": {
       "query": "app to document evidence for a custody case",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-15"
+      "at": "2026-12-21"
     },
     "app document environment hostile hr work": {
       "query": "app to document a hostile work environment for hr",
@@ -43,31 +43,55 @@
       "query": "private photo vault app that stores pictures and documents only on my phone",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-15"
+      "at": "2026-12-21"
     },
     "claim cloud disability medical organize phone record va without": {
       "query": "organize va disability claim medical records on phone without cloud",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-15"
+      "at": "2026-12-21"
     },
     "apartment back condition deposit document move security": {
       "query": "how to document apartment condition at move in to get security deposit back",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "app claim home insurance inventory no photo receipt subscription": {
       "query": "home inventory app for insurance claim receipts and photos no subscription",
-      "status": "refused",
-      "reason": "the free-model relevance screen kept it off this site's list (not this audience, or someone else's brand)",
-      "at": "2026-12-15"
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     },
     "app dat hr incident log private workplace": {
       "query": "private app to log workplace incidents with dates for hr",
       "status": "queued",
       "reason": "on this week's list for BUILD",
-      "at": "2026-12-15"
+      "at": "2026-12-21"
+    },
+    "co dat keep lawy miss parent pickup record text": {
+      "query": "how to keep dated record of missed pickups and co parent texts for lawyer",
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
+    },
+    "app deposit dispute move out photo security stamp time": {
+      "query": "app for time stamped move out photos to dispute security deposit",
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
+    },
+    "app home inventory offline one photo purchase receipt stor time": {
+      "query": "home inventory app one time purchase stores receipts and photos offline",
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
+    },
+    "app cowork dat harassment log not private screenshot": {
+      "query": "private app to log dated notes and screenshots of coworker harassment",
+      "status": "queued",
+      "reason": "on this week's list for BUILD",
+      "at": "2026-12-21"
     }
   }
 }

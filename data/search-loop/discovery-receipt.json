@@ -1,8 +1,8 @@
 {
   "schema": "search-loop-discovery-v1",
   "site": "keepmyproof.com",
-  "week": "2026-W51",
-  "generated_at": "2026-12-15T11:21:30.976Z",
+  "week": "2026-W52",
+  "generated_at": "2026-12-21T22:01:05.940Z",
   "paid_calls": 0,
   "cost_usd": 0,
   "hosts": {
@@ -19,15 +19,15 @@
       "cost_usd": 0
     },
     "suggestqueries.google.com": {
-      "calls": 40,
-      "ok": 40,
+      "calls": 77,
+      "ok": 77,
       "failed": 0,
       "cost_usd": 0
     },
     "api.bing.com": {
-      "calls": 40,
-      "ok": 40,
-      "failed": 0,
+      "calls": 3,
+      "ok": 0,
+      "failed": 3,
       "cost_usd": 0
     },
     "api.search.brave.com": {
@@ -38,25 +38,25 @@
     }
   },
   "sources": {
-    "search_console": "ok: 14 rows",
+    "search_console": "ok: 1 rows",
     "comparison_pull": "ok: 0 row(s)",
     "bing_webmaster": "ok: 7 rows",
     "easy_wins": "ok: 0 easy win(s) in Search Console",
     "suggestqueries.google.com": "ok",
-    "api.bing.com": "ok",
-    "relevance_screen": "ok: kept 115 of 150 (free model)",
+    "api.bing.com": "not read: unavailable after 3 failures (last http 204)",
+    "relevance_screen": "ok: kept 100 of 150 (free model)",
     "top10": "ok: 15 top-10 read(s) via brave"
   },
   "seeds": {
-    "planned": 252,
-    "asked": 40,
-    "topics": 35,
-    "topics_asked": 35,
+    "planned": 203,
+    "asked": 77,
+    "topics": 39,
+    "topics_asked": 39,
     "priority_topics": 0,
     "priority_targets": 0
   },
   "notes": [
-    "autocomplete stopped at its budget of 80 calls (40 of 252 planned questions asked)"
+    "autocomplete stopped at its budget of 80 calls (77 of 203 planned questions asked)"
   ],
   "competition": "ok: 15 top-10 read(s) via brave",
   "comparison": {
@@ -70,23 +70,23 @@
       "can_be_one": 2,
       "striking": 1
     },
-    "can_be_one": 5,
-    "striking": 110,
+    "can_be_one": 7,
+    "striking": 93,
     "weights": {
       "neighbour": 35,
-      "unanswered": 21.9,
+      "unanswered": 19.7,
       "weak_top10": 40,
       "demand": 10
     }
   },
   "counts": {
-    "candidates": 546,
-    "targets": 115,
-    "strengthen_candidates": 9,
+    "candidates": 357,
+    "targets": 100,
+    "strengthen_candidates": 1,
     "dropped_shared_audience": 0
   },
   "seeds_given": {
-    "configured": 11,
-    "queued": 4
+    "configured": 15,
+    "queued": 14
   }
 }
