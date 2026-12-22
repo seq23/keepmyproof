@@ -547,7 +547,14 @@
         ]
       },
       "inspected_at": "2026-12-19",
-      "indexed": false
+      "indexed": false,
+      "refreshed": {
+        "at": "2026-12-22",
+        "changes": [],
+        "left": [
+          "the page was edited after its draft was saved, so a re-render would undo that edit; left as it is (the draft says \"tag items for quick filtering plus\", the page does not)"
+        ]
+      }
     },
     {
       "slug": "can-you-get-a-consent-order-before-divorce",
@@ -1595,7 +1602,7 @@
         ]
       },
       "indexnow_at": "2026-11-11",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false,
       "refreshed": {
         "at": "2026-12-20",
@@ -1672,7 +1679,7 @@
         }
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -1735,7 +1742,7 @@
         "b5 FAQ answer is 35 words (aim 40-60): \"How do I remove the original photo after adding it\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -1798,7 +1805,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"How do I report a child labor violation?\""
       ],
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -1873,7 +1880,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -1949,7 +1956,7 @@
         ]
       },
       "indexnow_at": "2026-11-29",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2031,7 +2038,7 @@
         ]
       },
       "indexnow_at": "2026-11-30",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2114,7 +2121,7 @@
         ]
       },
       "indexnow_at": "2026-11-30",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2179,7 +2186,7 @@
         "d2 a comparison page reads best with a table that lays out how to choose (give one section a \"table\")"
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2240,7 +2247,7 @@
         "b5 FAQ answer is 34 words (aim 40-60): \"What happens if I lose my phone?\""
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2300,7 +2307,7 @@
         "b5 FAQ answer is 37 words (aim 40-60): \"Where do I find my official military service recor\""
       ],
       "indexnow_at": "2026-12-03",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2373,7 +2380,7 @@
         "b1 title does not put the search first"
       ],
       "indexnow_at": "2026-12-04",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2437,7 +2444,7 @@
         }
       },
       "indexnow_at": "2026-12-04",
-      "inspected_at": "2026-12-21",
+      "inspected_at": "2026-12-22",
       "indexed": false
     },
     {
@@ -2479,13 +2486,28 @@
         "https://www.va.gov/disability/how-to-file-claim/evidence-needed/"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-22",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "extra_queries": [
         "oakland va regional office",
         "phoenix va regional office",
         "providence va regional office"
       ],
-      "indexnow_at": "2026-12-09"
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-22",
+      "indexed": false
     },
     {
       "slug": "new-orleans-va-regional-office",
@@ -2526,8 +2548,23 @@
         "https://www.va.gov/disability/how-to-file-claim/evidence-needed/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-22",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-22",
+      "indexed": false
     },
     {
       "slug": "parent-training-and-information-centers",
@@ -2568,8 +2605,23 @@
         "https://www.parentcenterhub.org/iep-overview/"
       ],
       "linked_from": [],
-      "checks": {},
-      "indexnow_at": "2026-12-09"
+      "checks": {
+        "w2": {
+          "at": "2026-12-22",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-22",
+      "indexed": false
     },
     {
       "slug": "salario-minimo-en-carolina-del-norte",
@@ -2610,7 +2662,20 @@
         "https://www.dol.gov/agencies/whd/contact/complaints"
       ],
       "linked_from": [],
-      "checks": {},
+      "checks": {
+        "w2": {
+          "at": "2026-12-22",
+          "source": "search_console",
+          "clicks": 0,
+          "impressions": 0,
+          "position": null,
+          "ai_visits_today": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+          "indexed": false,
+          "checkpoint": "w2",
+          "lane": "can_be_one",
+          "top3": false
+        }
+      },
       "gate_notes": [
         "b4 direct answer does not define: \"X is ...\""
       ],
@@ -2623,7 +2688,9 @@
           "the writer cannot rewrite this lead in place; it changes when the page is strengthened"
         ]
       },
-      "indexnow_at": "2026-12-09"
+      "indexnow_at": "2026-12-09",
+      "inspected_at": "2026-12-22",
+      "indexed": false
     }
   ],
   "dropped": [
