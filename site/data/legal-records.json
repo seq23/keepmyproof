@@ -1000,7 +1000,8 @@
     "Claims generally end 2 years after the death in any case."
    ],
    "replaces": [
-    "In Florida, 2 years after a death"
+    "In Florida, 2 years after a death",
+    "In Florida, a creditor must file a claim in the probate case by the later of 3 months after the notice to creditors is first published or, for a creditor who has to be served with the notice, 30 days after that service."
    ],
    "source_name": "Florida Statutes 733.702 and 733.710",
    "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
@@ -1115,7 +1116,9 @@
    "notes": [
     "Medicaid recovery claims have their own 6-month rule."
    ],
-   "replaces": [],
+   "replaces": [
+    "In Iowa, most claims against the estate must be filed with the clerk within the later of four months after the second publication of the notice to creditors or, for a creditor whose identity is reasonably ascertainable, one month after the notice is sent to that creditor by ordinary mail."
+   ],
    "source_name": "Iowa Code 633.410",
    "source_url": "https://www.legis.iowa.gov/docs/code/633.410.pdf",
    "quote": "within the later to occur of four months after the date of the second publication of the notice to creditors or, as to each claimant whose identity is reasonably ascertainable, one month after service of notice by ordinary mail",
@@ -1304,7 +1307,9 @@
    "notes": [
     "Most claims end 1 year after the death, notice or not."
    ],
-   "replaces": [],
+   "replaces": [
+    "In Minnesota, for a debt from before the death, a creditor who was served with the notice must present the claim within the later of four months after the first publication of the notice or one month after being served. A creditor entitled only to the published notice has four months after the date of the court administrator's notice, and most claims end one year after the death, notice or not."
+   ],
    "source_name": "Minnesota Statutes 524.3-803",
    "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
    "quote": "within the later to expire of four months after the date of the first publication of notice to creditors or one month after the service; (3) within one year after the decedent's death, whether or not notice to creditors has been published or served",
@@ -1551,7 +1556,9 @@
    "notes": [
     "Federal and North Carolina tax claims are excepted."
    ],
-   "replaces": [],
+   "replaces": [
+    "In North Carolina, a claim from before the death must be presented by the date named in the general notice to creditors. A creditor who has to be mailed or delivered the notice has until that date or 90 days after that mailing or delivery, whichever is later."
+   ],
    "source_name": "North Carolina General Statutes 28A-14-1 and 28A-19-3",
    "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_28A/GS_28A-19-3.html",
    "quote": "within 90 days after the date of the delivery or mailing of the notice if the expiration of said 90-day period is later than the date specified in the general notice to creditors, are forever barred",
@@ -1631,7 +1638,8 @@
    ],
    "replaces": [
     "In Ohio, claims must be presented",
-    "In Ohio, if the executor or administrator gives"
+    "In Ohio, if the executor or administrator gives",
+    "In Ohio, the Medicaid estate recovery program must present its claim within 90 days after it receives the recovery notice form or one year after the death, whichever is later."
    ],
    "source_name": "Ohio Revised Code 2117.06",
    "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
@@ -1777,7 +1785,9 @@
    "notes": [
     "Claims end 1 year after the death at the latest."
    ],
-   "replaces": [],
+   "replaces": [
+    "In South Carolina, the published notice gives creditors eight months after its first publication to present a claim. A creditor sent a written notice is told to present it within one year after the death or 60 days after the notice is mailed or delivered, whichever is earlier."
+   ],
    "source_name": "South Carolina Code 62-3-801 and 62-3-803",
    "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
    "quote": "notifying the creditor to present his claim within one year of the decedent's death, or within sixty days from the mailing or other delivery of such notice, whichever is earlier, or be forever barred.",
@@ -1873,7 +1883,8 @@
    "replaces": [
     "In Washington, a creditor who was not",
     "In some Washington cases",
-    "In Washington, if no notice to creditors"
+    "In Washington, if no notice to creditors",
+    "In Washington, a creditor who was given actual notice must present the claim within the later of 30 days after the notice is served or mailed or four months after the first published notice."
    ],
    "source_name": "Revised Code of Washington 11.40.051",
    "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=11.40.051",
@@ -1940,6 +1951,33 @@
    "source_url": "https://wyoleg.gov/statutes/compress/title02.pdf",
    "quote": "shall file his claim within three (3) months after the date of first publication of the notice in the newspaper, or before the expiration of thirty (30) days after the mailing, whichever date is later",
    "checked": "2026-12-23"
+  },
+  "PA": {
+   "rules": [
+    {
+     "label": "Claims that would otherwise end within one year after the death",
+     "text": "not barred until one year after the death"
+    }
+   ],
+   "notes": [
+    "The death does not stop the statute of limitations, and this rule does not shorten a longer period the claim would have had if the person had lived.",
+    "Written notice to the personal representative or their attorney before a claim is barred pauses the statute of limitations."
+   ],
+   "replaces": [
+    "In Pennsylvania, a claim that would otherwise expire within one year after the death is not barred until a full year has passed.",
+    "In Pennsylvania, written notice of a claim given to the personal representative or their attorney before the claim is barred pauses the statute of limitations."
+   ],
+   "source_name": "Pennsylvania Consolidated Statutes, Title 20 Chapter 33",
+   "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=20&div=0&chpt=33",
+   "quote": "a claim which otherwise would be barred within one year after the death of the decedent shall not be barred until the expiration of one year",
+   "checked": "2026-12-23",
+   "line_sources": {
+    "2": {
+     "source_name": "Pennsylvania Consolidated Statutes, Title 20 Chapter 33",
+     "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=20&div=0&chpt=33",
+     "quote": "Written notice of any claim against a decedent given to the personal representative or his attorney of record before the claim is barred shall toll the statute of limitations."
+    }
+   }
   }
  },
  "workplace/teen-work-hours-and-permits": {
