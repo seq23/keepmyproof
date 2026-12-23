@@ -22,10 +22,13 @@ const OFFER: Record<string, string> = {
 const IPHONE: [string, string][] = [
   ['guides/hide-documents-on-iphone.html', 'en'], ['guides/hide-screenshots-on-iphone.html', 'en'], ['hide-photos-on-iphone.html', 'en'],
   ['es/guias/ocultar-documentos-en-iphone.html', 'es'], ['es/guias/ocultar-capturas-en-iphone.html', 'es'], ['es/ocultar-fotos-en-iphone.html', 'es'],
+  ['zh/hide-photos-on-iphone.html', 'zh'], ['ko/hide-photos-on-iphone.html', 'ko'],
 ];
 const NOT_OUT: Record<string, string> = {
   en: 'The KeepMyProof iPhone app is not on the App Store yet. The Android app is on Google Play now.',
   es: 'La app KeepMyProof para iPhone todavía no está en el App Store. La app para Android ya está en Google Play.',
+  zh: 'KeepMyProof 的 iPhone 版尚未在 App Store 上架。Android 版现已在 Google Play 上架。',
+  ko: 'KeepMyProof iPhone 앱은 아직 App Store에 없습니다. Android 앱은 지금 Google Play에 있습니다.',
 };
 
 test('home and vault: the free limit, the price and the Google Play button come straight under the headline', () => {
@@ -49,7 +52,8 @@ test('iPhone pages say first that our iPhone app is not out, and stop saying it 
     assert.ok(files[f].split('</h1>')[1].startsWith(`<p class="box" data-iphone-app>${NOT_OUT[l]}</p>`), `${f}: the notice is first`);
     assert.equal(pages.find((p) => p.file === f)!.updated, '2026-12-22', `${f}: lastmod`);
   }
-  assert.doesNotMatch(files['guides/hide-documents-on-android.html'], /data-iphone-app/);
+  // Exactly these pages carry it: an iPhone page added in a new language is listed here or this goes red.
+  assert.deepEqual(Object.keys(files).filter((f) => files[f].includes('data-iphone-app')).sort(), IPHONE.map(([f]) => f).sort());
   const live = withStores(APPLE, () => renderAll().files);
   for (const [f] of IPHONE) assert.doesNotMatch(live[f], /data-iphone-app|not on the App Store|no está en el App Store/, `${f}: gone once the app is out`);
 });
