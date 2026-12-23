@@ -12,12 +12,13 @@ import type { RatingStore } from '../core/ratingPrompt';
 export const random: Random = n => globalThis.crypto.getRandomValues(new Uint8Array(n));
 const kept = new Map<string, string>();
 let ciphertext: string | null = null;
-let waiting: string[] = [], mark = false;
+let waiting: string[] = [], mark = false, told = false;
 const store: AtomicStore = { read: async () => ciphertext, write: async (c, dropHeld) => { ciphertext = c; if (dropHeld) waiting = []; } };
 const heldRows: HeldRows = {
-  replace: async (count, row) => { waiting = Array.from({ length: count }, (_, i) => row(i)); mark = false; },
-  read: async () => waiting, clear: async () => { waiting = []; mark = false; },
+  replace: async (count, row) => { waiting = Array.from({ length: count }, (_, i) => row(i)); mark = false; told = false; },
+  read: async () => waiting, clear: async () => { waiting = []; mark = false; told = false; },
   mark: async on => { mark = on; }, marked: async () => mark,
+  tellOnce: async () => { const first = !told; told = true; return first; },
 };
 export const held = new HeldBatch(async () => heldRows, async () => {
   const encoded = kept.get('key'); if (!encoded) throw Error('DEVICE_KEY_MISSING'); return unb64(encoded);
@@ -60,6 +61,6 @@ export async function adoptRecovery(words: string) { await locks.write({ ...(awa
 export async function bioTypes(): Promise<number[]> { return [2]; }
 export async function changePasscode(current: string, next: string) { await appLock.change(current, next, random); }
 export async function renewRecovery(code: string, words: string) { await appLock.renewRecovery(code, words); }
-export async function eraseAll(code: string) { await appLock.erase(code, async () => { kept.clear(); ciphertext = null; await heldRows.clear(); }); }
+export async function eraseAll(code: string) { await appLock.erase(code, () => held.inTurn(async () => { kept.clear(); ciphertext = null; await heldRows.clear(); })); }
 export async function cleanTemps() {}
 export async function cleanStartupTemps() {}
