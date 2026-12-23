@@ -57,6 +57,8 @@ export function waiverProblems(waiver, { build, now = Date.now() } = {}) {
 export const waiverFor = (device, build, now = Date.now()) => waiverProblems(device?.ownerWaiver, { build, now }).length ? null : device.ownerWaiver;
 export const waiverLine = (w) => `PURCHASE NOT PROVEN — owner waiver: "${w.by}" (build ${w.build}, ${w.date})`;
 export const LIST_LIFETIME_USD = 39.99;
+// Her ruling 22 Dec 2026 ("keep it"): $39.99 stays when the other app charges more. Going under $39.99 while theirs is higher still stops.
+export const OWNER_KEPT_LIFETIME_USD = 39.99;
 export const LEGAL_URLS = ['https://keepmyproof.com/terms', 'https://keepmyproof.com/privacy'];
 export const SUPPORT_DOMAIN = 'keepmyproof.com';
 
@@ -66,7 +68,7 @@ export const STOP_WORDS = {
   DEVICE_RELEASE_GATE_PENDING: { title: 'KeepMyProof: the device test', next_step: 'Run the device gate (Simulator) for this version and record it with scripts/device-gate/record.mjs.' },
   TESTFLIGHT_PURCHASE_UNRECORDED: { title: 'KeepMyProof: the TestFlight Buy + Restore', next_step: 'Buy Plus in the TestFlight build on her iPhone (sandbox), tap Restore, and record it with record.mjs --purchase before submitting.' },
   PRICE_RECHECK_PENDING: { title: "KeepMyProof: recheck the other app's lifetime price", next_step: "Recheck the other vault app's App Store lifetime price in launch week." },
-  PRICED_BELOW_INCUMBENT: { title: 'KeepMyProof: our price is below the other app', next_step: 'Raise our lifetime price to at least theirs; never undercut it.' },
+  PRICED_BELOW_INCUMBENT: { title: 'KeepMyProof: our price is below the other app', next_step: 'Our lifetime price fell under the $39.99 she kept on 22 Dec 2026 and under the other app. Put it back, or ask her.' },
   LEGAL_URLS_UNREACHABLE: { title: 'KeepMyProof: terms and privacy pages answer', next_step: 'Make the terms and privacy pages on keepmyproof.com load again.' },
   PREVIEW_BUILD: { title: 'KeepMyProof: a store build had a preview or review switch on', next_step: 'Remove every EXPO_PUBLIC_KMP_ variable except the two RevenueCat keys from the store build: the app App Review sees must be the app everyone gets.' },
   PHONE_WORDING: { title: 'KeepMyProof: app and App Store copy says phone', next_step: 'Reword the listed strings to device-neutral words (device, dispositivo, 设备, 기기): iPad users read them too.' },
@@ -108,7 +110,7 @@ export function phoneWording(stringsSource, storeFiles = {}) {
 /** Every stop that still applies, in order. `[]` = ready. stage 'upload' (an EAS store build, which goes to TestFlight)
  *  lets the TestFlight purchase check be pending; stage 'submit' (the default, and what `--submit <build>` runs before
  *  Submit for Review) needs it recorded on `build`, the build being submitted. */
-export async function stops({ env, version, readJson, probe, supportEmail, mx, now = Date.now(), stage = 'submit', build, readText = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8') }) {
+export async function stops({ env, version, readJson, probe, supportEmail, mx, now = Date.now(), stage = 'submit', build, listPrice = LIST_LIFETIME_USD, readText = (f) => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8') }) {
   if (stage !== 'submit' && stage !== 'upload') throw Error(`NAMED STOP [UNKNOWN_STAGE] ${stage}`);
   const out = [];
   const stop = (code, why) => out.push({ code, why });
@@ -132,8 +134,8 @@ export async function stops({ env, version, readJson, probe, supportEmail, mx, n
   const checkedOn = Date.parse(price?.checkedOn ?? '');
   if (!Number.isFinite(checkedOn) || now - checkedOn > 7 * DAY || typeof price?.incumbentLifetimeUSD !== 'number')
     stop('PRICE_RECHECK_PENDING', "the incumbent app's App Store lifetime price was not rechecked in the last 7 days (release/price-check.json).");
-  else if (LIST_LIFETIME_USD < price.incumbentLifetimeUSD)
-    stop('PRICED_BELOW_INCUMBENT', `our $${LIST_LIFETIME_USD} lifetime list price is below the incumbent's $${price.incumbentLifetimeUSD}; her ruling is never to undercut it.`);
+  else if (listPrice < Math.min(price.incumbentLifetimeUSD, OWNER_KEPT_LIFETIME_USD))
+    stop('PRICED_BELOW_INCUMBENT', `our $${listPrice} lifetime list price is below both the incumbent's $${price.incumbentLifetimeUSD} and the $${OWNER_KEPT_LIFETIME_USD} she kept (22 Dec 2026).`);
   // No native-reader stop: the owner launched Spanish, Chinese and Korean without one (2 Nov 2026,
   // "we're gonna skip getting a native Reader and just go ahead and launch it"); topics.json language_status.
   for (const url of LEGAL_URLS) { const status = await probe(url); if (status !== 200)

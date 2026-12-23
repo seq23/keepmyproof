@@ -181,7 +181,10 @@ test('release gate stops a store build until keys, device test, price recheck an
   assert.deepEqual(await codes({version:'1.0.1'}),['DEVICE_RELEASE_GATE_PENDING']);
   assert.deepEqual(await codes({readJson:(p:string)=>p.includes('device')?{version:'1.0.0',checks:{}}:files[p]}),['DEVICE_RELEASE_GATE_PENDING','TESTFLIGHT_PURCHASE_UNRECORDED']);
   assert.deepEqual(await codes({now:now+30*86400_000}),['PRICE_RECHECK_PENDING']);
-  assert.deepEqual(await codes({readJson:(p:string)=>p.includes('price')?{checkedOn:'2026-11-28',incumbentLifetimeUSD:49.99}:files[p]}),['PRICED_BELOW_INCUMBENT']);
+  // Her ruling 22 Dec 2026 ("keep it"): $39.99 stays while the other app charges more; anything under it still stops.
+  const dearer=(p:string)=>p.includes('price')?{checkedOn:'2026-11-28',incumbentLifetimeUSD:59.99}:files[p];
+  assert.deepEqual(await codes({readJson:dearer}),[]);
+  assert.deepEqual(await codes({readJson:dearer,listPrice:29.99}),['PRICED_BELOW_INCUMBENT']);
   assert.deepEqual(await codes({probe:async()=>0}),['LEGAL_URLS_UNREACHABLE','LEGAL_URLS_UNREACHABLE']);
   assert.deepEqual(await codes({supportEmail:'help@example.invalid'}),['SUPPORT_ADDRESS_NOT_ON_DOMAIN']);
   assert.deepEqual(await codes({mx:async()=>0}),['SUPPORT_ADDRESS_NOT_ON_DOMAIN']);

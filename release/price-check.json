@@ -14,5 +14,5 @@
   "ours": {
     "lifetimeUSD": 39.99
   },
-  "verdict": "Below: his individual Pro Lifetime is now $59.99 on the US App Store page (read 22 Dec 2026; it was $39.99 on 15 Dec); Pro Annual $19.99 and the other listed prices are unchanged. Our lifetime stays $39.99: the price is hers alone, and her ruling of 1 Nov 2026 is never to price below him, so scripts/release-gate.mjs stops a store build with PRICED_BELOW_INCUMBENT until she rules. We sell no yearly plan: free for 25 items plus the $39.99 lifetime only (her ruling 29 Nov 2026). The gate needs this rechecked within 7 days of a store build."
+  "verdict": "Below, by her choice: his individual Pro Lifetime is $59.99 on the US App Store page (read 22 Dec 2026; it was $39.99 on 15 Dec); Pro Annual $19.99 and the other listed prices are unchanged. Her ruling 22 Dec 2026 (\"keep it\"): ours stays $39.99, replacing the 1 Nov 2026 ruling never to price below him. scripts/release-gate.mjs stops only if ours falls under $39.99 while his is higher. We sell no yearly plan: free for 25 items plus the $39.99 lifetime only (her ruling 29 Nov 2026). The gate needs this rechecked within 7 days of a store build."
 }
