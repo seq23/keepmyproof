@@ -1438,10 +1438,10 @@ export const strings = {
     "아직 이 기기에 저장되지 않았어요. 저장하기 전에 앱이 닫히면 다시 골라 주세요."
   ],
   "pickLost": [
-    "The app closed before what you were choosing was stored. It is not saved. Choose it again.",
-    "La app se cerró antes de guardar lo que estaba eligiendo. No está guardado. Elíjalo otra vez.",
-    "应用在存储您正在选择的内容之前已关闭。该内容未保存，请重新选择。",
-    "고르던 것을 저장하기 전에 앱이 닫혔어요. 저장되지 않았으니 다시 골라 주세요."
+    "What you chose before could not be brought back. It is not saved. Choose it again.",
+    "No se pudo recuperar lo que eligió antes. No está guardado. Elíjalo otra vez.",
+    "您之前选择的内容无法找回。该内容未保存，请重新选择。",
+    "전에 고른 것을 다시 불러오지 못했어요. 저장되지 않았으니 다시 골라 주세요."
   ],
   "heldCheckFailed": [
     "Couldn't check for photos you chose before. Lock the app and unlock it to try again.",
