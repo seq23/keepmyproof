@@ -429,7 +429,9 @@ export function loadFacts() {
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
 // The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The weekly facts refresh
 // rebuilds the site, so a rate that takes effect is shown as in force within a week of its start day.
-const buildDay = () => new Date().toISOString().slice(0, 10);
+// Pacific time: the last US mainland zone to reach a new day, so a 1 January rate never shows as
+// today's while it is still 31 December anywhere from California east.
+export const buildDay = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
 export function clusterModel({ facts, verified, translations = {}, today = buildDay() }) {
   const model = {}, stops = [], planned = {};
   for (const [k, files] of Object.entries(facts)) {
@@ -524,6 +526,35 @@ export function rateTitle(data, facts, code, l, today) {
   return [fill(t, code, l).replace(/\{usd\}/g, r.usd).replace(/ ?\{year\}/g, yearOk ? ` ${year}` : '')];
 }
 
+const TURN = {
+  en: { lead: (S, a, b, last, from) => `${S} basic minimum wage: $${a} an hour through ${last}; $${b} from ${from}.`, ends: (last) => `This applies through ${last}.` },
+  es: { lead: (S, a, b, last, from) => `Salario mínimo básico en ${S}: $${a} por hora hasta el ${last}; $${b} desde el ${from}.`, ends: (last) => `Esto rige hasta el ${last}.` },
+};
+
+/** A rate that changes within 90 days. The site rebuilds only when something is pushed, so a page built
+ * before the change may still be up after it: its opening line and description say both figures with
+ * their dates, true on either side, and each listed rate that is ending says its last day. A build on or
+ * after the change has no coming rate left (lib/gate.mjs datedRates) and returns null here.
+ * The answer also
+ * leaves out every other figure that is ending, so it never states one without its last day.
+ * Returns { lead, pair: indexes the lead replaces in the answer, ends: Map index -> sentence }. */
+export function rateTurn(facts, l, today, state) {
+  const words = TURN[l], kinds = (f) => [].concat(f.rate?.kind || []);
+  const soon = new Date(Date.parse(today) + 90 * 864e5).toISOString().slice(0, 10);
+  const coming = (f) => f.rate?.from > today && f.rate.from <= soon, inForce = (f) => f.rate && !(f.rate.from > today);
+  const lastDay = (from) => fmtDate(l, new Date(Date.parse(from) - 864e5).toISOString().slice(0, 10));
+  const a = facts.findIndex((f) => inForce(f) && kinds(f)[0] === 'basic');
+  const b = facts.findIndex((f) => coming(f) && kinds(f)[0] === 'basic');
+  if (!words || a < 0 || b < 0 || facts[a].rate.usd === facts[b].rate.usd) return null;
+  const ends = new Map();
+  facts.forEach((f, i) => {
+    const next = inForce(f) && facts.find((n) => coming(n) && n.rate.usd !== f.rate.usd && kinds(n).some((k) => kinds(f).includes(k)));
+    if (next) ends.set(i, words.ends(lastDay(next.rate.from)));
+  });
+  const { from } = facts[b].rate;
+  return { lead: words.lead(state, facts[a].rate.usd, facts[b].rate.usd, lastDay(from), fmtDate(l, from)), pair: new Set([a, b]), ends };
+}
+
 /** Only real land neighbours that have a page in this language (never padded with other states). */
 function neighbours(code, published) {
   const set = new Set(published);
@@ -615,12 +646,16 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
         const code = st.code, langs = stLangs(st), alt = altOf(langs, (l) => P.state(s, code, l));
         for (const l of langs) {
           const facts = st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
-          const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), claims = facts.map((f) => f.claim);
+          const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), turn = rateTurn(facts, l, today, S);
+          const claims = facts.map((f, i) => (turn?.ends.has(i) ? `${f.claim} ${turn.ends.get(i)}` : f.claim));
+          // What the opening answer is built from: around a rate change, the two-date line comes first.
+          const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : claims;
           const tl = [...c.tails(S), ...(va ? [c.vaTail] : [])];
           const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
           const tailDesc = { en: ` From official ${S} sources.`, es: ` Fuentes oficiales de ${S}, Estados Unidos.`, zh: `（美国${S}官方来源）`, ko: ` (미국 ${S} 공식 출처)` }[l];
-          let desc = `${claims[0]}${tailDesc}`;
-          if (desc.length > 160) {
+          let desc = `${said[0]}${tailDesc}`;
+          if (turn) desc = desc.length > 160 ? turn.lead : desc; // never clipped: the second figure would go
+          else if (desc.length > 160) {
             const clipped = claims[0].slice(0, 155 - tailDesc.length);
             desc = `${l === 'zh' ? clipped : clipped.replace(/\s+\S*$/, '')}…${tailDesc}`;
           }
@@ -663,16 +698,16 @@ ${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           //   Every fact stays listed with its official source.
           const quotes = facts.map((f) => f.quote);
           const shortList = shortenNames(claims, l, quotes);
-          const greedy = (shown, faq, links) => answerFrom(claims, tl, l, (pick) => !repeats(render(pick, shown, faq, links)), (xs) => shortenNames(xs, l, quotes));
+          const greedy = (shown, faq, links) => answerFrom(said, tl, l, (pick) => !repeats(render(pick, shown, faq, links)), (xs) => shortenNames(xs, l, quotes));
           // An official link to the home page of an agency the sources list already names and links.
           const host = (u) => new URL(u).hostname.replace(/^www\./, '');
           const fewer = extra.filter((x) => !srcs.some((g) => host(g.url) === host(x.url) && String(x[`label_${l}`] || x.label_en || '').startsWith(g.name)));
           const stateList = shortenNames(claims, l, quotes, S);
-          const full = quotableAnswer(claims, tl, l);
+          const full = quotableAnswer(said, tl, l);
           const ladder = [
             () => [full, claims, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(claims, l, quotes), tl, l), shortList, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(claims, l, quotes, '', h1), tl, l), shortList, faqOf(publishers)],
+            () => [quotableAnswer(shortenNames(said, l, quotes), tl, l), shortList, faqOf(publishers)],
+            () => [quotableAnswer(shortenNames(said, l, quotes, '', h1), tl, l), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(publishers)), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(hosts)), shortList, faqOf(hosts)],
             () => [greedy(shortList, faqOf(hosts), fewer), shortList, faqOf(hosts), fewer],

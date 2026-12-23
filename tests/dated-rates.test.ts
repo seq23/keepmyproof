@@ -2,7 +2,7 @@
 // longer (or not yet) the rate as if it were (the 2027 Spanish wage refresh, 21 Nov 2026).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { renderAll, loadFacts } from '../site/build.mjs';
+import { renderAll, loadFacts, buildDay, rateTurn } from '../site/build.mjs';
 import { factKey, factProblems } from '../site/lib/gate.mjs';
 import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { SITE } from '../site/config.mjs';
@@ -51,8 +51,66 @@ test('a dollar amount with no rate tag, or a rate whose amount is not in its cla
   assert.ok(factProblems(undated).some((p) => p[0] === 'RATE_UNDATED_CLAIM'), 'a dated rate whose claim does not name its year is refused');
 });
 
-// The real data, on a November build and on the first Monday refresh of 2027.
-for (const today of ['2026-11-23', '2027-01-04']) {
+const answerOf = (s: string) => visible(/<p class="definition answer">(.*?)<\/p>/.exec(s)![1]);
+const descOf = (s: string) => /<meta name="description" content="(.*?)"/.exec(s)![1];
+
+test('the build day is the Pacific day: the new year starts at 08:00 UTC, not at midnight UTC', () => {
+  assert.equal(buildDay(new Date('2027-01-01T07:59:00Z')), '2026-12-31');
+  assert.equal(buildDay(new Date('2027-01-01T08:00:00Z')), '2027-01-01');
+});
+
+test('the two-date line starts 90 days before a change, stops the day it takes effect, and never appears for an unchanged figure', () => {
+  const rows = (next: string) => [{ claim: 'now', rate: { kind: 'basic', usd: '16.90', from: '2026-01-01' } }, { claim: 'next', rate: { kind: 'basic', usd: next, from: '2027-01-01' } }];
+  const turn = (today: string, next = '17.40') => rateTurn(rows(next), 'en', today, 'X');
+  assert.equal(turn('2026-10-02'), null, '91 days before');
+  assert.ok(turn('2026-10-03'), '90 days before');
+  assert.ok(turn('2026-12-31'), 'the last day');
+  assert.equal(turn('2027-01-01'), null, 'the day it takes effect');
+  assert.equal(turn('2026-12-31', '16.90'), null, 'same figure');
+});
+
+// A page built on 31 December may still be up on 1 January, so its opening words must be true on both
+// days; a page built on 1 January leads with the new figure alone.
+test('California, real data: on 31 December the answer and description give both figures with their dates; on 1 January they lead with $17.40', () => {
+  const real = loadFacts();
+  const ca = (today: string, l: 'en' | 'es') => { const r = renderAll({ ...real, today }); return r.files[r.pages.find((p: any) => p.state?.subtopic === 'minimum-wage' && p.state.code === 'CA' && p.state.lang === l)!.file]; };
+  const both = {
+    en: 'California basic minimum wage: $16.90 an hour through December 31, 2026; $17.40 from January 1, 2027.',
+    es: 'Salario mínimo básico en California: $16.90 por hora hasta el 31 de diciembre de 2026; $17.40 desde el 1 de enero de 2027.',
+  };
+  const ends = { en: 'This applies through December 31, 2026.', es: 'Esto rige hasta el 31 de diciembre de 2026.' };
+  for (const l of ['en', 'es'] as const) {
+    const eve = ca('2026-12-31', l);
+    assert.ok(answerOf(eve).startsWith(both[l]), `${l}: ${answerOf(eve)}`);
+    assert.ok(descOf(eve).startsWith(both[l]) && descOf(eve).length <= 160, `${l}: ${descOf(eve)}`);
+    assert.ok(visible(/<ul class="facts">([\s\S]*?)<\/ul>/.exec(eve)![1]).includes(ends[l]), `${l}: the listed $16.90 says its last day`);
+    const day = ca('2027-01-01', l);
+    assert.match(answerOf(day), /^[^$]*(2027[^$]*)?\$17\.40/, `${l}: ${answerOf(day)}`);
+    assert.ok(descOf(day).includes('$17.40'), `${l}: ${descOf(day)}`);
+    assert.ok(!day.includes('16.90'), `${l}: no old figure after the change`);
+  }
+});
+
+// Every state: a page whose rate changes on 1 January never describes itself by the old figure alone.
+test('every state with a 2027 figure names it, with the old one, in the 31 December answer and description, in both languages', () => {
+  const real = loadFacts(), { files, pages } = renderAll({ ...real, today: '2026-12-31' });
+  const data = real.facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
+  let changing = 0;
+  for (const p of pages.filter((p: any) => p.state?.subtopic === 'minimum-wage') as any[]) {
+    const basic = data.states[p.state.code].facts.filter((f: any) => f.rate && [].concat(f.rate.kind)[0] === 'basic');
+    const next = basic.find((f: any) => f.rate.from === '2027-01-01'), now = basic.find((f: any) => !(f.rate.from > '2026-12-31'));
+    if (!next || !now || next.rate.usd === now.rate.usd) continue;
+    changing++;
+    for (const text of [answerOf(files[p.file]), descOf(files[p.file])]) assert.ok(text.includes(`$${next.rate.usd}`) && /2027/.test(text) && /\$[\d.]+.*\$[\d.]+/.test(text), `${p.path}: ${text}`);
+    // Nothing else in the opening answer states a figure that ends that night without saying when.
+    const answer = answerOf(files[p.file]), lead = answer.slice(0, answer.indexOf(`$${next.rate.usd}`));
+    assert.ok(!answer.slice(lead.length).includes(`$${now.rate.usd}`), `${p.path}: ${answer}`);
+  }
+  assert.ok(changing >= 24, `only ${changing} pages change`);
+});
+
+// The real data, on a November build, on both sides of the new year and on the first Monday refresh of 2027.
+for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
   test(`minimum-wage pages (${today}): every amount traces to its cited quote, each page has its English/Spanish twin, and the twins carry the same dates`, () => {
     const real = loadFacts(), { files, pages } = renderAll({ ...real, today });
     const data = real.facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
