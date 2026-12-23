@@ -32,13 +32,23 @@ const decodeOnce = (s) => String(s).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m,
 });
 /** Entities decoded until stable (two rounds: some pages double-encode, e.g. &amp;dollar; for $). */
 export const decode = (s) => { const once = decodeOnce(s); return once === String(s) ? once : decodeOnce(once); };
+import { Parser } from 'htmlparser2';
 import { extractHtmlText } from './html-text.mjs';
 
 const INLINE_SOURCE_TAGS = ['a', 'b', 'i', 'em', 'strong', 'span', 'abbr', 'sup', 'sub', 'u', 'small', 'mark', 'code'];
 /** Visible-ish text of an HTML page (scripts, styles and tags removed, entities decoded). */
 export const htmlText = (html, joiner = ' ', inlineTags = []) => decode(extractHtmlText(html, { skipElements: ['script', 'style', 'noscript'], inlineTags, tagJoiner: joiner, skipJoiner: ' ', commentJoiner: ' ' }));
+/** Some court forms (courtforms.jud.state.ma.us) ship their words as HTML inside a data-xfahtmldom
+ * attribute that the browser draws: a reader sees them, so they are page text. No other attribute is. */
+function drawnHtml(html) {
+  const out = [];
+  const parser = new Parser({ onattribute(name, value) { if (name === 'data-xfahtmldom') out.push(value); } });
+  parser.write(String(html));
+  parser.end();
+  return out;
+}
 /** Source text for quote matching: tags as spaces (quotes across table cells) and inline tags removed. */
-export const sourceText = (html) => `${htmlText(html)}\n${htmlText(html, ' ', INLINE_SOURCE_TAGS)}`;
+export const sourceText = (html) => [html, ...drawnHtml(html)].flatMap((h) => [htmlText(h), htmlText(h, ' ', INLINE_SOURCE_TAGS)]).join('\n');
 /** Whitespace-, case-, quote- and dash-insensitive form. */
 export const norm = (s) => String(s).normalize('NFKC').replace(/[‘’‚′`´]/g, "'").replace(/[“”„″]/g, '"').replace(/[‐-―−]/g, '-').replace(/­/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
 /** Same words in the same order, punctuation ignored (a fallback for typographic differences). */
