@@ -187,7 +187,7 @@ run by EAS through `eas-build-pre-install` on every build a store can review:
 - **DEVICE_RELEASE_GATE_PENDING**: `release/device-gate.json` must record every
   Simulator check in `scripts/release-gate.mjs` (`SIMULATOR_CHECKS`) as passed for the
   current version, and the device it ran on. The Simulator run
-  (`.github/workflows/device-gate.yml`, `docs/device-gate.md`; runs when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)) writes `result.json`;
+  (`.github/workflows/device-gate.yml`, `docs/device-gate.md`; runs when the app changes (once on a finished pull request, started by `land`, which will not merge without a green result on that exact commit (by hand: `gh workflow run device-gate.yml --ref <branch>`), and on a merge to main, when the change touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file; a push to a pull request starts no test and only cancels the older commit's unfinished one), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)) writes `result.json`;
   `node scripts/device-gate/record.mjs <result.json> <run url>`
   turns a run whose Simulator checks and store-build smoke check all passed into the record. That is enough for an
   EAS store build (the TestFlight upload); the store purchase check stays pending.

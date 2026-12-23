@@ -29,3 +29,5 @@ jobs:
       - name: "warn: every app screen has a preview step"
         continue-on-error: true
         run: VALIDATE_WARN=1 node scripts/validate.mjs
+      - name: The store build refuses an app the iPhone test has not seen
+        run: bash scripts/store-gate.test.sh

@@ -2,7 +2,7 @@
 
 The release gate (`scripts/release-gate.mjs`) refuses a store build until `release/device-gate.json` records the
 11 Simulator checks (`SIMULATOR_CHECKS`) as passed for the version. They run free on GitHub's iOS Simulator:
-`.github/workflows/device-gate.yml` (when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)). The build paths hold every file the app's build reads; `tests/device-gate-paths.test.ts` walks the app's imports and fails when one is outside them. The twelfth check, the
+`.github/workflows/device-gate.yml` (when the app changes (once on a finished pull request, started by `land`, which will not merge without a green result on that exact commit (by hand: `gh workflow run device-gate.yml --ref <branch>`), and on a merge to main, when the change touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file; a push to a pull request starts no test and only cancels the older commit's unfinished one), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)). The build paths hold every file the app's build reads; `tests/device-gate-paths.test.ts` walks the app's imports and fails when one is outside them. The twelfth check, the
 store purchase and restore, is her TestFlight Buy + Restore on a real iPhone (`record.mjs --purchase`).
 
 ## Two builds of one commit
@@ -70,3 +70,9 @@ and the photo) and passes only when the why names both and the check walked on t
 
 `node scripts/device-gate/record.mjs <result.json> <run url>` writes `release/device-gate.json` only when all 11
 checks and `store-build-smoke` passed.
+
+## Store builds
+
+`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.
