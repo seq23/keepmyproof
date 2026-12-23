@@ -335,12 +335,12 @@
     "IA": {
       "facts": [
         {
-          "claim_en": "In Iowa, the personal representative must file a report and inventory with the clerk within ninety days after qualifying.",
-          "claim_es": "En Iowa, el representante personal debe presentar un informe e inventario ante el secretario dentro de noventa días después de habilitarse.",
+          "claim_en": "In Iowa, the personal representative must file a report and inventory with the clerk within 120 days after qualifying, unless the court allows more time.",
+          "claim_es": "En Iowa, el representante personal debe presentar un informe e inventario ante el secretario dentro de 120 días después de habilitarse, salvo que el tribunal conceda más tiempo.",
           "source_url": "https://www.legis.iowa.gov/docs/code/633.361.pdf",
           "source_name": "Iowa Code § 633.361",
-          "quote": "Within ninety days after qualification by the personal representative, unless a longer time is granted by the court, the personal representative shall file with the clerk a report and inventory",
-          "checked": "2026-11-02"
+          "quote": "Within one hundred twenty days after qualification by the personal representative, unless a longer time is granted by the court, the personal representative shall file with the clerk a report and inventory",
+          "checked": "2026-12-22"
         },
         {
           "claim_en": "In Iowa, the report and inventory are verified or affirmed under penalty of perjury.",

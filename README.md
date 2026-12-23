@@ -137,7 +137,8 @@ What it publishes, and from where:
 - State pages, one per state and subtopic: `site/data/facts/<folder>/*.json`
   (research files) + `site/data/verified/<folder>.json`. A fact is published only if
   `scripts/verify-facts.mjs` found its quote on the official source (plain curl,
-  then a browser User-Agent; tags stripped, whitespace normalised). A state page
+  then a browser User-Agent; tags stripped, whitespace normalised; 10 sources at
+  once, at most 2 per host, 30 s a request, 25 minutes in all). A state page
   publishes only with ≥3 verified facts, ≥2 of them state-specific (a claim no other
   state's page repeats; a state office's name and contact details count once),
   and no banned claim word (`site/lib/gate.mjs`). Spanish twins always; Chinese
@@ -192,7 +193,8 @@ run by EAS through `eas-build-pre-install` on every build a store can review:
   exits 2 until that record names that same build.
 - **PRICE_RECHECK_PENDING / PRICED_BELOW_INCUMBENT**: `release/price-check.json`
   must hold the incumbent's App Store lifetime price, checked in the last 7 days;
-  our list price may never be below it.
+  ours stays $39.99 even when theirs is higher (her ruling, 22 Dec 2026), and may
+  never drop under $39.99 while theirs is higher.
 - **LEGAL_URLS_UNREACHABLE**: keepmyproof.com/terms and /privacy must answer 200
   (probed live on every run). The website publishes them from `store/`.
 - **SUPPORT_ADDRESS_NOT_ON_DOMAIN**: `site/config.mjs` `supportEmail` must be an

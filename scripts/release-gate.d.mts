@@ -7,12 +7,13 @@ export declare function waiverProblems(waiver: unknown, opts?: { build?: string;
 export declare function waiverFor(device: unknown, build: string | undefined, now?: number): { check: string; build: string; by: string; date: string } | null;
 export declare function waiverLine(w: { build: string; by: string; date: string }): string;
 export declare const LIST_LIFETIME_USD: number;
+export declare const OWNER_KEPT_LIFETIME_USD: number;
 export declare const LEGAL_URLS: string[];
 export declare const SUPPORT_DOMAIN: string;
 export declare function stops(input: {
   env: Record<string, string | undefined>; version: string; readJson: (path: string) => any;
   probe: (url: string) => Promise<number>; supportEmail?: string; mx: (domain: string) => Promise<number>; now?: number; readText?: (file: string) => string;
-  stage?: 'upload' | 'submit' | string; build?: string;
+  stage?: 'upload' | 'submit' | string; build?: string; listPrice?: number;
 }): Promise<{ code: string; why: string }[]>;
 export declare const STOP_WORDS: Record<string, { title: string; next_step: string }>;
 export declare const OPEN_LOOPS: { repo: string; business: string; finish: string };

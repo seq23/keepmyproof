@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { verifyFacts } from '../scripts/verify-facts.mjs';
 import { renderAll } from '../site/build.mjs';
-import { bannedWord } from '../site/lib/gate.mjs';
+import { bannedWord, quoteOnPage, sourceText } from '../site/lib/gate.mjs';
 
 // Invented sources on example.gov. The fake fetcher returns each page's text; one page is down.
 const PAGE: Record<string, string> = {
@@ -95,4 +95,15 @@ test('a Chinese or Korean fact that left ordinary English words untranslated nev
   assert.equal(untranslated('Arizona에서 surviving spouse는 owing up to $5,000의 wages를 수집'), true);
   assert.equal(untranslated('根据 Connecticut General Statutes，{state}的居住要求为十二个月。'), false);
   assert.equal(untranslated('Superior Court of Arizona 법원 양식 DD-214'), false);
+});
+
+test('a court form drawn from its data-xfahtmldom attribute is read; no other attribute is', () => {
+  // The shape of courtforms.jud.state.ma.us/publicforms/PFC0007: the form's HTML inside one attribute.
+  const html = `<form><div id="formLoadingDiv" class="formLoading" data-xfahtmldom='<div class="xfaform" data-x=&#39;{"t":"page"}&#39;><div class=draw><span>At least 30 days have elapsed</span> <span>since the death of Decedent.</span></div><p>The probate estate consists entirely of personal property at the time of the Decedent&#39;s death.</p></div>'></div></form>
+    <div data-note="Words in another attribute are not page text" title="Nor is a tooltip"></div>`;
+  const text = sourceText(html);
+  assert.ok(quoteOnPage('At least 30 days have elapsed since the death of Decedent.', text), text);
+  assert.ok(quoteOnPage("entirely of personal property at the time of the Decedent's death", text), text);
+  assert.ok(!quoteOnPage('Words in another attribute are not page text', text));
+  assert.ok(!quoteOnPage('Nor is a tooltip', text));
 });

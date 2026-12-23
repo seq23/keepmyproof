@@ -64,7 +64,8 @@ test('every rival fact has an https source and an ISO read date, shown on the pa
     }
     if (p.section) continue;
     const h = file(p.path);
-    for (const x of p.official) assert.ok(h.includes(`href="${x.url.replace(/&/g, '&amp;')}"`) && h.includes('Source, read December 19, 2026'), `${p.path} links ${x.url}`);
+    const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+    for (const x of p.official) assert.ok(h.includes(`href="${x.url.replace(/&/g, '&amp;')}"`) && h.includes(`Source, read ${day(x.read)}`), `${p.path} links ${x.url}`);
     assert.equal((h.match(/class="cmp"/g) ?? []).length, p.rows.length, `${p.path} one card per row`);
   }
 });
@@ -78,7 +79,7 @@ test('KeepMyProof prices and the free limit on the promo pages come from site/co
       const m = text(x.files[`${p.path.slice(1)}.html`]);
       assert.match(m, /Free up to 7 items\. No code needed\./, `${p.path} limit from config`);
       assert.match(m, /\$22\.22 once, for life/, `${p.path} price from config`);
-      assert.doesNotMatch(m.replace(/\$39\.99 once|Pro Lifetime at \$39\.99/g, ''), /\b25 items|Plus is \$39\.99/, `${p.path} no typed KeepMyProof price or limit`);
+      assert.doesNotMatch(m.replace(/\$39\.99 once/g, ''), /\b25 items|Plus is \$39\.99/, `${p.path} no typed KeepMyProof price or limit`);
     }
   } finally { Object.assign(SITE.prices, saved.prices); (SITE as any).freeItems = saved.free; }
 });
@@ -92,6 +93,17 @@ test('the promo pages are in the core sitemap, llms.txt and llms-full.txt, Engli
     assert.ok(r.files['llms-full.txt'].includes(`- URL: ${u}\n`), `${p.path} in llms-full.txt`);
     assert.ok(!file(p.path).includes('rel="alternate" hreflang="es"'), `${slug} has no Spanish twin`);
   }
+});
+
+test('both lifetime prices are on the Vaultaire page, with the day theirs was read', () => {
+  const m = text(file(DATA.promo.vaultaire.path));
+  assert.match(m, /\$39\.99 once, for life/, 'our price');
+  assert.match(m, /Pro Lifetime at \$59\.99/, 'their price');
+  assert.match(m, /Source, read December 22, 2026/);
+  assert.match(m, /From Vaultaire's own pages, read on December 22, 2026/);
+  assert.doesNotMatch(m, /read December 19|own words, read/, 'every row under that note was read that day, and the price line is our summary');
+  assert.match(file(DATA.promo.vaultaire.path), /"datePublished":"2026-12-19"/, 're-reading a source never moves the day the page was published');
+  assert.doesNotMatch(m, /Pro Lifetime (at )?\$39\.99/, 'their old price is gone');
 });
 
 test('the Vaultaire page never implies KeepMyProof is on iPhone today', () => {

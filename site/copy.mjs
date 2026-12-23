@@ -276,7 +276,7 @@ export const PROMO = {
     court: (n) => `If a court order or your lawyer names ${n}, use ${n}. KeepMyProof does not message, call or schedule with the other parent, and it does not replace an app a court has ordered.`,
     payLessH: (n) => `Ways to pay less for ${n}`,
     costH: (n) => `What ${n} costs`,
-    officialNote: (n, d) => `These are ${n}'s own words, read on ${d}. Prices and terms change, so check ${n}'s page for today's version.`,
+    officialNote: (n, d) => `From ${n}'s own pages, read on ${d}. Prices and terms change, so check ${n}'s page for today's version.`,
     source: (d) => `Source, read ${d}`,
     sideH: (n) => `${n} and KeepMyProof, side by side`,
     keepsH: 'What KeepMyProof keeps',

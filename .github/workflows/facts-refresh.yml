@@ -29,8 +29,23 @@ jobs:
       - name: Verify the facts parser and publication gate offline
         run: npx --no-install tsx --test tests/facts-gate.test.ts
       - run: sudo apt-get install -y -qq poppler-utils >/dev/null
-      - run: node scripts/verify-facts.mjs --keep-on-fetch-error
+      # Exit 3 = the run's time limit: what was read is still committed (a source not read keeps its last
+      # check date), then the run goes red.
+      - name: Re-check every source
+        id: verify
+        run: |
+          code=0; node scripts/verify-facts.mjs --keep-on-fetch-error || code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 3 ] || exit "$code"
+      # A run started on a branch is a trial: it never pushes to main (that would merge the branch).
+      - name: Keep the trial's manifests
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: verified-facts
+          path: site/data/verified
       - name: Commit changed checks
+        if: github.ref == 'refs/heads/main'
         run: |
           git config user.name "keepmyproof-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/verified
@@ -38,3 +53,6 @@ jobs:
           git commit -q -m "Facts refresh: re-checked official sources $(date -u +%F)"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
           echo "NAMED STOP [PUSH_FAILED] facts refresh not pushed"; exit 9
+      - name: Fail a run that hit its time limit
+        if: steps.verify.outputs.code == '3'
+        run: exit 3
