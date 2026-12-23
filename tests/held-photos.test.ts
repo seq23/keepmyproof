@@ -13,7 +13,7 @@ import * as vaultCore from '../src/core/vault';
 import * as pending from '../src/core/pending';
 import * as model from '../src/core/model';
 import * as backup from '../src/core/backup';
-import { readAssets, type Picked } from '../src/core/camera';
+import { readAssets, type Picked, type ReadFile } from '../src/core/camera';
 import { copy } from '../src/strings';
 import { random, draft } from './helpers';
 
@@ -144,7 +144,8 @@ test('Erase everything also erases what was waiting', async () => {
 
 test('a photo that cannot be read never takes the others with it, and is named by its place and file name', async () => {
   const assets = [1, 2, 3].map(n => ({ uri: `file:///${n}.jpg`, mimeType: 'image/jpeg', fileName: n === 2 ? 'IMG_0002.jpg' : null }));
-  const got = await readAssets(assets, async uri => { if (uri.includes('/2.')) throw Error('gone'); if (uri.includes('/3.')) throw Error('FILE_TOO_LARGE'); return new Uint8Array([1]); });
+  const read: ReadFile = async (uri, filename, mime) => { if (uri.includes('/2.')) throw Error('gone'); if (uri.includes('/3.')) throw Error('FILE_TOO_LARGE'); return { filename, mime, bytes: 'aW52ZW50ZWQ=' }; };
+  const got = await readAssets(assets, read);
   assert.equal(got.picked.length, 1);
   assert.deepEqual(got.unread, [{ n: 2, name: 'IMG_0002.jpg', tooLarge: false }, { n: 3, name: null, tooLarge: true }]);
 });
