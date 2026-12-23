@@ -23,7 +23,7 @@ jobs:
   proof:
     needs: mutations
     runs-on: macos-26
-    timeout-minutes: 75
+    timeout-minutes: 110
     env:
       EXPO_NO_TELEMETRY: '1'
       EXPO_PUBLIC_KMP_PREVIEW: '1'
@@ -69,13 +69,24 @@ jobs:
           echo "UDID=$udid" >> "$GITHUB_ENV"
       - name: After (the fix)
         id: after
+        timeout-minutes: 25
         run: mkdir -p shots run && touch run/.start && cd run && bash ../proof/run.sh after
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-after
+          path: |
+            shots/*.png
+            run/maestro-*.log
+            ~/.maestro/tests/
+          retention-days: 7
       - name: Build the app as main has it
         if: always() && env.UDID != ''
         run: |
           git checkout origin/main -- app src
           bash proof/build.sh
       - name: Before (main)
+        timeout-minutes: 25
         if: always() && env.UDID != ''
         run: mkdir -p shots run && touch run/.start && cd run && bash ../proof/run.sh before
       - uses: actions/upload-artifact@v4
