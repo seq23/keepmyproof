@@ -526,33 +526,50 @@ export function rateTitle(data, facts, code, l, today) {
   return [fill(t, code, l).replace(/\{usd\}/g, r.usd).replace(/ ?\{year\}/g, yearOk ? ` ${year}` : '')];
 }
 
+// The ends sentence names the figures that stop: a row can hold a figure that changes (the combined minimum)
+// beside one no source dates ($2.13 cash for tipped work, Ohio's $7.25), and that one gets no end date.
+const figs = (u, and) => u.map((x) => `$${x}`).join(` ${and} `);
 const TURN = {
-  en: { lead: (S, a, b, last, from) => `${S} basic minimum wage: $${a} an hour through ${last}; $${b} from ${from}.`, ends: (last) => `This applies through ${last}.` },
-  es: { lead: (S, a, b, last, from) => `Salario mínimo básico en ${S}: $${a} por hora hasta el ${last}; $${b} desde el ${from}.`, ends: (last) => `Esto rige hasta el ${last}.` },
+  en: {
+    lead: (S, a, last, b, from) => `${S} basic minimum wage: $${a} an hour through ${last}${b ? `; $${b} from ${from}` : ''}.`,
+    ends: (u, last) => (u.length > 1 ? `The ${figs(u, 'and')} figures apply through ${last}.` : `The ${figs(u)} figure applies through ${last}.`),
+  },
+  es: {
+    lead: (S, a, last, b, from) => `Salario mínimo básico en ${S}: $${a} por hora hasta el ${last}${b ? `; $${b} desde el ${from}` : ''}.`,
+    ends: (u, last) => (u.length > 1 ? `Las cifras de ${figs(u, 'y')} rigen hasta el ${last}.` : `La cifra de ${figs(u)} rige hasta el ${last}.`),
+  },
 };
-
-/** A rate that changes within 90 days. The site rebuilds only when something is pushed, so a page built
- * before the change may still be up after it: its opening line and description say both figures with
- * their dates, true on either side, and each listed rate that is ending says its last day. A build on or
- * after the change has no coming rate left (lib/gate.mjs datedRates) and returns null here.
- * The answer also
- * leaves out every other figure that is ending, so it never states one without its last day.
- * Returns { lead, pair: indexes the lead replaces in the answer, ends: Map index -> sentence }. */
+// Around a change-over (90 days ahead) a page says which figures stop and when. Two sources give an end: a
+// coming rate of the same kind with a different amount, or the row's own `until` (Arizona: the law raises the
+// wage each 1 January and no official page with the new figure could be read, so there is no coming rate).
 export function rateTurn(facts, l, today, state) {
   const words = TURN[l], kinds = (f) => [].concat(f.rate?.kind || []);
   const soon = new Date(Date.parse(today) + 90 * 864e5).toISOString().slice(0, 10);
-  const coming = (f) => f.rate?.from > today && f.rate.from <= soon, inForce = (f) => f.rate && !(f.rate.from > today);
-  const lastDay = (from) => fmtDate(l, new Date(Date.parse(from) - 864e5).toISOString().slice(0, 10));
+  const inForce = (f) => f.rate && !(f.rate.from > today);
+  const coming = facts.filter((f) => f.rate?.from > today && f.rate.from <= soon).sort((x, y) => x.rate.from.localeCompare(y.rate.from));
+  const day = (iso, back) => new Date(Date.parse(iso) - back * 864e5).toISOString().slice(0, 10);
+  const stops = (f) => (f.rate.until >= today && day(f.rate.until, -1) <= soon ? f.rate.until : null);
   const a = facts.findIndex((f) => inForce(f) && kinds(f)[0] === 'basic');
-  const b = facts.findIndex((f) => coming(f) && kinds(f)[0] === 'basic');
-  if (!words || a < 0 || b < 0 || facts[a].rate.usd === facts[b].rate.usd) return null;
+  if (!words || a < 0) return null;
+  const now = facts[a].rate.usd, b = facts.findIndex((f) => coming.includes(f) && kinds(f)[0] === 'basic');
+  const next = b < 0 ? null : facts[b];
+  const last = next ? (next.rate.usd !== now ? day(next.rate.from, 1) : null) : stops(facts[a]);
+  if (!last) return null;
   const ends = new Map();
   facts.forEach((f, i) => {
-    const next = inForce(f) && facts.find((n) => coming(n) && n.rate.usd !== f.rate.usd && kinds(n).some((k) => kinds(f).includes(k)));
-    if (next) ends.set(i, words.ends(lastDay(next.rate.from)));
+    if (!inForce(f)) return;
+    const stated = kinds(f).map((k) => [k, k === kinds(f)[0] ? f.rate.usd : k === 'basic' && f.claim.includes(`$${now}`) ? now : null]);
+    const done = stated.map(([k, usd]) => {
+      const n = coming.find((c) => kinds(c)[0] === k);
+      const to = n && n.rate.usd !== usd ? day(n.rate.from, 1) : stops(f);
+      return usd && to ? { usd, to } : null;
+    }).filter(Boolean);
+    if (done.length) ends.set(i, words.ends([...new Set(done.map((x) => x.usd))], fmtDate(l, done.map((x) => x.to).sort()[0])));
   });
-  const { from } = facts[b].rate;
-  return { lead: words.lead(state, facts[a].rate.usd, facts[b].rate.usd, lastDay(from), fmtDate(l, from)), pair: new Set([a, b]), ends };
+  return {
+    lead: words.lead(state, now, fmtDate(l, last), next?.rate.usd, next && fmtDate(l, next.rate.from)),
+    pair: new Set(next ? [a, b] : [a]), ends,
+  };
 }
 
 /** Only real land neighbours that have a page in this language (never padded with other states). */
