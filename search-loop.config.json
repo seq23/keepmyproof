@@ -121,7 +121,8 @@
     "https://support.apple.com",
     "https://support.google.com"
   ],
-  "mode": "normal",
+  "mode": "off",
+  "mode_note": "Paused 22 Dec 2026 for this site only: Google stopped showing almost the whole site on 12 Nov, so no new daily pages while it recovers (CHECK and the report still run). Way back: set mode to \"normal\".",
   "pace": {
     "start_per_day": 10,
     "step_per_week": 5,

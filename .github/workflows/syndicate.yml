@@ -7,10 +7,13 @@ name: WordPress.com posts
 # WPCOM_TOKEN_REFUSED (fix: rerun ~/bin/wpcom-connect.mjs kmp). A lane that is set up and posts
 # nothing it could have posted turns the run red.
 # Set SYNDICATION_DRY_RUN=true (repository variable) to see what would post without posting.
+# Paused 22 Dec 2026: Google stopped showing almost the whole site on 12 Nov, and copies of its pages
+# elsewhere add to the look of copied content. Manual runs still work.
+# Way back: uncomment the three schedule lines.
 on:
-  schedule:
-    - cron: '41 9 * * *'  # America/Chicago, all year
-      timezone: America/Chicago
+  # schedule:
+  #   - cron: '41 9 * * *'  # America/Chicago, all year
+  #     timezone: America/Chicago
   workflow_dispatch:
 permissions:
   contents: write
