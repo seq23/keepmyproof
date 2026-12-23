@@ -23,12 +23,13 @@ const rows: Row[] = [
   { at: claims, starts: "In Arizona, most claims that arise", en: [/(four|4) months after they arise/, /two years after the death/, /later/], es: [/cuatro meses/, /dos años/, /más tarde/], ko: [] },
   { at: claims, starts: "In Idaho, most claims that arise", en: [/4 months after they arise/, /3 years after the death/, /later/], es: [/4 meses/, /3 años/, /más tarde/], ko: [/4개월/, /3년/, /늦은/] },
   { at: claims, starts: "In Montana, most claims that arise", en: [/4 months after they arise/, /1 year after the death/, /later/], es: [/4 meses/, /1 año/, /más tarde/], ko: [/4개월/, /1년/, /늦은/] },
-  { at: claims, starts: "In South Carolina, most claims that arise", en: [/eight months after they arise/, /one year after the death/, /later/], es: [/ocho meses/, /un año/, /más tarde/], ko: [] },
+  { at: claims, starts: "In South Carolina, most claims that arise", en: [/eight months after they arise/, /deadline for claims from before the death/, /at the latest one year after the death/, /later/], es: [/ocho meses/, /plazo de los reclamos anteriores a la muerte/, /a más tardar un año/, /más tarde/], ko: [] },
   { at: claims, starts: "In Pennsylvania, one year after the death", en: [/good-faith buyer/, /will/, /inheritance/], es: [/buena fe/, /testamento/], ko: [] },
   { at: claims, starts: "In Nevada, creditors generally must file", en: [/30 days after that mailing/, /90 days after the first publication/, /later/], es: [/30 días/, /90 días después de la primera publicación/, /más tarde/], ko: [/30일/, /최초 게재 후 90일/, /늦은/] },
-  { at: claims, starts: "In Idaho, a mailed notice tells", en: [/4 months/, /60 days/, /later/], es: [/4 meses/, /60 días/, /más tarde/], ko: [/4개월/, /60일/, /늦은/] },
-  { at: claims, starts: "In Maine, a creditor who gets a mailed notice", en: [/4 months/, /60 days/, /later/], es: [/4 meses/, /60 días/, /más tarde/], ko: [/4개월/, /60일/, /늦은/] },
-  { at: claims, starts: "In Montana, a creditor must present", en: [/4 months/, /30 days/, /later/], es: [/4 meses/, /30 días/, /más tarde/], ko: [/4개월/, /30일/, /늦은/] },
+  { at: claims, starts: "In Idaho, a mailed notice tells", en: [/limit counted from the death can end this time sooner/, /4 months/, /60 days/, /later/], es: [/puede hacer que este plazo termine antes/, /4 meses/, /60 días/, /más tarde/], ko: [/더 일찍 끝날/, /4개월/, /60일/, /늦은/] },
+  { at: claims, starts: "In Maine, a creditor who gets a mailed notice", en: [/limit counted from the death can end this time sooner/, /4 months/, /60 days/, /later/], es: [/puede hacer que este plazo termine antes/, /4 meses/, /60 días/, /más tarde/], ko: [/더 일찍 끝날/, /4개월/, /60일/, /늦은/] },
+  { at: claims, starts: "In Maine, the published notice", en: [/within 4 months/, /limit counted from the death can end this time sooner/], es: [/4 meses/, /puede hacer que este plazo termine antes/], ko: [/4개월/, /더 일찍 끝날/] },
+  { at: claims, starts: "In Montana, a creditor must present", en: [/limit counted from the death can end this time sooner/, /4 months/, /30 days/, /later/], es: [/puede hacer que este plazo termine antes/, /4 meses/, /30 días/, /más tarde/], ko: [/더 일찍 끝날/, /4개월/, /30일/, /늦은/] },
   { at: claims, starts: "In Wyoming, a creditor who was mailed", en: [/3 months/, /30 days/, /later/], es: [/3 meses/, /30 días/, /más tarde/], ko: [] },
   { at: claims, starts: "In Maryland, the claim deadline", en: [/earlier/, /6 months/, /2 months/], es: [/6 meses/, /2 meses/], ko: [] },
   { at: claims, starts: "In Missouri, the notice tells", en: [/six months/, /two months/, /later/], es: [/seis meses/, /dos meses/, /más tarde/], ko: [] },
@@ -43,7 +44,10 @@ const calculatorRows: Row[] = [
   { at: claims, starts: "In Minnesota, for a debt", en: [/four months/, /one month/, /later/], es: [/cuatro meses/, /un mes/, /más tarde/], ko: [] },
   { at: claims, starts: "In North Carolina, a claim from before", en: [/90 days/, /later/], es: [/90 días/, /más tarde/], ko: [] },
   { at: claims, starts: "In Ohio, the Medicaid", en: [/90 days/, /one year after the death/, /later/], es: [/90 días/, /un año/, /más tarde/], ko: [] },
-  { at: claims, starts: "In South Carolina, the published notice", en: [/one year after the death/, /60 days/, /earlier/], es: [/un año/, /60 días/, /primero/], ko: [] },
+  { at: claims, starts: "In South Carolina, the published notice", en: [/no later than one year after the death/, /60 days/, /earlier/], es: [/en ningún caso más de un año después de la muerte/, /60 días/, /primero/], ko: [] },
+  { at: claims, starts: "In Maine, most claims from before the death", en: [/no later than 9 months after the death/], es: [/a más tardar 9 meses después de la muerte/], ko: [/사망 전/, /9개월 이내/] },
+  { at: claims, starts: "In Montana, most claims from before the death", en: [/no later than 1 year after the death/], es: [/a más tardar 1 año después de la muerte/], ko: [/사망 전/, /1년 이내/] },
+  { at: claims, starts: "In Idaho, most claims from before the death", en: [/no later than 3 years after the death/], es: [/a más tardar 3 años después de la muerte/], ko: [/사망 전/, /3년 이내/] },
   { at: claims, starts: "In Washington, a creditor who was given", en: [/30 days/, /four months/, /later/], es: [/30 días/, /cuatro meses/, /más tarde/], ko: [] },
 ];
 rows.push(...calculatorRows);
@@ -88,6 +92,29 @@ test("each of those rules is on its built Spanish page, and the English page doe
     const fact = factsOf(read(`facts/${claims}.json`)).find((f) => f.claim_en.startsWith(row.starts));
     assert.equal(shows("es", fact.claim_es).length, 1, `Spanish page: ${row.starts}`);
     assert.equal(shows("en", fact.claim_en).length, 0, `English page repeats the calculator: ${row.starts}`);
+  }
+});
+
+// The limit is a row of its own (its section is a separate page), so it must travel with the notice row.
+test("the limit counted from the death is on the built Spanish and Korean pages, right under the notice rule", () => {
+  const { pages, files } = render();
+  const facts = factsOf(read(`facts/${claims}.json`));
+  const ko = read(`translations/${claims}.ko.json`).facts;
+  const escaped = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#39;").replaceAll("<", "&lt;");
+  for (const [notice, limit] of [["In Maine, a creditor who gets", "In Maine, most claims from before"], ["In Montana, a creditor must present", "In Montana, most claims from before"], ["In Idaho, a mailed notice tells", "In Idaho, most claims from before"]]) {
+    const [a, b] = [notice, limit].map((s) => facts.find((f) => f.claim_en.startsWith(s)));
+    for (const lang of ["es", "ko"]) {
+      const say = (f: any) => escaped(lang === "es" ? f.claim_es : ko[factKey(f)]);
+      const built = pages.filter((p) => p.state && `${p.state.folder}/${p.state.subtopic}` === claims && p.state.lang === lang && files[p.file].includes(say(a)));
+      assert.equal(built.length, 1, `${lang} page: ${notice}`);
+      // The facts list only: the opening answer above it may quote either sentence on its own.
+      const page = files[built[0].file], list = page.slice(page.indexOf('<ul class="facts">'));
+      const html = list.slice(0, list.indexOf("</ul>"));
+      const [from, to] = [html.indexOf(say(a)), html.indexOf(say(b))];
+      assert.ok(from >= 0 && to >= 0, `${lang} page lists both sentences: ${limit}`);
+      assert.ok(to > from, `${lang} page states the limit after the notice rule: ${limit}`);
+      assert.equal(html.slice(from, to).split("</li>").length - 1, 1, `${lang} page: nothing sits between them: ${limit}`);
+    }
   }
 });
 

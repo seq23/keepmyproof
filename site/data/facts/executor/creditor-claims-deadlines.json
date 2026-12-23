@@ -54,11 +54,19 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Idaho, a mailed notice tells a creditor to present the claim within 4 months after the published notice or within 60 days after the mailing or delivery of the notice, whichever is later.",
-          "claim_es": "En Idaho, el aviso por correo indica al acreedor que presente su reclamo dentro de 4 meses después del aviso publicado o dentro de 60 días después del envío o la entrega del aviso, lo que venza más tarde.",
+          "claim_en": "In Idaho, a mailed notice tells a creditor to present the claim within 4 months after the published notice or within 60 days after the mailing or delivery of the notice, whichever is later. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Idaho, el aviso por correo indica al acreedor que presente su reclamo dentro de 4 meses después del aviso publicado o dentro de 60 días después del envío o la entrega del aviso, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-801/",
           "source_name": "Idaho Code § 15-3-801",
           "quote": "notifying the creditor to present his claim within four (4) months after the published notice if given as provided in subsection (a) of this section or within sixty (60) days after the mailing or delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Idaho, most claims from before the death must be presented no later than 3 years after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Idaho, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 3 años después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-803/",
+          "source_name": "Idaho Code § 15-3-803(a)(1)",
+          "quote": "unless presented within the earlier of the following dates: (1) three (3) years after the decedent’s death",
           "checked": "2026-12-23"
         },
         {
@@ -76,19 +84,27 @@
     "ME": {
       "facts": [
         {
-          "claim_en": "In Maine, the published notice tells creditors to present their claims within 4 months.",
-          "claim_es": "En Maine, el aviso publicado indica a los acreedores que presenten sus reclamos dentro de 4 meses.",
+          "claim_en": "In Maine, the published notice tells creditors to present their claims within 4 months. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Maine, el aviso publicado indica a los acreedores que presenten sus reclamos dentro de 4 meses. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-801",
           "quote": "notifying creditors of the estate to present their claims within 4 months after the date of",
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Maine, a creditor who gets a mailed notice has until 4 months after the published notice or 60 days after the mailing or delivery of the notice, whichever is later, to present the claim.",
-          "claim_es": "En Maine, un acreedor que recibe un aviso por correo tiene para presentar su reclamo hasta 4 meses después del aviso publicado o 60 días después del envío o la entrega del aviso, lo que venza más tarde.",
+          "claim_en": "In Maine, a creditor who gets a mailed notice has until 4 months after the published notice or 60 days after the mailing or delivery of the notice, whichever is later, to present the claim. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Maine, un acreedor que recibe un aviso por correo tiene para presentar su reclamo hasta 4 meses después del aviso publicado o 60 días después del envío o la entrega del aviso, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-801",
           "quote": "notifying the creditor to present the creditor's claim within 4 months after the published notice, if given as provided in subsection 1 , or within 60 days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Maine, most claims from before the death must be presented no later than 9 months after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Maine, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 9 meses después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-803.html",
+          "source_name": "Maine Revised Statutes, Title 18-C §3-803(1)(A)",
+          "quote": "unless presented within the earlier of the following: A. Nine months after the decedent's death",
           "checked": "2026-12-23"
         },
         {
@@ -238,11 +254,19 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Montana, a creditor must present the claim within 4 months from the published notice or, if sent a written notice, within 30 days from its mailing or delivery, whichever is later.",
-          "claim_es": "En Montana, el acreedor debe presentar su reclamo dentro de 4 meses desde el aviso publicado o, si recibe un aviso escrito, dentro de 30 días desde su envío o entrega, lo que venza más tarde.",
+          "claim_en": "In Montana, a creditor must present the claim within 4 months from the published notice or, if sent a written notice, within 30 days from its mailing or delivery, whichever is later. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Montana, el acreedor debe presentar su reclamo dentro de 4 meses desde el aviso publicado o, si recibe un aviso escrito, dentro de 30 días desde su envío o entrega, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0010/0720-0030-0080-0010.html",
           "source_name": "Montana Code § 72-3-801",
           "quote": "notifying the creditor to present the creditor's claim within 4 months from the published notice if given as provided in subsection (1) or within 30 days from the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Montana, most claims from before the death must be presented no later than 1 year after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Montana, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 1 año después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0030/0720-0030-0080-0030.html",
+          "source_name": "Montana Code § 72-3-803(1)(a)",
+          "quote": "unless presented within the earlier of the following time limitations: (a) within 1 year after the decedent's death",
           "checked": "2026-12-23"
         },
         {
@@ -530,10 +554,10 @@
     "SC": {
       "facts": [
         {
-          "claim_en": "In South Carolina, the published notice gives creditors eight months after its first publication to present a claim. A creditor sent a written notice is told to present it within one year after the death or 60 days after the notice is mailed or delivered, whichever is earlier.",
-          "claim_es": "En Carolina del Sur, el aviso publicado da a los acreedores ocho meses desde su primera publicación para presentar un reclamo. A un acreedor que recibe un aviso por escrito se le indica que lo presente dentro de un año después de la muerte o 60 días después del envío o la entrega del aviso, lo que ocurra primero.",
+          "claim_en": "In South Carolina, the published notice gives creditors eight months after its first publication to present a claim, and no later than one year after the death. A creditor sent a written notice is told to present it within one year after the death or 60 days after the notice is mailed or delivered, whichever is earlier.",
+          "claim_es": "En Carolina del Sur, el aviso publicado da a los acreedores ocho meses desde su primera publicación para presentar un reclamo, y en ningún caso más de un año después de la muerte. A un acreedor que recibe un aviso por escrito se le indica que lo presente dentro de un año después de la muerte o 60 días después del envío o la entrega del aviso, lo que ocurra primero.",
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
-          "source_name": "South Carolina Code § 62-3-801",
+          "source_name": "South Carolina Code §§ 62-3-801 and 62-3-803(a)",
           "quote": "within eight months after the date of the first publication of the notice or be forever barred. (b) A personal representative may give written notice by mail or other delivery to any creditor, notifying the creditor to present his claim within one year of the decedent's death, or within sixty days from the mailing or other delivery of such notice, whichever is earlier, or be forever barred.",
           "checked": "2026-12-23"
         },
@@ -546,8 +570,8 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In South Carolina, most claims that arise at or after the death must be presented within eight months after they arise, or within one year after the death, whichever is later.",
-          "claim_es": "En Carolina del Sur, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de ocho meses después de surgir, o dentro de un año después de la muerte, lo que venza más tarde.",
+          "claim_en": "In South Carolina, most claims that arise at or after the death must be presented within eight months after they arise, or by the deadline for claims from before the death (at the latest one year after the death), whichever is later.",
+          "claim_es": "En Carolina del Sur, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de ocho meses después de surgir, o dentro del plazo de los reclamos anteriores a la muerte (a más tardar un año después de la muerte), lo que venza más tarde.",
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
           "source_name": "South Carolina Code, Title 62 Chapter 3",
           "quote": "(1) one year after the decedent's death; or (2) the time provided by Section 62-3-801(b) for creditors who are given actual notice, and within the time provided in Section 62-3-801(a) for all creditors barred by publication. (b) A claim described in subsection (a) which is barred by the nonclaim statute of the decedent's domicile before the giving of notice to creditors in this State is barred in this State. (c) All claims against a decedent's estate which arise at or after the death of the decedent, including claims of the State and any subdivision thereof, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort, or other legal basis, are barred against the estate, the personal representative, and the heirs and devisees of the decedent, unless presented as follows: (1) a claim based on a contract with the personal representative within eight months after performance by the personal representative is due; or (2) any other claim, within the later of eight months after it arises, or the time specified in subsection (a)(1).",
