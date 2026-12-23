@@ -137,7 +137,8 @@ What it publishes, and from where:
 - State pages, one per state and subtopic: `site/data/facts/<folder>/*.json`
   (research files) + `site/data/verified/<folder>.json`. A fact is published only if
   `scripts/verify-facts.mjs` found its quote on the official source (plain curl,
-  then a browser User-Agent; tags stripped, whitespace normalised). A state page
+  then a browser User-Agent; tags stripped, whitespace normalised; 10 sources at
+  once, at most 2 per host, 30 s a request, 25 minutes in all). A state page
   publishes only with ≥3 verified facts, ≥2 of them state-specific (a claim no other
   state's page repeats; a state office's name and contact details count once),
   and no banned claim word (`site/lib/gate.mjs`). Spanish twins always; Chinese
