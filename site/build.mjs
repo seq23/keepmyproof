@@ -511,7 +511,7 @@ export function bySource(facts) {
   for (const f of facts) {
     if (!out.has(f.source_url)) out.set(f.source_url, { name: f.source_name, url: f.source_url, claims: [], verifiedOn: f.verifiedOn });
     const g = out.get(f.source_url);
-    g.claims.push(f.claim); if (String(f.verifiedOn) > String(g.verifiedOn)) g.verifiedOn = f.verifiedOn;
+    g.claims.push(f.claim); if (String(f.verifiedOn) < String(g.verifiedOn)) g.verifiedOn = f.verifiedOn;
   }
   return [...out.values()];
 }

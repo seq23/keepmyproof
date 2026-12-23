@@ -36,7 +36,7 @@ test('every table lists each published state once: a linked name and either a so
         assert.ok(officialSource(src), `${key}/${who}: ${src} is official`);
         assert.ok(page.replace(/&amp;/g, '&').includes(`href="${src}"`), `${key}/${who}: the state page cites the same source`);
         sourced++;
-      } else assert.doesNotMatch(cells.replace(/<[^>]+>/g, ''), /\d/, `${key}/${who}: no figure without a source`);
+      } else assert.doesNotMatch(extractHtmlText(cells), /\d/, `${key}/${who}: no figure without a source`);
       rows++;
     }
     assert.equal(repeatsPhrase(main(html)), false, `${key}: the table is not template filler`);
@@ -133,6 +133,24 @@ test('a record replaces only sentences the page really had, and keeps every othe
       assert.equal(facts.filter((f: any) => !kept.facts.includes(f)).length, r.replaces.length, `${key}/${st.code}`);
     }
   }
+});
+
+test('a source line shared by a fresh record and an older fact shows the older read', () => {
+  let shared = 0;
+  for (const key of [DEPOSIT, CREDITOR, TEEN]) {
+    const [folder, sub] = key.split('/'), s = model[folder].find((x) => x.data.subtopic === sub);
+    for (const st of s.states.filter((x: any) => x.byLang.en)) {
+      const kept = keptPage(key, st.code, name(st.code), st.byLang.en, ctx)!, r: any = recordOf(key, st.code);
+      const reads = kept.facts.filter((f: any) => f.source_url === r.source_url).map((f: any) => String(f.verifiedOn)).sort();
+      if (reads[0] === reads.at(-1)) continue;
+      shared++;
+      const day = new Date(`${reads[0]}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      const line = statePage(key, st.code).replace(/&amp;/g, '&').split('<ol class="sources">')[1].split('</li>').find((x) => x.includes(`href="${r.source_url}"`))!;
+      assert.ok(main(statePage(key, st.code)).includes(`Sources checked ${day}`) || line.includes(day), `${key}/${st.code}: ${day}`);
+      assert.ok(!line.includes('December 23, 2026'), `${key}/${st.code}: an older fact does not borrow the record's date`);
+    }
+  }
+  assert.ok(shared > 0, 'at least one page shares a source');
 });
 
 test('worked examples count each rule from its own named day, and the joiner picks the date', () => {
