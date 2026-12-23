@@ -10,6 +10,8 @@ export const SHOTS = [
   { n: '01', screen: 'home', head: {
       en: 'Hidden camera roll & private photo vault.', es: 'Carrete oculto y bóveda privada de fotos.',
       zh: '照片和文件的|私人保险库。', ko: '사진과 서류를 위한 나만의 비밀 금고.' },
+    // Android keeps the original photo in the gallery, so Play never says "hidden camera roll".
+    playHead: { en: 'A locked photo vault & a dated log.', es: 'Bóveda de fotos y registro con fechas.' },
     sub: { en: 'Locked, encrypted offline. 12-word recovery phrase.', es: 'Bajo llave, cifrada sin nube. Frase de 12 palabras.',
       zh: '上锁、加密，只存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에만 보관.' } },
   { n: '02', screen: 'private', head: {
@@ -26,7 +28,8 @@ export const SHOTS = [
     sub: { en: 'Folders and checklists for custody, renting, VA claims, IEPs and more.',
       es: 'Carpetas con listas para custodia, renta, reclamos del VA, IEP y más.',
       zh: '监护、租房、VA 索赔、IEP 等现成文件夹和清单。', ko: '양육권, 임대, VA 청구, IEP 등을 위한 폴더와 체크리스트.' } },
-  { n: '04', screen: 'detail', head: {
+  // playDrop: Play's frames come from iPhone screens; the card sits this many px lower so the iPhone-only line stays off the picture.
+  { n: '04', screen: 'detail', playDrop: 290, head: {
       en: 'The day it happened, next to the day you saved it.', es: 'El día en que pasó, junto al día en que lo guardaste.',
       zh: '发生日期与保存日期，|并排记录。', ko: '일이 있었던 날과 저장한 날을 나란히.' },
     sub: { en: 'Your dates and notes, with every change kept.', es: 'Tus fechas y notas, con cada cambio guardado.',
@@ -53,7 +56,7 @@ export const SHOTS = [
     sub: { en: 'The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive.',
       es: 'El mismo estándar de frase de recuperación que usan las billeteras cripto. Cifrado, en tu propia nube.',
       zh: '与加密货币钱包相同的|助记词标准。|加密后存到你自己的云盘。', ko: '암호화폐 지갑과 같은 복구 문구 표준. 암호화해서 내 드라이브에 보관.' } },
-  { n: '10', screen: 'settings', why: true, head: {
+  { n: '10', screen: 'settings', why: true, playDrop: 200, head: {
       en: 'Pay once. No subscription.', es: 'Pagas una vez. Sin suscripción.', zh: '一次付费，没有订阅。', ko: '한 번 결제, 구독 없음.' },
     bullets: {
       en: ['Free for your first 25 items', 'Plus is US$39.99, once', 'No account, no sign-up', 'No ads, no analytics', 'Works offline', 'English · Español · 中文 · 한국어'],
@@ -63,3 +66,9 @@ export const SHOTS = [
 ];
 /** Google Play's 8: the App Store set without the Face ID lock screen and the camera shot. */
 export const PLAY = ['01', '02', '03', '04', '06', '07', '09', '10'];
+/** What one picture says and where its card sits: Play may differ from the App Store, never the reverse. */
+export const frame = (s, lang, play) => ({
+  head: (play && s.playHead?.[lang]) || s.head[lang],
+  sub: (play && s.playSub ? s.playSub : s.sub)?.[lang],
+  drop: (play && s.playDrop) || 0,
+});

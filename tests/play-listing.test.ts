@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import config from '../app.config';
 import play from '../store/google-play.json';
+import { SHOTS, frame } from '../scripts/store/shot-copy.mjs';
 
 // Google Play readiness (19 Nov 2026): Android crops a plain square icon badly, so the app ships an
 // adaptive icon; the Play listing repeats the approved App Store listing and adds no new claim.
@@ -21,6 +22,15 @@ test('Play store art has the sizes Play requires and no transparency', () => {
   for (const [p, w, h] of want) assert.deepEqual(png(p), { w, h, alpha: false }, p);
 });
 
+test('Play frames differ only where Android differs; the App Store frames are untouched', () => {
+  const shot = (n: string) => SHOTS.find(s => s.n === n)!;
+  assert.equal(frame(shot('01'), 'en', true).head, 'A locked photo vault & a dated log.');
+  assert.equal(frame(shot('01'), 'es', true).head, 'Bóveda de fotos y registro con fechas.');
+  assert.equal(frame(shot('01'), 'en', false).head, shot('01').head.en);
+  assert.deepEqual([frame(shot('04'), 'ko', true).drop, frame(shot('10'), 'zh', true).drop], [290, 200]);
+  assert.deepEqual(SHOTS.map(s => frame(s, 'en', false).drop).filter(Boolean), []);
+});
+
 test('the Play listing fits Play limits and its description is the approved store listing, word for word', () => {
   const langs = Object.keys(play.listings);
   assert.deepEqual(langs.sort(), ['en', 'es', 'ko', 'zh']);
@@ -28,7 +38,13 @@ test('the Play listing fits Play limits and its description is the approved stor
     assert.ok([...l.title].length <= 30, `${lang} title`); assert.ok([...l.short].length <= 80, `${lang} short`); assert.ok([...l.full].length <= 4000, `${lang} full`);
     const md = readFileSync(new URL(`../store/${lang}.md`, import.meta.url), 'utf8').split(/^## /m)[0].replace(/^# .*\n/, '');
     const flat = (s: string) => s.replace(/\s+/g, '');
-    assert.ok(flat(l.full).startsWith(flat(md)), `${lang}: the full description must start with the store/${lang}.md listing`);
+    // Android keeps the original photo, so Play swaps the named App Store sentences; every other word is the listing's.
+    let want = flat(md);
+    for (const [apple, android] of l.swaps as [string, string][]) {
+      assert.ok(want.includes(flat(apple)), `${lang}: store/${lang}.md no longer says "${apple}"`);
+      want = want.replace(flat(apple), () => flat(android));
+    }
+    assert.ok(flat(l.full).startsWith(want), `${lang}: the full description must start with the store/${lang}.md listing`);
     assert.doesNotMatch(l.full, /Apple|iPhone|App Store|Face ID/, `${lang}: no iPhone wording in the Play listing`);
   }
 });

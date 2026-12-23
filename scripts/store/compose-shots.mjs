@@ -12,7 +12,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, existsSync, mkdirSync, rmSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
-import { LANGS, SHOTS, PLAY } from './shot-copy.mjs';
+import { LANGS, SHOTS, PLAY, frame } from './shot-copy.mjs';
 
 const ROOT = resolve(import.meta.dirname, '../..');
 const CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
@@ -42,7 +42,8 @@ function render(kind, lang, s, play, dest) {
   const k = KINDS[kind], name = PICK[s.screen] ?? s.screen, src = join(rawDir, k.src, lang, `${name}.png`);
   if (!existsSync(src)) throw Error(`NAMED STOP [SHOT_SOURCE_MISSING] ${src}`);
   const [iw, ih] = size(src), card = k.w - 2 * k.pad, scale = card / iw;
-  const head = s.head[lang].split('|').map(x => `<span style="display:inline-block">${x}</span>`).join(''), sub = (play && s.playSub ? s.playSub : s.sub)?.[lang]?.split('|').map(x => `<span style="display:inline-block">${x}</span>`).join('');
+  const f = frame(s, lang, play);
+  const head = f.head.split('|').map(x => `<span style="display:inline-block">${x}</span>`).join(''), sub = f.sub?.split('|').map(x => `<span style="display:inline-block">${x}</span>`).join('');
   const cjk = lang === 'zh' || lang === 'ko';
   // Korean wraps between words (keep-all); Chinese has no spaces, so it may break between any two characters.
   const keep = lang === 'ko' ? 'word-break:keep-all;' : '';
@@ -53,14 +54,14 @@ function render(kind, lang, s, play, dest) {
   const html = join(tmp, 'shot.html'), out = join(tmp, 'shot.png');
   // The headline block is measured by the browser; the screen card starts under it and runs off the bottom edge.
   writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>${FONTS}*{margin:0;box-sizing:border-box}html,body{width:${k.w}px;height:${k.h}px;overflow:hidden;background:#F3F4F1}
-#copy{position:absolute;left:${k.pad}px;top:${k.top}px;width:${card}px}
+#copy{position:absolute;left:${k.pad}px;top:${k.top + f.drop / 2}px;width:${card}px}
 #card{position:absolute;left:${k.pad}px;width:${card}px;height:${k.h}px;border-radius:${k.radius}px;overflow:hidden;border:3px solid #DADDD6;box-shadow:0 24px 70px rgba(30,35,38,.14);background:#F3F4F1}
 #card img{display:block;width:100%;margin-top:-${Math.round(k.cut * ih * scale)}px}</style>
 <div id="copy"><div style="display:flex;align-items:center;gap:${Math.round(k.head * 0.25)}px;margin-bottom:${Math.round(k.head * 0.42)}px">
 <div style="width:${Math.round(k.head * 0.62)}px;height:${Math.round(k.head * 0.62)}px">${SEAL}</div><div style="width:${Math.round(k.head * 0.9)}px;height:${Math.max(6, Math.round(k.head / 14))}px;background:#0B6E4F;border-radius:6px"></div></div>
 <div style="${headLine}">${head}</div>${sub ? `<div style="${subLine}">${sub}</div>` : ''}${bullets}</div>
 <div id="card"><img src="file://${src}"></div>
-<script>const c=document.getElementById('copy');document.getElementById('card').style.top=(c.offsetTop+c.offsetHeight+${k.gap})+'px'</script>`);
+<script>const c=document.getElementById('copy');document.getElementById('card').style.top=(c.offsetTop+c.offsetHeight+${k.gap + f.drop / 2})+'px'</script>`);
   execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--window-size=${k.w},${k.h}`, `--screenshot=${out}`, `file://${html}`], { stdio: 'ignore' });
   // The stores refuse an alpha channel: a JPEG round trip through sips drops it, then PNG again.
   const jpg = join(tmp, 'flat.jpg');
