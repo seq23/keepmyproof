@@ -1,0 +1,26 @@
+{
+ "about": "The events a period can run from. For each language: [label of the date the calculator asks for, name used after \"after\" and \"counted from\"].",
+ "events": {
+  "death": { "en": ["Date of death", "the date of death"], "es": ["Fecha de la muerte", "la fecha de la muerte"] },
+  "first_publication": { "en": ["Date the notice was first published", "the date the notice was first published"], "es": ["Fecha de la primera publicación del aviso", "la fecha de la primera publicación del aviso"] },
+  "publication": { "en": ["Date the notice was published", "the date the notice was published"], "es": ["Fecha de publicación del aviso", "la fecha de publicación del aviso"] },
+  "second_publication": { "en": ["Date of the second publication of the notice", "the date of the second publication of the notice"], "es": ["Fecha de la segunda publicación del aviso", "la fecha de la segunda publicación del aviso"] },
+  "court_notice_date": { "en": ["Date printed on the court’s published notice", "the date on the court’s published notice"], "es": ["Fecha que aparece en el aviso publicado de la corte", "la fecha que aparece en el aviso publicado de la corte"] },
+  "notice_sent": { "en": ["Date the notice was mailed or delivered to the creditor", "the date the notice was mailed or delivered to the creditor"], "es": ["Fecha en que se envió o entregó el aviso al acreedor", "la fecha en que se envió o entregó el aviso al acreedor"] },
+  "served": { "en": ["Date the notice was served on the creditor", "the date the notice was served on the creditor"], "es": ["Fecha en que se notificó formalmente el aviso al acreedor", "la fecha en que se notificó formalmente el aviso al acreedor"] },
+  "notice_received": { "en": ["Date the creditor received the notice", "the date the creditor received the notice"], "es": ["Fecha en que el acreedor recibió el aviso", "la fecha en que el acreedor recibió el aviso"] },
+  "claim_arises": { "en": ["Date the claim arose", "the date the claim arose"], "es": ["Fecha en que surgió el reclamo", "la fecha en que surgió el reclamo"] },
+  "performance_due": { "en": ["Date performance was due", "the date performance was due"], "es": ["Fecha en que debía cumplirse la obligación", "la fecha en que debía cumplirse la obligación"] },
+  "claim_filed": { "en": ["Date the claim was filed", "the date the claim was filed"], "es": ["Fecha en que se presentó el reclamo ante la corte", "la fecha en que se presentó el reclamo ante la corte"] },
+  "appointment": { "en": ["Date the personal representative or executor was appointed", "the date of appointment"], "es": ["Fecha del nombramiento del representante personal o albacea", "la fecha del nombramiento"] },
+  "claim_presented": { "en": ["Date the claim was presented to the executor or administrator", "the date the claim was presented"], "es": ["Fecha en que se presentó el reclamo al albacea o administrador", "la fecha en que se presentó el reclamo"] },
+  "claim_deposited": { "en": ["Date the claim was deposited with the clerk", "the date the claim was deposited with the clerk"], "es": ["Fecha en que el reclamo se depositó con el secretario de la corte", "la fecha en que el reclamo se depositó con el secretario de la corte"] },
+  "informal_probate": { "en": ["Date the will was informally probated", "the date of informal probate"], "es": ["Fecha de la legalización informal del testamento", "la fecha de la legalización informal"] },
+  "pr_learns": { "en": ["Date the personal representative first knew of the creditor", "the date the personal representative first knew of the creditor"], "es": ["Fecha en que el representante personal supo por primera vez del acreedor", "la fecha en que el representante personal supo del acreedor"] },
+  "medicaid_notice": { "en": ["Date the Medicaid program received the notice form", "the date the Medicaid program received the notice form"], "es": ["Fecha en que el programa de Medicaid recibió el formulario de aviso", "la fecha en que el programa de Medicaid recibió el formulario de aviso"] },
+  "act": { "en": ["Date the discrimination happened", "the date the discrimination happened"], "es": ["Fecha en que ocurrió la discriminación", "la fecha en que ocurrió la discriminación"] },
+  "consent": { "en": ["Date you gave written consent to the evaluation", "the date of consent"], "es": ["Fecha en que dio su consentimiento para la evaluación", "la fecha del consentimiento"] },
+  "referral": { "en": ["Date of the referral for evaluation", "the date of referral"], "es": ["Fecha de la remisión para evaluación", "la fecha de la remisión"] },
+  "intent_to_file": { "en": ["Date VA received your intent to file", "the date VA received your intent to file"], "es": ["Fecha en que el VA recibió su intención de presentar", "la fecha en que el VA recibió su intención de presentar"] }
+ }
+}

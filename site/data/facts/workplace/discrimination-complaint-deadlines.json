@@ -22,7 +22,14 @@
           "source_url": "https://www.eeoc.gov/field-office/mobile/timeliness",
           "source_name": "U.S. EEOC, Mobile Local Office: Timeliness",
           "quote": "In the State of Alabama, an individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Mobile Local Office timeliness page says a person in Alabama has 180 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -30,7 +37,14 @@
           "source_url": "https://www.eeoc.gov/field-office/mobile/timeliness",
           "source_name": "U.S. EEOC, Mobile Local Office: Timeliness",
           "quote": "Mobile Local Office Information In the State of Alabama, an individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -38,7 +52,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -46,7 +61,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": [
@@ -70,7 +86,14 @@
           "source_url": "https://humanrights.alaska.gov/services/complaints/",
           "source_name": "Alaska State Commission for Human Rights",
           "quote": "You must have your complaint drafted, notarized, and filed with the Commission within 300 days of the alleged discriminatory act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's San Francisco District Office timeliness page says a person in Alaska has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -78,7 +101,14 @@
           "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
           "source_name": "U.S. EEOC, San Francisco District Office: Timeliness",
           "quote": "San Francisco District Office Information In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Seattle Field Office timeliness page says a person in Alaska has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -86,7 +116,14 @@
           "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
           "source_name": "U.S. EEOC, Seattle Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -94,7 +131,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -102,7 +140,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -139,7 +178,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "Phoenix District Office Information An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Phoenix District Office timeliness page says a person in Arizona has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -147,7 +193,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -155,7 +208,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -163,7 +217,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -195,7 +250,14 @@
           "source_url": "https://www.eeoc.gov/field-office/littlerock/timeliness",
           "source_name": "U.S. EEOC, Little Rock Area Office: Timeliness",
           "quote": "Little Rock Area Office Information An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Arkansas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Little Rock Area Office timeliness page says a person in Arkansas has 180 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -203,7 +265,14 @@
           "source_url": "https://www.eeoc.gov/field-office/littlerock/timeliness",
           "source_name": "U.S. EEOC, Little Rock Area Office: Timeliness",
           "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Arkansas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -211,7 +280,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -219,7 +289,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": [
@@ -243,7 +314,14 @@
           "source_url": "https://calcivilrights.ca.gov/employment/",
           "source_name": "California Civil Rights Department",
           "quote": "In general, a complaint of employment discrimination must be filed within three years from the date an alleged discriminatory act occurred.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 3,
+              "unit": "year",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Fresno Local Office timeliness page says a person in California has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -251,7 +329,14 @@
           "source_url": "https://www.eeoc.gov/field-office/fresno/timeliness",
           "source_name": "U.S. EEOC, Fresno Local Office: Timeliness",
           "quote": "Fresno Local Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of California.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Fresno Local Office timeliness page says a person in California has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -259,7 +344,14 @@
           "source_url": "https://www.eeoc.gov/field-office/fresno/timeliness",
           "source_name": "U.S. EEOC, Fresno Local Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of California.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -267,7 +359,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -275,7 +368,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -312,7 +406,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "Phoenix District Office Information An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Denver Field Office timeliness page says a person in Colorado has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -320,7 +421,14 @@
           "source_url": "https://www.eeoc.gov/field-office/denver/timeliness",
           "source_name": "U.S. EEOC, Denver Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age the States of Colorado and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -328,7 +436,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -336,7 +445,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -368,7 +478,14 @@
           "source_url": "https://portal.ct.gov/chro/file-complaint",
           "source_name": "Connecticut Commission on Human Rights and Opportunities (CHRO)",
           "quote": "A formal complaint must be filed with CHRO within 300 days of the discriminatory act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Connecticut has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -376,7 +493,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Connecticut has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -384,7 +508,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -392,7 +523,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -400,7 +532,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -437,7 +570,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "Philadelphia District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Philadelphia District Office timeliness page says a person in Delaware has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -445,7 +585,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -453,7 +600,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -461,7 +609,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -493,7 +642,14 @@
           "source_url": "https://www.eeoc.gov/field-office/washington/timeliness",
           "source_name": "U.S. EEOC, Washington Field Office: Timeliness",
           "quote": "The exception is charges against the Washington Metropolitan Area Transit Authority, the Metropolitan Washington Airports Authority, the DC Courts, and foreign Embassies/Consulates – these charges must be filed within 180 days of the alleged harm.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Washington Field Office says that, with some exceptions, a person in the District of Columbia has 300 days from the date of alleged harm to file a charge against an employer with 15 or more employees.",
@@ -501,7 +657,14 @@
           "source_url": "https://www.eeoc.gov/field-office/washington/timeliness",
           "source_name": "U.S. EEOC, Washington Field Office: Timeliness",
           "quote": "Except as noted below, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the District of Columbia",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The DC Office of Human Rights says a complaint must be filed with it within one year of when the alleged act happened or was discovered.",
@@ -509,7 +672,14 @@
           "source_url": "https://ohr.dc.gov/service/file-discrimination-complaint",
           "source_name": "DC Office of Human Rights",
           "quote": "Your complaint must be filed with OHR within one year of the occurrence or discovery of the alleged act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 1,
+              "unit": "year",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -517,7 +687,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -525,7 +696,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -562,7 +734,14 @@
           "source_url": "https://fchr.myflorida.com/file-a-complaint-page",
           "source_name": "Florida Commission on Human Relations",
           "quote": "You must file your employment, public accommodations, or housing discrimination complaint within 365 days after the date of the alleged violation.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 365,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Miami District Office timeliness page says a person in Florida has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -570,7 +749,14 @@
           "source_url": "https://www.eeoc.gov/field-office/miami/timeliness",
           "source_name": "U.S. EEOC, Miami District Office: Timeliness",
           "quote": "Miami District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Florida.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Miami District Office timeliness page says a person in Florida has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -578,7 +764,14 @@
           "source_url": "https://www.eeoc.gov/field-office/miami/timeliness",
           "source_name": "U.S. EEOC, Miami District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Florida.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -586,7 +779,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -594,7 +788,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -631,7 +826,14 @@
           "source_url": "https://www.eeoc.gov/field-office/atlanta/timeliness",
           "source_name": "U.S. EEOC, Atlanta District Office: Timeliness",
           "quote": "In the State of Georgia, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Atlanta District Office timeliness page says a person in Georgia has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -639,7 +841,14 @@
           "source_url": "https://www.eeoc.gov/field-office/atlanta/timeliness",
           "source_name": "U.S. EEOC, Atlanta District Office: Timeliness",
           "quote": "Atlanta District Office Information In the State of Georgia, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -647,7 +856,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -655,7 +865,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -687,7 +898,14 @@
           "source_url": "https://www.eeoc.gov/field-office/honolulu/timeliness",
           "source_name": "U.S. EEOC, Honolulu Local Office: Timeliness",
           "quote": "Honolulu Local Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Hawaii.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Honolulu Local Office timeliness page says a person in Hawaii has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -695,7 +913,14 @@
           "source_url": "https://www.eeoc.gov/field-office/honolulu/timeliness",
           "source_name": "U.S. EEOC, Honolulu Local Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Hawaii.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -703,7 +928,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -711,7 +937,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -743,7 +970,14 @@
           "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
           "source_name": "U.S. EEOC, San Francisco District Office: Timeliness",
           "quote": "San Francisco District Office Information In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Seattle Field Office timeliness page says a person in Idaho has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -751,7 +985,14 @@
           "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
           "source_name": "U.S. EEOC, Seattle Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -759,7 +1000,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -767,7 +1009,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -799,7 +1042,14 @@
           "source_url": "https://www.eeoc.gov/field-office/stlouis/timeliness",
           "source_name": "U.S. EEOC, St. Louis District Office: Timeliness",
           "quote": "Louis District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Illinois, Kansas, Missouri, Nebraska and Oklahoma.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in Illinois has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -807,7 +1057,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -815,7 +1072,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -823,7 +1081,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -855,7 +1114,14 @@
           "source_url": "https://www.in.gov/icrc/enforcement/employment",
           "source_name": "Indiana Civil Rights Commission",
           "quote": "In most cases, a complaint must be filed within 180 days of the alleged discriminatory act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Indianapolis District Office timeliness page says a person in Indiana has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -863,7 +1129,14 @@
           "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
           "source_name": "U.S. EEOC, Indianapolis District Office: Timeliness",
           "quote": "Indianapolis District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Indiana, Michigan and Ohio, and Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Indianapolis District Office timeliness page says a person in Indiana has 180 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -871,7 +1144,14 @@
           "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
           "source_name": "U.S. EEOC, Indianapolis District Office: Timeliness",
           "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Indiana.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -879,7 +1159,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -887,7 +1168,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -924,7 +1206,14 @@
           "source_url": "https://icrc.iowa.gov/file-complaint",
           "source_name": "Iowa Office of Civil Rights",
           "quote": "A complaint must be filed with the IOCR within 300 days of the alleged discriminatory",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Milwaukee Area Office timeliness page says a person in Iowa has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -932,7 +1221,14 @@
           "source_url": "https://www.eeoc.gov/field-office/milwaukee/timeliness",
           "source_name": "U.S. EEOC, Milwaukee Area Office: Timeliness",
           "quote": "Milwaukee Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Iowa and Wisconsin.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in Iowa has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -940,7 +1236,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -948,7 +1251,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -956,7 +1260,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -993,7 +1298,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Kansas City Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Kansas City Area Office timeliness page says a person in Kansas has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1001,7 +1313,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1009,7 +1328,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1017,7 +1337,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1049,7 +1370,14 @@
           "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
           "source_name": "U.S. EEOC, Cincinnati Area Office: Timeliness",
           "quote": "Cincinnati Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Ohio and the Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Cincinnati Area Office timeliness page says a person in Kentucky has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1057,7 +1385,14 @@
           "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
           "source_name": "U.S. EEOC, Cincinnati Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Ohio and the Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1065,7 +1400,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1073,7 +1409,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1105,7 +1442,14 @@
           "source_url": "https://www.eeoc.gov/field-office/houston/timeliness",
           "source_name": "U.S. EEOC, Houston District Office: Timeliness",
           "quote": "Houston District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Louisiana and Texas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Houston District Office timeliness page says a person in Louisiana has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1113,7 +1457,14 @@
           "source_url": "https://www.eeoc.gov/field-office/houston/timeliness",
           "source_name": "U.S. EEOC, Houston District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Louisiana and Texas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1121,7 +1472,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1129,7 +1481,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1161,7 +1514,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Maine has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1169,7 +1529,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1177,7 +1544,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1185,7 +1553,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1217,7 +1586,14 @@
           "source_url": "https://mccr.maryland.gov/complaint-investigative-process",
           "source_name": "Maryland Commission on Civil Rights",
           "quote": "You need to file a charge within 300 calendar days from the day the discrimination took place.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Baltimore Field Office timeliness page says a person in Maryland has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -1225,7 +1601,14 @@
           "source_url": "https://www.eeoc.gov/field-office/baltimore/timeliness",
           "source_name": "U.S. EEOC, Baltimore Field Office: Timeliness",
           "quote": "Baltimore Field Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Maryland.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Baltimore Field Office timeliness page says a person in Maryland has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1233,7 +1616,14 @@
           "source_url": "https://www.eeoc.gov/field-office/baltimore/timeliness",
           "source_name": "U.S. EEOC, Baltimore Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State Maryland.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1241,7 +1631,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1249,7 +1640,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1286,7 +1678,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Massachusetts has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1294,7 +1693,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1302,7 +1708,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1310,7 +1717,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1342,7 +1750,14 @@
           "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
           "source_name": "U.S. EEOC, Indianapolis District Office: Timeliness",
           "quote": "Indianapolis District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Indiana, Michigan and Ohio, and Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Indianapolis District Office timeliness page says a person in Michigan has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1350,7 +1765,14 @@
           "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
           "source_name": "U.S. EEOC, Indianapolis District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Michigan and Ohio, and in the Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1358,7 +1780,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1366,7 +1789,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1398,7 +1822,14 @@
           "source_url": "https://www.eeoc.gov/field-office/minneapolis/timeliness",
           "source_name": "U.S. EEOC, Minneapolis Area Office: Timeliness",
           "quote": "Minneapolis Area Office Information In the State of Minnesota, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in Minnesota has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1406,7 +1837,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1414,7 +1852,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1422,7 +1861,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1454,7 +1894,14 @@
           "source_url": "https://www.eeoc.gov/field-office/jackson/timeliness",
           "source_name": "U.S. EEOC, Jackson Area Office: Timeliness",
           "quote": "Jackson Area Office Information An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Mississippi.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Jackson Area Office timeliness page says a person in Mississippi has 180 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1462,7 +1909,14 @@
           "source_url": "https://www.eeoc.gov/field-office/jackson/timeliness",
           "source_name": "U.S. EEOC, Jackson Area Office: Timeliness",
           "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Mississippi.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1470,7 +1924,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1478,7 +1933,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": [
@@ -1502,7 +1958,14 @@
           "source_url": "https://labor.mo.gov/mohumanrights/file-complaint",
           "source_name": "Missouri Commission on Human Rights",
           "quote": "Complaints under the Missouri Human Rights Act must be filed with the MCHR within 180 days of the alleged discrimination.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Kansas City Area Office timeliness page says a person in Missouri has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -1510,7 +1973,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Kansas City Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Kansas City Area Office timeliness page says a person in Missouri has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1518,7 +1988,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1526,7 +2003,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1534,7 +2012,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1571,7 +2050,14 @@
           "source_url": "https://erd.dli.mt.gov/human-rights/filing-a-complaint/index",
           "source_name": "Montana Human Rights Bureau",
           "quote": "A formal complaint must be filed with the Bureau within 180 days of the alleged discriminatory action.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's San Francisco District Office timeliness page says a person in Montana has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -1579,7 +2065,14 @@
           "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
           "source_name": "U.S. EEOC, San Francisco District Office: Timeliness",
           "quote": "San Francisco District Office Information In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Seattle Field Office timeliness page says a person in Montana has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1587,7 +2080,14 @@
           "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
           "source_name": "U.S. EEOC, Seattle Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1595,7 +2095,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1603,7 +2104,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1640,7 +2142,14 @@
           "source_url": "https://neoc.nebraska.gov/employment",
           "source_name": "Nebraska Equal Opportunity Commission",
           "quote": "The filing deadline under the Fair Employment Practice Act is 300 days from the date of any alleged harm.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Kansas City Area Office timeliness page says a person in Nebraska has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -1648,7 +2157,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Kansas City Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Kansas City Area Office timeliness page says a person in Nebraska has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1656,7 +2172,14 @@
           "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
           "source_name": "U.S. EEOC, Kansas City Area Office: Timeliness",
           "quote": "Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1664,7 +2187,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1672,7 +2196,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1709,7 +2234,14 @@
           "source_url": "https://www.eeoc.gov/field-office/lasvegas/timeliness",
           "source_name": "U.S. EEOC, Las Vegas Local Office: Timeliness",
           "quote": "Las Vegas Local Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Nevada.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Las Vegas Local Office timeliness page says a person in Nevada has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1717,7 +2249,14 @@
           "source_url": "https://www.eeoc.gov/field-office/lasvegas/timeliness",
           "source_name": "U.S. EEOC, Las Vegas Local Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Nevada.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1725,7 +2264,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1733,7 +2273,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1765,7 +2306,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in New Hampshire has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1773,7 +2321,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1781,7 +2336,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1789,7 +2345,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1821,7 +2378,14 @@
           "source_url": "https://www.eeoc.gov/field-office/newark/timeliness",
           "source_name": "U.S. EEOC, Newark Area Office: Timeliness",
           "quote": "Newark Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New Jersey.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Newark Area Office timeliness page says a person in New Jersey has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1829,7 +2393,14 @@
           "source_url": "https://www.eeoc.gov/field-office/newark/timeliness",
           "source_name": "U.S. EEOC, Newark Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of New Jersey.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1837,7 +2408,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1845,7 +2417,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1877,7 +2450,14 @@
           "source_url": "https://www.eeoc.gov/field-office/albuquerque/timeliness",
           "source_name": "U.S. EEOC, Albuquerque Area Office: Timeliness",
           "quote": "Albuquerque Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New Mexico.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Albuquerque Area Office timeliness page says a person in New Mexico has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1885,7 +2465,14 @@
           "source_url": "https://www.eeoc.gov/field-office/albuquerque/timeliness",
           "source_name": "U.S. EEOC, Albuquerque Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of New Mexico.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1893,7 +2480,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1901,7 +2489,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -1933,7 +2522,14 @@
           "source_url": "https://dhr.ny.gov/complaint",
           "source_name": "New York State Division of Human Rights",
           "quote": "For any act of discrimination that occurred on or after February 15, 2024 , you must file a discrimination report with the Division of Human Rights within three years of the most recent incident.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 3,
+              "unit": "year",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Buffalo Local Office timeliness page says a person in New York has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -1941,7 +2537,14 @@
           "source_url": "https://www.eeoc.gov/field-office/buffalo/timeliness",
           "source_name": "U.S. EEOC, Buffalo Local Office: Timeliness",
           "quote": "Buffalo Local Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New York.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Buffalo Local Office timeliness page says a person in New York has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -1949,7 +2552,14 @@
           "source_url": "https://www.eeoc.gov/field-office/buffalo/timeliness",
           "source_name": "U.S. EEOC, Buffalo Local Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the state of New York.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -1957,7 +2567,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -1965,7 +2576,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2002,7 +2614,14 @@
           "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
           "source_name": "U.S. EEOC, Charlotte District Office: Timeliness",
           "quote": "Charlotte District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of South Carolina, North Carolina, and Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Charlotte District Office timeliness page says a person in North Carolina has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2010,7 +2629,14 @@
           "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
           "source_name": "U.S. EEOC, Charlotte District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2018,7 +2644,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2026,7 +2653,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2058,7 +2686,14 @@
           "source_url": "https://www.nd.gov/labor/human-rights/employment-discrimination",
           "source_name": "North Dakota Department of Labor and Human Rights",
           "quote": "you must file your charge no later than 300 days from the",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in North Dakota has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2066,7 +2701,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2074,7 +2716,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2082,7 +2725,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2119,7 +2763,14 @@
           "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
           "source_name": "U.S. EEOC, Cincinnati Area Office: Timeliness",
           "quote": "Cincinnati Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Ohio and the Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Cincinnati Area Office timeliness page says a person in Ohio has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2127,7 +2778,14 @@
           "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
           "source_name": "U.S. EEOC, Cincinnati Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Ohio and the Commonwealth of Kentucky.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2135,7 +2793,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2143,7 +2802,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2175,7 +2835,14 @@
           "source_url": "https://www.eeoc.gov/field-office/oklahoma/timeliness",
           "source_name": "U.S. EEOC, field office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Oklahoma.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's field office timeliness page says a person in Oklahoma has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2183,7 +2850,14 @@
           "source_url": "https://www.eeoc.gov/field-office/oklahoma/timeliness",
           "source_name": "U.S. EEOC, field office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Oklahoma.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2191,7 +2865,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2199,7 +2874,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2231,7 +2907,14 @@
           "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
           "source_name": "U.S. EEOC, San Francisco District Office: Timeliness",
           "quote": "San Francisco District Office Information In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Seattle Field Office timeliness page says a person in Oregon has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2239,7 +2922,14 @@
           "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
           "source_name": "U.S. EEOC, Seattle Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2247,7 +2937,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2255,7 +2946,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2287,7 +2979,14 @@
           "source_url": "https://www.pa.gov/agencies/phrc/legal-resources/policy-and-law/hair-protections",
           "source_name": "Pennsylvania Human Relations Commission",
           "quote": "Complaints must be filed within 180 days of the alleged act of harm.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Philadelphia District Office timeliness page says a person in Pennsylvania has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -2295,7 +2994,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "Philadelphia District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Philadelphia District Office timeliness page says a person in Pennsylvania has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2303,7 +3009,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2311,7 +3024,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2319,7 +3033,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2356,7 +3071,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Rhode Island has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2364,7 +3086,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2372,7 +3101,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2380,7 +3110,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2412,7 +3143,14 @@
           "source_url": "https://schac.sc.gov/employment-discrimination/how-file-employment-complaints",
           "source_name": "South Carolina Human Affairs Commission",
           "quote": "You have up to 180 days from the date the discriminatory act took place to file with the South Carolina Human Affairs Commission.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 180,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Atlanta District Office timeliness page says a person in South Carolina has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -2420,7 +3158,14 @@
           "source_url": "https://www.eeoc.gov/field-office/atlanta/timeliness",
           "source_name": "U.S. EEOC, Atlanta District Office: Timeliness",
           "quote": "In the State of South Carolina, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Charlotte District Office timeliness page says a person in South Carolina has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2428,7 +3173,14 @@
           "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
           "source_name": "U.S. EEOC, Charlotte District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2436,7 +3188,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2444,7 +3197,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2481,7 +3235,14 @@
           "source_url": "https://www.eeoc.gov/field-office/minneapolis/timeliness",
           "source_name": "U.S. EEOC, Minneapolis Area Office: Timeliness",
           "quote": "In the State of South Dakota, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in South Dakota has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2489,7 +3250,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2497,7 +3265,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2505,7 +3274,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2537,7 +3307,14 @@
           "source_url": "https://www.eeoc.gov/field-office/memphis/timeliness",
           "source_name": "U.S. EEOC, Memphis District Office: Timeliness",
           "quote": "Memphis District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Tennessee.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Memphis District Office timeliness page says a person in Tennessee has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2545,7 +3322,14 @@
           "source_url": "https://www.eeoc.gov/field-office/memphis/timeliness",
           "source_name": "U.S. EEOC, Memphis District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Tennessee.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2553,7 +3337,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2561,7 +3346,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2593,7 +3379,14 @@
           "source_url": "https://www.eeoc.gov/field-office/dallas/timeliness",
           "source_name": "U.S. EEOC, Dallas District Office: Timeliness",
           "quote": "Dallas District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of New Mexico and Texas and City of Fort Worth, Texas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Dallas District Office timeliness page says a person in Texas has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2601,7 +3394,14 @@
           "source_url": "https://www.eeoc.gov/field-office/dallas/timeliness",
           "source_name": "U.S. EEOC, Dallas District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of New Mexico and Texas and City of Fort Worth, Texas.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2609,7 +3409,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2617,7 +3418,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2649,7 +3451,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "Phoenix District Office Information An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Phoenix District Office timeliness page says a person in Utah has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2657,7 +3466,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2665,7 +3481,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2673,7 +3490,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2705,7 +3523,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "Boston Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Boston Area Office timeliness page says a person in Vermont has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2713,7 +3538,14 @@
           "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
           "source_name": "U.S. EEOC, Boston Area Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2721,7 +3553,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2729,7 +3562,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2761,7 +3595,14 @@
           "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
           "source_name": "U.S. EEOC, Charlotte District Office: Timeliness",
           "quote": "Charlotte District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of South Carolina, North Carolina, and Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Charlotte District Office timeliness page says a person in Virginia has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2769,7 +3610,14 @@
           "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
           "source_name": "U.S. EEOC, Charlotte District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2777,7 +3625,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2785,7 +3634,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2817,7 +3667,14 @@
           "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
           "source_name": "U.S. EEOC, San Francisco District Office: Timeliness",
           "quote": "San Francisco District Office Information In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Seattle Field Office timeliness page says a person in Washington has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2825,7 +3682,14 @@
           "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
           "source_name": "U.S. EEOC, Seattle Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2833,7 +3697,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2841,7 +3706,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2873,7 +3739,14 @@
           "source_url": "https://hrc.wv.gov/",
           "source_name": "West Virginia Human Rights Commission",
           "quote": "The complaint must be filed within 365 days of the date of the most recent date of discrimination.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 365,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Philadelphia District Office timeliness page says a person in West Virginia has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -2881,7 +3754,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "Philadelphia District Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Philadelphia District Office timeliness page says a person in West Virginia has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2889,7 +3769,14 @@
           "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
           "source_name": "U.S. EEOC, Philadelphia District Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2897,7 +3784,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2905,7 +3793,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -2942,7 +3831,8 @@
           "source_url": "https://www.dwd.wisconsin.gov/er/civilrights/discrimination/",
           "source_name": "Wisconsin DWD Equal Rights Division: Employment Discrimination",
           "quote": "The statute of limitations for filling a complaint is 300 days from the date the action was taken or when you became aware the action was taken",
-          "checked": "2026-11-13"
+          "checked": "2026-11-13",
+          "periods": []
         },
         {
           "claim_en": "The EEOC's Milwaukee Area Office timeliness page says a person in Wisconsin has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 15 or more employees, for discrimination based on race, color, national origin, sex, religion or disability.",
@@ -2950,7 +3840,14 @@
           "source_url": "https://www.eeoc.gov/field-office/milwaukee/timeliness",
           "source_name": "U.S. EEOC, Milwaukee Area Office: Timeliness",
           "quote": "Milwaukee Area Office Information An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Iowa and Wisconsin.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Chicago District Office timeliness page says a person in Wisconsin has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -2958,7 +3855,14 @@
           "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
           "source_name": "U.S. EEOC, Chicago District Office: Timeliness",
           "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin Charges against employers of less than 15 employees (for race, color, national origin, sex, religion, and/or disability) or less than 20 employees (for age) must be filed with the appropriate State or local agency within the time limits prescribed by State or local law.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -2966,7 +3870,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -2974,7 +3879,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
@@ -3011,7 +3917,14 @@
           "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
           "source_name": "U.S. EEOC, Phoenix District Office: Timeliness",
           "quote": "Phoenix District Office Information An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC's Denver Field Office timeliness page says a person in Wyoming has 300 days from the date of alleged harm to file a charge with the EEOC against an employer with 20 or more employees, for age discrimination.",
@@ -3019,7 +3932,14 @@
           "source_url": "https://www.eeoc.gov/field-office/denver/timeliness",
           "source_name": "U.S. EEOC, Denver Field Office: Timeliness",
           "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age the States of Colorado and Wyoming.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 300,
+              "unit": "day",
+              "from": "act"
+            }
+          ]
         },
         {
           "claim_en": "The EEOC says the general deadline to file a charge is 180 calendar days from the day the discrimination took place, extended to 300 calendar days if a state or local agency enforces a law against employment discrimination on the same basis.",
@@ -3027,7 +3947,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In general, you need to file a charge within 180 calendar days from the day the discrimination took place. The 180 calendar day filing deadline is extended to 300 calendar days if a state or local agency enforces a law that prohibits employment discrimination on the same basis.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that in harassment cases, the charge must be filed within 180 or 300 days of the last incident of harassment, and it looks at all incidents when investigating.",
@@ -3035,7 +3956,8 @@
           "source_url": "https://www.eeoc.gov/time-limits-filing-charge",
           "source_name": "U.S. EEOC, Time Limits for Filing a Charge",
           "quote": "In harassment cases, you must file your charge within 180 or 300 days of the last incident of harassment, although we will look at all incidents of harassment when investigating your charge",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "The EEOC says that under worksharing agreements, a charge filed with either the EEOC or a state or local fair employment practices agency (FEPA) is also automatically filed with the other agency.",
