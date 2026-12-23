@@ -77,24 +77,57 @@
       }
     },
     calc() {
-      const data = JSON.parse($('#calc-data').textContent), sel = $('#calc-state'), date = $('#calc-date'), out = $('#calc-out');
-      const add = (d, n, u) => { const x = new Date(d); if (u === 'day') x.setDate(x.getDate() + n); else if (u === 'month') x.setMonth(x.getMonth() + n); else x.setFullYear(x.getFullYear() + n); return x; };
+      const data = JSON.parse($('#calc-data').textContent), sel = $('#calc-state'), dates = $('#calc-dates'), out = $('#calc-out');
+      const typed = {}; // starting event -> the date typed for it, kept when the state changes
+      // A month or year that has no such day ends on its last day: January 31 plus 1 month is February 28 or 29.
+      const add = (d, n, u) => {
+        if (u === 'day') return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+        const m = d.getMonth() + (u === 'year' ? 12 * n : n), last = new Date(d.getFullYear(), m + 1, 0).getDate();
+        return new Date(d.getFullYear(), m, Math.min(d.getDate(), last));
+      };
+      // A year still being typed (0002, 0020) is not a date yet.
+      const day = (k) => { const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typed[k] || ''); return m && Number(m[1]) >= 1900 ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null; };
       const fmt = (d) => d.toLocaleDateString(lang === 'es' ? 'es-US' : 'en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const calendar = (x) => !x.kind || x.kind === 'calendar';
+      const result = (x) => t(L.result, { date: fmt(add(day(x.from), x.n, x.unit)), n: x.n, unit: (x.n === 1 ? L.unit1 : L.units)[x.unit], event: L.events[x.from][1], from: fmt(day(x.from)) });
+      const para = (parent, cls, text) => { const p = document.createElement('p'); if (cls) p.className = cls; p.textContent = text; parent.appendChild(p); return p; };
       const run = () => {
-        out.textContent = ''; const rows = data[sel.value] || []; if (!date.value || !rows.length) return;
-        const [y, m, d] = date.value.split('-').map(Number), start = new Date(y, m - 1, d);
+        out.textContent = ''; const rows = data[sel.value] || []; if (!rows.length) return;
         for (const r of rows) {
           const box = document.createElement('div'); box.className = 'box';
-          const p = document.createElement('p'); p.textContent = lang === 'es' ? r.es : r.en; box.appendChild(p);
-          for (const x of r.d) { const q = document.createElement('p'); q.className = 'price'; q.textContent = x.kind === 'calendar' ? t(L.result, { n: x.n, unit: L.units[x.unit], date: fmt(add(start, x.n, x.unit)) }) : t(L.notCalendar, { n: x.n, kind: L.kinds[x.kind] }); box.appendChild(q); }
-          const s = document.createElement('p'); s.className = 'sub'; const a = document.createElement('a');
+          para(box, '', lang === 'es' ? r.es : r.en);
+          for (const x of r.p) if (!calendar(x)) para(box, 'price', t(L.notCalendar, { n: x.n, kind: L.kinds[x.kind] }));
+          const cal = r.p.filter(calendar);
+          if (r.join && cal.length > 1) {
+            // The earlier or later of two dates is shown only when both are in.
+            if (cal.every((x) => day(x.from))) {
+              const end = (x) => add(day(x.from), x.n, x.unit).getTime();
+              const [first, other] = [...cal].sort((a, b) => (r.join === 'later' ? end(b) - end(a) : end(a) - end(b)));
+              para(box, 'price', result(first)); para(box, 'sub', t(L.joined[r.join], { other: result(other) }));
+            } else para(box, 'sub', L.needBoth[r.join]);
+          } else for (const x of cal) if (day(x.from)) para(box, 'price', result(x));
+          if (!r.p.length && !r.note) para(box, 'sub', L.noDate);
+          const s = para(box, 'sub', ''), a = document.createElement('a');
           try { const u = new URL(String(r.src ?? ''), location.origin); if (u.protocol === 'https:' || u.protocol === 'http:') a.href = u.href; } catch { /* ignore invalid source URL */ }
-          a.rel = 'noopener'; a.textContent = r.name; s.append(L.source, ' ', a, `. ${L.checked} ${r.on}.`); box.appendChild(s);
+          a.rel = 'noopener'; a.textContent = r.name; s.append(L.source, ' ', a, `. ${L.checked} ${r.on}.`);
           out.appendChild(box);
         }
-        const n = document.createElement('p'); n.className = 'sub'; n.textContent = L.notAdvice; out.appendChild(n);
+        para(out, 'sub', L.notAdvice);
       };
-      sel.addEventListener('change', run); date.addEventListener('change', run);
+      // One date box per starting event the chosen state's periods need, each under its plain name.
+      const ask = () => {
+        dates.textContent = '';
+        const need = new Set((data[sel.value] || []).flatMap((r) => r.p.filter(calendar).map((x) => x.from)));
+        for (const k of Object.keys(L.events).filter((e) => need.has(e))) { // date of death first, as events.json lists them
+          const p = document.createElement('p'), label = document.createElement('label'), input = document.createElement('input');
+          input.type = 'date'; input.id = `calc-${k}`; input.value = typed[k] || '';
+          const set = () => { typed[k] = input.value; run(); };
+          input.addEventListener('input', set); input.addEventListener('change', set);
+          label.append(L.events[k][0], document.createElement('br'), input); p.appendChild(label); dates.appendChild(p);
+        }
+      };
+      sel.addEventListener('change', () => { ask(); run(); });
+      ask(); run();
     },
     printable() {
       const body = $('#pr-rows'), tpl = $('#pr-row');

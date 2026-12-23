@@ -23,11 +23,11 @@ test('Michigan: 28 days is the time to send notice, and the late creditor has it
   assert.ok(!es.includes('tiene 28 días desde que') && !ko.includes('28일 동안 청구할 시간'), 'the wrong sentence is gone');
 });
 
-test('the creditor calculator counts no date from a Michigan period that runs from the day notice is sent or learned of', () => {
+test('the creditor calculator ties each Michigan period to the day it runs from', () => {
   for (const path of ['tools/creditor-claim-period-calculator.html', 'es/herramientas/calculadora-plazo-reclamos-acreedores.html']) {
     const data = JSON.parse(/<script[^>]*id="calc-data"[^>]*>([\s\S]*?)<\/script>/.exec(files[path])![1]);
-    const periods = data.MI.flatMap((r: any) => r.d.map((d: any) => `${d.n} ${d.unit}`));
-    assert.deepEqual(periods, ['4 month', '3 year'], path);
+    const periods = data.MI.flatMap((r: any) => r.p.map((p: any) => `${p.n} ${p.unit} from ${p.from}`));
+    assert.deepEqual(periods, ['4 month from publication', '1 month from notice_sent', '4 month from publication', '3 year from death', '28 day from pr_learns'], path);
     assert.ok(data.OH.length > 0, `${path}: other states keep their rows`);
   }
 });

@@ -37,7 +37,8 @@
           "source_url": "https://www.azleg.gov/ars/14/03803.htm",
           "source_name": "Arizona Revised Statutes § 14-3803",
           "quote": "Any other claim, within the later of four months after it arises",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -66,7 +67,8 @@
           "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-803/",
           "source_name": "Idaho Code § 15-3-803",
           "quote": "any other claim, within the later of four (4) months after it arises",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -95,7 +97,8 @@
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-803.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-803",
           "quote": "if this claim is filed within 4 months of published or actual notice of creditors, the claim is considered timely filed",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -116,7 +119,14 @@
           "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=get&section=8-103&enactments=false",
           "source_name": "Maryland Code, Estates and Trusts § 8-103",
           "quote": "A claim against the estate based on the conduct of or a contract with a personal representative is barred unless an action is commenced against the estate within 6 months after the date the claim arose.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "claim_arises"
+            }
+          ]
         },
         {
           "claim_en": "In Maryland, objections to the personal representative's appointment are filed with the register of wills within 6 months of the appointment.",
@@ -124,7 +134,14 @@
           "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=get&section=7-103&enactments=false",
           "source_name": "Maryland Code, Estates and Trusts § 7-103",
           "quote": "shall file the same with the register of wills on or before 6 months from the date of the appointment",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "appointment"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -137,7 +154,14 @@
           "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
           "source_name": "Minnesota Statutes § 524.3-803",
           "quote": "any other claim, within four months after it arises.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 4,
+              "unit": "month",
+              "from": "claim_arises"
+            }
+          ]
         },
         {
           "claim_en": "In Minnesota, a claim based on a contract with the personal representative must be presented within four months after performance is due.",
@@ -145,7 +169,14 @@
           "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
           "source_name": "Minnesota Statutes § 524.3-803",
           "quote": "a claim based on a contract with the personal representative, within four months after performance by the personal representative is due",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 4,
+              "unit": "month",
+              "from": "performance_due"
+            }
+          ]
         },
         {
           "claim_en": "In Minnesota, certain state claims, such as medical assistance recovery, are not cut off by the one-year bar.",
@@ -153,7 +184,8 @@
           "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
           "source_name": "Minnesota Statutes § 524.3-803",
           "quote": "must not be barred after one year as provided in this clause",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -211,7 +243,8 @@
           "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0030/0720-0030-0080-0030.html",
           "source_name": "Montana Code § 72-3-803",
           "quote": "any other claim, within the later of 4 months after it arises",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -240,7 +273,14 @@
           "source_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=30-2485",
           "source_name": "Nebraska Revised Statutes § 30-2485",
           "quote": "A claim based on a contract with the personal representative, within four months after performance by the personal representative is due",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 4,
+              "unit": "month",
+              "from": "performance_due"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -253,7 +293,14 @@
           "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_28A/GS_28A-19-3.html",
           "source_name": "North Carolina General Statutes § 28A-19-3",
           "quote": "With respect to any claim other than a claim based on a contract with the personal representative or collector, within six months after the date on which the claim arises.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "claim_arises"
+            }
+          ]
         },
         {
           "claim_en": "In North Carolina, claims are barred if the first notice to creditors is not published or posted within three years after the death.",
@@ -261,7 +308,14 @@
           "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_28A/GS_28A-19-3.html",
           "source_name": "North Carolina General Statutes § 28A-19-3",
           "quote": "be barred if the first publication or posting of the general notice to creditors as provided for in G.S. 28A-14-1 does not occur within three years after the death of the decedent",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 3,
+              "unit": "year",
+              "from": "death"
+            }
+          ]
         },
         {
           "claim_en": "After letters are granted in North Carolina, the personal representative must notify everyone with claims against the person who died to present them.",
@@ -290,7 +344,8 @@
           "source_url": "https://ndlegis.gov/cencode/t30-1c19.pdf",
           "source_name": "North Dakota Century Code, Chapter 30.1-19",
           "quote": "is suspended during the three months following the decedent's death",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In North Dakota, a claim based on a contract with the personal representative must be presented within four months after performance is due.",
@@ -298,7 +353,14 @@
           "source_url": "https://ndlegis.gov/cencode/t30-1c19.pdf",
           "source_name": "North Dakota Century Code, Chapter 30.1-19",
           "quote": "A claim based on a contract with the personal representative, within four months after performance by the personal representative is due",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 4,
+              "unit": "month",
+              "from": "performance_due"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -319,7 +381,14 @@
           "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
           "source_name": "Ohio Revised Code § 2117.06",
           "quote": "Except as provided in section 2117.061 of the Revised Code, a claim that is not presented within six months after the death of the decedent shall be forever barred as to all parties, including, but not limited to, devisees, legatees, and distributees. No payment shall be made on the claim and no action shall be maintained on the claim, except as otherwise provided in sections 2117.37 to 2117.42 of the Revised Code with reference to contingent claims.",
-          "checked": "2026-12-23"
+          "checked": "2026-12-23",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "death"
+            }
+          ]
         },
         {
           "claim_en": "In Ohio, the executor or administrator must allow or reject claims (other than tax assessments) within thirty days after they are presented.",
@@ -327,7 +396,35 @@
           "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
           "source_name": "Ohio Revised Code § 2117.06",
           "quote": "the executor or administrator shall allow or reject all claims, except tax assessment claims, within thirty days after their presentation",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 30,
+              "unit": "day",
+              "from": "claim_presented"
+            }
+          ]
+        },
+        {
+          "claim_en": "In Ohio, if the executor or administrator gives a potential claimant written notice with the contents the law requires, the claim must be presented in writing within thirty days after the claimant receives it or six months after the death, whichever is earlier.",
+          "claim_es": "En Ohio, si el albacea o administrador entrega a un posible reclamante un aviso por escrito con el contenido que exige la ley, el reclamo debe presentarse por escrito dentro de treinta días después de que el reclamante lo reciba o seis meses después de la muerte, lo que ocurra primero.",
+          "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.07",
+          "source_name": "Ohio Revised Code § 2117.07",
+          "quote": "within the earlier of thirty days after receipt of the notice by the potential claimant or six months after the date of the death of the decedent",
+          "checked": "2026-12-23",
+          "periods": [
+            {
+              "n": 30,
+              "unit": "day",
+              "from": "notice_received"
+            },
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "death"
+            }
+          ],
+          "join": "earlier"
         }
       ],
       "official_links": []
@@ -340,7 +437,14 @@
           "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors115.html",
           "source_name": "Oregon Revised Statutes, Chapter 115",
           "quote": "during the three months following appointment, unless a longer time is allowed by the court, the personal representative shall make reasonably diligent efforts to investigate the financial records",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 3,
+              "unit": "month",
+              "from": "appointment"
+            }
+          ]
         },
         {
           "claim_en": "In Oregon, the general claim deadline is four months after notice to interested persons is published.",
@@ -356,7 +460,14 @@
           "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors115.html",
           "source_name": "Oregon Revised Statutes, Chapter 115",
           "quote": "who has not received payment within six months after the date of publication of notice to interested persons, may apply to the court for an order",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "publication"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -377,7 +488,8 @@
           "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-11/33-11-5.htm",
           "source_name": "Rhode Island General Laws § 33-11-5",
           "quote": "by reason of accident, mistake, excusable neglect or lack of adequate notice of decedent's estate, failed to present a claim within six (6) months from the first publication, may before distribution of the estate, petition the probate court for leave to present a claim",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In Rhode Island, notice given at least 60 days before the 6-month claim period ends is considered adequate.",
@@ -385,7 +497,8 @@
           "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-11/33-11-5.htm",
           "source_name": "Rhode Island General Laws § 33-11-5",
           "quote": "at least sixty (60) days before the expiration of the six (6) months claim period shall be deemed adequate",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -406,7 +519,8 @@
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
           "source_name": "South Carolina Code, Title 62 Chapter 3",
           "quote": "any other claim, within the later of eight months after it arises",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In South Carolina, a contest of an informally probated will may be started within eight months from informal probate or one year from the death, whichever is later.",
@@ -414,7 +528,20 @@
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
           "source_name": "South Carolina Code, Title 62 Chapter 3",
           "quote": "may be commenced within eight months from informal probate or one year from the decedent's death, whichever is later",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 8,
+              "unit": "month",
+              "from": "informal_probate"
+            },
+            {
+              "n": 1,
+              "unit": "year",
+              "from": "death"
+            }
+          ],
+          "join": "later"
         }
       ],
       "official_links": []
@@ -472,7 +599,14 @@
           "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/859/01",
           "source_name": "Wisconsin Statutes § 859.01",
           "quote": "which bars all claims against a decedent or the estate if administration not commenced within 6 years after death",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "year",
+              "from": "death"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -522,7 +656,14 @@
           "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
           "source_name": "Florida Statutes, Chapter 733",
           "quote": "If a decedent at the time of death was 55 years of age or older, the personal representative shall promptly serve a copy of the notice to creditors and provide a copy of the death certificate on the Agency for Health Care Administration within 3 months",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 3,
+              "unit": "month",
+              "from": "first_publication"
+            }
+          ]
         },
         {
           "claim_en": "In Florida, the personal representative may object to a claim within 4 months from first publication or 30 days after the claim is filed, whichever is later.",
@@ -530,7 +671,20 @@
           "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
           "source_name": "Florida Statutes, Chapter 733",
           "quote": "On or before the expiration of 4 months from the first publication of notice to creditors or within 30 days from the timely filing or amendment of a claim, whichever occurs later, a personal representative or other interested person may file a written obje",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 4,
+              "unit": "month",
+              "from": "first_publication"
+            },
+            {
+              "n": 30,
+              "unit": "day",
+              "from": "claim_filed"
+            }
+          ],
+          "join": "later"
         }
       ],
       "official_links": []
@@ -543,7 +697,14 @@
           "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
           "source_name": "Delaware Code, Title 12 Chapter 21",
           "quote": "A claim based on a contract with the personal representative, within 6 months after performance by the personal representative is due",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "performance_due"
+            }
+          ]
         },
         {
           "claim_en": "In Delaware, most claims that arise after the death must be presented within 6 months after they arise.",
@@ -551,7 +712,14 @@
           "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
           "source_name": "Delaware Code, Title 12 Chapter 21",
           "quote": "Any other claim, within 6 months after it arises.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "claim_arises"
+            }
+          ]
         },
         {
           "claim_en": "Delaware law addresses paying claims after 3 months when there is no notice of a higher-priority claim.",
@@ -559,7 +727,8 @@
           "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
           "source_name": "Delaware Code, Title 12 Chapter 21",
           "quote": "Payment of claims after 3 months without notice of claim of higher priority.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         }
       ],
       "official_links": []
@@ -601,7 +770,14 @@
           "source_url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=075500050K18-12",
           "source_name": "Illinois Compiled Statutes, 755 ILCS 5/18-12",
           "quote": "all claims which could have been barred under this Section are, in any event, barred 2 years after decedent's death, whether or not letters of office are issued",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 2,
+              "unit": "year",
+              "from": "death"
+            }
+          ]
         },
         {
           "claim_en": "In Illinois, every claim except administration expenses and the spouse's or child's award can be barred under the claims statute.",
@@ -667,7 +843,14 @@
           "source_url": "https://www.legis.iowa.gov/docs/code/633.410.pdf",
           "source_name": "Iowa Code § 633.410",
           "quote": "shall be barred under this section unless filed with the clerk within six months after sending notice by electro",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 6,
+              "unit": "month",
+              "from": "notice_sent"
+            }
+          ]
         },
         {
           "claim_en": "In Iowa, creditors file their claims with the clerk of the district court handling the estate.",
@@ -688,7 +871,8 @@
           "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=20&div=0&chpt=33",
           "source_name": "Pennsylvania Consolidated Statutes, Title 20 Chapter 33",
           "quote": "a claim which otherwise would be barred within one year after the death of the decedent shall not be barred until the expiration of one year",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In Pennsylvania, written notice of a claim given to the personal representative or their attorney before the claim is barred pauses the statute of limitations.",
@@ -699,12 +883,13 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Pennsylvania, claims against the person who died generally become unenforceable after one year, except for certain liens and judgments.",
-          "claim_es": "En Pensilvania, los reclamos contra la persona fallecida por lo general dejan de poder cobrarse después de un año, salvo ciertos gravámenes y sentencias.",
+          "claim_en": "In Pennsylvania, one year after the death, claims can no longer be enforced against a good-faith buyer or lender who paid value to the heirs for the person’s real estate, or took a lien on it, while no estate was open, as the law describes. Liens and judgments already on the property at death are not affected.",
+          "claim_es": "En Pensilvania, un año después de la muerte, los reclamos ya no pueden hacerse valer contra un comprador o prestamista de buena fe que pagó a los herederos por un inmueble de la persona fallecida, o recibió un gravamen sobre él, mientras no había una sucesión abierta, según lo describe la ley. Los gravámenes y las sentencias que ya pesaban sobre el inmueble al morir no se ven afectados.",
           "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=20&div=0&chpt=33",
           "source_name": "Pennsylvania Consolidated Statutes, Title 20 Chapter 33",
-          "quote": "shall become unenforceable after one year from the",
-          "checked": "2026-11-02"
+          "quote": "shall become unenforceable after one year from the decedent's death against a bona fide grantee of, or holder of a lien on, real property of the decedent",
+          "checked": "2026-12-23",
+          "periods": []
         }
       ],
       "official_links": []
@@ -733,7 +918,14 @@
           "source_url": "https://tcss.legis.texas.gov/resources/ES/htm/ES.355.htm",
           "source_name": "Texas Estates Code, Chapter 355",
           "quote": "the presumption of rejection because the personal representative does not act on the claim within the 30-",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 30,
+              "unit": "day",
+              "from": "claim_deposited"
+            }
+          ]
         }
       ],
       "official_links": []
@@ -754,8 +946,7 @@
           "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-700-3803",
           "source_name": "Michigan Compiled Laws § 700.3803",
           "quote": "For a creditor known to the personal representative at the time of publication or during the 4 months following publication, within 1 month after the subsequent sending of notice or 4 months after the date of the publication of notice to creditors, whichever is later.",
-          "checked": "2026-12-23",
-          "calculator": false
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Michigan, a creditor the personal representative learns of less than 28 days before the 4-month time for sending notice ends must be sent notice within 28 days after the representative first knows of them. The 28 days are for sending the notice, not for making the claim.",
@@ -764,7 +955,13 @@
           "source_name": "Michigan Compiled Laws § 700.3801",
           "quote": "Within 4 months after the date of the publication of notice to creditors. (b) If the personal representative first knows of an estate creditor less than 28 days before the expiration of the time limit in subdivision (a), within 28 days after the personal representative first knows of the creditor.",
           "checked": "2026-12-23",
-          "calculator": false
+          "periods": [
+            {
+              "n": 28,
+              "unit": "day",
+              "from": "pr_learns"
+            }
+          ]
         },
         {
           "claim_en": "In Michigan, if the notice to creditors was not properly given, claims can be presented up to 3 years after the death.",

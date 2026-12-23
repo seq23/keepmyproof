@@ -18,7 +18,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-alabama/",
           "source_name": "U.S. Department of Education, Alabama IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Alabama's federal fiscal year 2024 report, parents gave consent for 26,235 initial evaluations and 26,098 were completed within the timeline, or 99.48%.",
@@ -34,7 +41,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -71,7 +85,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-alaska/",
           "source_name": "U.S. Department of Education, Alaska IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Alaska DEED's timeline for initial evaluations is within 90 calendar days of receiving parental consent for the initial evaluation.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 90,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Alaska's federal fiscal year 2024 report, parents gave consent for 2,929 initial evaluations and 2,842 were completed within the timeline, or 97.03%.",
@@ -87,7 +108,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -132,7 +160,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -161,7 +196,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-arkansas/",
           "source_name": "U.S. Department of Education, Arkansas IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Arkansas's federal fiscal year 2024 report, parents gave consent for 17,522 initial evaluations and 17,316 were completed within the timeline, or 98.82%.",
@@ -177,7 +219,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -222,7 +271,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -251,7 +307,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-colorado/",
           "source_name": "U.S. Department of Education, Colorado IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Colorado's federal fiscal year 2024 report, parents gave consent for 21,610 initial evaluations and 21,384 were completed within the timeline, or 98.95%.",
@@ -267,7 +330,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -304,7 +374,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-connecticut/",
           "source_name": "U.S. Department of Education, Connecticut IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Pursuant to Regulations of Connecticut State Agencies (RCSA) §10- 76d-13, once a district receives a written referral for special education evaluation, it has 45- school days to complete an initial evaluation, exclusive of the time required to obtain parenta l consent.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 45,
+              "unit": "day",
+              "kind": "school",
+              "from": "referral"
+            }
+          ]
         },
         {
           "claim_en": "In Connecticut's federal fiscal year 2024 report, parents gave consent for 17,403 initial evaluations and 16,587 were completed within the timeline, or 95.31%.",
@@ -320,7 +398,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -349,7 +434,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-district-of-columbia/",
           "source_name": "U.S. Department of Education, District of Columbia IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In District of Columbia's federal fiscal year 2024 report, parents gave consent for 3,302 initial evaluations and 2,638 were completed within the timeline, or 79.89%.",
@@ -365,7 +457,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -394,7 +493,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-florida/",
           "source_name": "U.S. Department of Education, Florida IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Florida's federal fiscal year 2024 report, parents gave consent for 74,061 initial evaluations and 71,819 were completed within the timeline, or 96.97%.",
@@ -410,7 +516,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -439,7 +552,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-georgia/",
           "source_name": "U.S. Department of Education, Georgia IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Georgia's federal fiscal year 2024 report, parents gave consent for 38,184 initial evaluations and 37,139 were completed within the timeline, or 97.26%.",
@@ -455,7 +575,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -484,7 +611,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-hawaii/",
           "source_name": "U.S. Department of Education, Hawaii IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Hawaii's federal fiscal year 2024 report, parents gave consent for 4,765 initial evaluations and 4,628 were completed within the timeline, or 97.12%.",
@@ -500,7 +634,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -537,7 +678,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-idaho/",
           "source_name": "U.S. Department of Education, Idaho IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Idaho Code 08.02.03.109.03 states; The total timeline from the date of receipt of written parental consent for an initial evaluation to the date of determination of eligibility for special education and related services must not exceed sixty (60) calendar days, excluding periods when regular school is not in session for five (5) or more consecutive school days, unless all parties agree to an extension.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Idaho's federal fiscal year 2024 report, parents gave consent for 7,084 initial evaluations and 6,937 were completed within the timeline, or 97.92%.",
@@ -553,7 +701,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -590,7 +745,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-illinois/",
           "source_name": "U.S. Department of Education, Illinois IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "The State established timeline in Illinois is 60 school days.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Illinois's federal fiscal year 2024 report, parents gave consent for 34,593 initial evaluations and 34,455 were completed within the timeline, or 99.60%.",
@@ -606,7 +769,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -643,7 +813,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-indiana/",
           "source_name": "U.S. Department of Education, Indiana IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "The State’s timeline for initial evaluations is defined at Indiana Administrative Code 7-40- 5(d) requiring initial evaluation to be conducted and the case conference committee convened within fifty (50) instructional days of the date licensed personnel receive the written parental consent.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 50,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Indiana's federal fiscal year 2024 report, parents gave consent for 23,121 initial evaluations and 23,038 were completed within the timeline, or 99.64%.",
@@ -659,7 +837,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -688,7 +873,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-iowa/",
           "source_name": "U.S. Department of Education, Iowa IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Iowa's federal fiscal year 2024 report, parents gave consent for 11,891 initial evaluations and 11,891 were completed within the timeline, or 100.00%.",
@@ -704,7 +896,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -741,7 +940,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-kansas/",
           "source_name": "U.S. Department of Education, Kansas IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "The State’s timeline for initial evaluations is 60 school days.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Kansas's federal fiscal year 2024 report, parents gave consent for 110 initial evaluations and 108 were completed within the timeline, or 98.18%.",
@@ -757,7 +964,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -786,7 +1000,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-kentucky/",
           "source_name": "U.S. Department of Education, Kentucky IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Kentucky's federal fiscal year 2024 report, parents gave consent for 2,544 initial evaluations and 2,533 were completed within the timeline, or 99.57%.",
@@ -802,7 +1023,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -831,7 +1059,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-louisiana/",
           "source_name": "U.S. Department of Education, Louisiana IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Louisiana's federal fiscal year 2024 report, parents gave consent for 17,299 initial evaluations and 16,136 were completed within the timeline, or 93.28%.",
@@ -847,7 +1082,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -892,7 +1134,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -945,7 +1194,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -982,7 +1238,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-michigan/",
           "source_name": "U.S. Department of Education, Michigan IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "According to the MARSE R 340.1721b for special education, the established timeline for evaluation is within 30 school days.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 30,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "Under federal IDEA rules, an initial evaluation must be done within 60 days of the parent's consent, unless the state sets its own timeframe.",
@@ -990,7 +1254,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1035,7 +1306,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1064,7 +1342,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-mississippi/",
           "source_name": "U.S. Department of Education, Mississippi IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Mississippi's federal fiscal year 2024 report, parents gave consent for 9,061 initial evaluations and 8,920 were completed within the timeline, or 98.44%.",
@@ -1080,7 +1365,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1125,7 +1417,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1154,7 +1453,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-montana/",
           "source_name": "U.S. Department of Education, Montana IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Montana's federal fiscal year 2024 report, parents gave consent for 35 initial evaluations and 35 were completed within the timeline, or 100.00%.",
@@ -1170,7 +1476,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1215,7 +1528,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1244,7 +1564,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-new-hampshire/",
           "source_name": "U.S. Department of Education, New Hampshire IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In New Hampshire's federal fiscal year 2024 report, parents gave consent for 5,576 initial evaluations and 5,349 were completed within the timeline, or 95.93%.",
@@ -1260,7 +1587,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1305,7 +1639,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1334,7 +1675,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-new-mexico/",
           "source_name": "U.S. Department of Education, New Mexico IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In New Mexico's federal fiscal year 2024 report, parents gave consent for 9,825 initial evaluations and 9,816 were completed within the timeline, or 99.91%.",
@@ -1350,7 +1698,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1379,7 +1734,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-new-york/",
           "source_name": "U.S. Department of Education, New York IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In New York's federal fiscal year 2024 report, parents gave consent for 38,740 initial evaluations and 32,542 were completed within the timeline, or 84.00%.",
@@ -1395,7 +1757,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1432,7 +1801,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-north-carolina/",
           "source_name": "U.S. Department of Education, North Carolina IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "North Carolina has an established timeline (90 calendar days) from receipt of the referral to the placement determination.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 90,
+              "unit": "day",
+              "from": "referral"
+            }
+          ]
         },
         {
           "claim_en": "In North Carolina's federal fiscal year 2024 report, parents gave consent for 65,644 initial evaluations and 48,608 were completed within the timeline, or 74.05%.",
@@ -1448,7 +1824,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1477,7 +1860,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-north-dakota/",
           "source_name": "U.S. Department of Education, North Dakota IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In North Dakota's federal fiscal year 2024 report, parents gave consent for 3,739 initial evaluations and 3,706 were completed within the timeline, or 99.12%.",
@@ -1493,7 +1883,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1530,7 +1927,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-oregon/",
           "source_name": "U.S. Department of Education, Oregon IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "The State used 60 school days for the evaluation time frame.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Oregon's federal fiscal year 2024 report, parents gave consent for 18,648 initial evaluations and 18,214 were completed within the timeline, or 97.67%.",
@@ -1546,7 +1951,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1575,7 +1987,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-rhode-island/",
           "source_name": "U.S. Department of Education, Rhode Island IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Rhode Island's federal fiscal year 2024 report, parents gave consent for 4,228 initial evaluations and 4,180 were completed within the timeline, or 98.86%.",
@@ -1591,7 +2010,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1620,7 +2046,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-south-carolina/",
           "source_name": "U.S. Department of Education, South Carolina IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In South Carolina's federal fiscal year 2024 report, parents gave consent for 19,446 initial evaluations and 19,236 were completed within the timeline, or 98.92%.",
@@ -1636,7 +2069,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1673,7 +2113,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-south-dakota/",
           "source_name": "U.S. Department of Education, South Dakota IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "The SEA has defined the initial evaluation timeline as 25 school days from the date signed permission is received by the LEA, as documented by the LEA.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 25,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In South Dakota's federal fiscal year 2024 report, parents gave consent for 5,521 initial evaluations and 5,500 were completed within the timeline, or 99.62%.",
@@ -1689,7 +2137,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1718,7 +2173,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-tennessee/",
           "source_name": "U.S. Department of Education, Tennessee IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Tennessee's federal fiscal year 2024 report, parents gave consent for 34,445 initial evaluations and 31,726 were completed within the timeline, or 92.11%.",
@@ -1734,7 +2196,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1779,7 +2248,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1816,7 +2292,15 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-utah/",
           "source_name": "U.S. Department of Education, Utah IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Rules II.D. establish that the initial evaluation must be conducted within 45 school days of receiving parental consent or student consent if the student is an adult.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 45,
+              "unit": "day",
+              "kind": "school",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Utah's federal fiscal year 2024 report, parents gave consent for 468 initial evaluations and 428 were completed within the timeline, or 91.45%.",
@@ -1832,7 +2316,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1869,7 +2360,8 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-vermont/",
           "source_name": "U.S. Department of Education, Vermont IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "2362.2.1 (c) Initial Evaluations (34 CFR §300.301) states that “the initial evaluation shall be completed, and the report issued within sixty days from either: 1.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In Vermont's federal fiscal year 2024 report, parents gave consent for 433 initial evaluations and 404 were completed within the timeline, or 93.30%.",
@@ -1885,7 +2377,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1930,7 +2429,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -1967,7 +2473,8 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-west-virginia/",
           "source_name": "U.S. Department of Education, West Virginia IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "WVBE Policy 2419 establishes a timeline of 80 calendar days by which initial evaluations and eligibility determinations must be completed.",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": []
         },
         {
           "claim_en": "In West Virginia's federal fiscal year 2024 report, parents gave consent for 9,836 initial evaluations and 9,747 were completed within the timeline, or 99.10%.",
@@ -1983,7 +2490,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -2012,7 +2526,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-wisconsin/",
           "source_name": "U.S. Department of Education, Wisconsin IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Wisconsin's federal fiscal year 2024 report, parents gave consent for 7,311 initial evaluations and 7,225 were completed within the timeline, or 98.82%.",
@@ -2028,7 +2549,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [
@@ -2057,7 +2585,14 @@
           "source_url": "https://sites.ed.gov/idea/idea-files/2026-spp-apr-and-state-determination-letters-part-b-wyoming/",
           "source_name": "U.S. Department of Education, Wyoming IDEA Part B State Performance Plan/Annual Performance Report (FFY 2024)",
           "quote": "Indicate the evaluation timeline used: The State used the 60 day timeframe within which the evaluation must be conducted",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         },
         {
           "claim_en": "In Wyoming's federal fiscal year 2024 report, parents gave consent for 3,472 initial evaluations and 3,433 were completed within the timeline, or 98.88%.",
@@ -2073,7 +2608,14 @@
           "source_url": "https://sites.ed.gov/idea/regs/b/d/300.301",
           "source_name": "U.S. Department of Education, IDEA regulations, 34 CFR 300.301",
           "quote": "(1) (i) Must be conducted within 60 days of receiving parental consent for the evaluation; or (ii) If the State establishes a timeframe within which the evaluation must be conducted, within that timeframe",
-          "checked": "2026-11-02"
+          "checked": "2026-11-02",
+          "periods": [
+            {
+              "n": 60,
+              "unit": "day",
+              "from": "consent"
+            }
+          ]
         }
       ],
       "official_links": [

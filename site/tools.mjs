@@ -3,6 +3,9 @@
 // Deadline calculators use ONLY verified, published facts (the same gate as the state pages) and show
 // each fact's official source; a calculator with no qualifying facts is a NAMED STOP and not built.
 
+import { readFileSync } from 'node:fs';
+import { recordOf, recordLines } from './lib/subtopic-facts.mjs';
+
 const T = (en, es) => ({ en, es });
 export const TOOLS = [
   { id: 'photo-privacy', kind: 'photo-privacy', slug: T('remove-photo-location', 'quitar-ubicacion-de-fotos'),
@@ -56,13 +59,13 @@ export const TOOLS = [
   { id: 'deadline-creditor-claims', kind: 'calc', facts: { folder: 'executor', subtopic: 'creditor-claims-deadlines' }, slug: T('creditor-claim-period-calculator', 'calculadora-plazo-reclamos-acreedores'),
     title: T('Creditor claim period calculator for executors, by state | KeepMyProof', 'Plazo de reclamos de acreedores, por estado | KeepMyProof'),
     h1: T('Creditor claim period calculator for executors, by state', 'Calculadora del plazo de reclamos de acreedores, por estado'),
-    desc: T('Pick your state and the date notice was first published to see the creditor claim period official sources state and the date it points to. Educational only.', 'Elija su estado y la fecha del primer aviso para ver el plazo de reclamos de acreedores que dan las fuentes oficiales en Estados Unidos. Solo informativo.'),
-    answer: T('Pick your state and the date notice to creditors was first given or published. The calculator shows the creditor claim period that official sources state for your state, the calendar date it points to, and the source. It is educational only, not legal advice: probate rules have exceptions, so confirm with the court or a lawyer.',
-      'Elija su estado y la fecha del primer aviso a los acreedores. La calculadora muestra el plazo de reclamos que dan las fuentes oficiales de su estado, la fecha a la que apunta y la fuente. Es solo informativa, no es asesoría legal: las reglas de sucesiones tienen excepciones, así que confírmelo con la corte o un abogado.'),
-    faq: T([['Is this date when the estate can close?', 'Not necessarily. It is the date that falls the stated period after the date you entered. Courts may set other dates. Confirm with the probate court or a lawyer.'],
+    desc: T('Pick your state and enter each date it counts from to see the creditor claim periods official sources state and the dates they point to. Educational only.', 'Elija su estado y ponga cada fecha de inicio para ver los plazos de reclamos de acreedores que dan las fuentes oficiales en Estados Unidos. Solo informativo.'),
+    answer: T('Pick your state. The calculator shows the creditor claim periods official sources state and asks for each date they count from, such as the date of death or first publication of the notice. Each result says which date it counts from. Educational only, not legal advice: probate rules have exceptions, so confirm with the court or a lawyer.',
+      'Elija su estado. La calculadora muestra los plazos que dan las fuentes oficiales y pide cada fecha de inicio, como la de la muerte o la primera publicación del aviso. Es solo informativa, no es asesoría legal: las reglas de sucesiones tienen excepciones, así que confírmelo con la corte o un abogado.'),
+    faq: T([['Is this date when the estate can close?', 'Not necessarily. It is the date that falls the stated period after the date you entered for that event. Courts may set other dates. Confirm with the probate court or a lawyer.'],
       ['Where do these periods come from?', 'Each one comes from an official source, linked under the result, and checked on the date shown.'],
       ['What if my state is not listed?', 'We list a state only when its official sources passed our check. Open your county probate court website instead.']],
-      [['¿Es la fecha en que se puede cerrar la herencia?', 'No necesariamente. Es la fecha que cae el plazo indicado después de la fecha que puso. La corte puede fijar otras fechas. Confírmelo con la corte de sucesiones o un abogado.'],
+      [['¿Es la fecha en que se puede cerrar la herencia?', 'No necesariamente. Es la fecha que cae el plazo indicado después de la fecha que puso para ese hecho. La corte puede fijar otras fechas. Confírmelo con la corte de sucesiones o un abogado.'],
       ['¿De dónde salen estos plazos?', 'Cada uno sale de una fuente oficial, con su enlace debajo del resultado, y revisado en la fecha que se muestra.'],
       ['¿Y si mi estado no aparece?', 'Mostramos un estado solo cuando sus fuentes oficiales pasaron la revisión. Consulte el sitio de la corte de sucesiones de su condado.']]) },
   { id: 'deadline-va-intent', kind: 'calc', facts: { folder: 'va', match: /intent to file/i, national: true }, slug: T('va-intent-to-file-date-calculator', 'calculadora-fecha-intencion-de-presentar-va'),
@@ -96,35 +99,62 @@ export const TOOLS = [
       ['¿Qué debe tener cada nota?', 'La fecha, los hechos lo más claro posible y quién estaba. Escríbala el mismo día y agregue una nueva en vez de cambiar una vieja.']]) })),
 ];
 
-const UNITS = { day: 'day', days: 'day', month: 'month', months: 'month', year: 'year', years: 'year' };
-const WORDN = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12, thirty: 30, sixty: 60, ninety: 90 };
-/** Durations a fact states, e.g. "within 300 days", "4 months". kind: calendar | school | business. */
-export function durations(claim) {
-  const out = [], re = /\b(\d{1,4}|one|two|three|four|five|six|seven|eight|nine|ten|twelve|thirty|sixty|ninety)(?:\s*\(\d+\))?[\s-]+(calendar\s+|school\s+|business\s+|working\s+|instructional\s+)?(days?|months?|years?)\b/gi;
-  for (const m of String(claim).matchAll(re)) {
-    const n = /^\d+$/.test(m[1]) ? Number(m[1]) : WORDN[m[1].toLowerCase()];
-    const k = (m[2] || '').trim().toLowerCase();
-    out.push({ n, unit: UNITS[m[3].toLowerCase()], kind: k === 'school' || k === 'instructional' ? 'school' : k === 'business' || k === 'working' ? 'business' : 'calendar' });
-  }
-  return out;
+const data = (f) => JSON.parse(readFileSync(new URL(`./data/${f}`, import.meta.url), 'utf8'));
+/** The events a period can run from: per language, [the label of the date asked for, the name used after "counted from"]. */
+export const EVENTS = data('events.json').events;
+const ES_WORDS = data('legal-records.es.json').words;
+
+const sentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const es = (s) => {
+  if (!Object.hasOwn(ES_WORDS, s)) throw Error(`NAMED STOP [RECORD_NOT_TRANSLATED] no Spanish wording for "${s}"`);
+  return ES_WORDS[s];
+};
+const UNIT_ES = { day: ['día', 'días'], month: ['mes', 'meses'], year: ['año', 'años'] };
+const PICK_ES = { later: 'lo que ocurra más tarde', earlier: 'lo que ocurra primero' };
+/** One rule of a record in Spanish: the same periods, start days and joiner as the English sentence. */
+function periodEs(rule) {
+  if (rule.text) return es(rule.text);
+  const ps = rule.parts, span = (p) => `${p.n} ${UNIT_ES[p.unit][p.n === 1 ? 0 : 1]}`, after = (p) => es(p.after);
+  if (ps.length === 1) return `${span(ps[0])} después ${after(ps[0])}`;
+  if (new Set(ps.map(span)).size === 1) return `${span(ps[0])} después ${ps.map(after).join(' o ')}, ${PICK_ES[rule.join]}`;
+  return `${ps.map((p) => `${span(p)} después ${after(p)}`).join(' o ')}, ${PICK_ES[rule.join]}`;
 }
 
-/** Calculator rows from the cluster model (published, verified facts only). */
+/** A calculator row. A period whose starting event the source does not settle (`from: null`) leaves the whole row in words. */
+function calcRow({ en, es: inEs, src, name, on, parts = [], join, note }) {
+  const p = parts.every((x) => x.from) ? parts.map(({ n, unit, kind, from }) => ({ n, unit, ...(kind ? { kind } : {}), from })) : [];
+  for (const x of p) if (!Object.hasOwn(EVENTS, x.from)) throw Error(`NAMED STOP [UNKNOWN_EVENT] "${x.from}" is not in data/events.json`);
+  return { en, es: inEs, src, name, on, p, ...(p.length > 1 && join ? { join } : {}), ...(note ? { note: 1 } : {}) };
+}
+
+/** Every rule and note of a state's record, one row each, in both languages. */
+function recordRows(rec) {
+  const inEs = [...rec.rules.map((r) => sentence(cap(`${r.label ? `${es(r.label)}: ` : ''}${periodEs(r)}`))), ...(rec.notes || []).map(es)];
+  return recordLines(rec).map((en, i) => {
+    const rule = rec.rules[i], own = rule || (rec.note_periods || []).find((x) => x.note === i - rec.rules.length);
+    const from = { ...rec, ...rec.line_sources?.[i] };
+    return calcRow({ en, es: inEs[i], src: from.source_url, name: from.source_name, on: rec.checked, parts: own?.parts, join: own?.join, note: !rule });
+  });
+}
+
+/** Calculator rows from the cluster model (published, verified facts only) and the legal records. */
 export function calcData(tool, model, toolFacts = []) {
   const subs = model[tool.facts.folder] || [], rows = {};
-  for (const f of toolFacts.filter((x) => x.tool === tool.id)) (rows.US ||= []).push({ en: f.claim_en, es: f.claim_es, src: f.source_url, name: f.source_name, on: f.verifiedOn, d: durations(f.claim_en) });
+  const fromFact = (f) => calcRow({ en: f.claim_en, es: f.claim_es, src: f.source_url, name: f.source_name, on: f.verifiedOn, parts: f.periods, join: f.join });
+  for (const f of toolFacts.filter((x) => x.tool === tool.id)) (rows.US ||= []).push(fromFact(f));
   if (tool.facts.national) return rows;
   for (const s of subs) {
     if (tool.facts.subtopic && s.data.subtopic !== tool.facts.subtopic) continue;
-    for (const st of s.states) for (const f of st.byLang.en) {
-      if (tool.facts.match && !tool.facts.match.test(f.claim_en)) continue;
-      // The calculator counts from the date the reader typed. A fact marked `calculator: false` runs from another day.
-      if (f.calculator === false) continue;
-      const d = durations(f.claim_en);
-      if (!d.length) continue;
-      const key = tool.facts.national ? 'US' : st.code;
-      (rows[key] ||= []);
-      if (!rows[key].some((x) => x.en === f.claim_en)) rows[key].push({ en: f.claim_en, es: f.claim_es, src: f.source_url, name: f.source_name, on: f.verifiedOn, d });
+    for (const st of s.states) {
+      const rec = recordOf(`${tool.facts.folder}/${s.data.subtopic}`, st.code), own = rec?.rules ? recordRows(rec) : [];
+      // A fact the record replaces is not repeated; a fact with no `periods` states no period.
+      for (const f of st.byLang.en) {
+        if (tool.facts.match && !tool.facts.match.test(f.claim_en)) continue;
+        if (!f.periods || (rec?.rules && rec.replaces?.some((x) => f.claim_en.startsWith(x)))) continue;
+        if (!own.some((x) => x.en === f.claim_en)) own.push(fromFact(f));
+      }
+      if (own.length) rows[st.code] = own;
     }
   }
   return rows;

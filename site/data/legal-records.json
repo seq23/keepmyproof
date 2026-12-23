@@ -868,7 +868,8 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -879,13 +880,15 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 60,
        "unit": "day",
        "after": "mailing or delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -910,7 +913,8 @@
        "n": 8,
        "unit": "month",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     }
@@ -940,7 +944,8 @@
        "n": 6,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     }
@@ -965,7 +970,8 @@
        "n": 3,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -976,13 +982,15 @@
        "n": 3,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 30,
        "unit": "day",
        "after": "service",
-       "event": "the creditor is served"
+       "event": "the creditor is served",
+       "from": "served"
       }
      ],
      "join": "later"
@@ -997,7 +1005,19 @@
    "source_name": "Florida Statutes 733.702 and 733.710",
    "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
    "quote": "on or before the later of the date that is 3 months after the time of the first publication of the notice to creditors or, as to any creditor required to be served with a copy of the notice to creditors, 30 days after the date of service on the creditor",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 2,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "ID": {
    "rules": [
@@ -1008,7 +1028,8 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1019,13 +1040,15 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 60,
        "unit": "day",
        "after": "mailing or delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1040,7 +1063,19 @@
    "source_name": "Idaho Code 15-3-801 and 15-3-803",
    "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-801/",
    "quote": "within four (4) months after the published notice if given as provided in subsection (a) of this section or within sixty (60) days after the mailing or delivery of the notice, whichever is later, or be forever barred.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 3,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "IA": {
    "rules": [
@@ -1051,7 +1086,8 @@
        "n": 4,
        "unit": "month",
        "after": "the second publication",
-       "event": "the notice is published the second time"
+       "event": "the notice is published the second time",
+       "from": "second_publication"
       }
      ]
     },
@@ -1062,13 +1098,15 @@
        "n": 4,
        "unit": "month",
        "after": "the second publication",
-       "event": "the notice is published the second time"
+       "event": "the notice is published the second time",
+       "from": "second_publication"
       },
       {
        "n": 1,
        "unit": "month",
        "after": "mailing",
-       "event": "the notice is mailed"
+       "event": "the notice is mailed",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1092,7 +1130,8 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1103,13 +1142,15 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 60,
        "unit": "day",
        "after": "mailing or delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1125,7 +1166,19 @@
    "source_name": "Maine Revised Statutes, title 18-C, sections 3-801 and 3-803",
    "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
    "quote": "within 4 months after the published notice, if given as provided in subsection 1, or within 60 days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 9,
+       "unit": "month",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "MD": {
    "rules": [
@@ -1135,12 +1188,14 @@
        "n": 6,
        "unit": "month",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       },
       {
        "n": 2,
        "unit": "month",
-       "after": "the personal representative mails or delivers a written notice to the creditor"
+       "after": "the personal representative mails or delivers a written notice to the creditor",
+       "from": "notice_sent"
       }
      ],
      "join": "earlier"
@@ -1163,7 +1218,8 @@
        "n": 4,
        "unit": "month",
        "after": "publication",
-       "event": "the notice is published"
+       "event": "the notice is published",
+       "from": "publication"
       }
      ]
     },
@@ -1174,13 +1230,15 @@
        "n": 1,
        "unit": "month",
        "after": "the notice is sent",
-       "event": "the notice is sent"
+       "event": "the notice is sent",
+       "from": "notice_sent"
       },
       {
        "n": 4,
        "unit": "month",
        "after": "publication",
-       "event": "the notice is published"
+       "event": "the notice is published",
+       "from": "publication"
       }
      ],
      "join": "later"
@@ -1192,7 +1250,8 @@
        "n": 3,
        "unit": "year",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     }
@@ -1200,7 +1259,6 @@
    "replaces": [
     "In Michigan, creditors generally must",
     "In Michigan, a creditor the personal representative learns of by the end",
-    "In Michigan, a creditor the personal representative learns of less than 28 days",
     "In Michigan, if the notice to creditors"
    ],
    "source_name": "Michigan Compiled Laws 700.3803",
@@ -1217,7 +1275,8 @@
        "n": 4,
        "unit": "month",
        "after": "the date on the court’s published notice",
-       "event": "the court’s published notice is dated"
+       "event": "the court’s published notice is dated",
+       "from": "court_notice_date"
       }
      ]
     },
@@ -1228,13 +1287,15 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 1,
        "unit": "month",
        "after": "service",
-       "event": "the creditor is served"
+       "event": "the creditor is served",
+       "from": "served"
       }
      ],
      "join": "later"
@@ -1247,7 +1308,19 @@
    "source_name": "Minnesota Statutes 524.3-803",
    "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
    "quote": "within the later to expire of four months after the date of the first publication of notice to creditors or one month after the service; (3) within one year after the decedent's death, whether or not notice to creditors has been published or served",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 1,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "MO": {
    "rules": [
@@ -1258,7 +1331,8 @@
        "n": 6,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1269,13 +1343,15 @@
        "n": 6,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 2,
        "unit": "month",
        "after": "mailing or service",
-       "event": "the notice is mailed or served"
+       "event": "the notice is mailed or served",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1292,7 +1368,19 @@
    "source_name": "Missouri Revised Statutes 473.033",
    "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=473.033",
    "quote": "within six months from the date of first publication of this notice or if a copy of this notice was mailed to, or served upon, such creditor by the personal representative, then within two months from the date it was mailed or served, whichever is later",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 1,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "MT": {
    "rules": [
@@ -1303,7 +1391,8 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1314,13 +1403,15 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 30,
        "unit": "day",
        "after": "mailing or other delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1335,7 +1426,19 @@
    "source_name": "Montana Code 72-3-801 and 72-3-803",
    "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0010/0720-0030-0080-0010.html",
    "quote": "within 4 months from the published notice if given as provided in subsection (1) or within 30 days from the mailing or other delivery of the notice, whichever is later, or be forever barred.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 1,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "NE": {
    "rules": [
@@ -1346,7 +1449,8 @@
        "n": 2,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1357,7 +1461,8 @@
        "n": 3,
        "unit": "year",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     }
@@ -1382,7 +1487,8 @@
        "n": 90,
        "unit": "day",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1393,7 +1499,8 @@
        "n": 90,
        "unit": "day",
        "after": "mailing",
-       "event": "the notice is mailed"
+       "event": "the notice is mailed",
+       "from": "notice_sent"
       }
      ]
     },
@@ -1404,13 +1511,15 @@
        "n": 30,
        "unit": "day",
        "after": "mailing",
-       "event": "the notice is mailed"
+       "event": "the notice is mailed",
+       "from": "notice_sent"
       },
       {
        "n": 90,
        "unit": "day",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ],
      "join": "later"
@@ -1457,7 +1566,8 @@
        "n": 3,
        "unit": "month",
        "after": "first publication and mailing",
-       "event": "the notice is first published and mailed"
+       "event": "the notice is first published and mailed",
+       "from": null
       }
      ]
     },
@@ -1468,7 +1578,8 @@
        "n": 3,
        "unit": "year",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     }
@@ -1489,7 +1600,8 @@
        "n": 6,
        "unit": "month",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     },
@@ -1500,12 +1612,14 @@
        "n": 6,
        "unit": "month",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       },
       {
        "n": 30,
        "unit": "day",
-       "after": "the creditor receives it"
+       "after": "the creditor receives it",
+       "from": "notice_received"
       }
      ],
      "join": "earlier"
@@ -1516,7 +1630,8 @@
     "Medicaid recovery: 90 days after the program receives the notice form or 1 year after the death, whichever is later."
    ],
    "replaces": [
-    "In Ohio, claims must be presented"
+    "In Ohio, claims must be presented",
+    "In Ohio, if the executor or administrator gives"
    ],
    "source_name": "Ohio Revised Code 2117.06",
    "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
@@ -1533,7 +1648,25 @@
      "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.061",
      "quote": "not later than ninety days after the date on which the medicaid estate recovery notice form is received under division (B) of this section or one year after the decedent's death, whichever is later."
     }
-   }
+   },
+   "note_periods": [
+    {
+     "note": 1,
+     "parts": [
+      {
+       "n": 90,
+       "unit": "day",
+       "from": "medicaid_notice"
+      },
+      {
+       "n": 1,
+       "unit": "year",
+       "from": "death"
+      }
+     ],
+     "join": "later"
+    }
+   ]
   },
   "OR": {
    "rules": [
@@ -1544,7 +1677,8 @@
        "n": 4,
        "unit": "month",
        "after": "publication",
-       "event": "the notice is published"
+       "event": "the notice is published",
+       "from": "publication"
       }
      ]
     },
@@ -1555,13 +1689,15 @@
        "n": 4,
        "unit": "month",
        "after": "publication",
-       "event": "the notice is published"
+       "event": "the notice is published",
+       "from": "publication"
       },
       {
        "n": 45,
        "unit": "day",
        "after": "mailing or other delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "later"
@@ -1586,7 +1722,8 @@
        "n": 6,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     }
@@ -1611,7 +1748,8 @@
        "n": 8,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1622,13 +1760,15 @@
        "n": 1,
        "unit": "year",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       },
       {
        "n": 60,
        "unit": "day",
        "after": "mailing or delivery",
-       "event": "the notice is mailed or delivered"
+       "event": "the notice is mailed or delivered",
+       "from": "notice_sent"
       }
      ],
      "join": "earlier"
@@ -1641,7 +1781,19 @@
    "source_name": "South Carolina Code 62-3-801 and 62-3-803",
    "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
    "quote": "notifying the creditor to present his claim within one year of the decedent's death, or within sixty days from the mailing or other delivery of such notice, whichever is earlier, or be forever barred.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "note_periods": [
+    {
+     "note": 0,
+     "parts": [
+      {
+       "n": 1,
+       "unit": "year",
+       "from": "death"
+      }
+     ]
+    }
+   ]
   },
   "TX": {
    "rules": [
@@ -1651,7 +1803,16 @@
     },
     {
      "label": "Unsecured creditors given a notice under section 308.054",
-     "text": "before the 121st day after the creditor receives it"
+     "text": "before the 121st day after the creditor receives it",
+     "parts": [
+      {
+       "n": 120,
+       "unit": "day",
+       "after": "the creditor receives it",
+       "event": "the creditor receives the notice",
+       "from": "notice_received"
+      }
+     ]
     }
    ],
    "replaces": [
@@ -1671,13 +1832,15 @@
        "n": 30,
        "unit": "day",
        "after": "mailing or service",
-       "event": "the notice is mailed or served"
+       "event": "the notice is mailed or served",
+       "from": "notice_sent"
       },
       {
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ],
      "join": "later"
@@ -1689,7 +1852,8 @@
        "n": 4,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1700,7 +1864,8 @@
        "n": 24,
        "unit": "month",
        "after": "the death",
-       "event": "the person dies"
+       "event": "the person dies",
+       "from": "death"
       }
      ]
     }
@@ -1741,7 +1906,8 @@
        "n": 3,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       }
      ]
     },
@@ -1752,13 +1918,15 @@
        "n": 3,
        "unit": "month",
        "after": "first publication",
-       "event": "the notice is first published"
+       "event": "the notice is first published",
+       "from": "first_publication"
       },
       {
        "n": 30,
        "unit": "day",
        "after": "mailing",
-       "event": "the notice is mailed"
+       "event": "the notice is mailed",
+       "from": "notice_sent"
       }
      ],
      "join": "later"

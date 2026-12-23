@@ -9,7 +9,14 @@
    "source_url": "https://www.va.gov/resources/your-intent-to-file-a-va-claim/",
    "source_name": "VA.gov: Your intent to file a VA claim",
    "quote": "After you notify us of your intent to file, you have 1 year to complete and file your claim.",
-   "checked": "2026-11-02"
+   "checked": "2026-11-02",
+   "periods": [
+    {
+     "n": 1,
+     "unit": "year",
+     "from": "intent_to_file"
+    }
+   ]
   }
  ]
 }
