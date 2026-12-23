@@ -48,7 +48,7 @@ export const GUIDE_COPY = {
  */
 export const GUIDES = [
   {
-    id: 'hide-screenshots-iphone', published: '2026-11-06', checked: '2026-11-06', slug: { en: 'hide-screenshots-on-iphone', es: 'ocultar-capturas-en-iphone' },
+    id: 'hide-screenshots-iphone', iphone: true, published: '2026-11-06', checked: '2026-11-06', updated: '2026-12-22', slug: { en: 'hide-screenshots-on-iphone', es: 'ocultar-capturas-en-iphone' },
     sources: [src('Apple: Hide photos with the Hidden album', APPLE_HIDE), src('Apple: If you are missing photos or videos in the Photos app', APPLE_MISSING)],
     en: {
       title: 'How to hide screenshots on iPhone (Hidden album) | KeepMyProof',
@@ -88,7 +88,7 @@ export const GUIDES = [
     },
   },
   {
-    id: 'hide-documents-iphone', published: '2026-11-06', checked: '2026-11-06', slug: { en: 'hide-documents-on-iphone', es: 'ocultar-documentos-en-iphone' },
+    id: 'hide-documents-iphone', iphone: true, published: '2026-11-06', checked: '2026-11-06', updated: '2026-12-22', slug: { en: 'hide-documents-on-iphone', es: 'ocultar-documentos-en-iphone' },
     sources: [src('Apple: Lock or hide an app on iPhone', APPLE_LOCK_APP), src('Apple: Lock your notes on iPhone', APPLE_LOCK_NOTES), src('Apple: Scan text and documents in Notes', APPLE_SCAN)],
     en: {
       title: 'How to hide documents on iPhone: lock the app or the note | KeepMyProof',

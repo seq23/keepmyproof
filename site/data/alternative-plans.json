@@ -34,40 +34,44 @@
     "_about": "Pages for people who search \"<app> promo code\". Every line is the app's own words from its own page or store listing, with the date it was read (GET only). KeepMyProof sells no discount code and these pages never offer one. Rendered by alternativePages in site/build.mjs; copy in PROMO in site/copy.mjs. Re-read before each deploy that touches a price.",
     "ourfamilywizard": {
       "name": "OurFamilyWizard",
-      "hook": "OurFamilyWizard is $110 to $299.88 a year.",
       "path": "/ourfamilywizard-promo-code",
       "kind": "coparent",
-      "checked": "2026-12-19",
+      "checked": "2026-12-22",
       "official": [
         {
+          "text": "Its pricing page lists four plans billed yearly: Choose your own at $110, Essentials at $149.99, Premium at $216 and Max at $299.88.",
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+          "read": "2026-12-22"
+        },
+        {
           "text": "It says: \"We offer free or discounted subscriptions to parents in financial need.\"",
-          "url": "https://www.ourfamilywizard.com/pricing",
-          "read": "2026-12-19"
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+          "read": "2026-12-22"
         },
         {
-          "text": "Its fee waiver page says: \"If an OurFamilyWizard subscription is out of your budget, you might qualify for a free subscription.\"",
-          "url": "https://www.ourfamilywizard.com/fee-waiver-program",
-          "read": "2026-12-19"
+          "text": "Its scholarships page says: \"If an OurFamilyWizard subscription is out of your budget, you might qualify for a free subscription.\"",
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing/scholarships",
+          "read": "2026-12-22"
         },
         {
-          "text": "It says: \"We provide subscriptions at a greatly reduced rate for military families.\" It also has a page for its Military Family Discount.",
+          "text": "It says: \"We provide subscriptions at a greatly reduced rate to military families.\" It also has a page for its Military Family Discount.",
           "url": "https://www.ourfamilywizard.com/plans-and-pricing/military-families",
-          "read": "2026-12-19"
+          "read": "2026-12-22"
         },
         {
           "text": "It says: \"You will each need to have your own subscriptions, but you are able to pay for your co-parent if you would like.\"",
-          "url": "https://www.ourfamilywizard.com/pricing",
-          "read": "2026-12-19"
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+          "read": "2026-12-22"
         },
         {
           "text": "It lists a full refund within the first 30 days of a plan, and says \"Refund policies vary by platform.\"",
-          "url": "https://www.ourfamilywizard.com/pricing",
-          "read": "2026-12-19"
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+          "read": "2026-12-22"
         },
         {
           "text": "We found no promo-code box and no free trial on its pricing page.",
-          "url": "https://www.ourfamilywizard.com/pricing",
-          "read": "2026-12-19"
+          "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+          "read": "2026-12-22"
         }
       ],
       "rows": [
@@ -75,8 +79,8 @@
           "h": "Price",
           "them": {
             "text": "four plans billed yearly: Choose your own at $110, Essentials at $149.99, Premium at $216 and Max at $299.88. Two-year prices are $220, $276, $396 and $551.76.",
-            "url": "https://www.ourfamilywizard.com/pricing",
-            "read": "2026-12-19"
+            "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+            "read": "2026-12-22"
           },
           "kmp": "price"
         },
@@ -84,33 +88,52 @@
           "h": "Accounts and subscriptions",
           "them": {
             "text": "each parent needs their own subscription; one parent may pay for the other.",
-            "url": "https://www.ourfamilywizard.com/pricing",
-            "read": "2026-12-19"
+            "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+            "read": "2026-12-22"
           },
           "kmp": "privacy"
         }
-      ]
+      ],
+      "published": "2026-12-19",
+      "versus": {
+        "url": "https://www.ourfamilywizard.com/plans-and-pricing",
+        "read": "2026-12-22",
+        "where": "pricing page",
+        "plans": [
+          {
+            "plan": "OurFamilyWizard's lowest listed paid plan",
+            "usd": 110,
+            "per": "year",
+            "each": true,
+            "from": true
+          }
+        ]
+      }
     },
     "keepsafe": {
       "name": "Keepsafe",
-      "hook": "Keepsafe has ads and in-app purchases up to $299.99.",
       "path": "/keepsafe-promo-code",
       "kind": "vault",
-      "checked": "2026-12-19",
+      "checked": "2026-12-22",
       "official": [
+        {
+          "text": "Its App Store listing lists in-app purchases that include Keepsafe Yearly Premium at $23.99 and Keepsafe Monthly Premium at $9.99. We found no lifetime plan in that list.",
+          "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+          "read": "2026-12-22"
+        },
         {
           "text": "Its Google Play listing, \"Private Photo Vault - Keepsafe\", says it contains ads and offers in-app purchases from $0.99 to $299.99 per item.",
           "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
-          "read": "2026-12-19"
+          "read": "2026-12-22"
         }
       ],
       "rows": [
         {
           "h": "Price",
           "them": {
-            "text": "its Google Play listing says it has in-app purchases from $0.99 to $299.99 per item.",
-            "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
-            "read": "2026-12-19"
+            "text": "its App Store listing shows Keepsafe Yearly Premium at $23.99 and Keepsafe Monthly Premium at $9.99; its Google Play listing says in-app purchases run from $0.99 to $299.99 per item.",
+            "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+            "read": "2026-12-22"
           },
           "kmp": "price"
         },
@@ -119,15 +142,27 @@
           "them": {
             "text": "its Google Play listing says it contains ads.",
             "url": "https://play.google.com/store/apps/details?id=com.kii.safe",
-            "read": "2026-12-19"
+            "read": "2026-12-22"
           },
           "kmp": "privacy"
         }
-      ]
+      ],
+      "published": "2026-12-19",
+      "versus": {
+        "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+        "read": "2026-12-22",
+        "where": "App Store listing",
+        "plans": [
+          {
+            "plan": "Keepsafe Yearly Premium",
+            "usd": 23.99,
+            "per": "year"
+          }
+        ]
+      }
     },
     "vaultaire": {
       "name": "Vaultaire",
-      "hook": "Vaultaire Pro starts at $1.99 a week.",
       "path": "/vaultaire-promo-code",
       "kind": "vault",
       "published": "2026-12-19",
@@ -168,7 +203,24 @@
           "kmp": "privacy"
         }
       ],
-      "appleOnly": true
+      "appleOnly": true,
+      "versus": {
+        "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
+        "read": "2026-12-22",
+        "where": "App Store listing",
+        "plans": [
+          {
+            "plan": "Vaultaire Pro Lifetime",
+            "usd": 59.99,
+            "per": "once"
+          },
+          {
+            "plan": "Vaultaire Pro Annual",
+            "usd": 19.99,
+            "per": "year"
+          }
+        ]
+      }
     },
     "talkingparents": {
       "name": "TalkingParents",

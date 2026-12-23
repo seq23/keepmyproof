@@ -51,7 +51,7 @@ export const LIMITS = {
 
 /** The /vault hub: the page every vault page links up to. */
 export const VAULT_HUB = {
-  published: '2026-11-06', checked: '2026-11-24',
+  published: '2026-11-06', checked: '2026-11-24', updated: '2026-12-22',
   path: { en: '/vault', es: '/es/boveda', zh: '/zh/vault', ko: '/ko/vault' },
   en: {
     title: 'Private vault for photos and documents | KeepMyProof', h1: 'A private vault for photos and documents',
@@ -162,7 +162,7 @@ export const LANDINGS_BASE = [
     },
   },
   {
-    id: 'hide-photos-iphone', published: '2026-11-06', checked: '2026-11-06', kind: 'vault', path: { en: '/hide-photos-on-iphone', es: '/es/ocultar-fotos-en-iphone' },
+    id: 'hide-photos-iphone', iphone: true, published: '2026-11-06', checked: '2026-11-06', updated: '2026-12-22', kind: 'vault', path: { en: '/hide-photos-on-iphone', es: '/es/ocultar-fotos-en-iphone' },
     sources: [S.appleHide, S.appleDeleted, S.appleLock],
     en: {
       title: 'How to hide photos on iPhone (and documents) | KeepMyProof',

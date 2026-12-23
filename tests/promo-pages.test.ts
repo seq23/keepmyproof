@@ -21,20 +21,93 @@ const file = (path: string) => r.files[`${path.slice(1)}.html`] as string;
 const text = (h: string) => h.replace(/<style>.*?<\/style>/gs, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const main = (h: string) => text(h.slice(h.indexOf('<h1'), h.indexOf('</main>'))).trim();
 
-test('the three promo pages exist, the H1 sells our offer, and the title keeps the search words', () => {
+const usd = (n: number) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
+const h1of = (h: string) => text(h.slice(h.indexOf('<h1'), h.indexOf('</h1>'))).trim();
+
+test('each promo page leads with our price against theirs, and the title keeps the words people type', () => {
   assert.deepEqual(PROMO.map(([k]) => k).sort(), ['keepsafe', 'ourfamilywizard', 'vaultaire']);
-  const price = SITE.prices.lifetimeUSD, free = SITE.freeItems;
-  for (const [, p] of PROMO) {
+  const price = SITE.prices.lifetimeUSD;
+  const H1: Record<string, string> = {
+    vaultaire: `KeepMyProof: $${price} once vs $59.99 for Vaultaire Pro Lifetime`,
+    keepsafe: `KeepMyProof: $${price} once vs $23.99 every year for Keepsafe Yearly Premium`,
+    ourfamilywizard: `KeepMyProof: $${price} once vs $110 or more every year for OurFamilyWizard`,
+  };
+  for (const [slug, p] of PROMO) {
     const h = file(p.path);
     assert.ok(h, `${p.path} built`);
-    const h1 = text(h.slice(h.indexOf('<h1'), h.indexOf('</h1>'))).trim();
-    assert.ok(h1.startsWith(p.hook) && h1.includes(`KeepMyProof: free for ${free} items`) && h1.includes(`then $${price} once.`), `${p.path} H1 is one rival fact, then our offer: ${h1}`);
-    const sourced = [...p.official, ...p.rows.map((y: any) => y.them)].map((x: any) => x.text).join(' ');
-    for (const fig of p.hook.match(/\$[\d.,]+\d/g) ?? []) assert.ok(sourced.includes(fig), `${p.path} H1 figure ${fig} is in the page's dated, linked sources`);
-    assert.ok(/\$\d/.test(p.hook), `${p.path} H1 carries a number`);
+    assert.equal(h1of(h), H1[slug]);
     assert.match(main(h), /^.{0,200}Free up to \d+ items\. No code needed\./, `${p.path} offer is the first line after the H1`);
-    assert.match(h.match(/<title>(.*?)<\/title>/)![1], new RegExp(`^${p.name} promo code\\? Skip it`), `${p.path} title keeps the search words`);
+    const title = h.match(/<title>(.*?)<\/title>/)![1];
+    assert.ok(title.startsWith(p.name) && /discount code\?/.test(title) && title.includes(`$${price}`), `${p.path} title keeps the search words: ${title}`);
+    assert.ok(title.length <= 65, `${p.path} title fits a result`);
+    assert.doesNotMatch(h.match(/name="description" content="(.*?)"/)![1], /…/, `${p.path} description is not cut off`);
   }
+});
+
+test('every price of theirs in the H1 and table is in that page dated, linked text, read the same day', () => {
+  for (const [, p] of PROMO) {
+    const quoted = p.official.filter((x: any) => x.url === p.versus.url && x.read === p.versus.read).map((x: any) => x.text).join(' ');
+    for (const x of p.versus.plans) assert.ok(quoted.includes(usd(x.usd)), `${p.path} ${usd(x.usd)} is in what we read at ${p.versus.url} on ${p.versus.read}`);
+    assert.equal(p.checked, p.versus.read, `${p.path} last checked`);
+    const h = file(p.path), note = h.match(/<p class="sub" data-versus-source>(.*?)<\/p>/s)![1];
+    assert.ok(note.includes(`href="${p.versus.url}"`) && note.includes(`read ${day(p.versus.read)}`), `${p.path} table carries its source and date`);
+    assert.ok(h.includes(`"dateModified":"${p.versus.read}"`), `${p.path} modified date is the read date`);
+  }
+});
+
+test('the price table and verdict say plainly which is cheaper, including when theirs is cheaper at first', () => {
+  const WANT: Record<string, { verdict: string; rows: string[] }> = {
+    vaultaire: { verdict: 'For a one-time plan, KeepMyProof costs $20 less than Vaultaire Pro Lifetime. In the first year, Vaultaire Pro Annual costs less ($19.99). By year 3 it adds up to $59.97, more than $39.99 once.',
+      rows: ['KeepMyProof Plus, lifetime $39.99 $39.99', 'Vaultaire Pro Lifetime, one time $59.99 $59.99', 'Vaultaire Pro Annual, billed yearly $19.99 $59.97'] },
+    keepsafe: { verdict: 'In the first year, Keepsafe Yearly Premium costs less ($23.99). By year 2 it adds up to $47.98, more than $39.99 once.',
+      rows: ['KeepMyProof Plus, lifetime $39.99 $39.99', 'Keepsafe Yearly Premium, billed yearly $23.99 $71.97'] },
+    ourfamilywizard: { verdict: 'Even one year of OurFamilyWizard&#39;s lowest listed paid plan ($110, for each parent) costs more than $39.99 once.',
+      rows: ['KeepMyProof Plus, lifetime $39.99 $39.99', 'OurFamilyWizard&#39;s lowest listed paid plan, billed yearly, for each parent $110 $330'] },
+  };
+  for (const [slug, p] of PROMO) {
+    const h = file(p.path);
+    assert.equal(h.match(/<p data-verdict>(.*?)<\/p>/)![1].replace(/'/g, '&#39;'), WANT[slug].verdict.replace(/'/g, '&#39;'), p.path);
+    const rows = [...h.match(/<table class="cost">.*?<\/table>/s)![0].matchAll(/<tbody>|<tr>(<th scope="row">.*?)<\/tr>/gs)].filter((m) => m[1]).map((m) => text(m[1]).trim().replace(/'/g, '&#39;'));
+    assert.deepEqual(rows, WANT[slug].rows, `${p.path} table rows`);
+    assert.ok(h.indexOf('data-verdict') < h.indexOf('class="cmp" data-row'), `${p.path} the cheaper choice comes before the detail`);
+  }
+  const saved = { ...SITE.prices };
+  try {
+    Object.assign(SITE.prices, { lifetimeUSD: '200' });
+    assert.throws(() => withStores(null, PLAY, () => renderAll(fixture())), /PROMO_NOT_CHEAPER/, 'a page never claims a saving that is gone');
+  } finally { Object.assign(SITE.prices, saved); }
+});
+
+test('the discount-code search gets an honest answer: we have none to give, and we do not say none exists', () => {
+  for (const [, p] of PROMO) {
+    const h = file(p.path), m = main(h).replace(/&#39;/g, "'");
+    assert.ok(m.includes(`We have no ${p.name} code or coupon to give you: we don't sell them.`), `${p.path} we have none`);
+    assert.ok(m.includes(`We have not checked every place one could appear, so check ${p.name}'s own pages.`), `${p.path} sends them to look`);
+    assert.doesNotMatch(m, /there (is|are) no [^.]{0,60}(code|coupon)|(does ?n[o']t|do not|never) (offer|have|issue|give)s? [^.]{0,40}(code|coupon)|no [^.]{0,30}(code|coupon)s? exists?/i, `${p.path} never says they have none`);
+    const faq = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1])['@graph'].find((x: any) => x['@type'] === 'FAQPage');
+    assert.equal(faq.mainEntity.length, 3);
+    for (const q of faq.mainEntity) assert.ok(m.includes(q.name.replace(/&#39;/g, "'")) && m.includes(q.acceptedAnswer.text), `${p.path} schema answer is on the page: ${q.name}`);
+  }
+});
+
+test('pages about the same app link to the promo page, with a true lastmod, and the Spanish pages do not', () => {
+  const sm = Object.entries(r.files).filter(([k]) => /^sitemap-.*\.xml$/.test(k)).map(([, v]) => v).join('');
+  const lastmod = (path: string) => sm.match(new RegExp(`<loc>${SITE.origin}${path}</loc><lastmod>([^<]+)</lastmod>`))?.[1];
+  const from: Record<string, string[]> = {
+    vaultaire: ['/compare/keepmyproof-vs-vaultaire/', '/alternatives'],
+    keepsafe: ['/alternatives/keepsafe', '/compare/keepmyproof-vs-keepsafe/', '/alternatives'],
+    ourfamilywizard: ['/alternatives/ourfamilywizard', '/alternatives'],
+  };
+  const read = (path: string) => (r.files[path.endsWith('/') ? `${path.slice(1)}index.html` : `${path.slice(1)}.html`] ?? r.files[`${path.slice(1)}/index.html`]) as string;
+  for (const [slug, p] of PROMO) {
+    assert.equal(lastmod(p.path), p.checked, `${p.path} lastmod`);
+    for (const path of from[slug]) {
+      assert.ok(read(path).includes(`<p data-promo-link><a href="${p.path}">${p.name} discount code? Compare the price</a></p>`), `${path} links ${p.path}`);
+      assert.equal(lastmod(path), p.checked, `${path} changed that day`);
+    }
+  }
+  for (const [k, v] of Object.entries(r.files)) if (k.startsWith('es/') && k.endsWith('.html')) assert.ok(!(v as string).includes('data-promo-link'), `${k} has no English-only link`);
 });
 
 test('one small-print line carries "not their code" and "not affiliated", in the first screen after the Play button', () => {
@@ -64,7 +137,6 @@ test('every rival fact has an https source and an ISO read date, shown on the pa
     }
     if (p.section) continue;
     const h = file(p.path);
-    const day = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' });
     for (const x of p.official) assert.ok(h.includes(`href="${x.url.replace(/&/g, '&amp;')}"`) && h.includes(`Source, read ${day(x.read)}`), `${p.path} links ${x.url}`);
     assert.equal((h.match(/class="cmp"/g) ?? []).length, p.rows.length, `${p.path} one card per row`);
   }
@@ -79,6 +151,7 @@ test('KeepMyProof prices and the free limit on the promo pages come from site/co
       const m = text(x.files[`${p.path.slice(1)}.html`]);
       assert.match(m, /Free up to 7 items\. No code needed\./, `${p.path} limit from config`);
       assert.match(m, /\$22\.22 once, for life/, `${p.path} price from config`);
+      assert.ok(h1of(x.files[`${p.path.slice(1)}.html`]).includes('$22.22 once vs '), `${p.path} H1 price from config`);
       assert.doesNotMatch(m.replace(/\$39\.99 once/g, ''), /\b25 items|Plus is \$39\.99/, `${p.path} no typed KeepMyProof price or limit`);
     }
   } finally { Object.assign(SITE.prices, saved.prices); (SITE as any).freeItems = saved.free; }
@@ -99,6 +172,7 @@ test('both lifetime prices are on the Vaultaire page, with the day theirs was re
   const m = text(file(DATA.promo.vaultaire.path));
   assert.match(m, /\$39\.99 once, for life/, 'our price');
   assert.match(m, /Pro Lifetime at \$59\.99/, 'their price');
+  assert.match(m, /\$39\.99 once vs \$59\.99/, 'the two prices lead');
   assert.match(m, /Source, read December 22, 2026/);
   assert.match(m, /From Vaultaire's own pages, read on December 22, 2026/);
   assert.doesNotMatch(m, /read December 19|own words, read/, 'every row under that note was read that day, and the price line is our summary');
