@@ -2828,12 +2828,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Vermont, veterans with a 50% or greater service-connected disability, or receiving Improved Pension, are eligible for a property tax reduction.",
-          "claim_es": "En Vermont, los veteranos con discapacidad del 50% o más relacionada con el servicio, o con Pensión Mejorada, pueden recibir una reducción del impuesto a la propiedad.",
-          "source_url": "https://veterans.vermont.gov/office-veterans-affairs/programs-administered-office-veterans-affairs",
+          "claim_en": "In Vermont, veterans with a disability compensation rating of 50% or higher, or receiving Non-Service-Connected (Improved) Pension, are eligible for a property tax exemption.",
+          "claim_es": "En Vermont, los veteranos con una calificación de compensación por discapacidad del 50% o más, o que reciben la pensión no relacionada con el servicio (Pensión Mejorada), pueden recibir una exención del impuesto a la propiedad.",
+          "source_url": "https://veterans.vermont.gov/property-tax-exemption",
           "source_name": "Vermont Office of Veterans Affairs",
-          "quote": "Veterans with 50% or greater service-connected disability or who are receiving Improved Pension are eligible for a property tax reduction.",
-          "checked": "2026-11-02"
+          "quote": "The following are eligible for the exemption- Veterans receiving Disability Compensation at a rating of 50% or higher Veterans receiving Non-Service-Connected Pension (also called Improved Pension)",
+          "checked": "2026-12-22"
         }
       ],
       "official_links": [
