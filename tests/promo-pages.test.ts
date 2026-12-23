@@ -100,6 +100,9 @@ test('both lifetime prices are on the Vaultaire page, with the day theirs was re
   assert.match(m, /\$39\.99 once, for life/, 'our price');
   assert.match(m, /Pro Lifetime at \$59\.99/, 'their price');
   assert.match(m, /Source, read December 22, 2026/);
+  assert.match(m, /From Vaultaire's own pages, read on December 22, 2026/);
+  assert.doesNotMatch(m, /read December 19|own words, read/, 'every row under that note was read that day, and the price line is our summary');
+  assert.match(file(DATA.promo.vaultaire.path), /"datePublished":"2026-12-19"/, 're-reading a source never moves the day the page was published');
   assert.doesNotMatch(m, /Pro Lifetime (at )?\$39\.99/, 'their old price is gone');
 });
 

@@ -772,7 +772,7 @@ ${p.kind === 'coparent' ? `<h2>${esc(t.notH)}</h2>${list(t.not)}` : ''}${more.le
 <p class="sub">${esc(t.checked(n, fmtDate(l, p.checked)))}</p><p class="sub">${esc(CC[l].notAdvice)}</p><p class="sub">${esc(t.tm(n))}</p>`;
     const alt = { en: path };
     add({ path, alt, group: 'core', updated: p.checked, promo: slug, html: shell({ lang: l, path, alt, updated: p.checked, title: t.title(n, p.kind, free, price), desc: t.desc(n, p.kind, free, price), body, crumbs: [{ name: t.crumb(n), path }],
-      schema: [article(l, path, t.title(n, p.kind, free, price)[1], t.desc(n, p.kind, free, price), reads[0], p.checked, [...new Set([...p.official.map((x) => x.url), ...p.rows.map((x) => x.them.url)])].map((u) => ({ name: n, url: u }))), appSchema(l)] }) });
+      schema: [article(l, path, t.title(n, p.kind, free, price)[1], t.desc(n, p.kind, free, price), p.published || reads[0], p.checked, [...new Set([...p.official.map((x) => x.url), ...p.rows.map((x) => x.them.url)])].map((u) => ({ name: n, url: u }))), appSchema(l)] }) });
   }
 }
 
