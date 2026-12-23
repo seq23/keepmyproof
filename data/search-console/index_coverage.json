@@ -2745,34 +2745,37 @@
    "inspected_at": "2026-12-21T20:17:44.803Z"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/hawaii": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:43:51Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:45:34Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/hawai": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:05:07Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/divorce/protective-orders/hawaii": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:11:16Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/divorce/protective-orders/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T11:21:53Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/georgia": {
    "verdict": "NEUTRAL",
@@ -2781,928 +2784,1075 @@
    "inspected_at": "2026-12-21T20:17:44.803Z"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T15:38:47Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/indiana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T14:16:55Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-05T12:43:06Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:41:30Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/indiana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:48:52Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/iowa": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T19:08:22Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T06:10:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:39:52Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/indiana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T15:14:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:13:48Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:55:32Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T03:50:07Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-12T22:45:45Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T05:49:10Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:14:39Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:57:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/maine": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:25:56Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T15:20:57Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/maryland": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T09:28:08Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T21:33:47Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/maryland": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T07:15:04Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/maryland": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:50:59Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:13:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-21T12:50:53Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:51:18Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:12:08Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-11T16:14:39Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/divorce/protective-orders/minnesota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T05:15:11Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/minnesota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T04:57:00Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:20:09Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/misuri": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:13:18Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:50:34Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/montana": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:15:38Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T05:09:48Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/montana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T05:15:06Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/montana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T14:11:46Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:22:11Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T20:16:00Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/nevada": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T01:04:59Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/nevada": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:10:43Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:49:35Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nevada": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T05:10:00Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T09:01:12Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/new-hampshire": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:43:59Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nuevo-hampshire": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:26:18Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/new-jersey": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:29:56Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/new-hampshire": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T14:09:57Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nueva-jersey": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T05:00:02Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/new-jersey": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:56:06Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nuevo-mexico": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T19:10:29Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/new-mexico": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:28:25Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/new-mexico": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T03:55:08Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-13T20:19:32Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/new-york": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:22:44Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/new-york": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:49:28Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/north-carolina": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:52:06Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/carolina-del-norte": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T05:14:35Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/north-carolina": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T13:00:34Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/nueva-york": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:58:54Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/north-dakota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:45:11Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/dakota-del-norte": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:59:14Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/north-dakota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T04:59:44Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/ohio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T11:53:16Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/pensilvania": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T20:35:12Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/ohio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:32:57Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/pennsylvania": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:42:30Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/rhode-island": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T07:08:25Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T08:41:33Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/ohio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:20:02Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/pennsylvania": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:02:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/rhode-island": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:23:35Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/south-dakota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T01:36:47Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/utah": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:15:23Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/south-dakota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:02:49Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/rhode-island": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T04:00:54Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/utah": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:39:25Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/dakota-del-sur": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T18:24:58Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/utah": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T04:47:07Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/vermont": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T07:07:30Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/vermont": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:18:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/vermont": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:46:34Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/virginia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T03:49:26Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/virginia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:20:23Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:32:28Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T09:17:02Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/virginia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:20:23Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:16:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:55:29Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/west-virginia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T00:15:49Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/wisconsin": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:48:35Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/west-virginia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:04:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/protective-orders/wisconsin": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:24:50Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/protective-orders/wisconsin": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-08T03:46:48Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-10T01:21:49Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/ordenes-de-proteccion-por-violencia-domestica/virginia-occidental": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T17:33:24Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-15T00:12:16Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T10:53:01Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T10:21:41Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:51:23Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:27:23Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/alaska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T03:00:27Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-18T09:16:12Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/alaska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T14:57:21Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/alaska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T02:27:52Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/arizona": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T14:47:44Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/arizona": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T06:56:06Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/arizona": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:11:39Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/california": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T16:34:47Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/california": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:16:20Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/california": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T08:57:12Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T06:18:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:14:33Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T17:23:44Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/connecticut": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T22:16:48Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/connecticut": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T12:53:55Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/connecticut": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:07:05Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T12:23:31Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/delaware": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T14:06:40Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/delaware": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:44:59Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/district-of-columbia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T18:03:14Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/delaware": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T07:13:22Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T22:49:31Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/florida": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T16:34:47Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/district-of-columbia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T16:32:38Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T06:38:05Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/florida": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T15:20:21Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/distrito-de-columbia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T11:39:41Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/georgia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T13:16:01Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/florida": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T08:45:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:57:24Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/hawai": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:35:12Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/hawaii": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T21:06:08Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T23:42:37Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T13:57:11Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T19:44:02Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/hawaii": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T12:15:46Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T05:12:15Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/idaho": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T23:57:17Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T12:47:45Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T07:48:28Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T14:51:19Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:06:11Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T11:46:52Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:40:48Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/kansas": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T12:30:36Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T05:00:33Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T05:08:24Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:18:31Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T20:35:22Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:55:55Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:52:02Z",
-   "inspected_at": "2026-11-09T11:25:21.441Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/michigan": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:13:09Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T06:32:05Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/maryland": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T14:06:04Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/maryland": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:52:48Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/massachusetts": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T04:56:45Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/massachusetts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:37:32Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T14:23:48Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/massachusetts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T13:11:06Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:11:06Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T14:30:49Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:17:38Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:25:16Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T13:27:05Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-06T09:08:05Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/misuri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T05:28:01Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/montana": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:12:38Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/montana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T05:15:10Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:19:55Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/montana": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T20:58:08Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/divorcio/requisitos-de-residencia-para-el-divorcio/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T15:06:36Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/divorce/residency-and-where-to-file/nevada": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T12:19:43Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/zh/divorce/residency-and-where-to-file/nebraska": {
    "verdict": "PASS",
@@ -3975,130 +4125,130 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/custody-log": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T02:08:32Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/registro-de-custodia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T02:21:01Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/custody-log": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-08T02:14:42Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/ko/custody-log": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T16:08:57Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/how-to-prepare-for-divorce": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T00:12:51Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/como-prepararse-para-el-divorcio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T05:12:40Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/how-to-prepare-for-divorce": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T00:33:18Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/preguntas/las-capturas-cuentan-como-prueba": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T03:00:17Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/questions/do-screenshots-count-as-evidence": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T05:29:56Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/ko/how-to-prepare-for-divorce": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T10:09:23Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/questions/do-screenshots-count-as-evidence": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T05:21:10Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/ko/questions/do-screenshots-count-as-evidence": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T15:38:57Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace-evidence": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:18:27Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T06:45:15Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/pruebas-del-trabajo": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T08:36:49Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/zh/workplace-evidence": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T14:24:33Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-05T09:18:34Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/ko/workplace-evidence": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T08:30:12Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T08:21:40Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T08:10:54Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T08:40:47Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:00:33Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T15:29:49Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/alabama": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/alabama": {
    "verdict": "NEUTRAL",
@@ -4110,7 +4260,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/alaska": {
    "verdict": "NEUTRAL",
@@ -4120,15 +4270,15 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/arizona": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/arkansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-05T10:06:13Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T21:55:07Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/arizona": {
    "verdict": "NEUTRAL",
@@ -4149,16 +4299,16 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/california": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T07:15:09Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/colorado": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/colorado": {
    "verdict": "NEUTRAL",
@@ -4167,10 +4317,10 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/connecticut": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T13:03:06Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/connecticut": {
    "verdict": "PASS",
@@ -4182,7 +4332,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/delaware": {
    "verdict": "NEUTRAL",
@@ -4194,7 +4344,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T07:38:22Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/distrito-de-columbia": {
    "verdict": "PASS",
@@ -4206,7 +4356,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-06T07:08:11Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/florida": {
    "verdict": "NEUTRAL",
@@ -4215,10 +4365,10 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-06T09:23:07Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-18T15:44:32Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/georgia": {
    "verdict": "PASS",
@@ -4228,9 +4378,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/hawaii": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/hawai": {
    "verdict": "NEUTRAL",
@@ -4240,9 +4390,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/idaho": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/idaho": {
    "verdict": "NEUTRAL",
@@ -4252,9 +4402,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/illinois": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/illinois": {
    "verdict": "NEUTRAL",
@@ -4266,7 +4416,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/indiana": {
    "verdict": "NEUTRAL",
@@ -4278,7 +4428,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/iowa": {
    "verdict": "NEUTRAL",
@@ -4294,15 +4444,15 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/kansas": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T05:06:42Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/kentucky": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/kentucky": {
    "verdict": "NEUTRAL",
@@ -4312,9 +4462,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/louisiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/luisiana": {
    "verdict": "NEUTRAL",
@@ -4326,7 +4476,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/maine": {
    "verdict": "NEUTRAL",
@@ -4338,7 +4488,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/maryland": {
    "verdict": "NEUTRAL",
@@ -4348,9 +4498,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/massachusetts": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/massachusetts": {
    "verdict": "NEUTRAL",
@@ -4362,13 +4512,13 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/minnesota": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/michigan": {
    "verdict": "NEUTRAL",
@@ -4386,7 +4536,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/misisipi": {
    "verdict": "NEUTRAL",
@@ -4396,9 +4546,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/missouri": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/misuri": {
    "verdict": "NEUTRAL",
@@ -4408,9 +4558,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/montana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/montana": {
    "verdict": "NEUTRAL",
@@ -4422,7 +4572,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:36:05Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nebraska": {
    "verdict": "PASS",
@@ -4431,10 +4581,10 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/nevada": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-09T21:28:30Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nevada": {
    "verdict": "PASS",
@@ -4443,10 +4593,10 @@
    "inspected_at": "2026-11-10T11:25:24.690Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/new-hampshire": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:09:40Z",
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nuevo-hampshire": {
    "verdict": "PASS",
@@ -4456,9 +4606,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/new-jersey": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-10T11:25:24.690Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nueva-jersey": {
    "verdict": "NEUTRAL",
@@ -4474,21 +4624,21 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/new-york": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/new-mexico": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/north-dakota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-05T14:31:15Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T20:59:25Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nuevo-mexico": {
    "verdict": "NEUTRAL",
@@ -4498,9 +4648,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/north-carolina": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/nueva-york": {
    "verdict": "NEUTRAL",
@@ -4516,21 +4666,21 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/ohio": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/oregon": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:35:16Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/oklahoma": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/ohio": {
    "verdict": "NEUTRAL",
@@ -4540,9 +4690,9 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/pennsylvania": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/oklahoma": {
    "verdict": "NEUTRAL",
@@ -4566,7 +4716,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/rhode-island": {
    "verdict": "NEUTRAL",
@@ -4578,7 +4728,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/carolina-del-sur": {
    "verdict": "NEUTRAL",
@@ -4590,13 +4740,13 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/tennessee": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-07T03:24:34Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T06:20:47Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/dakota-del-sur": {
    "verdict": "NEUTRAL",
@@ -4620,13 +4770,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T21:27:11Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/utah": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:34:06Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/virginia": {
    "verdict": "NEUTRAL",
@@ -4648,15 +4798,15 @@
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/virginia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/vermont": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/washington": {
    "verdict": "PASS",
@@ -4668,13 +4818,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T13:02:24Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/west-virginia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/virginia-occidental": {
    "verdict": "NEUTRAL",
@@ -4686,7 +4836,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T13:44:13Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/wisconsin": {
    "verdict": "NEUTRAL",
@@ -4695,10 +4845,10 @@
    "inspected_at": "2026-11-11T11:24:58.887Z"
   },
   "https://keepmyproof.com/workplace/discrimination-complaint-deadlines/wyoming": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-05T23:38:32Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T23:36:11Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/plazos-para-presentar-una-queja-por-discriminacion/wyoming": {
    "verdict": "PASS",
@@ -4710,13 +4860,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T10:45:22Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/reglas-sobre-descansos-y-periodos-de-comida/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-09T23:23:53Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/meal-and-rest-breaks/california": {
    "verdict": "NEUTRAL",
@@ -4971,406 +5121,406 @@
    "inspected_at": "2026-11-11T11:24:58.887Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T08:38:15Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T02:35:46Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/alabama": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-06T11:41:25Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T12:04:52Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/alabama": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T03:01:15Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/alaska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T23:55:14Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-21T06:21:49Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/alaska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T04:24:49Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/arizona": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/arizona": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/arkansas": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/arkansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/california": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/california": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T22:49:35Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:14:43Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/connecticut": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/connecticut": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/delaware": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/delaware": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/district-of-columbia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-06T07:56:47Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/distrito-de-columbia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T08:19:31Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/georgia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/georgia": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/hawaii": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/hawai": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/idaho": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/idaho": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/illinois": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/illinois": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/indiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/indiana": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/iowa": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/iowa": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/kansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/kansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/kentucky": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T18:26:46Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:16:43Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/louisiana": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T21:30:24Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/maine": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/maine": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/maryland": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T18:12:18Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/massachusetts": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/maryland": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-06T10:01:02Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/massachusetts": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/michigan": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/michigan": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/luisiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T06:01:12Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/minnesota": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/minnesota": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/misisipi": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T12:36:54Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/mississippi": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T18:04:32Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/missouri": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T05:05:34Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/misuri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:45:52Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/montana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/montana": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/nebraska": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T08:31:41Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nebraska": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T08:08:55Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nevada": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/nevada": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/new-hampshire": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-hampshire": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/new-jersey": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nueva-jersey": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/new-mexico": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T11:06:22Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nuevo-mexico": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T18:48:38Z",
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/new-york": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/nueva-york": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-11T11:24:58.887Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/north-carolina": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-05T23:28:53Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T18:25:47Z",
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/workplace/minimum-wage/north-dakota": {
    "verdict": "NEUTRAL",
@@ -5385,10 +5535,10 @@
    "inspected_at": "2026-11-12T11:25:30.691Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/carolina-del-norte": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T05:02:56Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-23T08:54:47.107Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/dakota-del-norte": {
    "verdict": "NEUTRAL",
@@ -16900,13 +17050,22 @@
   }
  },
  "property": "https://keepmyproof.com/",
- "generated_at": "2026-12-21T20:17:44.803Z",
- "sitemap_urls": 2816,
- "inspected": 2816,
+ "generated_at": "2026-12-23T08:54:47.107Z",
+ "sitemap_urls": 798,
+ "inspected": 798,
  "states": {
-  "Submitted and indexed": 1100,
-  "Crawled - currently not indexed": 1240,
-  "URL is unknown to Google": 257,
-  "Discovered - currently not indexed": 219
+  "Submitted and indexed": 243,
+  "Crawled - currently not indexed": 311,
+  "URL is unknown to Google": 204,
+  "Discovered - currently not indexed": 40
+ },
+ "hidden": {
+  "inspected": 2018,
+  "states": {
+   "Submitted and indexed": 694,
+   "Crawled - currently not indexed": 1098,
+   "URL is unknown to Google": 101,
+   "Discovered - currently not indexed": 125
+  }
  }
 }
