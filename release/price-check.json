@@ -1,8 +1,8 @@
 {
-  "checkedOn": "2026-12-15",
+  "checkedOn": "2026-12-22",
   "incumbent": "Vaultaire (Photo Vault - Vaultaire, Wraxle LLC)",
-  "source": "https://apps.apple.com/us/app/vaultaire/id6758529311 (US App Store page, In-App Purchases list; linked from vaultaire.app)",
-  "incumbentLifetimeUSD": 39.99,
+  "source": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311 (US App Store page, In-App Purchases list; linked from vaultaire.app)",
+  "incumbentLifetimeUSD": 59.99,
   "incumbentAnnualUSD": 19.99,
   "otherListedUSD": {
     "weekly": 1.99,
@@ -14,5 +14,5 @@
   "ours": {
     "lifetimeUSD": 39.99
   },
-  "verdict": "Match: our $39.99 lifetime equals his individual Pro Lifetime price, so we are not below him (her ruling 1 Nov 2026). Rechecked 15 Dec 2026 on the US App Store page: Pro Annual $19.99, Pro Lifetime $39.99, unchanged (27 Nov and 4 Dec the same). We sell no yearly plan: free for 25 items plus the $39.99 lifetime only (her ruling 29 Nov 2026). The gate needs this rechecked within 7 days of a store build."
+  "verdict": "Below: his individual Pro Lifetime is now $59.99 on the US App Store page (read 22 Dec 2026; it was $39.99 on 15 Dec); Pro Annual $19.99 and the other listed prices are unchanged. Our lifetime stays $39.99: the price is hers alone, and her ruling of 1 Nov 2026 is never to price below him, so scripts/release-gate.mjs stops a store build with PRICED_BELOW_INCUMBENT until she rules. We sell no yearly plan: free for 25 items plus the $39.99 lifetime only (her ruling 29 Nov 2026). The gate needs this rechecked within 7 days of a store build."
 }
