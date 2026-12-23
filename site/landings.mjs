@@ -128,7 +128,7 @@ export const LANDINGS_BASE = [
       title: 'Private photo vault app for photos and documents | KeepMyProof',
       desc: 'A private photo vault app that keeps photos, screenshots and documents locked on your phone, in dated folders, with no account and no ads.',
       h1: 'A private photo vault app for photos and documents',
-      answer: 'A private photo vault app keeps pictures locked behind a passcode or Face ID so they are not in your camera roll. KeepMyProof is a private vault for photos and documents: it locks photos and screenshots too, and also keeps letters, scans and notes in dated folders with checklists, encrypted on your phone, with no account and no ads.',
+      answer: 'A private photo vault app keeps copies of pictures locked behind a passcode or Face ID, apart from your camera roll; delete the originals there if you do not want them seen. KeepMyProof is a private vault for photos and documents: it locks photos and screenshots too, and also keeps letters, scans and notes in dated folders with checklists, encrypted on your phone, with no account and no ads.',
       bestFor: 'someone looking for a photo vault who also has screenshots, letters or scans to keep in order.',
       sections: [
         { h: 'What does a private photo vault app do?', a: 'It moves pictures behind a lock, so they stop showing in the main Photos grid.', list: ['Locks with a passcode, Face ID or a fingerprint.', 'Keeps its own copy of each picture inside the app.', 'Often offers a way to remove the original from the camera roll.'] },
@@ -146,7 +146,7 @@ export const LANDINGS_BASE = [
       title: 'App de bóveda privada de fotos y documentos | KeepMyProof',
       desc: 'Una app de bóveda privada de fotos que guarda fotos, capturas y documentos bloqueados en su teléfono, en carpetas con fecha, sin cuenta ni anuncios.',
       h1: 'Una app de bóveda privada para fotos y documentos',
-      answer: 'Una app de bóveda privada de fotos guarda las fotos bloqueadas con un código o Face ID para que no estén en su carrete. KeepMyProof es una bóveda privada para fotos y documentos: también bloquea fotos y capturas, y además guarda cartas, escaneos y notas en carpetas con fecha y listas, cifrados en su teléfono, sin cuenta ni anuncios.',
+      answer: 'Una app de bóveda privada de fotos guarda copias de las fotos bloqueadas con un código o Face ID, aparte de su carrete; borre allí los originales si no quiere que se vean. KeepMyProof es una bóveda privada para fotos y documentos: también bloquea fotos y capturas, y además guarda cartas, escaneos y notas en carpetas con fecha y listas, cifrados en su teléfono, sin cuenta ni anuncios.',
       bestFor: 'quien busca una bóveda de fotos y además tiene capturas, cartas o escaneos que necesita tener en orden.',
       sections: [
         { h: '¿Qué hace una app de bóveda privada de fotos?', a: 'Pone las fotos detrás de un bloqueo, para que dejen de verse en Fotos.', list: ['Se bloquea con un código, Face ID o huella.', 'Guarda su propia copia de cada foto dentro de la app.', 'A menudo ofrece quitar el original del carrete.'] },

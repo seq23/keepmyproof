@@ -2,10 +2,10 @@
 
 Hide photos and pictures in a hidden camera roll and locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
 
-Nothing you keep in KeepMyProof shows up in your main photo gallery or camera roll. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
+Your vault copies stay inside KeepMyProof. The original stays in Photos until you remove it: turn on the offer at setup or in Settings and, after you import a photo, it asks whether to remove the original. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
 
 BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
-• Hidden camera roll & photo vault: move sensitive photos, pictures, and screenshots out of your main gallery into an encrypted private picture vault.
+• Hidden camera roll & photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted private picture vault, and remove the originals from Photos if you choose.
 • Organize photos, files, and notes in seven folders with suggested checklists — plus a Private folder for anything else:
   - Custody, divorce & co-parenting records
   - Workplace & HR incident logs
@@ -17,7 +17,7 @@ BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
 • Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.
 • 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.
 
-ZERO CLOUD. ZERO ACCOUNT. ZERO SUBSCRIPTION.
+NO CLOUD ACCOUNT. NO SUBSCRIPTION.
 • No account, no ads, no analytics, and no tracking SDKs.
 • Nothing in your vault is ever uploaded to our servers or sent to any AI service.
 • Free for your first 25 items. Opening your papers, full-folder PDFs, original file exports, encrypted backup, and restore stay free forever.
@@ -28,7 +28,7 @@ Educational and organizational tool only. Not legal, medical, tax, or VA claim a
 
 ## App Store promotional text
 
-Hidden camera roll & locked offline photo vault—kept out of your main Photos. Dated log for custody, HR, IEP, VA & receipts. Free for 25 items; $39.99 once for life.
+Hidden camera roll & locked offline photo vault for private copies of your photos. Dated log for custody, HR, IEP, VA & receipts. Free for 25 items; $39.99 once for life.
 
 ## Privacy (published on keepmyproof.com)
 
