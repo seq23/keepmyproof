@@ -1,0 +1,74 @@
+appId: com.keepmyproof.app
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- extendedWaitUntil:
+    visible: "Continue in English ›"
+    timeout: 90000
+- waitForAnimationToEnd
+
+- scroll
+- scroll
+- extendedWaitUntil:
+    visible: "Restore a backup ›"
+    timeout: 20000
+- tapOn: "Restore a backup ›"
+- waitForAnimationToEnd
+- tapOn: "← Back"
+
+- scrollUntilVisible:
+    element: "Continue in English ›"
+    direction: DOWN
+- tapOn: "Continue in English ›"
+- tapOn:
+    id: "Passcode"
+- inputText: "123456"
+- tapOn:
+    id: "Enter the same six numbers again"
+- inputText: "123456"
+- tapOn: "Choose a passcode for this app"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Save passcode ›"
+    direction: DOWN
+- tapOn: "Save passcode ›"
+- extendedWaitUntil:
+    visible: "Your 12-word recovery phrase"
+    timeout: 60000
+- waitForAnimationToEnd
+- copyTextFrom: "1\\.\\s+[a-z]+"
+- evalScript: ${output.w1 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "2\\.\\s+[a-z]+"
+- evalScript: ${output.w2 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "3\\.\\s+[a-z]+"
+- evalScript: ${output.w3 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "4\\.\\s+[a-z]+"
+- evalScript: ${output.w4 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "5\\.\\s+[a-z]+"
+- evalScript: ${output.w5 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "6\\.\\s+[a-z]+"
+- evalScript: ${output.w6 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "7\\.\\s+[a-z]+"
+- evalScript: ${output.w7 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "8\\.\\s+[a-z]+"
+- evalScript: ${output.w8 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "9\\.\\s+[a-z]+"
+- evalScript: ${output.w9 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "10\\.\\s+[a-z]+"
+- evalScript: ${output.w10 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "11\\.\\s+[a-z]+"
+- evalScript: ${output.w11 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- copyTextFrom: "12\\.\\s+[a-z]+"
+- evalScript: ${output.w12 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- tapOn: "I.ve written them down ›"
+- tapOn:
+    id: "12 words, separated by spaces"
+- inputText: ${[output.w1, output.w2, output.w3, output.w4, output.w5, output.w6, output.w7, output.w8, output.w9, output.w10, output.w11, output.w12].join(' ')}
+- tapOn: "Type your 12 words to confirm"
+- waitForAnimationToEnd
+- tapOn: "Go to Home ›"
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "What you can keep here"
+    timeout: 30000

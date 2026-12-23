@@ -1,0 +1,95 @@
+# Throwaway: one simulator run, before (main) and after (the fix). This branch is never merged.
+name: Proof photos
+on:
+  push:
+    branches: [proof/keep-every-photo]
+permissions:
+  contents: read
+jobs:
+  mutations:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: The types and the new tests pass on the fix as it is
+        run: npm run typecheck && npx tsx --test tests/held-photos.test.ts
+      - name: Undo each fix and watch its test go red
+        run: python3 proof/mutate-kmp-keep-photos.py | tee mutations.txt && ! grep -E '^(GREEN|BAD)' mutations.txt
+  proof:
+    needs: mutations
+    runs-on: macos-26
+    timeout-minutes: 75
+    env:
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_KMP_PREVIEW: '1'
+      MAESTRO_DRIVER_STARTUP_TIMEOUT: '240000'
+      MAESTRO_CLI_NO_ANALYTICS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Generate the iOS project
+        run: npx expo prebuild --platform ios --no-install > prebuild.log 2>&1 || { tail -40 prebuild.log; exit 1; }
+      - uses: actions/cache@v4
+        with:
+          path: ios/Pods
+          key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
+      - name: Install pods
+        run: cd ios && pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
+      - name: Build the fixed app
+        run: bash proof/build.sh
+      - name: Install Maestro
+        run: |
+          curl -fsSL https://get.maestro.mobile.dev | bash > maestro-install.log 2>&1 || { tail -20 maestro-install.log; exit 1; }
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Boot a 390 pt iPhone and add sample pictures
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r '[.devices | to_entries | sort_by(.key)[] | select(.key | test("iOS")) | .value[] | select(.name | test("^iPhone (16e|14|13)$"))] | last | .udid // empty')
+          if [ -z "$udid" ]; then udid=$(xcrun simctl create proof-phone com.apple.CoreSimulator.SimDeviceType.iPhone-16e); fi
+          [ -n "$udid" ] || { echo "NAMED STOP [PROOF_NO_SIMULATOR]"; exit 1; }
+          xcrun simctl boot "$udid"; xcrun simctl bootstatus "$udid" -b > /dev/null
+          xcrun simctl ui "$udid" appearance light
+          xcrun simctl status_bar "$udid" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+          node proof/pictures.mjs
+          xcrun simctl addmedia "$udid" proof/pictures/*.png
+          echo "UDID=$udid" >> "$GITHUB_ENV"
+      - name: After (the fix)
+        id: after
+        run: mkdir -p shots run && touch run/.start && cd run && bash ../proof/run.sh after
+      - name: Build the app as main has it
+        if: always() && env.UDID != ''
+        run: |
+          git checkout origin/main -- app src
+          bash proof/build.sh
+      - name: Before (main)
+        if: always() && env.UDID != ''
+        run: mkdir -p shots run && touch run/.start && cd run && bash ../proof/run.sh before
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-shots
+          path: shots/*.png
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: proof-logs
+          path: |
+            run/maestro-*.log
+            *.log
+            ~/.maestro/tests/
+          retention-days: 7

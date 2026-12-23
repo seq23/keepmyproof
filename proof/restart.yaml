@@ -1,0 +1,40 @@
+appId: com.keepmyproof.app
+---
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible: "Open my vault ›"
+    timeout: 60000
+- tapOn:
+    id: "kmp-passcode"
+- inputText: "123456"
+- tapOn: "Open my vault ›"
+- extendedWaitUntil:
+    notVisible: "Open my vault ›"
+    timeout: 90000
+- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "8 photos are still here.*"
+    timeout: 30000
+- takeScreenshot: ${PHASE}-5-after-restart
+- tapOn:
+    id: "kmp-save"
+- extendedWaitUntil:
+    visible: "Checklist|Keep .* in Photos|How did you hear about KeepMyProof\\?"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "How did you hear about KeepMyProof\\?"
+    commands:
+      - tapOn: "Skip ›"
+- runFlow:
+    when:
+      visible: "Keep it in Photos"
+    commands:
+      - tapOn: "Keep it in Photos"
+- waitForAnimationToEnd
+- takeScreenshot: ${PHASE}-6-saved
+- scroll
+- waitForAnimationToEnd
+- takeScreenshot: ${PHASE}-7-saved-list

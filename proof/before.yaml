@@ -1,0 +1,70 @@
+appId: com.keepmyproof.app
+---
+- tapOn: "Add photos to your vault"
+- waitForAnimationToEnd
+- tapOn: "Choose photos ›"
+- extendedWaitUntil:
+    visible: "(Photo|Screenshot|Image), .*"
+    timeout: 60000
+- waitForAnimationToEnd
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 0
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 1
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 2
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 3
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 4
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 5
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 6
+- tapOn:
+    text: "(Photo|Screenshot|Image), .*"
+    index: 7
+- takeScreenshot: ${PHASE}-1-picker
+- tapOn: "Add|Done"
+- extendedWaitUntil:
+    visible: "Choose photos ›"
+    timeout: 60000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-photo"
+    direction: UP
+- takeScreenshot: ${PHASE}-2-chosen
+- pressKey: home
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Open my vault ›"
+    timeout: 60000
+- takeScreenshot: ${PHASE}-3-locked
+- extendedWaitUntil:
+    visible: "Open my vault ›"
+    timeout: 60000
+- tapOn:
+    id: "kmp-passcode"
+- inputText: "123456"
+- tapOn: "Open my vault ›"
+- extendedWaitUntil:
+    notVisible: "Open my vault ›"
+    timeout: 90000
+- waitForAnimationToEnd
+- takeScreenshot: ${PHASE}-4-after-unlock
+- runFlow:
+    when:
+      visible: "Add photos to your vault"
+    commands:
+      - tapOn: "Add photos to your vault"
+      - waitForAnimationToEnd
+      - takeScreenshot: ${PHASE}-5-add-again
