@@ -4,6 +4,7 @@
 import { AppLock, createLock, type LockRecord, type LockStore } from '../core/lock';
 import { b64, unb64, recoveryKey, type Random } from '../core/crypto';
 import { Vault, type AtomicStore } from '../core/vault';
+import { HeldBatch, type HeldRows } from '../core/pending';
 import { isLang, type Lang } from '../core/model';
 import type { PrefStore } from '../core/original';
 import type { HeardStore } from '../core/heard';
@@ -11,7 +12,16 @@ import type { RatingStore } from '../core/ratingPrompt';
 export const random: Random = n => globalThis.crypto.getRandomValues(new Uint8Array(n));
 const kept = new Map<string, string>();
 let ciphertext: string | null = null;
-const store: AtomicStore = { read: async () => ciphertext, write: async c => { ciphertext = c; } };
+let waiting: string[] = [], mark = false;
+const store: AtomicStore = { read: async () => ciphertext, write: async (c, dropHeld) => { ciphertext = c; if (dropHeld) waiting = []; } };
+const heldRows: HeldRows = {
+  replace: async (count, row) => { waiting = Array.from({ length: count }, (_, i) => row(i)); mark = false; },
+  read: async () => waiting, clear: async () => { waiting = []; mark = false; },
+  mark: async on => { mark = on; }, marked: async () => mark,
+};
+export const held = new HeldBatch(async () => heldRows, async () => {
+  const encoded = kept.get('key'); if (!encoded) throw Error('DEVICE_KEY_MISSING'); return unb64(encoded);
+}, random);
 export const langChoice = {
   read: async (): Promise<Lang | null> => { const v = kept.get('lang'); return isLang(v) ? v : null; },
   write: async (lang: Lang) => { kept.set('lang', lang); },
@@ -50,6 +60,6 @@ export async function adoptRecovery(words: string) { await locks.write({ ...(awa
 export async function bioTypes(): Promise<number[]> { return [2]; }
 export async function changePasscode(current: string, next: string) { await appLock.change(current, next, random); }
 export async function renewRecovery(code: string, words: string) { await appLock.renewRecovery(code, words); }
-export async function eraseAll(code: string) { await appLock.erase(code, async () => { kept.clear(); ciphertext = null; }); }
+export async function eraseAll(code: string) { await appLock.erase(code, async () => { kept.clear(); ciphertext = null; await heldRows.clear(); }); }
 export async function cleanTemps() {}
 export async function cleanStartupTemps() {}

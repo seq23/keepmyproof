@@ -1419,6 +1419,54 @@ export const strings = {
     "已选择 {n} 张照片。每张都单独保存，并以拍摄日期命名。",
     "사진 {n}장을 골랐어요. 한 장씩 따로 저장되고, 찍은 날짜로 이름이 붙어요."
   ],
+  "stillHere": [
+    "{n} photos are still here, not saved yet. Press Save to keep them.",
+    "{n} fotos siguen aquí, sin guardar todavía. Pulse Guardar para conservarlas.",
+    "{n} 张照片还在这里，尚未保存。请按保存。",
+    "사진 {n}장이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "stillHereOne": [
+    "Your photo or file is still here, not saved yet. Press Save to keep it.",
+    "Su foto o archivo sigue aquí, sin guardar todavía. Pulse Guardar para conservarlo.",
+    "您的照片或文件还在这里，尚未保存。请按保存。",
+    "사진이나 파일이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "notStoredYet": [
+    "Not stored on this phone yet: if the app closes before you save, choose them again.",
+    "Aún no está guardado en este teléfono: si la app se cierra antes de guardar, elíjalos otra vez.",
+    "尚未存储在此手机上：如果应用在保存前关闭，请重新选择。",
+    "아직 이 휴대폰에 저장되지 않았어요. 저장하기 전에 앱이 닫히면 다시 골라 주세요."
+  ],
+  "pickLost": [
+    "The app closed before what you were choosing was stored. It is not saved. Choose it again.",
+    "La app se cerró antes de guardar lo que estaba eligiendo. No está guardado. Elíjalo otra vez.",
+    "应用在存储您正在选择的内容之前已关闭。该内容未保存，请重新选择。",
+    "고르던 것을 저장하기 전에 앱이 닫혔어요. 저장되지 않았으니 다시 골라 주세요."
+  ],
+  "heldCheckFailed": [
+    "Couldn't check for photos you chose before. Lock the app and unlock it to try again.",
+    "No se pudo comprobar si había fotos elegidas antes. Bloquee la app y desbloquéela para intentarlo otra vez.",
+    "无法检查您之前选择的照片。请锁定应用后再解锁重试。",
+    "전에 고른 사진을 확인하지 못했어요. 앱을 잠갔다가 다시 잠금 해제해 주세요."
+  ],
+  "photosUnread": [
+    "Not added: {list}. Choose again; a file over 25 MB has to be made smaller first.",
+    "No se añadieron: {list}. Elíjalas otra vez; un archivo de más de 25 MB debe reducirse primero.",
+    "未添加：{list}。请重新选择；超过 25 MB 的文件需先缩小。",
+    "추가되지 않음: {list}. 다시 골라 주세요. 25MB가 넘는 파일은 먼저 줄여야 해요."
+  ],
+  "unreadPhoto": [
+    "photo {n}",
+    "foto {n}",
+    "第 {n} 张照片",
+    "{n}번째 사진"
+  ],
+  "overFree": [
+    "Nothing here is saved yet. Free keeps {limit} items, you have {have}, and these {n} do not fit. Choose fewer, or get Plus. All {n} stay here until you save or cancel.",
+    "Todavía no se ha guardado nada de esto. La versión gratis guarda {limit} elementos, tiene {have} y estos {n} no caben. Elija menos u obtenga Plus. Los {n} siguen aquí hasta que guarde o cancele.",
+    "这里的内容尚未保存。免费版可保存 {limit} 项，您已有 {have} 项，这 {n} 项放不下。请少选一些，或购买 Plus。这 {n} 项会保留到您保存或取消为止。",
+    "아직 아무것도 저장되지 않았어요. 무료는 {limit}개까지인데 {have}개가 있어 {n}개가 들어가지 않아요. 더 적게 고르거나 Plus를 구매하세요. 저장하거나 취소할 때까지 {n}개는 여기 남아요."
+  ],
   "photoTaken": [
     "Photo {date}",
     "Foto {date}",

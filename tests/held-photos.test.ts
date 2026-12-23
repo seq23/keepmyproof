@@ -1,0 +1,182 @@
+// Photos chosen and not saved yet (src/core/pending.ts). A lock, a restart or the phone closing the app must not
+// lose them, nothing is readable on the disk, and whatever cannot be kept is named. Invented papers only.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
+import { runInNewContext } from 'node:vm';
+import ts from 'typescript';
+import * as lock from '../src/core/lock';
+import * as crypto from '../src/core/crypto';
+import * as cleanup from '../src/core/cleanup';
+import * as vaultCore from '../src/core/vault';
+import * as pending from '../src/core/pending';
+import * as model from '../src/core/model';
+import * as backup from '../src/core/backup';
+import { readAssets, type Picked } from '../src/core/camera';
+import { copy } from '../src/strings';
+import { random, draft } from './helpers';
+
+/** The app's own src/native/storage.ts, run over a real SQLite database (node:sqlite stands in for expo-sqlite). */
+function phone(disk = new DatabaseSync(':memory:'), keychain = new Map<string, string>([['kmp-key-v1', crypto.b64(random(32))]])) {
+  const state = { failOn: null as RegExp | null, keychainLocked: false };
+  const sql = (q: string) => { if (state.failOn?.test(q)) throw Error('disk'); return q; };
+  const db = {
+    execAsync: async (q: string) => { disk.exec(sql(q)); },
+    runAsync: async (q: string, ...args: any[]) => { disk.prepare(sql(q)).run(...args); },
+    getFirstAsync: async (q: string, ...args: any[]) => disk.prepare(sql(q)).get(...args) ?? null,
+    getAllAsync: async (q: string, ...args: any[]) => disk.prepare(sql(q)).all(...args),
+    withExclusiveTransactionAsync: async (job: (tx: unknown) => Promise<void>) => {
+      disk.exec('BEGIN IMMEDIATE');
+      try { await job(db); disk.exec('COMMIT'); } catch (e) { disk.exec('ROLLBACK'); throw e; }
+    },
+  };
+  const modules: Record<string, unknown> = {
+    'expo-sqlite': { openDatabaseAsync: async () => db },
+    'expo-secure-store': { WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, getItemAsync: async (k: string) => { if (state.keychainLocked) throw Error('keychain'); return keychain.get(k) ?? null; },
+      setItemAsync: async (k: string, v: string) => { keychain.set(k, v); }, deleteItemAsync: async (k: string) => { keychain.delete(k); } },
+    'expo-crypto': { getRandomBytes: random },
+    'expo-local-authentication': {},
+    'expo-file-system': { File: class {}, Directory: class { uri = 'file:///vault'; create() {} }, Paths: { document: 'file:///doc' } },
+    'react-native': { Platform: { OS: 'android' } },
+    '../core/lock': lock, '../core/crypto': { ...crypto, setPbkdf2: () => {} }, './kdf': {}, '../core/cleanup': cleanup, '../core/vault': vaultCore,
+    '../core/pending': pending, '../core/model': model, '../core/backup': backup, './backup': { excludeFromBackup: async () => true },
+  };
+  const compiled = ts.transpileModule(readFileSync(new URL('../src/native/storage.ts', import.meta.url), 'utf8'), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+  }).outputText;
+  const exports: any = {};
+  runInNewContext(compiled, { exports, console, process: { env: {} }, require: (name: string) => {
+    assert.ok(name in modules, `storage.ts imports ${name}, which this test does not stand in for`); return modules[name];
+  } });
+  const held = exports.held as pending.HeldBatch;
+  const rows = () => disk.prepare('SELECT slot, ciphertext FROM held ORDER BY slot').all() as { slot: number; ciphertext: string }[];
+  return { disk, keychain, state, held, rows, store: () => exports.database() };
+}
+const photo = (n: number): Picked => ({ filename: `kitchen-damage-${n}.jpg`, mime: 'image/jpeg', bytes: crypto.b64(new Uint8Array(200).fill(n)), assetId: `asset-${n}`, takenOn: '2026-12-01' });
+const eight = Array.from({ length: 8 }, (_, i) => photo(i + 1));
+// Cross-realm objects: compare what was stored, not prototypes.
+const plain = (v: unknown) => JSON.parse(JSON.stringify(v));
+
+test('eight photos waiting to be saved survive the app being closed: all of them, in order, with their folder', async () => {
+  const first = phone();
+  await first.store();
+  await first.held.hold({ folder: 'tenant', photos: eight, unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }] });
+  const again = phone(first.disk, first.keychain);
+  const found = plain(await again.held.find());
+  assert.deepEqual(found, { held: { folder: 'tenant', unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }], photos: eight }, lost: false });
+});
+
+test('nothing waiting is readable on the disk: no file name, no photo bytes, no folder', async () => {
+  const p = phone(); await p.store();
+  await p.held.hold({ folder: 'tenant', photos: eight.slice(0, 2), unread: [] });
+  const disk = JSON.stringify(p.rows());
+  for (const secret of ['kitchen-damage', eight[0].bytes.slice(0, 40), 'tenant', 'image/jpeg']) assert.ok(!disk.includes(secret), `the disk holds ${secret}`);
+});
+
+test('a key that cannot be read, or rows that cannot be read, is unknown, never "nothing was waiting"', async () => {
+  const p = phone(); await p.store();
+  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  p.state.keychainLocked = true;
+  await assert.rejects(p.held.find(), /keychain/);
+  p.state.keychainLocked = false; p.state.failOn = /SELECT ciphertext FROM held/;
+  await assert.rejects(p.held.find(), /disk/);
+  p.state.failOn = null;
+  assert.equal((await p.held.find()).held?.photos.length, 8, 'and the photos are still there afterwards');
+});
+
+test('rows that another key sealed are reported as lost and left where they are', async () => {
+  const p = phone(); await p.store();
+  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  p.keychain.set('kmp-key-v1', crypto.b64(random(32)));
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: true });
+  assert.equal(p.rows().length, 9);
+});
+
+test('an app closed while the phone\'s picker was open says so once', async () => {
+  const p = phone(); await p.store();
+  await p.held.choosing(true);
+  const again = phone(p.disk, p.keychain); await again.store();
+  assert.deepEqual(plain(await again.held.find()), { held: null, lost: true });
+  assert.deepEqual(plain(await again.held.find()), { held: null, lost: false });
+  await again.held.choosing(true); await again.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  assert.equal((await again.held.find()).lost, false, 'holding the pick takes the mark off');
+});
+
+test('a drop asked for after a hold is never overtaken by it', async () => {
+  const p = phone(); await p.store();
+  await Promise.all([p.held.hold({ folder: 'tenant', photos: eight, unread: [] }), p.held.drop()]);
+  assert.equal(p.rows().length, 0);
+});
+
+test('saving puts the photos in the vault and takes them off the waiting list in one step, or neither', async () => {
+  const p = phone(); const store = await p.store();
+  const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
+  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  const drafts = eight.map(x => draft({ folder: 'tenant', kind: 'photo', filename: x.filename, mime: x.mime, bytes: x.bytes }));
+  p.state.failOn = /DELETE FROM held/;
+  await assert.rejects(vault.addMany(drafts, false, true), /disk/);
+  assert.equal(p.rows().length, 9, 'still waiting');
+  p.state.failOn = null;
+  const again = new vaultCore.Vault(store, random(32), random);
+  assert.equal(p.disk.prepare('SELECT COUNT(*) AS n FROM vault').get()!.n, 0, 'and nothing was half saved'); void again;
+  await vault.addMany(drafts, false, true);
+  assert.equal(vault.snapshot().items.length, 8);
+  assert.equal(p.rows().length, 0, 'saved photos do not come back and save twice');
+});
+
+test('the free limit saves none of a batch that does not fit, and the whole batch stays waiting', async () => {
+  const p = phone(); const store = await p.store();
+  const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
+  for (let i = 0; i < 20; i++) await vault.add(draft(), false);
+  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await assert.rejects(vault.addMany(eight.map(() => draft({ folder: 'tenant' })), false, true), /ITEM_LIMIT/);
+  assert.equal(vault.snapshot().items.length, 20);
+  assert.equal(p.rows().length, 9);
+});
+
+test('Erase everything also erases what was waiting', async () => {
+  const p = phone(); const store = await p.store();
+  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await store.erase();
+  assert.equal(p.rows().length, 0);
+});
+
+test('a photo that cannot be read never takes the others with it, and is named by its place and file name', async () => {
+  const assets = [1, 2, 3].map(n => ({ uri: `file:///${n}.jpg`, mimeType: 'image/jpeg', fileName: n === 2 ? 'IMG_0002.jpg' : null }));
+  const got = await readAssets(assets, async uri => { if (uri.includes('/2.')) throw Error('gone'); if (uri.includes('/3.')) throw Error('FILE_TOO_LARGE'); return new Uint8Array([1]); });
+  assert.equal(got.picked.length, 1);
+  assert.deepEqual(got.unread, [{ n: 2, name: 'IMG_0002.jpg', tooLarge: false }, { n: 3, name: null, tooLarge: true }]);
+});
+
+test('the notes about waiting photos fill in their numbers and names in every language', () => {
+  for (const lang of model.LANGS) {
+    const t = copy(lang);
+    for (const line of [t('stillHere', { n: 8 }), t('overFree', { limit: 25, have: 20, n: 8 }), t('photosUnread', { list: 'IMG_2.jpg' })]) assert.doesNotMatch(line, /[{}]/, `${lang}: ${line}`);
+    assert.match(t('overFree', { limit: 25, have: 20, n: 8 }), /25[\s\S]*20[\s\S]*8|20[\s\S]*8[\s\S]*25|8[\s\S]*20[\s\S]*25|25[\s\S]*8[\s\S]*20/, `${lang} says all three numbers`);
+    assert.match(t('photosUnread', { list: 'IMG_2.jpg' }), /IMG_2\.jpg/);
+  }
+});
+
+// The screen (app/index.tsx) has no test renderer: these read the source. The same steps run for real on the
+// Simulator and in the web build (the PR's pictures).
+const app = readFileSync('app/index.tsx', 'utf8');
+const between = (from: string, to: string) => { const a = app.indexOf(from), b = app.indexOf(to, a + from.length); assert.ok(a > 0 && b > a, from); return app.slice(a, b); };
+
+test('locking the app keeps what was chosen and not saved (it cleared it: the lost photos)', () => {
+  const body = between('function lock() {', '\n  useEffect(');
+  assert.doesNotMatch(body, /setPicked|setReplacement|setUnread|leavePicked|held\.drop/);
+});
+
+test('every unlock brings the waiting photos back, and a pick is sealed before the next step', () => {
+  assert.match(between('const acceptVault', 'function lock()'), /void bringBack\(\);/);
+  assert.match(between('async function accept(', 'function show('), /await keep\(\{ folder: draftNow\(\)\.folder, photos: got, unread: missed \}\);/);
+  assert.match(between('async function bringBack()', 'function leavePicked'), /device\.held\.find\(\)[\s\S]*t\('heldCheckFailed'\)[\s\S]*t\('pickLost'\)[\s\S]*setScreen\('add'\)/);
+});
+
+test('a save that finishes after a lock does not leave the same photos ready to save again', () => {
+  const save = between('async function saveDraft', 'async function pick(');
+  assert.match(save, /vault\.addMany\(drafts, ent\.plus, picked\.length > 0\)/);
+  assert.ok(save.indexOf('leavePicked()') > 0 && save.indexOf('leavePicked()') < save.indexOf('vaultRef.current !== vault'));
+  assert.match(save, /resume\.current = 'folder'/);
+});

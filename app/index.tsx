@@ -18,7 +18,8 @@ import { purchases } from '../src/billing/revenuecat';
 import { ReviewCode } from '../src/billing/ReviewCode';
 import * as device from '../src/native/storage';
 import * as files from '../src/native/files';
-import { cameraStep, photoTitle } from '../src/core/camera';
+import { cameraStep, photoTitle, type Unread } from '../src/core/camera';
+import type { Found, Held } from '../src/core/pending';
 import type { Picked } from '../src/native/files';
 import * as photos from '../src/native/photos';
 import * as review from '../src/native/review';
@@ -62,6 +63,10 @@ export default function App() {
   const [dateError, setDateError] = useState(''), [tagInput, setTagInput, tagInputNow] = useTyped('');
   // Several photos picked at once (finding 5); a replacement file while changing an item (finding 7).
   const [picked, setPicked] = useState<Picked[]>([]), [replacement, setReplacement] = useState<Replacement|null>(null);
+  // Chosen and not saved yet (src/core/pending.ts): which could not be read, whether they came back after a lock,
+  // and whether this phone holds a sealed copy.
+  const [unread, setUnread] = useState<Unread[]>([]), [still, setStill] = useState(false), [unstored, setUnstored] = useState(false);
+  const waiting = useRef({ picked, unread }); waiting.current = { picked, unread };
   const [query, setQuery] = useState(''), [tagPick, setTagPick] = useState<string|null>(null);
   const [withHistory, setWithHistory] = useState(false), [backupShared, setBackupShared] = useState(false);
   const [wordsMode, setWordsMode] = useState<'setup'|'renew'>('setup'), [currentCode, setCurrentCode, currentCodeNow] = useTyped('');
@@ -97,12 +102,14 @@ export default function App() {
   const billing = purchases();
   const acceptVault = (v: Vault) => whenActive(AppState, () => mounted.current, () => {
     vaultRef.current = v; setVault(v); setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); autoBio.current = false; setScreen(resume.current);
+    void bringBack();
   }, () => v.lock());
   function lock() {
     resume.current = ['home','folder','add','detail','pdf','backup','restore','settings','plus','custom','heard'].includes(screenRef.current) ? screenRef.current : 'home';
     setViewUri(null);
     vaultRef.current?.lock(); vaultRef.current = undefined; setVault(undefined); setScreen('lock');
-    setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); setError(''); setNotice(''); setConfirm(null); setOffer(null); setPicked([]); setReplacement(null);
+    setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); setError(''); setNotice(''); setConfirm(null); setOffer(null);
+    // What was chosen and not saved (picked, replacement) stays: it is the person's, and no screen shows it until the unlock.
     if (!sharing.current) void device.cleanTemps().catch(() => {});
   }
   useEffect(() => {
@@ -159,7 +166,8 @@ export default function App() {
     try { await afterPaint(); await flushFields(); await job(); refresh(n => n+1); }
     catch (e) {
       const key = (e as Error).message;
-      if (key === 'ITEM_LIMIT' || key === 'PLUS_REQUIRED') navigate('plus');
+      // From the Add screen, Back returns to it: what was chosen is still waiting there.
+      if (key === 'ITEM_LIMIT' || key === 'PLUS_REQUIRED') { if (screenRef.current === 'add') setPlusBack('add'); navigate('plus'); }
       // A refused passcode or recovery phrase says how long to wait, in seconds or minutes (finding 10).
       else if (e instanceof LockError && e.seconds > 0) setError(`${e.seconds > 120 ? t('waitMinutes', { n: Math.ceil(e.seconds / 60) }) : t('waitSeconds', { n: e.seconds })}`);
       else if (!(e as { userCancelled?: boolean }).userCancelled) setError(t(key in strings ? key as StringKey : key === 'REVENUECAT_KEY_MISSING' ? 'mock' : 'error'));
@@ -206,7 +214,7 @@ export default function App() {
     else if (screen === 'changeCode' || screen === 'renew' || screen === 'erase') navigate('settings');
     else if (screen === 'setup') navigate('first');
     else if (screen === 'reset') navigate('lock');
-    else if (screen === 'add' || screen === 'detail' || screen === 'pdf') navigate('folder');
+    else if (screen === 'add' || screen === 'detail' || screen === 'pdf') { if (screen === 'add') leavePicked(); navigate('folder'); }
     else if (screen === 'restore') navigate(vault ? 'backup' : 'first');
     else if (screen === 'heard') navigate(heardFrom);
     else if (screen === 'plus' && plusBack === 'add') { setPlusBack('home'); navigate('add'); }
@@ -221,6 +229,13 @@ export default function App() {
     return f ? f.display_name[lang] : state?.folders.find(x => x.id === id)?.title ?? '';
   };
   const title = folderName(folder);
+  const overFree = !ent.plus && !editing && !!state && picked.length > 1 && state.items.length + picked.length > FREE_LIMIT;
+  const overCard = overFree && <Card tone="gold"><P id="kmp-over-free">{t('overFree', { limit: FREE_LIMIT, have: state.items.length, n: picked.length })}</P></Card>;
+  const waitingCards = <>
+    {still && picked.length > 0 && <Card tone="ok"><P id="kmp-still-here">{picked.length > 1 ? t('stillHere', { n: picked.length }) : t('stillHereOne')}</P></Card>}
+    {unstored && <Card tone="gold"><P id="kmp-not-stored">{t('notStoredYet')}</P></Card>}
+    {unread.length > 0 && <Card tone="red"><P id="kmp-unread">{t('photosUnread', { list: unread.map(u => `${t('unreadPhoto', { n: u.n })}${u.name ? ` (${u.name})` : ''}`).join(', ') })}</P></Card>}
+    {overCard}</>;
   const backTitle = backName((launchFolders.find(f => f.id === folder)?.short_name as Labels | undefined)?.[lang] ?? title);
   const lines = state ? folderLines(state, folder, lang) : [];
   const folderItems = state?.items.filter(i => i.folder === folder).sort(newestFirst) ?? [];
@@ -243,14 +258,14 @@ export default function App() {
   const shownFolders = state ? [...appFolders.map(f => ({ id:f.id })), ...state.folders].filter(f => !state.hidden.includes(f.id) || f.id === draft.folder) : [];
   function addTo(id: string, kind: Draft['kind'] = 'note') {
     if (!state || !mayAdd(state.items.length, ent.plus)) { navigate('plus'); return; }
-    setFolder(id); setDraft({ ...blankDraft(id), kind }); setPicked([]); setReplacement(null); setDateInput(''); setTimeInput(''); setDateError(''); setTagInput('');
+    setFolder(id); setDraft({ ...blankDraft(id), kind }); leavePicked(); setReplacement(null); setDateInput(''); setTimeInput(''); setDateError(''); setTagInput('');
     setUnknown(false); setEditing(false); navigate('add');
   }
   function startEdit(i: Item) {
     setDraft({ folder:i.folder, checklist:i.checklist, kind:i.kind, title:i.title, note:i.note, happenedOn:i.happenedOn,
       filename:i.filename, mime:i.mime, bytes:i.bytes, tags:i.tags });
     setDateInput(i.happenedOn ? inputDate(i.happenedOn) : ''); setTimeInput(i.happenedOn ? inputTime(i.happenedOn) : ''); setDateError('');
-    setTagInput(i.tags.join(', ')); setPicked([]); setReplacement(null);
+    setTagInput(i.tags.join(', ')); leavePicked(); setReplacement(null);
     setUnknown(false); setEditing(true); navigate('add');
   }
   async function saveDraft() {
@@ -270,12 +285,14 @@ export default function App() {
       const base = { ...draft, title:draft.title.trim(), happenedOn, tags, takenOn: picked[0]?.takenOn ?? null };
       const drafts = several ? picked.map((p, n) => ({ ...base, filename:p.filename, mime:p.mime, bytes:p.bytes, takenOn:p.takenOn ?? null,
         title: base.title ? `${base.title} (${n+1})` : photoTitle(p, date => t('photoTaken', { date }), LOCALE[lang]) })) : [base];
-      savedIds = await vault.addMany(drafts, ent.plus);
+      savedIds = await vault.addMany(drafts, ent.plus, picked.length > 0);
     }
-    const assetIds = picked.map(p => p.assetId).filter((a): a is string => !!a); setPicked([]); setReplacement(null);
+    const assetIds = picked.map(p => p.assetId).filter((a): a is string => !!a); leavePicked(); setReplacement(null);
     const ask = savedIds.length > 0 && assetIds.length === savedIds.length && assetIds.every(assetId => shouldOffer({ pref:removePref, kind:draft.kind, assetId, editing, systemConfirm:photos.systemConfirm }));
-    if (vaultRef.current !== vault) return;
-    setFolder(draft.folder); setDraft(blankDraft(draft.folder)); navigate('folder');
+    setFolder(draft.folder); setDraft(blankDraft(draft.folder));
+    // Locked while saving: it is saved, so the unlock lands on the folder, never on a filled Add screen that would save it twice.
+    if (vaultRef.current !== vault) { resume.current = 'folder'; return; }
+    navigate('folder');
     if (ask) setOffer({ assetIds, itemIds:savedIds });
     // "How did you hear about KeepMyProof?" comes after the first save, not before it (finding 18).
     else if (first && heard === null) { setHeardFrom('folder'); navigate('heard'); }
@@ -283,22 +300,66 @@ export default function App() {
     else if (!editing) void review.askForRatingAfterWin({ kind: 'save', itemCount: vault.snapshot().items.length });
   }
   async function pick(replace: boolean) {
-    const got = await files.pickAttachment(draft.kind === 'photo', draft.kind === 'photo' && !replace); if (!got?.length) return;
-    accept(got, replace);
+    const photo = draft.kind === 'photo';
+    await choosing(replace, async () => {
+      const got = await files.pickAttachment(photo, photo && !replace);
+      if (got) await accept(got.picked, got.unread, replace);
+    });
+  }
+  // Marked while the phone's own screen is open, so an app closed underneath it says "choose it again", not nothing.
+  async function choosing(replace: boolean, job: () => Promise<void>) {
+    if (!replace) await device.held.choosing(true).catch(() => {});
+    try { await job(); } finally { if (!replace) await device.held.choosing(false).catch(() => {}); }
   }
   /** A picked or taken file becomes the draft's file; one photo nobody named is titled by photoTitle. */
-  function accept(got: files.Picked[], replace: boolean) {
+  async function accept(got: files.Picked[], missed: Unread[], replace: boolean) {
+    setUnread(missed);
+    if (!got.length) return;
     if (replace) { const { filename, mime, bytes } = got[0]; setReplacement({ filename, mime, bytes }); setDraft(d => ({ ...d, filename, mime, bytes })); return; }
+    setStill(false); show(got);
+    await keep({ folder: draftNow().folder, photos: got, unread: missed });
+  }
+  function show(got: files.Picked[]) {
     setPicked(got); const { filename, mime, bytes } = got[0];
     setDraft(d => ({ ...d, filename, mime, bytes, title: got.length > 1 ? d.title : d.title || photoTitle(got[0], date => t('photoTaken', { date }), LOCALE[lang]) }));
+  }
+  async function keep(held: Held) {
+    try { await device.held.hold(held); setUnstored(false); } catch { setUnstored(true); }
+  }
+  // What was chosen before a lock, or before the app closed, comes back after the unlock and never before it.
+  async function bringBack() {
+    const now = waiting.current;
+    if (now.picked.length) {
+      if (resume.current !== 'plus') setScreen('add');
+      setStill(true); await keep({ folder: draftNow().folder, photos: now.picked, unread: now.unread }); return;
+    }
+    let found: Found;
+    try { found = await device.held.find(); } catch { setNotice(t('heldCheckFailed')); return; }
+    if (found.lost) setNotice(t('pickLost'));
+    if (!found.held?.photos.length) return;
+    const { folder: into, photos: kept, unread: missed } = found.held;
+    setFolder(into); setDraft({ ...blankDraft(into), kind: kept[0].mime.startsWith('image/') ? 'photo' : 'file' });
+    setDateInput(''); setTimeInput(''); setDateError(''); setTagInput(''); setUnknown(false); setEditing(false);
+    show(kept); setUnread(missed); setStill(true); setScreen('add');
+  }
+  // Leaving the Add screen by Save, Cancel or Back is the only way chosen photos are let go. Rows that could
+  // not be read were never shown, so they are not dropped here.
+  function leavePicked() {
+    const had = waiting.current.picked.length || waiting.current.unread.length;
+    setPicked([]); setUnread([]); setStill(false); setUnstored(false);
+    if (had) void device.held.drop().catch(() => setError(t('error')));
   }
   // Camera straight into the vault (permission asked on this tap only). Turned off or no camera: the person
   // is told why and the photo library opens instead, so the add carries on.
   async function snap() {
-    const step = cameraStep(await files.takePhoto());
-    if (!step) return;
-    if ('fallback' in step) { setNotice(t(step.fallback)); return pick(false); }
-    accept(step.picked, false);
+    let fallback: 'cameraOff' | 'cameraNone' | undefined;
+    await choosing(false, async () => {
+      const step = cameraStep(await files.takePhoto());
+      if (!step) return;
+      if ('fallback' in step) { fallback = step.fallback; return; }
+      await accept(step.picked, [], false);
+    });
+    if (fallback) { setNotice(t(fallback)); await pick(false); }
   }
   async function share(job: () => Promise<void>) { sharing.current = true; try { await job(); } finally { sharing.current = false; await device.cleanTemps(); } }
   // Every button made here carries the test id kmp-<its string key> (the device gate finds it by that, never by its words).
@@ -440,11 +501,11 @@ export default function App() {
           {i.tags.length > 0 && <P muted>{t('tagsShown')}: {i.tags.join(', ')}</P>}</View></View>
       {btn('open', () => { setItemId(i.id); setViewUri(null); navigate('detail'); })}</Card>) : <P muted>{t('empty')}</P>}
     {btn('folderPdf', () => { setSelection(false); setCover(''); setSelected(folderItems.map(i => i.id)); setWithHistory(false); navigate('pdf'); })}<P muted>{t(folderFoot(folder))}</P>{btn('add', () => addTo(folder), false, true)}</>;
-  else if (screen === 'add') body = <><P heading>{editing ? t('edit'):t('addTo',{ folder:title })}</P>
+  else if (screen === 'add') body = <><P heading>{editing ? t('edit'):t('addTo',{ folder:title })}</P>{waitingCards}
     {/* Which folder: asked on every add and change, starting from the neutral one (findings 1, 7). */}
     <P section>{t('whichFolder')}</P>
     {shownFolders.map(f => <Button quiet key={f.id} checked={draft.folder === f.id} title={`${draft.folder === f.id ? '✓':'○'} ${folderName(f.id)}`} onPress={() => { setFolder(f.id); setDraft(d => ({...d,folder:f.id,checklist:null})); }} />)}
-    {!editing && <View style={styles.row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={styles.flex}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { setPicked([]); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
+    {!editing && <View style={styles.row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={styles.flex}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { leavePicked(); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
     {draft.kind !== 'note' && <>{!editing && draft.kind === 'photo' && btn('takePhoto', doRun(snap, 'workingCamera'))}
       {!editing && btn(draft.kind === 'photo' ? 'pickPhoto':'pick', doRun(() => pick(false), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}
       {editing && btn('replaceFile', doRun(() => pick(true), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}{editing && replacement && <P muted>{t('replaceKept')}</P>}
@@ -457,7 +518,7 @@ export default function App() {
     {ent.plus ? <Field label={t('tags')} value={tagInput} onChange={setTagInput} />
       : <Button quiet title={t('tagsLocked')} onPress={() => { void flushFields().then(() => { setPlusBack('add'); navigate('plus'); }); }} disabled={busy} />}
     <P muted>{t('addingDate')}</P>
-    {btn('cancel', () => { setDraft(blankDraft(folder)); setPicked([]); setReplacement(null); navigate(editing ? 'detail' : 'folder'); },true)}</>;
+    {btn('cancel', () => { setDraft(blankDraft(folder)); leavePicked(); setReplacement(null); navigate(editing ? 'detail' : 'folder'); },true)}</>;
   else if (screen === 'detail' && item) body = <><P muted>{title}</P><P heading>{item.title}</P><Card>
     <P>{t('happened')}: {displayDay(item.happenedOn)} {item.happenedOn ? t('yourDate'):''}</P><P>{t('saved')}: {displayDate(item.savedOn)}</P>
     <P>{t('changed')}: {item.changedOn ? displayDate(item.changedOn):t('never')}</P></Card>
@@ -547,6 +608,7 @@ export default function App() {
     {btn('eraseNow', doRun(async () => {
       await device.eraseAll(currentCodeNow());
       vaultRef.current?.lock(); vaultRef.current = undefined; setVault(undefined); setCurrentCode(''); setBiometric(false); setHeard(null); setSample(false);
+      setPicked([]); setUnread([]); setStill(false); setUnstored(false); setReplacement(null); setDraft(blankDraft(DEFAULT_ADD_FOLDER));
       setRemovePref(DEFAULT_REMOVE_PREF); setBackupShared(false); resume.current = 'home'; navigate('first'); setNotice(t('erased'));
     }), false, false, true)}{btn('cancel', () => navigate('settings'), true)}</>;
   else if (screen === 'heard') body = <><P heading>{t('heardTitle')}</P><P muted>{t('heardOptional')}</P>
@@ -561,7 +623,7 @@ export default function App() {
   else if (screen === 'custom') body = <><P heading>{t('makeOwn')}</P><Field label={t('folderName')} value={newFolder} onChange={setNewFolder} />
     {btn('createFolder',doRun(async () => { const id = await vault.addFolder(newFolderNow().trim(),ent.plus);setFolder(id);setNewFolder('');navigate('folder'); }), false, true)}</>;
   else if (screen === 'plus') { const page = plusPage(ent.plus);
-    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
+    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{plusBack === 'add' && overCard}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
     {!ent.plus && <><P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
     <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('plusLines')}</P></Card><Card><P>{t('selectedPdf')}</P></Card></>}
     {/* A member is never asked to pay again (finding 6); the price, Restore, Terms · Privacy once, Not now last (finding 12). */}
