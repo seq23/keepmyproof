@@ -114,6 +114,19 @@
     "label": "Get the free printable checklists",
     "url": "https://keepmyproof.com/checklists"
   },
+  "languages": {
+    "es": {
+      "action": {
+        "label": "Listas gratis para imprimir",
+        "url": "https://keepmyproof.com/es/listas"
+      },
+      "home_url": "/es/",
+      "section_url": "/es/guias",
+      "section_name": "Guías",
+      "header_html": "<header><a class=\"mark\" href=\"/es/\"><img src=\"/icon-192.png\" alt=\"\" role=\"presentation\" width=\"28\" height=\"28\">KeepMyProof</a><nav aria-label=\"Principal\"><a class=\"lang\" href=\"/es/listas\">Listas gratis</a></nav></header>",
+      "footer_html": "<footer><p>Solo para información. No es asesoría legal. KeepMyProof no es un bufete y no está afiliado al VA, a ningún tribunal ni a ninguna escuela.</p><p class=\"fact\">KeepMyProof es una bóveda privada que oculta sus fotos y documentos en su teléfono, cifrados, sin cuenta y sin anuncios. Además guarda papeles de divorcio, custodia, trabajo, reclamos del VA, albacea e IEP en carpetas con listas. Gratis hasta 25 documentos. En inglés, español, chino y coreano.</p><p>KeepMyProof es un producto de <a href=\"https://billionairehighperformancecoach.com/spry-labs\">Spry Labs</a>.</p></footer>"
+    }
+  },
   "allowed_link_targets": [
     "https://keepmyproof.com",
     "https://www.va.gov",
