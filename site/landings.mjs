@@ -45,7 +45,7 @@ const APP = {
 };
 const IPHONE = {
   en: 'On iPhone, if you turn on the offer at setup or in Settings, then after you add a photo from your library KeepMyProof asks "Remove the original from Photos?". Keep it in Photos is the first choice; if you tap Remove, your iPhone asks you to confirm, and the photo stays in Recently Deleted for 30 days. On Android, delete the original in Google Photos yourself.',
-  es: 'En iPhone, si activa esa opción al configurar la app o en Ajustes, después de agregar una foto de su fototeca KeepMyProof pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción; si toca Quitar, su iPhone le pide confirmar, y la foto queda en Eliminado recientemente durante 30 días. En Android, borre usted el original en Google Fotos.',
+  es: 'En iPhone, si activa esa opción al configurar la app o en Ajustes, después de agregar una foto de su fototeca KeepMyProof pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción; si toca Quitar, su iPhone le pide confirmar, y la foto queda en el álbum Eliminado durante 30 días. En Android, borre usted el original en Google Fotos.',
 };
 export const LIMITS = {
   en: ['Anyone who knows your passcode can open the app, so use one only you know.', 'The app shows on your home screen like any app; it is not hidden from the phone.', 'Deleting a photo is not a guarantee that no copy is left anywhere: backups, shared albums and other devices can keep copies.'],
@@ -80,7 +80,7 @@ export const VAULT_HUB = {
     limitsH: 'Lo que la bóveda no hace', pagesH: 'Guías y páginas de la bóveda', iphone: IPHONE.es,
     faq: [
       ['¿KeepMyProof es una bóveda de fotos?', 'Sí, y más: bloquea fotos y capturas como una bóveda de fotos, y además guarda cartas, escaneos, archivos y notas en carpetas con listas. Cada documento tiene la fecha en que pasó junto a la fecha en que lo guardó, y una carpeta se convierte en un PDF cuando un abogado, la escuela o un representante del VA lo pide.'],
-      ['¿Saca las fotos de mi carrete?', 'En iPhone, si activa esa opción en Ajustes, después de agregar una foto le ofrece quitar el original de Fotos; no se quita nada a menos que toque Quitar y su iPhone lo confirme, y la foto queda en Eliminado recientemente durante 30 días. En Android, la app guarda su propia copia y usted borra el original en Google Fotos.'],
+      ['¿Saca las fotos de mi carrete?', 'En iPhone, si activa esa opción en Ajustes, después de agregar una foto le ofrece quitar el original de Fotos; no se quita nada a menos que toque Quitar y su iPhone lo confirme, y la foto queda en el álbum Eliminado durante 30 días. En Android, la app guarda su propia copia y usted borra el original en Google Fotos.'],
       ['¿La bóveda es gratis?', 'Sí, para sus primeros 25 documentos. En el plan gratis ya no puede agregar más al llegar a 25, pero ver, hacer PDF, exportar, respaldar y restaurar nunca se bloquean. KeepMyProof Plus agrega documentos ilimitados, carpetas y etiquetas propias, y PDF de un rango de fechas con portada. ' + storeLine('es') + ''],
     ],
   },
@@ -195,12 +195,12 @@ export const LANDINGS_BASE = [
         { h: '¿Cómo oculto una foto en iPhone?', a: 'Use Ocultar en la app Fotos.', steps: ['Abra Fotos y busque la foto.', 'Mantenga el dedo sobre ella, o ábrala y toque el botón Más.', 'Toque Ocultar y confirme. Pasa al álbum Oculto, en Utilidades.'] },
         { h: '¿Cómo bloqueo u oculto el álbum Oculto?', a: 'Está bloqueado de forma predeterminada desde iOS 16; también puede desactivarlo en Ajustes.', steps: ['Abra Ajustes, luego Apps y luego Fotos.', 'Desactive Mostrar álbum Oculto para quitarlo de Fotos hasta que lo vuelva a activar.'] },
         { h: '¿Cuándo conviene una bóveda privada en vez del álbum Oculto?', a: 'Cuando las fotos son registros que va a necesitar, con documentos al lado.', list: ['El álbum Oculto solo guarda fotos, junto a sus otras fotos.', APP.es, IPHONE.es] },
-        { h: '¿Qué no hace ocultar?', a: 'Ocultar no es borrar.', list: ['Con Fotos de iCloud, una foto oculta también queda oculta en sus otros dispositivos, no borrada (Apple).', 'Quien pueda desbloquear el álbum Oculto o sepa su código puede verla.', 'Las fotos borradas quedan en Eliminado recientemente durante 30 días (Apple).'] },
+        { h: '¿Qué no hace ocultar?', a: 'Ocultar no es borrar.', list: ['Con Fotos de iCloud, una foto oculta también queda oculta en sus otros dispositivos, no borrada (Apple).', 'Quien pueda desbloquear el álbum Oculto o sepa su código puede verla.', 'Las fotos borradas quedan en el álbum Eliminado durante 30 días (Apple).'] },
       ],
       faq: [
         ['¿El álbum Oculto del iPhone está bloqueado?', 'Sí. Apple dice que desde iOS 16 el álbum Oculto está bloqueado de forma predeterminada y se abre con Face ID o Touch ID después de tocar Ver álbum. Si además desactiva Mostrar álbum Oculto en Ajustes, el álbum no aparece en Fotos hasta que lo vuelva a activar.'],
         ['¿También puedo ocultar documentos en iPhone?', 'La app Archivos no tiene una carpeta oculta, pero Apple permite bloquear Archivos con Face ID u ocultarla en una carpeta Oculto bloqueada de la biblioteca de apps. KeepMyProof guarda documentos, escaneos y capturas juntos en carpetas, con su propio código, Face ID o huella, y la fecha de cada uno.'],
-        ['¿KeepMyProof borra la foto original?', 'Solo si usted lo pide. Si activa esa opción en Ajustes, después de agregar una foto de su fototeca pregunta si quita el original de Fotos; Dejarla en Fotos es la primera opción, y su iPhone le pide confirmar. La foto queda en Eliminado recientemente durante 30 días, donde todavía puede recuperarla.'],
+        ['¿KeepMyProof borra la foto original?', 'Solo si usted lo pide. Si activa esa opción en Ajustes, después de agregar una foto de su fototeca pregunta si quita el original de Fotos; Dejarla en Fotos es la primera opción, y su iPhone le pide confirmar. La foto queda en el álbum Eliminado durante 30 días, donde todavía puede recuperarla.'],
       ],
     },
   },
@@ -314,12 +314,12 @@ export const LANDINGS_BASE = [
       sections: [
         { h: '¿Cómo oculto fotos en iPhone?', a: 'Páselas al álbum Oculto.', steps: ['En Fotos, toque Seleccionar y elija las fotos.', 'Toque el botón Más, luego Ocultar, y confirme.', 'Ahora solo se ven en el álbum Oculto bloqueado.'] },
         { h: '¿Cómo oculto fotos en Android?', a: 'Páselas a la Carpeta bloqueada de Google Fotos.', steps: ['En Google Fotos, seleccione las fotos.', 'Toque Más y luego Mover a Carpeta bloqueada.', 'Ahora solo se ven en la Carpeta bloqueada, que se abre con su bloqueo de pantalla.'] },
-        { h: '¿Cómo las saco del carrete para siempre?', a: 'Guarde una copia en una bóveda y luego borre el original.', steps: ['Agregue la foto a una carpeta de KeepMyProof y escriba la fecha en que pasó.', 'En iPhone, active esa opción en Ajustes y toque Quitar cuando la app pregunte por el original; luego confirme.', 'En Android, borre usted el original en Google Fotos.', 'Vacíe Eliminado recientemente o la papelera solo cuando esté seguro.'] },
+        { h: '¿Cómo las saco del carrete para siempre?', a: 'Guarde una copia en una bóveda y luego borre el original.', steps: ['Agregue la foto a una carpeta de KeepMyProof y escriba la fecha en que pasó.', 'En iPhone, active esa opción en Ajustes y toque Quitar cuando la app pregunte por el original; luego confirme.', 'En Android, borre usted el original en Google Fotos.', 'Vacíe el álbum Eliminado o la papelera solo cuando esté seguro.'] },
         { h: '¿Qué debo revisar primero?', a: 'Que no pierda nada que pueda necesitar.', list: ['Algunos registros también necesitan el mensaje o archivo original; pregunte a un abogado antes de borrar algo que pueda importar en un caso.', 'Los álbumes compartidos y otros dispositivos pueden guardar sus propias copias.', IPHONE.es] },
       ],
       faq: [
         ['¿Ocultar una foto la quita del carrete?', 'La quita de la vista principal. En iPhone, una foto oculta solo se ve en el álbum Oculto bloqueado; en Android, una foto en la Carpeta bloqueada solo se ve ahí. Ninguna está borrada: sigue en el teléfono, y con Fotos de iCloud la foto oculta también queda oculta en sus otros dispositivos.'],
-        ['¿Cuánto tiempo quedan las fotos borradas en iPhone?', 'Apple guarda las fotos y videos borrados en el álbum Eliminado recientemente durante 30 días, y ahí puede recuperarlos hasta entonces. Después de 30 días se borran para siempre. También puede borrarlos antes desde Eliminado recientemente. KeepMyProof le avisa de los 30 días antes de quitar un original de Fotos.'],
+        ['¿Cuánto tiempo quedan las fotos borradas en iPhone?', 'Apple guarda las fotos y videos borrados en el álbum Eliminado durante 30 días, y ahí puede recuperarlos hasta entonces. Después de 30 días se borran para siempre. También puede borrarlos antes desde el álbum Eliminado. KeepMyProof le avisa de los 30 días antes de quitar un original de Fotos.'],
         ['¿Puedo mantener las capturas fuera del carrete de ahora en adelante?', 'Una captura siempre llega primero a Fotos. Agréguela a una carpeta de KeepMyProof poco después de tomarla; en iPhone, con esa opción activada en Ajustes, la app luego le ofrece quitar el original. Hacerlo de una vez cada semana mantiene su carrete limpio y sus registros en un solo lugar.'],
       ],
     },

@@ -1,8 +1,8 @@
 // THE STORE SCREENSHOT STORYBOARD (docs/store-screenshots.md): one benefit headline and one short line per shot, in every
 // listed language (a "|" in a headline or line marks where a line may break: Chinese has no spaces), and which Simulator screen (scripts/store/shots.ts) each shot shows. Every claim is true of the
 // built app (store/en.md) and kept inside the risk brain: no competitor named, no "best" or "most secure", no
-// "bank-level" or "military-grade", no legal outcome. The price is written "US$39.99" because other storefronts set
-// their own price.
+// "bank-level" or "military-grade", no legal outcome. No picture states a price (Apple guideline 2.3.7): the price is in
+// the description, and each store shows its own.
 //   App Store: all 10 shots, iPhone 6.9" and iPad 13".   Google Play: the 8 in PLAY (no Face ID lock screen, no iOS
 //   camera-roll line).
 export const LANGS = ['en', 'es', 'zh', 'ko'];
@@ -65,10 +65,10 @@ export const SHOTS = [
   { n: '10', screen: 'settings', why: true, playDrop: 200, head: {
       en: 'Pay once. No subscription.', es: 'Pagas una vez. Sin suscripción.', zh: '一次付费，没有订阅。', ko: '한 번 결제, 구독 없음.' },
     bullets: {
-      en: ['Free for your first 25 items', 'Plus is US$39.99, once', 'No account, no sign-up', 'No ads, no analytics', 'Works offline', 'English · Español · 中文 · 한국어'],
-      es: ['Gratis para tus primeros 25 elementos', 'Plus cuesta US$39.99, una sola vez', 'Sin cuenta ni registro', 'Sin anuncios ni analíticas', 'Funciona sin internet', 'English · Español · 中文 · 한국어'],
-      zh: ['前 25 项免费', 'Plus 一次性 US$39.99', '无需账号，无需注册', '无广告，无数据分析', '离线也能用', 'English · Español · 中文 · 한국어'],
-      ko: ['처음 25개 항목은 무료', 'Plus는 US$39.99, 한 번만 결제', '계정도 가입도 필요 없음', '광고 없음, 분석 없음', '오프라인에서도 작동', 'English · Español · 中文 · 한국어'] } },
+      en: ['Free for your first 25 items', 'Plus removes the 25-item limit', 'No account, no sign-up', 'No ads, no analytics', 'Works offline', 'English · Español · 中文 · 한국어'],
+      es: ['Gratis para tus primeros 25 elementos', 'Plus quita el límite de 25 elementos', 'Sin cuenta ni registro', 'Sin anuncios ni analíticas', 'Funciona sin internet', 'English · Español · 中文 · 한국어'],
+      zh: ['前 25 项免费', 'Plus 解除 25 项上限', '无需账号，无需注册', '无广告，无数据分析', '离线也能用', 'English · Español · 中文 · 한국어'],
+      ko: ['처음 25개 항목은 무료', 'Plus는 25개 제한이 없습니다', '계정도 가입도 필요 없음', '광고 없음, 분석 없음', '오프라인에서도 작동', 'English · Español · 中文 · 한국어'] } },
 ];
 /** Google Play's 8: the App Store set without the Face ID lock screen and the camera shot. */
 export const PLAY = ['01', '02', '03', '04', '06', '07', '09', '10'];
