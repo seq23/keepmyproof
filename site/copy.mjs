@@ -65,6 +65,8 @@ export const COPY = {
     freeList: (n) => [`All ${appFolderCount('en')} folders, up to ${n} items`, 'App lock and both dates', 'Checklist ticks', 'A PDF of a whole folder', 'Export your original files', 'Backup and restore'],
     plusList: ['Unlimited items', 'Your own folders and tags', 'A PDF of the dates you choose, with a cover page'],
     plusPrice: (p) => `$${p.lifetimeUSD} once for life: one payment, no subscription and no renewal.`,
+    offer: (n, p) => `Free for ${n} items, then $${p.lifetimeUSD} once`,
+    iphoneNotOut: 'The KeepMyProof iPhone app is not on the App Store yet. The Android app is on Google Play now.',
     priceNotes: (n) => [`The ${n}-item limit only stops adding. Viewing, PDFs, export, backup and restore never lock, paid or not.`, 'No trial and no plan picked for you. Your store shows the price in your currency before you pay.'],
     faqH: 'Questions',
     faq: (n) => [
@@ -163,6 +165,8 @@ export const COPY = {
     freeList: (n) => [`Las ${appFolderCount('es')} carpetas, hasta ${n} documentos`, 'Bloqueo de la app y las dos fechas', 'Marcar las listas', 'Un PDF de una carpeta completa', 'Exportar sus archivos originales', 'Copia y restauración'],
     plusList: ['Documentos sin límite', 'Sus propias carpetas y etiquetas', 'Un PDF de las fechas que elija, con portada'],
     plusPrice: (p) => `$${p.lifetimeUSD} una sola vez, de por vida: un solo pago, sin suscripción ni renovación.`,
+    offer: (n, p) => `Gratis hasta ${n} documentos, luego $${p.lifetimeUSD} una sola vez`,
+    iphoneNotOut: 'La app KeepMyProof para iPhone todavía no está en el App Store. La app para Android ya está en Google Play.',
     priceNotes: (n) => [`El límite de ${n} documentos solo impide añadir. Ver, hacer PDF, exportar, copiar y restaurar nunca se bloquean, pague o no.`, 'No hay prueba gratis ni plan elegido por usted. Su tienda muestra el precio en su moneda antes de pagar.'],
     faqH: 'Preguntas',
     faq: (n) => [

@@ -111,7 +111,7 @@ const CSS_EXTRA = `.crumbs{display:flex;flex-wrap:wrap;align-items:center;column
 input,select,textarea{font:inherit;color:var(--fg);background:var(--card);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:6px 8px;max-width:100%}
 label{display:inline-block;margin:0 8px 8px 0}
 .pill img{border-radius:5px;margin-right:8px;flex:none}.pill{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;margin:14px 0 0;border-radius:999px;border:1.5px solid var(--ok);background:var(--okbg);color:var(--ok);font-weight:600;font-size:15px;text-decoration:none}
-.vline{font-weight:600}.hero{margin:4px 0 8px}.hero .btn{margin-top:0}
+.offer{font-size:19px;margin:0 0 10px}.vline{font-weight:600}.hero{margin:4px 0 8px}.hero .btn{margin-top:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 12px}.chips li{margin:0}
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-size:14px;text-decoration:none}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.store{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid var(--brass);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}.store small{font:500 12px var(--mono);color:var(--mut);margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
@@ -125,9 +125,9 @@ function fmtDate(lang, iso = SITE.updated) {
 }
 
 /** The one store switch: SITE.stores. Until a URL is set, "coming soon" and no link, badge or offer. */
-function storeBlock(lang) {
+function storeBlock(lang, primary = false) {
   const c = COPY[lang], s = SITE.stores;
-  const links = [s.googlePlay && `<a class="btn" href="${esc(s.googlePlay)}">${c.googlePlay}</a>`, s.appStore && `<a class="btn" href="${esc(s.appStore)}">${c.appStore}</a>`].filter(Boolean);
+  const links = [s.googlePlay && `<a class="btn${primary ? ' primary' : ''}" href="${esc(s.googlePlay)}">${c.googlePlay}</a>`, s.appStore && `<a class="btn" href="${esc(s.appStore)}">${c.appStore}</a>`].filter(Boolean);
   // A store still to come is named under the button, so an iPhone visitor is not left with only the Play link.
   return links.length ? `<p class="lbl">${c.getIt}</p><p>${links.join('')}</p>${storeStatus().soon.length ? `<p class="sub">${esc(storeLine(lang))}</p>` : ''}`
     : `<div class="soon"><p style="margin:0">${esc(c.comingSoon)}</p>${c.vaultBar ? `<p class="stores">${c.vaultBar.stores.map((x) => `<span class="store">${esc(x)}<small>${esc(c.vaultBar.soonTag)}</small></span>`).join('')}</p>` : ''}</div>`;
@@ -247,9 +247,9 @@ ${c.vaultBar ? `<nav class="mainnav" aria-label="${esc(c.vaultBar.nav)}"><a href
 }
 
 // The fixed pages (PAGES in config.mjs) go through shell() too.
-function page({ lang, id, title, desc, body, schema = [] }) {
+function page({ lang, id, title, desc, body, schema = [], updated }) {
   const p = PAGES.find((x) => x.id === id);
-  return shell({ lang, path: p[lang], alt: Object.fromEntries(ALL_LANGS.filter((l) => p[l]).map((l) => [l, p[l]])), title, desc, body, schema, index: p.index, speakable: id === 'home' || id === 'facts',
+  return shell({ lang, path: p[lang], alt: Object.fromEntries(ALL_LANGS.filter((l) => p[l]).map((l) => [l, p[l]])), title, desc, body, schema, updated, index: p.index, speakable: id === 'home' || id === 'facts',
     crumbs: id === 'home' ? [] : [{ name: COPY[lang].nav[id], path: p[lang] }] });
 }
 
@@ -261,11 +261,16 @@ const VAULT_CHIPS = { en: ['/vault', '/hide-pictures-from-camera-roll', '/keep-c
 function vaultHero(lang, primary) {
   const v = COPY[lang].vaultBar; if (!v) return '';
   const chips = VAULT_CHIPS[lang] || VAULT_CHIPS.en;
-  return `<p class="vline">${esc(v.line)}</p><p class="hero">${primary ? `<a class="btn primary" href="${primary[1]}">${esc(primary[0])}</a>` : ''}<a class="btn" href="${VAULT_HREF[lang]}">${esc(v.see)}</a></p>
+  return `<p class="vline">${esc(v.line)}</p><p class="hero">${primary ? `<a class="btn" href="${primary[1]}">${esc(primary[0])}</a>` : ''}<a class="btn" href="${VAULT_HREF[lang]}">${esc(v.see)}</a></p>
 <ul class="chips">${v.chips.map((t, i) => `<li><a href="${chips[i]}">${esc(t)}</a></li>`).join('')}</ul>`;
 }
 // The badge carries the brand's own mark (the app tile: brass seal ring on lockbox green), never an emoji.
 const vaultBadge = (lang) => { const v = COPY[lang].vaultBar; return v ? `<a class="pill" href="${VAULT_HREF[lang]}"><img src="/icon-192.png" alt="" role="presentation" width="20" height="20">${esc(v.badge)}</a>` : ''; };
+
+// The price and the button on the first screen (walk of 22 Dec 2026: the button sat at 1,177 px on a 390 px phone).
+const firstScreen = (lang) => `<p class="offer"><strong>${esc(COPY[lang].offer(SITE.freeItems, SITE.prices))}</strong></p>${storeBlock(lang, true)}`;
+// Pages about doing something on an iPhone say plainly that our iPhone app is not out. Gone the day SITE.stores.appStore is set.
+const iphoneNotice = (lang) => (SITE.stores.appStore || !SITE.stores.googlePlay ? '' : `<p class="box" data-iphone-app>${esc(COPY[lang].iphoneNotOut)}</p>`);
 
 const list = (xs) => `<ul>${xs.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>`;
 
@@ -278,12 +283,13 @@ function vaultSection(lang) {
   return `<h2>${esc(v.h)}</h2><p class="answer">${esc(v.answer)}</p><p>${esc(v.iphone)}</p><ul class="more">${links.map(([t, href]) => `<li><a href="${href}">${esc(t)} ›</a></li>`).join('')}</ul>`;
 }
 
+const HOME_UPDATED = '2026-12-22';
 function home(lang, folders, hubs) {
   const c = COPY[lang], n = SITE.freeItems, faq = c.faq(n);
   const folderHtml = folders.map((f) => `<div class="box"><h3>${hubs[f.id] ? `<a href="${hubPath(hubs, f.id, lang)}">${esc(f.display_name[lang])}</a>` : esc(f.display_name[lang])}</h3><ul>${f.checklist_items.map((i) => `<li>${esc(i.name[lang])}</li>`).join('')}</ul>${
     f.id === 'va-disability-papers' ? `<p class="sub">${esc(c.vaNote)} <a href="${SITE.vaHelp}" rel="noopener">${esc(c.vaLink)}</a></p>` : ''}${
     c.folderMore?.[f.id] ? `<ul class="more">${c.folderMore[f.id].map(([t, href]) => `<li><a href="${href}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div>`).join('');
-  const body = `${vaultBadge(lang)}<h1>${esc(c.h1)}</h1><p class="definition">${esc(c.definition)}</p>${c.useAs ? `<p>${esc(c.useAs)}</p>` : ''}${vaultHero(lang, [`${c.nav.checklists} ›`, pathOf('checklists', lang)])}${storeBlock(lang)}
+  const body = `${vaultBadge(lang)}<h1>${esc(c.h1)}</h1>${firstScreen(lang)}<p class="definition">${esc(c.definition)}</p>${c.useAs ? `<p>${esc(c.useAs)}</p>` : ''}${vaultHero(lang, [`${c.nav.checklists} ›`, pathOf('checklists', lang)])}
 <h2>${esc(c.foldersH)}</h2><p class="sub">${esc(c.foldersSub)} <a href="${pathOf('checklists', lang)}">${esc(c.nav.checklists)}</a></p><div class="grid">${folderHtml}</div>
 <h2>${esc(c.privateH)}</h2>${list(c.privateList)}
 ${vaultSection(lang)}
@@ -296,7 +302,7 @@ ${vaultSection(lang)}
     { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: SITE.name, inLanguage: LANGS, publisher: { '@id': `${SITE.origin}/#organization` } },
     faqSchema(lang, faq), appSchema(lang),
   ];
-  return page({ lang, id: 'home', title: c.homeTitle, desc: c.homeDesc(n), body, schema });
+  return page({ lang, id: 'home', title: c.homeTitle, desc: c.homeDesc(n), body, schema, updated: HOME_UPDATED });
 }
 
 /** Who runs the site, by its legal name (owner ruling 29 Nov 2026), and where to write. withEntity=false where the page text already names it. */
@@ -927,16 +933,16 @@ function guidePages(add) {
       if (words(x.answer) < lo || words(x.answer) > hi) throw Error(`NAMED STOP [ANSWER_LENGTH] guide ${g.id} ${l}: ${words(x.answer)} words`);
       if (!g.sources.length) throw Error(`NAMED STOP [GUIDE_UNSOURCED] ${g.id}: every phone step needs Apple's or Google's own help page`);
       const others = GUIDES.filter((o) => o !== g);
-      const body = `<p class="lbl">${esc(G.nav)}</p><h1>${esc(x.h1)}</h1><p class="definition answer">${esc(x.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(x.bestFor)}</p>
+      const body = `<p class="lbl">${esc(G.nav)}</p><h1>${esc(x.h1)}</h1>${g.iphone ? iphoneNotice(l) : ''}<p class="definition answer">${esc(x.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(x.bestFor)}</p>
 ${x.sections.map(guideSection).join('\n')}
 ${faqHtml(l, x.faq)}
 <h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${storeBlock(l)}<p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>
 <h2>${esc(G.sourcesH)}</h2><ul>${g.sources.map((s) => `<li><a href="${esc(s.url[l])}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul><p class="sub">${esc(G.checked(fmtDate(l, g.checked)))}</p>
 <h2>${esc(G.related)}</h2><ul>${others.map((o) => `<li><a href="${guidePath(o, l)}">${esc(o[l].h1)}</a></li>`).join('')}</ul>
-<p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${g.published}">${fmtDate(l, g.published)}</time> · ${esc(G.updated)} <time datetime="${g.checked}">${fmtDate(l, g.checked)}</time></p>`;
-      add({ path, alt, group: 'core', updated: g.checked, html: shell({ lang: l, path, alt, title: x.title, desc: x.desc, body, speakable: true, updated: g.checked,
+<p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${g.published}">${fmtDate(l, g.published)}</time> · ${esc(G.updated)} <time datetime="${g.updated ?? g.checked}">${fmtDate(l, g.updated ?? g.checked)}</time></p>`;
+      add({ path, alt, group: 'core', updated: g.updated ?? g.checked, html: shell({ lang: l, path, alt, title: x.title, desc: x.desc, body, speakable: true, updated: g.updated ?? g.checked,
         crumbs: [{ name: G.nav, path: hub }, { name: x.h1, path }],
-        schema: [article(l, path, x.h1, x.desc, g.published, g.checked, g.sources.map((s) => ({ name: s.name, url: s.url[l] }))), faqSchema(l, x.faq), appSchema(l)] }) });
+        schema: [article(l, path, x.h1, x.desc, g.published, g.updated ?? g.checked, g.sources.map((s) => ({ name: s.name, url: s.url[l] }))), faqSchema(l, x.faq), appSchema(l)] }) });
     }
     const body = `<h1>${esc(G.hubH1)}</h1><p class="definition answer">${esc(G.hubAnswer)}</p><p class="sub">${esc(G.notAdvice)}</p><ul>${GUIDES.map((g) => `<li><a href="${guidePath(g, l)}">${esc(g[l].h1)}</a></li>`).join('')}</ul>${storeBlock(l)}`;
     add({ path: hub, alt: hubAlt, group: 'core', html: page({ lang: l, id: 'guides', title: G.hubTitle, desc: G.hubDesc, body }) });
@@ -970,14 +976,14 @@ function landingPages(add, topics, hubs) {
     if (measure(l, h.answer) < lo || measure(l, h.answer) > hi) throw Error(`NAMED STOP [ANSWER_LENGTH] vault hub ${l}: ${measure(l, h.answer)} (allowed ${lo}-${hi})`);
     const limits = h.limits || LIMITS[l];
     const pages = vaultLinks(l);
-    const body = `${vaultBadge(l)}<h1>${esc(h.h1)}</h1><p class="definition answer">${esc(h.answer)}</p><p>${esc(h.iphone)}</p>
+    const body = `${vaultBadge(l)}<h1>${esc(h.h1)}</h1>${firstScreen(l)}<p class="definition answer">${esc(h.answer)}</p><p>${esc(h.iphone)}</p>
 <h2>${esc(h.howH)}</h2><ol>${h.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 ${guideSection({ h: h.diffH, a: h.diff, table: h.table })}
 <h2>${esc(h.limitsH)}</h2>${list(limits)}
 <h2>${esc(h.pagesH)}</h2>${linkList(pages)}
 ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
-    add({ path, alt: hubAlt, group: 'vault', updated: VAULT_HUB.checked, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: VAULT_HUB.checked, crumbs: [{ name: h.h1, path }],
-      schema: [article(l, path, h.h1, h.desc, VAULT_HUB.published, VAULT_HUB.checked), faqSchema(l, h.faq), appSchema(l)] }) });
+    add({ path, alt: hubAlt, group: 'vault', updated: VAULT_HUB.updated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: VAULT_HUB.updated, crumbs: [{ name: h.h1, path }],
+      schema: [article(l, path, h.h1, h.desc, VAULT_HUB.published, VAULT_HUB.updated), faqSchema(l, h.faq), appSchema(l)] }) });
   }
   // The landing pages, EN + ES.
   for (const x of LANDINGS) {
@@ -998,16 +1004,16 @@ ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p
       const related = vault
         ? [[L.hub, VAULT_HUB.path[l]], ...vaultLinks(l).filter(([, href]) => href !== path)]
         : [[hubFor(hubs, F.topic, l).h1, hubPath(hubs, F.topic, l)], ...LANDINGS.filter((o) => o.kind === x.kind && o !== x).map((o) => [o[l].h1, o.path[l]]), ...(x.printable ? [[L.printable, x.printable[l] ?? x.printable.en]] : []), [VAULT_HUB[l].h1, VAULT_HUB.path[l]]];
-      const body = `${vault ? vaultBadge(l) : ''}<p class="lbl">${esc(lbl)}</p><h1>${esc(p.h1)}</h1><p class="definition answer">${esc(p.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(p.bestFor)}</p>
+      const body = `${vault ? vaultBadge(l) : ''}<p class="lbl">${esc(lbl)}</p><h1>${esc(p.h1)}</h1>${x.iphone ? iphoneNotice(l) : ''}<p class="definition answer">${esc(p.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(p.bestFor)}</p>
 ${p.sections.map(guideSection).join('\n')}
 ${faqHtml(l, p.faq)}
 ${keep}
 <h2>${esc(G.sourcesH)}</h2><ul>${x.sources.map((s) => `<li><a href="${esc(s.url[l] ?? s.url.en)}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
 <h2>${esc(L.more)}</h2>${linkList(related)}
-<p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${x.published}">${fmtDate(l, x.published)}</time> · ${esc(G.updated)} <time datetime="${x.checked}">${fmtDate(l, x.checked)}</time></p>`;
+<p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${x.published}">${fmtDate(l, x.published)}</time> · ${esc(G.updated)} <time datetime="${x.updated ?? x.checked}">${fmtDate(l, x.updated ?? x.checked)}</time></p>`;
       const crumbs = vault ? [{ name: VAULT_HUB[l].h1, path: VAULT_HUB.path[l] }, { name: p.h1, path }] : [{ name: hubFor(hubs, F.topic, l).h1, path: hubPath(hubs, F.topic, l) }, { name: p.h1, path }];
-      add({ path, alt, group: vault ? 'vault' : x.kind, updated: x.checked, html: shell({ lang: l, path, alt, updated: x.checked, title: p.title, desc: p.desc, body, speakable: true, crumbs,
-        schema: [article(l, path, p.h1, p.desc, x.published, x.checked, x.sources.map((s) => ({ name: s.name, url: s.url[l] ?? s.url.en }))), faqSchema(l, p.faq), appSchema(l)] }) });
+      add({ path, alt, group: vault ? 'vault' : x.kind, updated: x.updated ?? x.checked, html: shell({ lang: l, path, alt, updated: x.updated ?? x.checked, title: p.title, desc: p.desc, body, speakable: true, crumbs,
+        schema: [article(l, path, p.h1, p.desc, x.published, x.updated ?? x.checked, x.sources.map((s) => ({ name: s.name, url: s.url[l] ?? s.url.en }))), faqSchema(l, p.faq), appSchema(l)] }) });
     }
   }
 }
@@ -1106,7 +1112,7 @@ export function renderAll(input = loadFacts()) {
   const add = (pg) => { const f = out(pg.path); if (files[f]) throw Error(`NAMED STOP [PATH_COLLISION] ${pg.path}`); files[f] = pg.html; pages.push({ ...pg, file: f, html: undefined, index: pg.index ?? !/noindex/.test(pg.html.slice(0, 2000)) }); };
   for (const lang of LANGS) {
     const { privacy, terms } = legalSections(readFileSync(join(ROOT, 'store', `${lang}.md`), 'utf8'));
-    add({ path: pathOf('home', lang), alt: { en: '/', es: '/es/' }, group: 'core', html: home(lang, folders, hubs) });
+    add({ path: pathOf('home', lang), alt: { en: '/', es: '/es/' }, group: 'core', updated: HOME_UPDATED, html: home(lang, folders, hubs) });
     add({ path: pathOf('terms', lang), alt: { en: pathOf('terms', 'en'), es: pathOf('terms', 'es') }, group: 'core', html: legal(lang, 'terms', terms) });
     add({ path: pathOf('privacy', lang), alt: { en: pathOf('privacy', 'en'), es: pathOf('privacy', 'es') }, group: 'core', html: legal(lang, 'privacy', privacy) });
     add({ path: pathOf('support', lang), alt: { en: pathOf('support', 'en'), es: pathOf('support', 'es') }, group: 'core', html: support(lang) });

@@ -11,7 +11,7 @@ const NAMES = {
 };
 const SAY = {
   en: { and: ' and ', live: (x) => `It is on ${x} now.`, soon: (x) => `It is coming soon to ${x}.` },
-  es: { and: ' y ', live: (x) => `Ya está en ${x}.`, soon: (x) => `Llegará muy pronto a ${x}.` },
+  es: { and: ' y ', live: (x) => `Ya está en ${x}.`, soon: (x) => `Llegará muy pronto ${x.startsWith('el ') ? `al ${x.slice(3)}` : `a ${x}`}.` },
   zh: { and: '和', live: (x) => `现已登陆 ${x}。`, soon: (x) => `即将登陆 ${x}。` },
   ko: { and: '와 ', live: (x) => `지금 ${x}에서 받을 수 있습니다.`, soon: (x) => `${x} 출시 예정입니다.` },
 };
