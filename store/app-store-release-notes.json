@@ -1,0 +1,8 @@
+{
+  "_about": "What's New for the App Store version in app.config.ts (iPhone and iPad). Apple allows 4000 characters per language. Only what changed for iPhone people since build 17 (4 Dec 2026). Build 1.0.2 from main after the first-screen wording fix (PR 179) has merged, or drop the second sentence.",
+  "version": "1.0.2",
+  "en-US": "After you save something, KeepMyProof may ask you to rate it, using Apple’s own rating box. The first screen now says plainly that the original photo stays in Photos until you delete it.",
+  "es-MX": "Después de guardar algo, KeepMyProof puede pedirle que la califique, con el cuadro de calificación de Apple. La primera pantalla ahora dice claramente que la foto original sigue en Fotos hasta que usted la borre.",
+  "zh-Hans": "保存内容后，KeepMyProof 可能会用 Apple 自带的评分框请您评分。首屏现在清楚说明：原始照片会保留在“照片”中，直到您删除它。",
+  "ko": "무언가를 저장한 뒤 KeepMyProof가 Apple의 평가 창으로 평가를 부탁할 수 있습니다. 첫 화면에서 원본 사진은 직접 삭제하기 전까지 사진 앱에 남는다는 점을 분명히 알려 줍니다."
+}

@@ -163,3 +163,13 @@ test('what Apple reads names the version the build ships, and no other (review o
     assert.deepEqual([...new Set(named)], [version], `${f} names only ${version}`);
   }
 });
+
+test("iPhone What's New is written for the version the build ships, in all four listing languages", () => {
+  const version = /version:\s*'([0-9.]+)'/.exec(read('app.config.ts'))?.[1];
+  const notes = JSON.parse(read('store/app-store-release-notes.json'));
+  assert.equal(notes.version, version, `store/app-store-release-notes.json is written for ${notes.version}, the build ships ${version}`);
+  for (const locale of ['en-US', 'es-MX', 'zh-Hans', 'ko']) {
+    const text = String(notes[locale] ?? '').trim();
+    assert.ok(text.length > 0 && text.length <= 4000, `${locale}: ${text.length} characters`);
+  }
+});
