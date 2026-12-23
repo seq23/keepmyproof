@@ -1,6 +1,6 @@
 # KeepMyProof
 
-Oculte sus fotos y documentos en una bóveda privada en este dispositivo. El original sigue en Fotos mientras usted no lo quite: si activa la opción al empezar o en Ajustes, después de importar una foto la app le pregunta si quiere quitar el original.
+Oculte sus fotos y documentos en una bóveda privada en este dispositivo. El original sigue en Fotos mientras usted no lo quite: si activa la opción al empezar o en Ajustes, después de importar una foto la app le pregunta si quiere quitar el original. Un original que quite sigue en Eliminado recientemente hasta 30 días. El icono y el nombre de la app siguen visibles en su teléfono.
 
 Organice fotos, archivos y notas en siete carpetas con listas sugeridas,
 y en la carpeta «Privado» todo lo demás.

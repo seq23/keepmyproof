@@ -2,7 +2,7 @@
 
 Hide photos and pictures in a hidden camera roll and locked, encrypted photo vault on this device — and organize dated records when life gets complicated.
 
-Your vault copies stay inside KeepMyProof. The original stays in Photos until you remove it: turn on the offer at setup or in Settings and, after you import a photo, it asks whether to remove the original. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.
+Your vault copies stay inside KeepMyProof. The original stays in Photos until you remove it: turn on the offer at setup or in Settings and, after you import a photo, it asks whether to remove the original. A removed original stays in Recently Deleted for up to 30 days. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from the app's home screen, and use your vault offline on this device. The app's icon and name stay visible on your phone.
 
 BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
 • Hidden camera roll & photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted private picture vault, and remove the originals from Photos if you choose.
