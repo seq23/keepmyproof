@@ -2,13 +2,14 @@
 // Every test here also passes with HIDE_THIN_STATE_PAGES = false, so the undo really is one line.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { SITE } from '../site/config.mjs';
 import { renderAll } from '../site/build.mjs';
-import { HIDE_THIN_STATE_PAGES, INDEXED_STATE_PAGES, stateIndexed } from '../site/lib/indexed-states.mjs';
+import { HIDE_THIN_STATE_PAGES, INDEXED_STATE_PAGES, EARNED, earnedPages, stateIndexed } from '../site/lib/indexed-states.mjs';
 
 const { files, pages } = renderAll() as { files: Record<string, string>; pages: any[] };
 const states = pages.filter((p) => p.state);
-const allowed = (p: any) => !HIDE_THIN_STATE_PAGES || !!(INDEXED_STATE_PAGES as any)[p.state.lang]?.[p.state.folder]?.includes(p.state.subtopic);
+const allowed = (p: any) => !HIDE_THIN_STATE_PAGES || !!(INDEXED_STATE_PAGES as any)[p.state.lang]?.[p.state.folder]?.includes(p.state.subtopic) || EARNED.has(p.path);
 const kept = states.filter(allowed), hidden = states.filter((p) => !allowed(p));
 const robots = (p: any) => /<meta name="robots" content="([^"]*)">/.exec(files[p.file])?.[1];
 const locs = Object.entries(files).filter(([f]) => /^sitemap-.+\.xml$/.test(f)).flatMap(([, x]) => [...x.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
@@ -31,13 +32,31 @@ test('kept state pages are in search and in the sitemap; the rest say noindex, f
 
 // The groups the recovery plan keeps and improves (steps 4 and 5). Hiding one of these would throw that work away.
 const PLAN_KEEPS = ['en iep/evaluation-timeline', 'en iep/transition-planning', 'en workplace/teen-work-hours-and-permits', 'en va/dd214-and-military-records', 'en va/va-regional-office',
-  'en executor/creditor-claims-deadlines', 'en tenant/security-deposit-return-deadline', 'en workplace/minimum-wage', 'es workplace/minimum-wage'];
+  'en executor/creditor-claims-deadlines', 'en tenant/security-deposit-return-deadline', 'en workplace/minimum-wage', 'en workplace/discrimination-complaint-deadlines', 'es workplace/minimum-wage'];
 test('every state page of the groups the plan keeps is in search', () => {
   for (const g of PLAN_KEEPS) {
     const own = states.filter((p) => `${p.state.lang} ${p.state.folder}/${p.state.subtopic}` === g);
     assert.ok(own.length, `${g} has pages`);
     for (const p of own) assert.ok(listed.has(SITE.origin + p.path) && robots(p) === undefined, `${p.path} in search`);
   }
+});
+
+// Read straight from the saved Search Console file, not through the list the site uses.
+const rows90: { path: string; clicks: number; views: number }[] = JSON.parse(readFileSync(new URL('../data/search-console/pages_90d.json', import.meta.url), 'utf8')).rows;
+test('a state page with a click, or with 20 views, is never hidden', () => {
+  const byPath = new Map(states.map((p) => [p.path, p]));
+  const earning = rows90.filter((r) => byPath.has(r.path) && (r.clicks > 0 || r.views >= 20));
+  assert.ok(earning.some((r) => r.clicks > 0) && earning.some((r) => !r.clicks), 'the file holds both kinds');
+  for (const r of earning) assert.ok(robots(byPath.get(r.path)) === undefined && listed.has(SITE.origin + r.path), `${r.path} (${r.clicks} clicks, ${r.views} views) is in search`);
+});
+
+test('the saved list is exactly what the saved Search Console file gives', () => {
+  assert.deepEqual([...EARNED], earnedPages(rows90, states.map((p) => p.path)), 'run node scripts/kept-state-pages.mjs');
+});
+
+test('one click or 20 views earns a place; 19 views, or a page that is not a state page, does not', () => {
+  const row = (path: string, clicks: number, views: number) => ({ path, clicks, views });
+  assert.deepEqual(earnedPages([row('/a/x', 1, 1), row('/a/y', 0, 20), row('/a/z', 0, 19), row('/home', 9, 900)], ['/a/x', '/a/y', '/a/z']), ['/a/x', '/a/y']);
 });
 
 test('every allow-list entry names a group that has pages, so a typo cannot hide a kept group', () => {
@@ -93,6 +112,6 @@ test('"more for this state" lists pages in search before hidden ones', () => {
 });
 
 test('the one-line undo puts every state page back in search', () => {
-  assert.ok(states.every((p) => stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, false)));
-  assert.ok(hidden.every((p) => !stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, true)));
+  assert.ok(states.every((p) => stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, p.path, false)));
+  assert.ok(hidden.every((p) => !stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, p.path, true)));
 });

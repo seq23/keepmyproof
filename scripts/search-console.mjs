@@ -3,12 +3,15 @@
 //   gsc_truth.json          query × page clicks, impressions, CTR and position, rolling 28 days
 //   gsc_query_history.json  every query ever seen, with first/last seen and best position, so a target
 //                           does not vanish when it leaves the 28-day window
-//   index_coverage.json     URL Inspection state per page, 150 URLs a day (oldest-inspected first), 8 at a time
+//   index_coverage.json     URL Inspection state per page, oldest-inspected first, 8 at a time: 150 sitemap pages a run,
+//                           and 150 pages that left the sitemap but are still live (group "hidden": the noindex state
+//                           pages), so we can see whether Google lets them go. `states` counts sitemap pages only.
 // Never prints a secret. Exit 2 = NAMED STOP [SECRET_MISSING_GSC_SERVICE_ACCOUNT_JSON]; 3 = [GSC_NO_ACCESS].
 //   node scripts/search-console.mjs          (keys from the environment, e.g. Boss OS vault:run)
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import { SITE } from '../site/config.mjs';
 import { gscToken, gscProperty } from './lib/gsc.mjs';
+import { refreshCoverage, coverageCounts } from './lib/coverage.mjs';
 
 const DIR = new URL('../data/search-console/', import.meta.url);
 const PER_DAY = 150, PARALLEL = 8;
@@ -59,29 +62,18 @@ async function main() {
   // 3. URL Inspection, rotating: never-inspected first, then oldest.
   const cov = read('index_coverage.json', { schema: 'kmp-index-coverage-v1', site: SITE.origin, urls: {} });
   const urls = await sitemapUrls();
-  const live = new Set(urls);
-  for (const u of Object.keys(cov.urls)) if (!live.has(u)) delete cov.urls[u];
-  const queue = urls.slice().sort((a, b) => String(cov.urls[a]?.inspected_at || '').localeCompare(String(cov.urls[b]?.inspected_at || ''))).slice(0, PER_DAY);
+  const inspect = async (u) => {
+    const r = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { method: 'POST', signal: AbortSignal.timeout(30000), headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ inspectionUrl: u, siteUrl: prop }) }).catch(() => null);
+    return r?.ok ? (await r.json()).inspectionResult?.indexStatusResult || {} : null;
+  };
+  const liveStatus = async (u) => (await fetch(u, { method: 'HEAD', redirect: 'manual', signal: AbortSignal.timeout(30000) }).catch(() => null))?.status;
   // A time budget, so a slow API ends the day's rotation early instead of hanging the job.
-  const deadline = Date.now() + 8 * 60000;
-  let done = 0, failed = 0, skipped = 0, i = 0;
-  await Promise.all(Array.from({ length: PARALLEL }, async () => {
-    while (i < queue.length) {
-      const u = queue[i++];
-      if (Date.now() > deadline) { skipped++; continue; }
-      const r = await fetch('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect', { method: 'POST', signal: AbortSignal.timeout(30000), headers: { ...auth, 'content-type': 'application/json' }, body: JSON.stringify({ inspectionUrl: u, siteUrl: prop }) }).catch(() => null);
-      if (!r?.ok) { failed++; continue; }
-      const s = (await r.json()).inspectionResult?.indexStatusResult || {};
-      cov.urls[u] = { verdict: s.verdict || 'UNKNOWN', state: s.coverageState || 'unknown', last_crawl: s.lastCrawlTime || null, inspected_at: now.toISOString() };
-      done++;
-    }
-  }));
-  const states = {};
-  for (const v of Object.values(cov.urls)) states[v.state] = (states[v.state] || 0) + 1;
-  Object.assign(cov, { property: prop, generated_at: now.toISOString(), sitemap_urls: urls.length, inspected: Object.keys(cov.urls).length, states });
+  const { asked, done, failed, skipped, gone } = await refreshCoverage({ known: cov.urls, sitemap: urls, perGroup: PER_DAY, parallel: PARALLEL, deadline: Date.now() + 8 * 60000, now: now.toISOString(), inspect, liveStatus });
+  const { inspected, states, hidden } = coverageCounts(cov.urls, urls);
+  Object.assign(cov, { property: prop, generated_at: now.toISOString(), sitemap_urls: urls.length, inspected, states, hidden });
   write('index_coverage.json', cov);
 
-  console.log(`OUTPUT search-console property=${prop} rows=${rows.length} clicks=${sum('clicks')} impressions=${sum('impressions')} inspected_today=${done} inspect_failed=${failed} inspect_skipped=${skipped} known=${cov.inspected}/${urls.length}`);
-  if (queue.length && !done) { console.error(`NAMED STOP [URL_INSPECTION_FAILED] 0 of ${queue.length} inspections answered`); process.exit(4); }
+  console.log(`OUTPUT search-console property=${prop} rows=${rows.length} clicks=${sum('clicks')} impressions=${sum('impressions')} inspected_today=${done} inspect_failed=${failed} inspect_skipped=${skipped} known=${cov.inspected}/${urls.length} hidden_known=${hidden.inspected} hidden_indexed=${hidden.states['Submitted and indexed'] || 0} gone=${gone}`);
+  if (asked > gone && !done) { console.error(`NAMED STOP [URL_INSPECTION_FAILED] 0 of ${asked - gone} inspections answered`); process.exit(4); }
 }
 main().catch((e) => { console.error(`NAMED STOP [SEARCH_CONSOLE_FAILED] ${e.message}`); process.exit(1); });

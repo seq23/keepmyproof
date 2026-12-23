@@ -153,8 +153,10 @@ What it publishes, and from where:
   complaints (`scripts/measure-complaints.mjs` -> `site/data/alternatives.json`;
   competitor names on the website only), `llms.txt`, sitemaps split by folder
   (`/sitemap.xml` is the index), robots.
-- Single-state pages in search: only the groups listed in
-  `site/lib/indexed-states.mjs`; the rest stay live and linked with
+- Single-state pages in search: the groups listed in
+  `site/lib/indexed-states.mjs`, plus every page with a click or 20 views in
+  `data/search-console/pages_90d.json` (list written by
+  `scripts/kept-state-pages.mjs`); the rest stay live and linked with
   `noindex,follow`. That file has the one-line undo.
 - Search-loop question pages (`site/questions/`, written by the shared engine,
   `search-loop.config.json`): published only if they pass the legal and VA gate

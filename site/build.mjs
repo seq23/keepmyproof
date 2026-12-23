@@ -685,7 +685,7 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           const publishers = [...new Set(names.map((n) => n.split(/,\s|:\s/)[0].trim()))];
           const hosts = [...new Set(srcs.map((g) => new URL(g.url).hostname.replace(/^www\./, '')))];
           const faqOf = (who) => c.faq({ state: S, names: who.join('; '), date: fmtDate(l, first), va });
-          const inSearch = (o, l2 = l) => stateIndexed(l2, k, o.data.subtopic), index = inSearch(s);
+          const inSearch = (o, l2 = l) => stateIndexed(l2, k, o.data.subtopic, P.state(o, code, l2)), index = inSearch(s);
           // A page out of search has no hreflang, and no page in search names it as a translation: a pair needs both sides.
           const hreflang = index ? altOf(langs.filter((l2) => inSearch(s, l2)), (l2) => alt[l2]) : null;
           // Pages in search are linked first.

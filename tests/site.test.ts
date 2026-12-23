@@ -51,11 +51,11 @@ test('every page has a self canonical and hreflang twins that exist and link bac
     const s = files[p.file];
     assert.ok(s, `${p.path} emitted`);
     assert.ok(s.includes(`<link rel="canonical" href="${SITE.origin}${p.path}">`), `${p.path} canonical`);
-    const inSearch = !p.state || stateIndexed(p.state.lang, p.state.folder, p.state.subtopic);
+    const inSearch = !p.state || stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, p.path);
     for (const [l, path] of Object.entries(p.alt || {})) {
       const twin = byPath.get(path as string);
       assert.ok(twin, `${p.path} twin ${l} ${path} exists`);
-      const twinIn = !twin!.state || stateIndexed(twin!.state.lang, twin!.state.folder, twin!.state.subtopic);
+      const twinIn = !twin!.state || stateIndexed(twin!.state.lang, twin!.state.folder, twin!.state.subtopic, twin!.path);
       assert.equal(s.includes(`hreflang="${l === 'zh' ? 'zh-Hans' : l}" href="${SITE.origin}${path}"`), inSearch && twinIn, `${p.path} hreflang ${l}`);
       assert.equal(twin!.alt?.[Object.entries(p.alt!).find(([, v]) => v === p.path)![0]], p.path, `${path} links back to ${p.path}`);
     }
