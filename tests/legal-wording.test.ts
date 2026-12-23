@@ -2,10 +2,13 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { renderAll } from '../site/build.mjs';
 import { recordOf, CREDITOR, DEPOSIT, TEEN } from '../site/lib/subtopic-facts.mjs';
+import { extractHtmlText } from '../site/lib/html-text.mjs';
 
 // Six wording corrections of 23 Dec 2026, each read on its official page. Built pages, not the data files.
 const { files, pages } = renderAll() as { files: Record<string, string>; pages: any[] };
-const unescape = (s: string) => s.replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+const ENTITY: Record<string, string> = { amp: '&', '#39': "'", quot: '"' };
+// One pass, so an escaped entity is never decoded twice.
+const unescape = (s: string) => s.replace(/&(amp|#39|quot);/g, (_, e: string) => ENTITY[e]);
 const page = (path: string) => { assert.ok(files[path], `${path} is built`); return unescape(files[path]); };
 const answer = (html: string) => /<p class="definition answer">([\s\S]*?)<\/p>/.exec(html)![1];
 const MI_ES = 'es/albacea/plazos-para-que-los-acreedores-reclamen-contra/michigan.html', MI_KO = 'ko/executor/creditor-claims-deadlines/michigan.html';
@@ -53,7 +56,7 @@ test('Delaware: the page says which debts section 2103 covers and links that sec
 
 test('EEOC table: a “usually” about claims other than age stands in that column', () => {
   const html = page('workplace/discrimination-complaint-deadlines/index.html');
-  const cells = (state: string) => [...new RegExp(`>${state}</a></th>([\\s\\S]*?)</tr>`).exec(html)![1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => m[1].replace(/<a class="src"[\s\S]*?<\/a>/g, '').replace(/<[^>]+>/g, '').trim());
+  const cells = (state: string) => [...new RegExp(`>${state}</a></th>([\\s\\S]*?)</tr>`).exec(html)![1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map((m) => extractHtmlText(m[1], { skipElements: ['a'], tagJoiner: '', skipJoiner: '' }).trim());
   for (const state of ['Arizona', 'Utah']) {
     const [other, age] = cells(state);
     assert.match(other, /usually/, `${state}: ${other}`);
