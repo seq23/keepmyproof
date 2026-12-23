@@ -148,7 +148,8 @@
      "checked": "2026-11-02",
      "rate": {
       "kind": "basic",
-      "usd": "15.15"
+      "usd": "15.15",
+      "until": "2026-12-31"
      }
     },
     {
@@ -163,8 +164,25 @@
        "tipped",
        "basic"
       ],
-      "usd": "12.15"
+      "usd": "12.15",
+      "until": "2026-12-31"
      }
+    },
+    {
+     "claim_en": "Arizona law raises the state minimum wage on January 1 of each year by the increase in the cost of living.",
+     "claim_es": "La ley de Arizona sube el salario mínimo estatal el 1 de enero de cada año según el aumento del costo de vida.",
+     "source_url": "https://www.azleg.gov/ars/23/00363.htm",
+     "source_name": "Arizona Revised Statutes 23-363, minimum wage",
+     "quote": "The minimum wage shall be increased on January 1, 2021 and on January 1 of successive years, by the increase in the cost of living.",
+     "checked": "2026-12-22"
+    },
+    {
+     "claim_en": "Under Arizona law a county, city or town may set its own minimum wage, but not one lower than the state's.",
+     "claim_es": "Según la ley de Arizona, un condado, ciudad o pueblo puede fijar su propio salario mínimo, pero no uno menor que el estatal.",
+     "source_url": "https://www.azleg.gov/ars/23/00364.htm",
+     "source_name": "Arizona Revised Statutes 23-364, administration and enforcement",
+     "quote": "A county, city, or town may by ordinance regulate minimum wages and benefits within its geographic boundaries but may not provide for a minimum wage lower than that prescribed in this article.",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the Industrial Commission of Arizona as the state labor office for Arizona; its listed phone number is 602-542-4661.",
@@ -281,6 +299,14 @@
      }
     },
     {
+     "claim_en": "California's Labor Commissioner says some cities and counties set a higher minimum wage than the state, and an employer must follow the stricter rule, the one that benefits the employee most.",
+     "claim_es": "La Oficina del Comisionado Laboral de California indica que algunas ciudades y condados fijan un salario mínimo más alto que el estatal, y que el empleador debe cumplir la norma más estricta, la que más beneficie al empleado.",
+     "source_url": "https://www.dir.ca.gov/dlse/faq_minimumwage.htm",
+     "source_name": "California Labor Commissioner, minimum wage frequently asked questions",
+     "quote": "local entities (cities and counties) are allowed to enact minimum wage rates and several cities have recently adopted ordinances which establish a higher minimum wage rate for employees working within their local jurisdiction. See the list of City and County minimum wages in California maintained by UC Berkeley. The effect of this multiple coverage by different government sources is that when there are conflicting requirements in the laws, the employer must follow the stricter standard; that is, the one that is the most beneficial to the employee",
+     "checked": "2026-12-22"
+    },
+    {
      "claim_en": "The U.S. Department of Labor lists the California Labor and Workforce Development Agency as the state labor office for California; its listed phone number is 833-526-4636.",
      "claim_es": "El Departamento de Trabajo de EE. UU. indica que la oficina estatal de trabajo de California es California Labor and Workforce Development Agency; su teléfono es 833-526-4636.",
      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
@@ -366,6 +392,14 @@
       ],
       "usd": "12.14"
      }
+    },
+    {
+     "claim_en": "Colorado law lets local governments set a minimum wage higher than the state's, so check your city or county.",
+     "claim_es": "La ley de Colorado permite a los gobiernos locales fijar un salario mínimo más alto que el estatal; consulta el de tu ciudad o condado.",
+     "source_url": "https://content.leg.colorado.gov/sites/default/files/2019a_1210_signed.pdf",
+     "source_name": "Colorado General Assembly, House Bill 19-1210",
+     "quote": "empowering local governments to adopt local minimum wage laws requiring a higher minimum wage than the state",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the Colorado Department of Labor and Employment as the state labor office for Colorado; its listed phone number is 303-318-8441.",
@@ -811,6 +845,14 @@
      }
     },
     {
+     "claim_en": "The Illinois Department of Labor says minimum wage amounts are likely higher if you work in Cook County or Chicago.",
+     "claim_es": "El Departamento de Trabajo de Illinois indica que es probable que el salario mínimo sea más alto si trabajas en el condado de Cook o en Chicago.",
+     "source_url": "https://labor.illinois.gov/workers.html",
+     "source_name": "Illinois Department of Labor, information for workers",
+     "quote": "If you work in Cook County or Chicago , minimum wage amounts are likely higher.",
+     "checked": "2026-12-22"
+    },
+    {
      "claim_en": "The U.S. Department of Labor lists the Illinois Department of Labor as the state labor office for Illinois; its listed phone number is 217-782-6206.",
      "claim_es": "El Departamento de Trabajo de EE. UU. indica que la oficina estatal de trabajo de Illinois es Illinois Department of Labor; su teléfono es 217-782-6206.",
      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
@@ -1146,6 +1188,27 @@
      }
     },
     {
+     "claim_en": "From January 1, 2027, the minimum cash wage for Maine's tipped service employees rises from $7.55 to $7.85 per hour, the state's labor department says.",
+     "claim_es": "Desde el 1 de enero de 2027, el salario mínimo en efectivo para empleados de servicio con propinas en Maine sube de $7.55 a $7.85 por hora, según el departamento estatal de trabajo.",
+     "source_url": "https://www.maine.gov/labor/news_events/article.shtml?id=13362373",
+     "source_name": "Maine Department of Labor, 2027 minimum wage announcement",
+     "quote": "effective January 1, 2027 , the state minimum wage will increase from $15.10 to $15.70 per hour, based on data recently made available by the U.S. Department of Labor's Bureau of Labor Statistics. MDOL is required under Maine law (Maine statute Title 26, chapter 7, section 664) to make annual adjustments to the minimum wage based on the cost-of-living index (CPI-W) for the Northeast Region, after Maine voters amended the law by referendum in 2016. Between August 2025 and August 2026, there was a 4.1 percent increase in the CPI-W. According to the U.S. Department of Labor's Bureau of Labor Statistics Current Population Survey for 2025 , there were 28,000 hourly workers who were paid less than $15.00 per hour. These workers represent about four percent of all wage and salary workers (both paid at hourly rates and not paid at hourly rates) and about eight percent of wage and salary workers who are paid at hourly rates. Agricultural workers in Maine are also entitled to the state minimum wage, after the Legislature enacted and Governor Mills signed \" An Act to Establish a State Minimum Hourly Wage for Agricultural Workers \" in 2025. The \"tip wage,\" or service employee minimum wage, will increase from $7.55 to $7.85 per hour",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "tipped",
+      "usd": "7.85",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "claim_en": "Some Maine municipalities set a higher local minimum wage, and under most of those ordinances employers must pay whichever wage is higher for work done there, according to the state.",
+     "claim_es": "Algunos municipios de Maine fijan un salario mínimo local más alto, y según la mayoría de esas ordenanzas el empleador debe pagar el salario más alto que corresponda al lugar del trabajo, explica el estado.",
+     "source_url": "https://www.maine.gov/labor/labor_laws/minimum_wage_faq.html",
+     "source_name": "Maine Department of Labor, minimum wage frequently asked questions",
+     "quote": "Under most municipal ordinances, employers have the responsibility to ensure that the highest wage is paid based on the location of where the work was performed. For example, in the case where an employee who works within a city for one day but outside the city on other days, an employer may be required to break down the rates of pay per jurisdictional requirements. An employer's place of business would include the employer's home if the business is operated out of a house or if an individual or family has domestic employees, such as a nanny, regular babysitter, caregiver, or housekeeper. What if the municipal ordinance does not address where the employer is located? Typically, if an employer's headquarters/office is in the municipality with a higher minimum wage, those workers would be subject to the local minimum.",
+     "checked": "2026-12-22"
+    },
+    {
      "claim_en": "The U.S. Department of Labor lists the Maine Department of Labor as the state labor office for Maine; its listed phone number is 207-623-7900.",
      "claim_es": "El Departamento de Trabajo de EE. UU. indica que la oficina estatal de trabajo de Maine es Maine Department of Labor; su teléfono es 207-623-7900.",
      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
@@ -1195,6 +1258,14 @@
       ],
       "usd": "3.63"
      }
+    },
+    {
+     "claim_en": "Maryland's Department of Labor says Montgomery, Howard and Prince George's Counties have higher minimum wages than the state, and if more than one applies to your job you get the highest.",
+     "claim_es": "El Departamento de Trabajo de Maryland indica que los condados de Montgomery, Howard y Prince George tienen salarios mínimos más altos que el estatal, y que si a tu empleo le aplica más de uno, te corresponde el más alto.",
+     "source_url": "https://www.labor.maryland.gov/labor/wagepay/mdguidewagepay.pdf",
+     "source_name": "Maryland Department of Labor, guide to wage payment",
+     "quote": "Montgomery, Howard, and Prince George’s Counties have minimum wages higher than the State’s. If more than one minimum wage applies to your job, you are entitled to the highest one.",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the Maryland Department of Labor as the state labor office for Maryland; its listed phone number is 410-230-6020.",
@@ -1429,6 +1500,14 @@
       ],
       "usd": "11.41"
      }
+    },
+    {
+     "claim_en": "St. Paul and Minneapolis have their own minimum wage ordinances that may require higher pay, according to Minnesota's labor department.",
+     "claim_es": "St. Paul y Minneapolis tienen sus propias ordenanzas de salario mínimo que pueden exigir un pago más alto, según la agencia estatal de trabajo de Minnesota.",
+     "source_url": "https://www.dli.mn.gov/minwage",
+     "source_name": "Minnesota Department of Labor and Industry, minimum wage",
+     "quote": "St. Paul and Minneapolis both have minimum wage ordinances that may require a higher rate of pay.",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the Minnesota Department of Labor and Industry as the state labor office for Minnesota; its listed phone number is 651-284-5005.",
@@ -1893,6 +1972,19 @@
      }
     },
     {
+     "claim_en": "New Jersey's Department of Labor says the minimum cash wage for tipped workers rises from $6.05 to $6.61 an hour from January 1, 2027.",
+     "claim_es": "El Departamento de Trabajo de Nueva Jersey indica que el salario mínimo en efectivo para quienes reciben propinas sube de $6.05 a $6.61 por hora desde el 1 de enero de 2027.",
+     "source_url": "https://www.nj.gov/labor/lwdhome/press/2026/20260929_min_wage.shtml",
+     "source_name": "New Jersey Department of Labor and Workforce Development, 2027 minimum wage release",
+     "quote": "New Jersey's statewide minimum wage will increase by $0.56 to $16.48 per hour for most employees, effective January 1, 2027. Pursuant to Article 1, Paragraph 23, of the New Jersey Constitution, and N.J.A.C. 12: 56-3.1(c), the New Jersey Department of Labor and Workforce Development (NJDOL) sets the minimum wage for the coming year based on any increase in Consumer Price Index (CPI) data provided by the U.S. Bureau of Labor Statistics. Agricultural workers will reach a significant milestone on Jan. 1 when their rate increases to $15 per hour, up from $14.20. This marks the first time farm employees working for an hourly or piece-rate wage will earn the benchmark $15 rate under P.L. 2019, c. 32, which has incrementally increased the minimum wage to $15 per hour through an extended timetable for these workers. \"Fair wages are the foundation of a strong economy,\" said Acting Labor Commissioner Kevin D. Jarvis. \"Reaching the $15 benchmark for our agricultural workforce is a particularly meaningful step toward ensuring equity across industries.\" The rate for employees of seasonal and small employers (less than six employees) will increase to $16.25 on Jan. 1, up from $15.23. Additionally, long-term care facility direct care staff will see their minimum hourly wage rise by $0.56, to $19.48. Once the annual statutory increases in the minimum wage rate are completed for employees of small and seasonal employers (in 2028) and those who work on a farm for an hourly or piece-rate wage (in 2030), those minimum hourly wage rates will continue to increase annually, along with the minimum hourly wage rate for other employees, under Article 1, Paragraph 23, of the New Jersey Constitution, which requires that the minimum hourly wage rate be adjusted annually based on any increase in Consumer Price Index (CPI) data provided by the U.S. Bureau of Labor Statistics. The minimum cash wage rate for tipped workers will rise to $6.61 an hour from $6.05",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "tipped",
+      "usd": "6.61",
+      "from": "2027-01-01"
+     }
+    },
+    {
      "claim_en": "The U.S. Department of Labor lists the New Jersey Department of Labor and Workforce Development as the state labor office for New Jersey; its listed phone number is 609-292-2305.",
      "claim_es": "El Departamento de Trabajo de EE. UU. indica que la oficina estatal de trabajo de Nueva Jersey es New Jersey Department of Labor and Workforce Development; su teléfono es 609-292-2305.",
      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
@@ -1942,6 +2034,14 @@
       ],
       "usd": "3.00"
      }
+    },
+    {
+     "claim_en": "A New Mexico legislative analysis quotes the state's Department of Workforce Solutions: courts have held that a municipality may set a minimum wage higher than the state's.",
+     "claim_es": "Un análisis legislativo de Nuevo México cita al Departamento de Soluciones Laborales del estado: los tribunales han resuelto que un municipio puede fijar un salario mínimo más alto que el estatal.",
+     "source_url": "https://www.nmlegis.gov/sessions/18%20Regular/firs/HB0189.PDF",
+     "source_name": "New Mexico Legislative Finance Committee, fiscal impact report on House Bill 189",
+     "quote": "DWS states that “The New Mexico Court of Appeals has held (in New Mexicans v. City of Santa Fe) that a municipality may set a minimum wage higher than the state",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the New Mexico Department of Workforce Solutions as the state labor office for New Mexico; its listed phone number is 505-841-8405.",
@@ -2181,6 +2281,34 @@
      "rate": {
       "kind": "basic",
       "usd": "11.00"
+     }
+    },
+    {
+     "claim_en": "Ohio's 2027 minimum wage poster lists $5.70 per hour plus tips for tipped employees.",
+     "claim_es": "El cartel de salario mínimo de Ohio para 2027 indica $5.70 por hora más propinas para quienes reciben propinas.",
+     "source_url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+     "source_name": "Ohio Department of Commerce, 2027 minimum wage poster",
+     "quote": "2027 MINIMUM WAGE Jim Tressel Lt. Governor Sherry Maxfield Director www.com.ohio.gov NON-TIPPED EMPLOYEES A Minimum Wage of $11.40 per hour “Non-Tipped Employees” includes any employee who does not engage in an occupation in which he/she customarily and regularly receives more than thirty dollars ($30.00) per month in tips. “Employers” who gross less than $419,000 shall pay their employees no less than the current federal minimum wage rate. “Employees” under the age of 16 shall be paid no less than the current federal minimum wage rate. “Current Federal Minimum Wage” is $7.25 per hour. TIPPED EMPLOYEES A Minimum Wage of $5.70 per hour PLUS TIPS",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "tipped",
+      "usd": "5.70",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
+     }
+    },
+    {
+     "claim_en": "Ohio's 2027 minimum wage poster says employers who gross less than $419,000 pay no less than the federal minimum wage, $7.25 per hour.",
+     "claim_es": "El cartel de Ohio para 2027 indica que los empleadores con ingresos brutos menores de $419,000 pagan como mínimo el salario mínimo federal, $7.25 por hora.",
+     "source_url": "https://dam.assets.ohio.gov/image/upload/com.ohio.gov/DICO/WageAndHour/2027_Minumum_Wage_Poster.pdf",
+     "source_name": "Ohio Department of Commerce, 2027 minimum wage poster",
+     "quote": "2027 MINIMUM WAGE Jim Tressel Lt. Governor Sherry Maxfield Director www.com.ohio.gov NON-TIPPED EMPLOYEES A Minimum Wage of $11.40 per hour “Non-Tipped Employees” includes any employee who does not engage in an occupation in which he/she customarily and regularly receives more than thirty dollars ($30.00) per month in tips. “Employers” who gross less than $419,000 shall pay their employees no less than the current federal minimum wage rate. “Employees” under the age of 16 shall be paid no less than the current federal minimum wage rate. “Current Federal Minimum Wage” is $7.25 per hour.",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "small-employer",
+      "usd": "7.25",
+      "from": "2027-01-01",
+      "until": "2027-12-31"
      }
     },
     {
@@ -2788,6 +2916,32 @@
      }
     },
     {
+     "claim_en": "The Vermont Department of Labor says that from January 1, 2027, the state minimum wage rises from $14.42 to $14.91 per hour.",
+     "claim_es": "El Departamento de Trabajo de Vermont indica que desde el 1 de enero de 2027 el salario mínimo estatal sube de $14.42 a $14.91 por hora.",
+     "source_url": "https://labor.vermont.gov/press-release/vermont-department-labor-announces-minimum-wage-increase-starting-january-2027",
+     "source_name": "Vermont Department of Labor, January 2027 minimum wage announcement",
+     "quote": "Beginning January 1, 2027, the State’s minimum wage will increase from $14.42 to $14.91 per hour",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "basic",
+      "usd": "14.91",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "claim_en": "From January 1, 2027, Vermont's tipped minimum wage rises from $7.21 to $7.46 per hour, its Department of Labor says.",
+     "claim_es": "Desde el 1 de enero de 2027, el salario mínimo de Vermont para quienes reciben propinas sube de $7.21 a $7.46 por hora, indica su Departamento de Trabajo.",
+     "source_url": "https://labor.vermont.gov/press-release/vermont-department-labor-announces-minimum-wage-increase-starting-january-2027",
+     "source_name": "Vermont Department of Labor, January 2027 minimum wage announcement",
+     "quote": "On January 1, 2027, the tipped minimum wage will increase from $7.21 to $7.46 per hour",
+     "checked": "2026-12-22",
+     "rate": {
+      "kind": "tipped",
+      "usd": "7.46",
+      "from": "2027-01-01"
+     }
+    },
+    {
      "claim_en": "The U.S. Department of Labor lists the Vermont Department of Labor as the state labor office for Vermont; its listed phone number is 802-828-4000.",
      "claim_es": "El Departamento de Trabajo de EE. UU. indica que la oficina estatal de trabajo de Vermont es Vermont Department of Labor; su teléfono es 802-828-4000.",
      "source_url": "https://www.dol.gov/agencies/whd/state/contacts",
@@ -2951,6 +3105,14 @@
       ],
       "usd": "17.13"
      }
+    },
+    {
+     "claim_en": "Some Washington localities have minimum wages higher than the state's, and the more favorable minimum wage may apply there, according to the state's labor department.",
+     "claim_es": "Algunas localidades de Washington tienen salarios mínimos más altos que el estatal, y allí puede aplicar el salario mínimo más favorable, según el departamento estatal de trabajo.",
+     "source_url": "https://www.lni.wa.gov/workers-rights/wages/minimum-wage/local-minimum-wage-rates",
+     "source_name": "Washington Department of Labor & Industries, local minimum wage rates",
+     "quote": "some local jurisdictions have higher minimum wage rates and different labor rules than Washington State. The more generous minimum wage may apply in these localities",
+     "checked": "2026-12-22"
     },
     {
      "claim_en": "The U.S. Department of Labor lists the Washington Department of Labor and Industries as the state labor office for Washington; its listed phone number is 360-902-5800.",

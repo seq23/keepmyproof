@@ -78,7 +78,7 @@ test('California, real data: on 31 December the answer and description give both
     en: 'California basic minimum wage: $16.90 an hour through December 31, 2026; $17.40 from January 1, 2027.',
     es: 'Salario mínimo básico en California: $16.90 por hora hasta el 31 de diciembre de 2026; $17.40 desde el 1 de enero de 2027.',
   };
-  const ends = { en: 'This applies through December 31, 2026.', es: 'Esto rige hasta el 31 de diciembre de 2026.' };
+  const ends = { en: 'The $16.90 figure applies through December 31, 2026.', es: 'La cifra de $16.90 rige hasta el 31 de diciembre de 2026.' };
   for (const l of ['en', 'es'] as const) {
     const eve = ca('2026-12-31', l);
     assert.ok(answerOf(eve).startsWith(both[l]), `${l}: ${answerOf(eve)}`);
@@ -133,3 +133,68 @@ for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
     }
   });
 }
+
+// The pages the 22 Dec 2026 review named, on the real data, either side of the change.
+const realPage = (today: string, code: string, lang = 'en') => {
+  const r = renderAll({ ...loadFacts(), today });
+  const p = r.pages.find((x: any) => x.state?.subtopic === 'minimum-wage' && x.state.code === code && x.state.lang === lang)!;
+  return r.files[p.file];
+};
+const listOf = (h: string) => visible(/<ul class="facts">([\s\S]*?)<\/ul>/.exec(h)![1]);
+
+test('Arizona: no 2027 figure is published; the $15.15 says its last day, then the page says the rate changes each January 1 and links the state', () => {
+  for (const [lang, lead] of [['en', 'Arizona basic minimum wage: $15.15 an hour through December 31, 2026.'], ['es', 'Salario mínimo básico en Arizona: $15.15 por hora hasta el 31 de diciembre de 2026.']] as const) {
+    const eve = realPage('2026-12-31', 'AZ', lang), day = realPage('2027-01-01', 'AZ', lang);
+    assert.ok(answerOf(eve).startsWith(lead), answerOf(eve));
+    for (const h of [eve, day]) {
+      assert.ok(!visible(h).includes('15.65'), 'a figure no official page was read for');
+      assert.match(listOf(h), lang === 'en' ? /minimum wage on January 1 of each year/ : /1 de enero de cada año/);
+      assert.ok(h.includes('href="https://www.azica.gov"'), 'the state page is linked');
+    }
+    assert.ok(!/15\.15|12\.15/.test(day), 'no 2026 figure after the change');
+  }
+});
+
+test('Vermont: $14.91 and the tipped $7.46 replace $14.42 and $7.21 on 1 January', () => {
+  const eve = realPage('2026-12-31', 'VT'), day = realPage('2027-01-01', 'VT');
+  assert.ok(answerOf(eve).startsWith('Vermont basic minimum wage: $14.42 an hour through December 31, 2026; $14.91 from January 1, 2027.'), answerOf(eve));
+  assert.match(listOf(day), /\$14\.91/);
+  assert.match(listOf(day), /\$7\.46/);
+  // The only place a 2026 figure may stay is the state's own "rises from X to Y".
+  assert.ok(!/14\.42|7\.21/.test(visible(day).replace(/rises from \$[\d.]+ to/g, '')), 'no 2026 figure as a current rate');
+});
+
+// $2.13 (the federal tipped cash wage) and Ohio's $7.25 have no sourced end: the sentence that dates a
+// row's other figure must not sweep them in.
+test('an end date names only the figures a source ends: never $2.13, never Ohio’s $7.25', () => {
+  for (const code of ['NE', 'VA', 'OH']) for (const lang of ['en', 'es'] as const) {
+    const list = listOf(realPage('2026-12-31', code, lang));
+    const ends = list.match(lang === 'en' ? /The \$[\d.]+(?: and \$[\d.]+)* figures? appl(?:y|ies) through/g : /Las? cifras? de \$[\d.]+(?: y \$[\d.]+)* rigen? hasta/g) || [];
+    assert.ok(ends.length, `${code} ${lang}: some figure on this page does end`);
+    for (const e of ends) assert.ok(!/\$2\.13|\$7\.25/.test(e), `${code} ${lang}: ${e}`);
+    assert.ok(!/(This applies|Esto rige)/.test(list), `${code} ${lang}: a date that does not name its figure`);
+  }
+});
+
+test('where a city or county can set a higher minimum, the page says so with the state’s own source, in both languages', () => {
+  const data = loadFacts().facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
+  for (const code of ['AZ', 'CA', 'CO', 'IL', 'ME', 'MD', 'MN', 'NM', 'WA']) for (const lang of ['en', 'es'] as const) {
+    const local = data.states[code].facts.find((f: any) => f.checked === '2026-12-22' && !f.rate && /local|cit|count|municip|St\. Paul/i.test(f.claim_en) && !/dol\.gov/.test(f.source_url));
+    assert.ok(local, `${code}: no local-minimum fact from the state`);
+    const h = realPage('2026-12-31', code, lang);
+    assert.ok(listOf(h).includes(local[`claim_${lang}`]), `${code} ${lang}: ${local[`claim_${lang}`]}`);
+    assert.ok(h.includes(`href="${local.source_url.replace(/&/g, '&amp;')}"`), `${code} ${lang}: its source is linked`);
+  }
+});
+
+// A page that lists a figure never answers without one (Maine, Minnesota and Washington in Spanish did,
+// when new facts opened with the same eight words as old ones).
+test('every minimum-wage page that lists an amount states one in its answer, before, on and after the change', () => {
+  const real = loadFacts();
+  for (const today of ['2026-12-22', '2026-12-31', '2027-01-01', '2027-01-04']) {
+    const { files, pages } = renderAll({ ...real, today });
+    const wage = pages.filter((p: any) => p.state?.subtopic === 'minimum-wage') as any[];
+    assert.equal(wage.length, 102, `${today}: 50 states and DC in two languages`);
+    for (const p of wage) if (/\$\d/.test(listOf(files[p.file]))) assert.match(answerOf(files[p.file]), /\$\d/, `${today} ${p.path}`);
+  }
+});
