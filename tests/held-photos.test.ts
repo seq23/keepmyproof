@@ -61,22 +61,22 @@ const plain = (v: unknown) => JSON.parse(JSON.stringify(v));
 test('eight photos waiting to be saved survive the app being closed: all of them, in order, with their folder', async () => {
   const first = phone();
   await first.store();
-  await first.held.hold({ folder: 'tenant', photos: eight, unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }] });
+  await first.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }] });
   const again = phone(first.disk, first.keychain);
   const found = plain(await again.held.find());
-  assert.deepEqual(found, { held: { folder: 'tenant', unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }], photos: eight }, lost: false });
+  assert.deepEqual(found, { held: { folder: 'tenant-repairs-deposit', unread: [{ n: 9, name: 'IMG_9.heic', tooLarge: false }], photos: eight }, lost: false });
 });
 
 test('nothing waiting is readable on the disk: no file name, no photo bytes, no folder', async () => {
   const p = phone(); await p.store();
-  await p.held.hold({ folder: 'tenant', photos: eight.slice(0, 2), unread: [] });
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight.slice(0, 2), unread: [] });
   const disk = JSON.stringify(p.rows());
-  for (const secret of ['kitchen-damage', eight[0].bytes.slice(0, 40), 'tenant', 'image/jpeg']) assert.ok(!disk.includes(secret), `the disk holds ${secret}`);
+  for (const secret of ['kitchen-damage', eight[0].bytes.slice(0, 40), 'tenant-repairs-deposit', 'image/jpeg']) assert.ok(!disk.includes(secret), `the disk holds ${secret}`);
 });
 
 test('a key that cannot be read, or rows that cannot be read, is unknown, never "nothing was waiting"', async () => {
   const p = phone(); await p.store();
-  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   p.state.keychainLocked = true;
   await assert.rejects(p.held.find(), /keychain/);
   p.state.keychainLocked = false; p.state.failOn = /SELECT ciphertext FROM held/;
@@ -87,7 +87,7 @@ test('a key that cannot be read, or rows that cannot be read, is unknown, never 
 
 test('rows that another key sealed are reported as lost and left where they are', async () => {
   const p = phone(); await p.store();
-  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   p.keychain.set('kmp-key-v1', crypto.b64(random(32)));
   assert.deepEqual(plain(await p.held.find()), { held: null, lost: true });
   assert.equal(p.rows().length, 9);
@@ -99,21 +99,21 @@ test('an app closed while the phone\'s picker was open says so once', async () =
   const again = phone(p.disk, p.keychain); await again.store();
   assert.deepEqual(plain(await again.held.find()), { held: null, lost: true });
   assert.deepEqual(plain(await again.held.find()), { held: null, lost: false });
-  await again.held.choosing(true); await again.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await again.held.choosing(true); await again.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   assert.equal((await again.held.find()).lost, false, 'holding the pick takes the mark off');
 });
 
 test('a drop asked for after a hold is never overtaken by it', async () => {
   const p = phone(); await p.store();
-  await Promise.all([p.held.hold({ folder: 'tenant', photos: eight, unread: [] }), p.held.drop()]);
+  await Promise.all([p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] }), p.held.drop()]);
   assert.equal(p.rows().length, 0);
 });
 
 test('saving puts the photos in the vault and takes them off the waiting list in one step, or neither', async () => {
   const p = phone(); const store = await p.store();
   const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
-  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
-  const drafts = eight.map(x => draft({ folder: 'tenant', kind: 'photo', filename: x.filename, mime: x.mime, bytes: x.bytes }));
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
+  const drafts = eight.map(x => draft({ folder: 'tenant-repairs-deposit', kind: 'photo', filename: x.filename, mime: x.mime, bytes: x.bytes }));
   p.state.failOn = /DELETE FROM held/;
   await assert.rejects(vault.addMany(drafts, false, true), /disk/);
   assert.equal(p.rows().length, 9, 'still waiting');
@@ -129,15 +129,15 @@ test('the free limit saves none of a batch that does not fit, and the whole batc
   const p = phone(); const store = await p.store();
   const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
   for (let i = 0; i < 20; i++) await vault.add(draft(), false);
-  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
-  await assert.rejects(vault.addMany(eight.map(() => draft({ folder: 'tenant' })), false, true), /ITEM_LIMIT/);
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
+  await assert.rejects(vault.addMany(eight.map(() => draft({ folder: 'tenant-repairs-deposit' })), false, true), /ITEM_LIMIT/);
   assert.equal(vault.snapshot().items.length, 20);
   assert.equal(p.rows().length, 9);
 });
 
 test('Erase everything also erases what was waiting', async () => {
   const p = phone(); const store = await p.store();
-  await p.held.hold({ folder: 'tenant', photos: eight, unread: [] });
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   await store.erase();
   assert.equal(p.rows().length, 0);
 });

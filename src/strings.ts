@@ -1432,10 +1432,10 @@ export const strings = {
     "사진이나 파일이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
   ],
   "notStoredYet": [
-    "Not stored on this phone yet: if the app closes before you save, choose them again.",
-    "Aún no está guardado en este teléfono: si la app se cierra antes de guardar, elíjalos otra vez.",
-    "尚未存储在此手机上：如果应用在保存前关闭，请重新选择。",
-    "아직 이 휴대폰에 저장되지 않았어요. 저장하기 전에 앱이 닫히면 다시 골라 주세요."
+    "Not stored on this device yet: if the app closes before you save, choose them again.",
+    "Aún no está guardado en este dispositivo: si la app se cierra antes de guardar, elíjalos otra vez.",
+    "尚未存储在此设备上：如果应用在保存前关闭，请重新选择。",
+    "아직 이 기기에 저장되지 않았어요. 저장하기 전에 앱이 닫히면 다시 골라 주세요."
   ],
   "pickLost": [
     "The app closed before what you were choosing was stored. It is not saved. Choose it again.",
