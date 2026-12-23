@@ -707,12 +707,14 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
             desc = `${l === 'zh' ? clipped : clipped.replace(/\s+\S*$/, '')}…${tailDesc}`;
           }
           const names = [...new Set(facts.map((f) => f.source_name))]; const srcs = bySource(facts);
+          // Facts read on different days: the page names the first and last day, never the first alone.
+          const oneDay = first === last, headDates = oneDay ? c.sourcesChecked(date(first)) : c.sourcesCheckedRange(date(first), date(last));
           // The FAQ names each publisher once; the full source titles are already in the
           // numbered sources list (four "U.S. Department of Education, IDEA regulations, 34 CFR"
           // titles in both places was the template-filler repeat on iep/dispute-resolution).
           const publishers = [...new Set(names.map((n) => n.split(/,\s|:\s/)[0].trim()))];
           const hosts = [...new Set(srcs.map((g) => new URL(g.url).hostname.replace(/^www\./, '')))];
-          const faqOf = (who) => c.faq({ state: S, names: who.join('; '), date: fmtDate(l, first), va });
+          const faqOf = (who) => c.faq({ state: S, names: who.join('; '), date: oneDay ? date(first) : null, from: date(first), to: date(last), va });
           const inSearch = (o, l2 = l) => stateIndexed(l2, k, o.data.subtopic, P.state(o, code, l2)), index = inSearch(s);
           // A page out of search has no hreflang, and no page in search names it as a translation: a pair needs both sides.
           const hreflang = index ? altOf(langs.filter((l2) => inSearch(s, l2)), (l2) => alt[l2]) : null;
@@ -721,8 +723,8 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
           const near = neighbours(code, s.states.filter((x) => x.byLang[l]).map((x) => x.code));
           // Each source's checked date is shown once: on its line only when the sources were checked
           // on different days (the same "Checked <date>" after every source was a repeated phrase).
-          const oneDate = srcs.every((g) => g.verifiedOn === srcs[0].verifiedOn);
           // An official link that is already a numbered source is not listed twice.
+          const oneDate = srcs.every((g) => g.verifiedOn === srcs[0].verifiedOn);
           const extra = st.links.filter((x) => !srcs.some((g) => g.url === x.url));
           const subShort = s.label[l].split(/[:：]/)[0].trim();
           // The kept page's own parts: the counting done once, the calculator, and the source's words, quoted once.
@@ -733,7 +735,7 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
           // A neighbour's own figure beside its name, where the subtopic has a short one (no bare list of names).
           const nearFact = Object.fromEntries((kept ? s.states.filter((x) => near.includes(x.code)) : []).map((x) => [x.code, keptPage(key, x.code, stateName(x.code, l), x.byLang[l], { day, date })?.near]));
           const render = (answer, shown, faq, links = extra) => `<p class="lbl">${esc(c.stateLabel(folderName(topic, l), S))}</p><h1>${esc(h1)}</h1>
-<p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)} ${esc(c.sourcesChecked(fmtDate(l, first)))}</p>
+<p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)} ${esc(headDates)}</p>
 <h2>${esc(c.sourcesH)}</h2><ul class="facts">${facts.map((f, i) => { const n = srcs.findIndex((g) => g.url === f.source_url) + 1; return `<li>${esc(shown[i])} <a href="${esc(f.source_url)}" rel="noopener" aria-label="${esc(f.source_name)}">[${n}]</a></li>`; }).join('')}</ul>
 <p class="sub">${esc(c.sourcesList)}</p><ol class="sources">${srcs.map((g) => `<li><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a>${oneDate ? '' : `. <span class="sub">${esc(c.checked(fmtDate(l, g.verifiedOn)))}</span>`}</li>`).join('')}</ol>
 ${own}${links.length ? `<h2>${esc(c.linksH)}</h2><ul>${links.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x[`label_${l}`] || x.label_en || x.url)}</a></li>`).join('')}</ul>` : ''}

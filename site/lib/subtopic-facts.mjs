@@ -114,7 +114,7 @@ const LEGAL = {
   [TEEN]: { heads: ['State limit under 16, school weeks: hours a day / a week', 'State limit under 16, other weeks: hours a day / a week'],
     cells: (r) => [teenCell(r.school, FEDERAL_TEEN.school), `${teenCell(r.other, FEDERAL_TEEN.other, r.daysPerWeek)}${r.notes ? `. ${r.notes.join(' ')}` : ''}`],
     note: `Federal limits at ages 14 and 15 are ${hours(FEDERAL_TEEN.school)} in a school week, and ${hours(FEDERAL_TEEN.other)} in other weeks. “Above” marks a state figure higher than the federal one. Where both limits apply, the stricter one counts. A third number is the most days a week the state allows, in school weeks too.`, noteSource: FEDERAL_TEEN },
-  [EEOC]: { heads: ['Days to file with the EEOC, counted from the harm', 'Days for an age claim'], cells: (r) => [`${r.days} days`, `${r.ageDays} days${r.notes ? `. ${r.notes.join(' ')}` : ''}`],
+  [EEOC]: { heads: ['Days to file with the EEOC, counted from the harm', 'Days for an age claim'], cells: (r) => [`${r.days} days`, `${r.ageDays} days`].map((cell, i) => (r.notes && i === (r.notes_column === 'days' ? 0 : 1) ? `${cell}. ${r.notes.join(' ')}` : cell)),
     note: 'These are EEOC limits, not state agency ones. They cover employers with 15 or more employees, or 20 or more for age claims. Equal Pay Act claims follow different rules.' },
 };
 
