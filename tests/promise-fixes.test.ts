@@ -64,13 +64,15 @@ test('a state list says "and DC" exactly when it lists DC, in every language', (
   const { files } = renderAll() as { files: Record<string, unknown> };
   const dcName = { en: STATES.DC.en, es: STATES.DC.es, zh: STATES_CJK.zh.DC, ko: STATES_CJK.ko.DC } as Record<string, string>;
   const SAYS_DC = { en: / and DC\b/, es: / y DC\b/, zh: /和华盛顿特区/, ko: /와 워싱턴 DC/ } as Record<string, RegExp>;
+  // A subtopic page lists its states as a table (English, and Spanish wages) or as a list of links.
+  const STATE_LIST = /<table class="cmp states[^"]*">[\s\S]*?<\/table>|<ul class="links">[\s\S]*?<\/ul>/;
   let withDc = 0, withoutDc = 0;
   for (const [file, html] of Object.entries(files)) {
-    if (typeof html !== 'string' || !html.includes('<ul class="links">')) continue;
+    if (typeof html !== 'string' || !STATE_LIST.test(html)) continue;
     const lang = /^(es|zh|ko)\//.exec(file)?.[1] ?? 'en';
     const def = /<p class="definition answer">([^<]*)<\/p>/.exec(html)?.[1] ?? '';
     if (!/official sources for \d+ states|fuentes oficiales para \d+ estados|\d+ 个州|\d+개 주/.test(def)) continue;
-    const links = /<ul class="links">([\s\S]*?)<\/ul>/.exec(html)![1];
+    const links = STATE_LIST.exec(html)![0];
     const listed = links.includes(`>${dcName[lang]}</a>`);
     assert.equal(SAYS_DC[lang].test(def), listed, `${file}: says DC ${SAYS_DC[lang].test(def)}, lists DC ${listed}`);
     listed ? withDc++ : withoutDc++;
@@ -85,7 +87,7 @@ test('a state list says "and DC" exactly when it lists DC, in every language', (
     if (!/official sources for \d+ states|fuentes oficiales para \d+ estados|\d+ 个州|\d+개 주/.test(def)) continue;
     const subs = [...html.matchAll(/<div class="box"><h3><a href="\/([^"]*)">/g)].map((m) => files[`${m[1]}index.html`]);
     assert.ok(subs.length && subs.every((s) => typeof s === 'string'), `${file}: its subtopic pages render`);
-    const listed = subs.some((s) => (/<ul class="links">([\s\S]*?)<\/ul>/.exec(s as string)?.[1] ?? '').includes(`>${dcName[lang]}</a>`));
+    const listed = subs.some((s) => (STATE_LIST.exec(s as string)?.[0] ?? '').includes(`>${dcName[lang]}</a>`));
     assert.equal(SAYS_DC[lang].test(def), listed, `${file}: says DC ${SAYS_DC[lang].test(def)}, a subtopic lists DC ${listed}`);
     indexes++;
   }
