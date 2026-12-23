@@ -250,27 +250,55 @@ export const COMPARE = {
 };
 
 /**
- * "<app> promo code" pages (her go 19 Dec 2026). KeepMyProof sells no discount code: the offer is the free
- * limit, and every fact about the other app is its own words from data/alternative-plans.json `promo`, linked and dated.
- * English only. Prices and the free limit come from config, never typed here.
+ * "<app> promo code / discount code" pages (her go 19 Dec 2026; price-first 22 Dec 2026). KeepMyProof sells no discount code: the offer is
+ * one price, once, next to the other app's own price from data/alternative-plans.json `promo` (`versus`), linked and dated.
+ * The pages never claim the other app has no code: only that we have none to give. English only.
+ * Our price and the free limit come from config, never typed here.
  */
+const usd = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
+const per = (x) => (x.per === 'once' ? `${usd(x.usd)} once` : `${usd(x.usd)}${x.from ? ' or more' : ''} a year`);
 export const PROMO = {
   en: {
-    lbl: 'Promo code',
-    // Offer-led (her ruling 19 Dec 2026): title keeps the search words, H1 and first line sell our biggest point,
-    // and one small-print line carries "not their code" + "not affiliated". Prices and the free limit come from config.
-    title: (n, kind, free, price) => kind === 'coparent'
-      ? [`${n} promo code? Skip it: keep your records free, or $${price} once`, `${n} promo code? Skip it: free, or $${price} once`, `${n} promo code? Skip it`]
-      : [`${n} promo code? Skip it: a private vault, free for ${free} items`, `${n} promo code? Skip it: a free private vault`, `${n} promo code? Skip it`],
-    crumb: (n) => `${n} promo code?`,
-    // One quantified reason to switch (her direction 19 Dec 2026): the rival fact is `hook` in the data, its figures
-    // are in that page's own dated, linked sources (tests/promo-pages.test.ts checks every figure); ours come from config.
-    h1: (n, kind, free, price, hook) => `${hook} KeepMyProof: free for ${free} items, ${kind === 'coparent' ? '' : 'no ads, '}then $${price} once.`,
-    desc: (n, kind, free, price) => `Skip the ${n} promo code: KeepMyProof is free for your first ${free} items, no code needed, then Plus is $${price} once. A separate app, not affiliated with ${n}.`,
+    lbl: 'Promo and discount codes',
+    usd,
+    // Title keeps the words people type (promo code, discount code); H1 leads with the two prices.
+    title: (n, price, x) => {
+      const them = x.per === 'once' ? usd(x.usd) : `${usd(x.usd)}/yr`;
+      return [`${n} promo or discount code? $${price} vs ${them}`, `${n} discount code? $${price} once vs ${them}`, `${n} discount code? $${price} vs ${them}`, `${n} discount code? $${price} once`];
+    },
+    crumb: (n) => `${n} discount code?`,
+    h1: (n, price, x) => {
+      if (x.per === 'once') return `KeepMyProof: $${price} once vs ${usd(x.usd)} for ${x.plan}`;
+      // `from` = their lowest listed plan, so the figure is a floor and the H1 says so.
+      return x.from ? `KeepMyProof: $${price} once vs ${usd(x.usd)} or more every year for ${n}` : `KeepMyProof: $${price} once vs ${usd(x.usd)} every year for ${x.plan}`;
+    },
+    desc: (n, price, x) => `We have no ${n} discount code. KeepMyProof needs none: $${price} once, vs ${per(x)} for ${x.per === 'once' ? x.plan : n}. Not affiliated with ${n}.`,
     offer: (free) => `Free up to ${free} items. No code needed.`,
     lead: (n, kind, free, price) => kind === 'coparent'
       ? `If you outgrow that, Plus is $${price} once, for life: no yearly bill. Your own photos, screenshots and papers stay private on your phone, each with a fingerprint and two dates.`
-      : `If you outgrow that, Plus is $${price} once, for life: no subscription. Your photos and documents stay private on your phone, with no account and no ads, and you can always export everything.`,
+      : `Plus is $${price} once, for life: no subscription, no ads. A private vault behind Face ID or your fingerprint, with dated papers you can hand over as a PDF.`,
+    // The honest answer to the search. We never say the other app has no code: we have not looked everywhere one could appear.
+    codeQ: (n) => `Is there ${/^[AEIOU]/.test(n) ? 'an' : 'a'} ${n} discount code or coupon?`,
+    codeA: (n, free, price) => `We have no ${n} code or coupon to give you: we don't sell them. We have not checked every place one could appear, so check ${n}'s own pages. KeepMyProof needs no code: it is free up to ${free} items, then $${price} once.`,
+    priceQ: (n) => `What do you pay: KeepMyProof or ${n}?`,
+    cols: ['Plan', '1 year', '3 years'],
+    priceSource: (where, d) => `Prices from its ${where}, read ${d}`,
+    kmpPlan: 'KeepMyProof Plus, lifetime',
+    themPlan: (x) => `${x.plan}${x.per === 'once' ? ', one time' : ', billed yearly'}${x.each ? ', for each parent' : ''}`,
+    // The cheaper choice, said plainly, including when theirs is cheaper for a while.
+    verdict: (n, price, plans) => {
+      const [main] = plans, yearly = plans.find((x) => x.per === 'year'), out = [];
+      if (main.per === 'once') out.push(`For a one-time plan, KeepMyProof costs $${(main.usd - price).toFixed(2).replace(/\.00$/, '')} less than ${main.plan}.`);
+      if (yearly) {
+        const k = Math.floor(price / yearly.usd) + 1, total = (yearly.usd * k).toFixed(2).replace(/\.00$/, '');
+        out.push(k === 1
+          ? `Even one year of ${yearly.plan} (${usd(yearly.usd)}${yearly.each ? ', for each parent' : ''}) costs more than $${price} once.`
+          : `In the first year, ${yearly.plan} costs less (${usd(yearly.usd)}). By year ${k} it adds up to $${total}, more than $${price} once.`);
+      }
+      return out.join(' ');
+    },
+    costQ: 'What does KeepMyProof cost?',
+    costA: (free, price) => `Free up to ${free} items. After that, Plus is $${price} once, for life, with no subscription.`,
     affil: (n) => `Not ${/^[aeiou]/i.test(n) ? 'an' : 'a'} ${n} code: we don't sell ${n} codes, and KeepMyProof is not affiliated with or endorsed by ${n}.`,
     iphone: (n) => `Looking on an iPhone? ${n} is on the App Store today. KeepMyProof is coming soon to the App Store, and is on Google Play for Android now.`,
     court: (n) => `If a court order or your lawyer names ${n}, use ${n}. KeepMyProof does not message, call or schedule with the other parent, and it does not replace an app a court has ordered.`,
@@ -288,6 +316,7 @@ export const PROMO = {
     checked: (n, d) => `We read ${n}'s own pages on ${d}. Apps change their prices, so check ${n}'s page for today's version.`,
     tm: (n) => `${n} is a name that belongs to its owner. KeepMyProof is not affiliated with or endorsed by ${n}.`,
     tpH: 'Paying less for TalkingParents',
-    llmsH: 'Promo-code pages (what each app says about paying less, linked and dated; KeepMyProof has no code and is free up to the limit)',
+    link: (n) => `${n} discount code? Compare the price`,
+    llmsH: 'Promo and discount code pages (price next to price, linked and dated; KeepMyProof has no code to sell and is free up to the limit)',
   },
 };
