@@ -130,21 +130,21 @@
       "hook": "Vaultaire Pro starts at $1.99 a week.",
       "path": "/vaultaire-promo-code",
       "kind": "vault",
-      "checked": "2026-12-19",
+      "checked": "2026-12-22",
       "official": [
         {
-          "text": "Its App Store listing says it is free to download. In-app purchases listed: Pro Weekly $1.99, Pro Monthly $5.99, Pro Annual $19.99, Pro Lifetime $39.99, Family Annual $49.99 and Family Lifetime $99.99.",
+          "text": "Its App Store listing says it is free to download. In-app purchases listed: Pro Weekly $1.99, Pro Monthly $5.99, Pro Annual $19.99, Pro Lifetime $59.99, Family Annual $49.99 and Family Lifetime $99.99.",
           "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
-          "read": "2026-12-19"
+          "read": "2026-12-22"
         }
       ],
       "rows": [
         {
           "h": "Price",
           "them": {
-            "text": "free to download, with in-app purchases from Pro Weekly at $1.99 to Pro Lifetime at $39.99, and Family plans at $49.99 a year or $99.99 once.",
+            "text": "free to download, with in-app purchases from Pro Weekly at $1.99 to Pro Lifetime at $59.99, and Family plans at $49.99 a year or $99.99 once.",
             "url": "https://apps.apple.com/us/app/photo-vault-vaultaire/id6758529311",
-            "read": "2026-12-19"
+            "read": "2026-12-22"
           },
           "kmp": "price"
         },
