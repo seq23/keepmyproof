@@ -1,4 +1,4 @@
-# Reply to App Review (Resolution Center), KeepMyProof 1.0.1
+# Reply to App Review (Resolution Center), KeepMyProof 1.0.2
 
 Claude sends this (or an updated reply) in App Review when Apple writes back; the owner is hands-off (her words 29 Nov 2026: "id rather be handsoff on this").
 
@@ -6,7 +6,7 @@ Claude sends this (or an updated reply) in App Review when Apple writes back; th
 
 Hello,
 
-Thank you for the review. Version 1.0.1 makes these changes:
+Thank you for the review. Version 1.0.2 has these changes:
 
 - Screenshots and screen recording are no longer blocked anywhere in the app.
 - There is no separate review build any more. The build you review is the build every customer gets.
