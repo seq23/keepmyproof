@@ -12,7 +12,8 @@ BUILT FOR BOTH A HIDDEN CAMERA ROLL & DATED EVIDENCE LOGS
   - School IEP & special education records
   - VA disability & service documentation
   - Estate, executor & family paperwork
-  - Landlord, lease, receipt & warranty records
+  - Landlord, lease, repair & deposit records
+  - Home inventory for insurance, with receipts
 • Two dates on every item: write down the date something happened right next to the date you saved it.
 • Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.
 • 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.
