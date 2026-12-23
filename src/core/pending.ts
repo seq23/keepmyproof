@@ -15,6 +15,8 @@ export interface HeldRows {
   /** On while the phone's photo or file screen is open: says "something was being chosen", never what. */
   mark(on: boolean): Promise<void>;
   marked(): Promise<boolean>;
+  /** True the first time it is asked about a batch, false after; replace and clear start it over. */
+  tellOnce(): Promise<boolean>;
 }
 export interface Held { folder: string; photos: Picked[]; unread: Unread[] }
 /** held: what comes back. lost: something was being chosen, or was kept, and cannot be brought back. */
@@ -26,21 +28,22 @@ export class HeldBatch {
   private queue: Promise<unknown> = Promise.resolve();
   constructor(private rows: () => Promise<HeldRows>, private key: () => Promise<Uint8Array>, private random: Random) {}
   // One at a time, in the order asked: a drop after a save can never be overtaken by the hold before it.
-  private next<T>(job: () => Promise<T>): Promise<T> {
+  // Erase everything waits its turn here too, so a hold still queued can never write after the erase.
+  inTurn<T>(job: () => Promise<T>): Promise<T> {
     const result = this.queue.then(job); this.queue = result.catch(() => {}); return result;
   }
-  choosing(on: boolean): Promise<void> { return this.next(async () => (await this.rows()).mark(on)); }
+  choosing(on: boolean): Promise<void> { return this.inTurn(async () => (await this.rows()).mark(on)); }
   hold({ folder, photos, unread }: Held): Promise<void> {
-    return this.next(async () => {
+    return this.inTurn(async () => {
       const rows = await this.rows(), key = await this.key();
       await rows.replace(photos.length + 1, i => seal(utf8(JSON.stringify(i ? photos[i - 1] : { folder, unread })), key, PURPOSE, this.random));
     });
   }
-  drop(): Promise<void> { return this.next(async () => (await this.rows()).clear()); }
+  drop(): Promise<void> { return this.inTurn(async () => (await this.rows()).clear()); }
   /** A failed read of the store or the key throws (unknown, never "nothing there"). Rows that cannot be opened
-   *  are reported and left where they are. */
+   *  are reported once and left where they are. */
   find(): Promise<Found> {
-    return this.next(async () => {
+    return this.inTurn(async () => {
       const rows = await this.rows(), marked = await rows.marked(), sealed = await rows.read();
       let held: Held | null = null, lost = marked;
       if (sealed.length) {
@@ -48,7 +51,7 @@ export class HeldBatch {
         try {
           const [head, ...photos] = sealed.map(s => JSON.parse(decode(open(s, key, PURPOSE))));
           held = { folder: head.folder, unread: head.unread, photos };
-        } catch { lost = true; }
+        } catch { if (await rows.tellOnce()) lost = true; }
       }
       if (marked) await rows.mark(false);
       return { held, lost };

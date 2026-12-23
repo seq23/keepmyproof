@@ -91,6 +91,10 @@ async function heldRows(): Promise<HeldRows> {
     clear: async () => { await connection.runAsync('DELETE FROM held'); },
     mark: async on => { await connection.runAsync(on ? "INSERT OR REPLACE INTO held(slot,ciphertext) VALUES(-1,'')" : 'DELETE FROM held WHERE slot = -1'); },
     marked: async () => !!(await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -1')),
+    tellOnce: async () => {
+      if (await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -2')) return false;
+      await connection.runAsync("INSERT INTO held(slot,ciphertext) VALUES(-2,'')"); return true;
+    },
   };
 }
 /** The vault's device key, for sealing what waits to be saved. It works while the app is locked, which is
@@ -169,10 +173,10 @@ export async function renewRecovery(code: string, words: string) { await appLock
 /** Settings → Erase everything on this phone: after the passcode, the vault, its keys and this app's
  *  settings are deleted. Nothing is kept anywhere by us; a backup the person saved is theirs and stays. */
 export async function eraseAll(code: string) {
-  await appLock.erase(code, async () => {
+  await appLock.erase(code, () => held.inTurn(async () => {
     const store = await database(); await store.erase();
     await forgetKeychain(); await cleanTemps();
-  });
+  }));
 }
 export const tempDirectory = () => new Directory(Paths.cache, 'outgoing');
 export async function cleanTemps() {

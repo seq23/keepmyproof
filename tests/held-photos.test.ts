@@ -20,6 +20,8 @@ import { random, draft } from './helpers';
 /** The app's own src/native/storage.ts, run over a real SQLite database (node:sqlite stands in for expo-sqlite). */
 function phone(disk = new DatabaseSync(':memory:'), keychain = new Map<string, string>([['kmp-key-v1', crypto.b64(random(32))]])) {
   const state = { failOn: null as RegExp | null, keychainLocked: false };
+  // Lets a test hold a keychain read open, and hear a keychain write.
+  const hook = {} as { read?: (k: string) => Promise<void>; wrote?: (k: string) => void };
   const sql = (q: string) => { if (state.failOn?.test(q)) throw Error('disk'); return q; };
   const db = {
     execAsync: async (q: string) => { disk.exec(sql(q)); },
@@ -33,8 +35,8 @@ function phone(disk = new DatabaseSync(':memory:'), keychain = new Map<string, s
   };
   const modules: Record<string, unknown> = {
     'expo-sqlite': { openDatabaseAsync: async () => db },
-    'expo-secure-store': { WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, getItemAsync: async (k: string) => { if (state.keychainLocked) throw Error('keychain'); return keychain.get(k) ?? null; },
-      setItemAsync: async (k: string, v: string) => { keychain.set(k, v); }, deleteItemAsync: async (k: string) => { keychain.delete(k); } },
+    'expo-secure-store': { WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, getItemAsync: async (k: string) => { if (state.keychainLocked) throw Error('keychain'); const value = keychain.get(k) ?? null; await hook.read?.(k); return value; },
+      setItemAsync: async (k: string, v: string) => { keychain.set(k, v); hook.wrote?.(k); }, deleteItemAsync: async (k: string) => { keychain.delete(k); } },
     'expo-crypto': { getRandomBytes: random },
     'expo-local-authentication': {},
     'expo-file-system': { File: class {}, Directory: class { uri = 'file:///vault'; create() {} }, Paths: { document: 'file:///doc' } },
@@ -51,7 +53,7 @@ function phone(disk = new DatabaseSync(':memory:'), keychain = new Map<string, s
   } });
   const held = exports.held as pending.HeldBatch;
   const rows = () => disk.prepare('SELECT slot, ciphertext FROM held ORDER BY slot').all() as { slot: number; ciphertext: string }[];
-  return { disk, keychain, state, held, rows, store: () => exports.database() };
+  return { disk, keychain, state, hook, held, rows, store: () => exports.database(), eraseAll: exports.eraseAll as (code: string) => Promise<void> };
 }
 const photo = (n: number): Picked => ({ filename: `kitchen-damage-${n}.jpg`, mime: 'image/jpeg', bytes: crypto.b64(new Uint8Array(200).fill(n)), assetId: `asset-${n}`, takenOn: '2026-12-01' });
 const eight = Array.from({ length: 8 }, (_, i) => photo(i + 1));
@@ -85,12 +87,19 @@ test('a key that cannot be read, or rows that cannot be read, is unknown, never 
   assert.equal((await p.held.find()).held?.photos.length, 8, 'and the photos are still there afterwards');
 });
 
-test('rows that another key sealed are reported as lost and left where they are', async () => {
+test('rows that another key sealed are reported as lost once and left where they are', async () => {
   const p = phone(); await p.store();
+  const sealedWith = p.keychain.get('kmp-key-v1')!, sealedRows = () => p.rows().filter(r => r.slot >= 0).length;
   await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   p.keychain.set('kmp-key-v1', crypto.b64(random(32)));
   assert.deepEqual(plain(await p.held.find()), { held: null, lost: true });
-  assert.equal(p.rows().length, 9);
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: false }, 'not said again on the next unlock');
+  const again = phone(p.disk, p.keychain); await again.store();
+  assert.equal((await again.held.find()).lost, false, 'nor after the app restarts');
+  assert.equal(sealedRows(), 9, 'never deleted');
+  await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
+  p.keychain.set('kmp-key-v1', sealedWith);
+  assert.equal((await p.held.find()).lost, true, 'a new batch that cannot be opened is said again');
 });
 
 test('an app closed while the phone\'s picker was open says so once', async () => {
@@ -140,6 +149,22 @@ test('Erase everything also erases what was waiting', async () => {
   await p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
   await store.erase();
   assert.equal(p.rows().length, 0);
+});
+
+test('a hold still queued when Erase everything runs writes nothing after the erase', async () => {
+  const p = phone(); await p.store();
+  p.keychain.set('kmp-lock-v1', JSON.stringify(await lock.createLock('123456', crypto.phrase(random), false, random)));
+  // The hold has its key and is about to write when the person confirms the erase.
+  const { hook } = p;
+  let release = () => {}; const gate = new Promise<void>(r => { release = r; });
+  let unlocked = () => {}; const passed = new Promise<void>(r => { unlocked = r; });
+  hook.read = async k => { if (k === 'kmp-key-v1') await gate; };
+  hook.wrote = k => { if (k === 'kmp-lock-v1') unlocked(); };
+  const holding = p.held.hold({ folder: 'tenant-repairs-deposit', photos: eight, unread: [] });
+  const erasing = p.eraseAll('123456');
+  await passed; await new Promise(r => setTimeout(r, 100));
+  release(); await Promise.all([holding, erasing]);
+  assert.equal(p.rows().length, 0, 'no sealed photo is left after the erase');
 });
 
 test('a photo that cannot be read never takes the others with it, and is named by its place and file name', async () => {
