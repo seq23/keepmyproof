@@ -3,18 +3,18 @@
   "week": "2026-W52",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-22T20:22:05.142Z",
-  "state": "running",
+  "generated_at": "2026-12-23T20:11:54.953Z",
+  "state": "off",
   "published": 0,
   "indexed": 1,
-  "pace": 10,
+  "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 5895,
+  "ai_bot_hits": 5913,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 80,
+  "held_by_cap": 60,
   "redirected": [],
   "cap": {
     "max_live_pages": 27,
@@ -23,10 +23,11 @@
     "why": "down from 31 to 27: Google impressions fell to 19 in the last 28 days from 6625 in the 28 before"
   },
   "notes": [
-    "BUILD held by the cap: 35 live engine page(s), cap 27 (down from 31 to 27: Google impressions fell to 19 in the last 28 days from 6625 in the 28 before); 10 more page(s) today would have gone over it, those searches stay queued",
-    "strengthen of /questions/what-documentation-is-needed-for-a-divorce/ failed the gate, left as it was: b5 FAQ answer is 27 words (aim 40-60): \"What app can I use to keep evidence organized duri\"",
-    "REFRESH: /questions/how-to-prepare-divorce-documents-yourself/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 4 page(s) due, 1 checked, 0 changed"
+    "Search loop is switched off (mode=off)",
+    "site config lowers the mode to off",
+    "BUILD skipped: mode=off",
+    "REFRESH: /questions/how-to-prepare-for-divorce-in-florida/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -119,7 +120,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 3
+    "could_not_tell": 1
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -198,5 +199,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/51160546615"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/51424210973"
 }
