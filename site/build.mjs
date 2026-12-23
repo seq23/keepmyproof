@@ -1066,6 +1066,9 @@ const linkList = (xs) => `<ul class="more">${xs.map(([t, href]) => `<li><a href=
 
 function landingPages(add, topics, hubs) {
   const folders = launchFolders(topics);
+  // Every vault page ends in the free printable lists (the site's one action), in its own language:
+  // the folders people hiding photos keep records for. The footer alone does not reach them in zh and ko.
+  const printLinks = (l) => linkList(['divorce', 'workplace', 'iep'].map((k) => [`${folderName(folders.find((t) => t.id === FOLDERS[k].topic), l)} · ${(l === 'zh' || l === 'ko' ? CJK_COPY : LP_COPY)[l].pdf}`, FOLDERS[k].pdf[l]]));
   // The hub, in all four languages.
   const hubAlt = { ...VAULT_HUB.path };
   for (const l of ALL_LANGS) {
@@ -1077,7 +1080,7 @@ function landingPages(add, topics, hubs) {
 <h2>${esc(h.howH)}</h2><ol>${h.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 ${guideSection({ h: h.diffH, a: h.diff, table: h.table })}
 <h2>${esc(h.limitsH)}</h2>${list(limits)}
-<h2>${esc(h.pagesH)}</h2>${linkList(pages)}
+<h2>${esc(h.pagesH)}</h2>${linkList(pages)}${printLinks(l)}
 ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
     add({ path, alt: hubAlt, group: 'vault', updated: VAULT_HUB.updated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: VAULT_HUB.updated, crumbs: [{ name: h.h1, path }],
       schema: [article(l, path, h.h1, h.desc, VAULT_HUB.published, VAULT_HUB.updated), faqSchema(l, h.faq), appSchema(l)] }) });
@@ -1096,7 +1099,7 @@ ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p
       if (!vault && !topic) throw Error(`NAMED STOP [FOLDER_UNMAPPED] landing ${x.id}: no folder ${x.kind}`);
       const lbl = vault ? L.lbl : folderName(topic, l);
       const keep = vault
-        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${storeBlock(l)}`
+        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${printLinks(l)}${storeBlock(l)}`
         : `<h2>${esc(cjk ? L.folderKeepH : L.keepH)}</h2><p>${esc(CC[l].keepBody)}</p>${list(checklistItems(topic, l))}<p><a class="btn primary" href="${F.pdf[l]}">${esc(L.pdf)}</a>${x.printable ? `<a class="btn" href="${x.printable[l] ?? x.printable.en}">${esc(L.printable)}</a>` : ''}</p>${storeBlock(l)}`;
       const related = vault
         ? [[L.hub, VAULT_HUB.path[l]], ...vaultLinks(l).filter(([, href]) => href !== path)]
