@@ -117,7 +117,7 @@ label{display:inline-block;margin:0 8px 8px 0}
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-size:14px;text-decoration:none}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.store{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid var(--brass);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}.store small{font:500 12px var(--mono);color:var(--mut);margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
 .states{margin:0 0 12px}.states tbody th{font-weight:600}.states a{display:inline-block;padding:4px 0}.states .src{display:block;font-size:14px;overflow-wrap:anywhere}
-@media (max-width:560px){.long,.long thead,.long tbody{display:block}.long tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0}.long thead tr{border-top:1px solid var(--line)}.long th,.long td{border:0}.long tr>:last-child{grid-column:1/-1;padding-top:0}}
+@media (max-width:560px){.long,.long thead,.long tbody{display:block}.long tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0}.long thead tr{border-top:1px solid var(--line)}.long th,.long td{border:0}.long tr>:last-child{grid-column:1/-1;padding-top:0}.long td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
 .mainnav{display:flex}.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}`;
 const STYLE = CSS + CSS_EXTRA;
 /** The approved logo (light and dark files, byte-identical to the design system); its alt keeps the header link's text "KeepMyProof". */
@@ -589,7 +589,7 @@ function stateTable(key, l, states, hrefOf, today) {
   const long = heads.length > 1 && rows.some((r) => r.fact && r.cells.at(-1).length > 24);
   const days = rows.map((r) => r.fact?.verifiedOn).filter(Boolean).sort();
   return `<h2>${esc(t.h)}</h2>${note ? `<p>${esc(note)}${noteSource ? ` <a href="${esc(noteSource.source_url)}" rel="noopener">${esc(noteSource.source_name)}</a>` : ''}</p>` : ''}<table class="cmp states${long ? ' long' : ''}"><thead><tr>${[t.state, ...heads].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row"><a href="${hrefOf(r.code)}">${esc(stateName(r.code, l))}</a></th>${
-    r.cells.map((x, i) => `<td${!r.fact && heads.length > 1 ? ` colspan="${heads.length}"` : ''}>${esc(x)}${r.fact && i === r.cells.length - 1 ? ` <a class="src" href="${esc(r.fact.source_url)}" rel="noopener" aria-label="${esc(r.fact.source_name)}">${esc(hostOf(r.fact.source_url))}</a>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>${
+    r.cells.map((x, i) => `<td${!r.fact && heads.length > 1 ? ` colspan="${heads.length}"` : ''}${long && r.fact && i === r.cells.length - 1 ? ` data-h="${esc(heads[i])}"` : ''}>${esc(x)}${r.fact && i === r.cells.length - 1 ? ` <a class="src" href="${esc(r.fact.source_url)}" rel="noopener" aria-label="${esc(r.fact.source_name)}">${esc(hostOf(r.fact.source_url))}</a>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>${
     days.length ? `<p class="sub">${esc(t.checked(date(days[0]), date(days.at(-1))))}</p>` : ''}`;
 }
 
