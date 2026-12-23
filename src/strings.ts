@@ -154,16 +154,16 @@ export const strings = {
     "사진과 서류를 위한 나만의 비공개 금고"
   ],
   "vaultLock": [
-    "Locked with your passcode or {bio}. Nothing you keep here shows up in your camera roll.",
-    "Protegida con su código o {bio}. Nada de lo que guarde aquí aparece en el carrete de fotos.",
-    "用密码或{bio}上锁。保存在这里的内容不会出现在相册中。",
-    "암호나 {bio}(으)로 잠겨요. 여기에 보관한 것은 사진 앱의 앨범에 나타나지 않아요."
+    "Locked with your passcode or {bio}. The vault locks a copy of each photo you add. The original stays in Photos until you delete it.",
+    "Protegida con su código o {bio}. La bóveda guarda bajo llave una copia de cada foto que agregue. El original sigue en Fotos hasta que usted lo elimine.",
+    "用密码或{bio}上锁。保险箱会锁住您添加的每张照片的副本。原图会一直留在“照片”中，直到您删除它。",
+    "암호나 {bio}(으)로 잠겨요. 금고는 추가한 사진마다 사본을 잠가 보관해요. 원본은 직접 삭제하기 전까지 사진 앱에 남아 있어요."
   ],
   "vaultLockAndroid": [
-    "Locked with your passcode or fingerprint. Nothing you keep here shows up in your photo gallery.",
-    "Protegida con su código o huella digital. Nada de lo que guarde aquí aparece en su galería de fotos.",
-    "用密码或指纹上锁。保存在这里的内容不会出现在相册中。",
-    "암호나 지문으로 잠겨요. 여기에 보관한 것은 사진 갤러리에 나타나지 않아요."
+    "Locked with your passcode or fingerprint. The vault locks a copy of each photo you add. The original stays in your Photos or Gallery app until you delete it there.",
+    "Protegida con su código o huella digital. La bóveda guarda bajo llave una copia de cada foto que agregue. El original sigue en su app Fotos o Galería hasta que usted lo elimine allí.",
+    "用密码或指纹上锁。保险箱会锁住您添加的每张照片的副本。原图会一直留在您的 Google 相册或图库应用中，直到您在那里删除它。",
+    "암호나 지문으로 잠겨요. 금고는 추가한 사진마다 사본을 잠가 보관해요. 원본은 그 앱에서 직접 삭제하기 전까지 사진 앱이나 갤러리에 남아 있어요."
   ],
   "lockVault": [
     "Private vault",
@@ -234,8 +234,8 @@ export const strings = {
   "stays": [
     "Stays on this device",
     "Se queda en este dispositivo",
-    "只保存在这台设备上",
-    "이 기기에만 저장"
+    "保存在这台设备上",
+    "이 기기에 저장"
   ],
   "local": [
     "Locked and scrambled. What's in your vault leaves only when you send it or back it up.",
