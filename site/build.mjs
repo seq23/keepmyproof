@@ -17,6 +17,7 @@ import { COPY_CJK, CC_CJK, STATES_CJK, HUBS_CJK, LANG_NAME, HREFLANG, koSearchWo
 import { STATES, STATE_CODES, slugify } from './lib/states.mjs';
 import { gateState, bannedWord, htmlText, officialSource, claimCounts, factKey, enoughFacts, untranslated, zhSpacing } from './lib/gate.mjs';
 import { checklistPdf } from './pdf.mjs';
+import { stateIndexed } from './lib/indexed-states.mjs';
 import { repeatsPhrase, shortenNames, leansBack } from './lib/names.mjs';
 import { TOOLS, calcData } from './tools.mjs';
 import { GUIDES, GUIDE_COPY } from './guides.mjs';
@@ -208,10 +209,11 @@ export function offersShown(node, body) {
 // Every Chinese page is tidied as it leaves shell(), the one place all of its text passes: model
 // translations and joined copy left spaces between Chinese characters ("弗吉尼亚州 的…", "。 来源").
 function shell(page) { const html = shellHtml(page); return page.lang === 'zh' ? zhSpacing(html) : html; }
-function shellHtml({ lang, path, alt, title: titles, desc: rawDesc, descMore = [], body, schema = [], crumbs = [], index = true, speakable = false, updated = SITE.updated }) {
+// `alt`: the page's translations, linked for readers. `hreflang`: the ones search engines are told about (null: none).
+function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDesc, descMore = [], body, schema = [], crumbs = [], index = true, speakable = false, updated = SITE.updated }) {
   const c = COPY[lang];
   const title = fitTitle(titles, TITLE_PADS[lang]), desc = fitDesc(rawDesc, [...descMore, c.factSentence(SITE.freeItems)]);
-  const altLinks = alt ? ALL_LANGS.filter((l) => alt[l]).map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(alt[l])}">`).join('') + (alt.en ? `<link rel="alternate" hreflang="x-default" href="${url(alt.en)}">` : '') : '';
+  const altLinks = hreflang ? ALL_LANGS.filter((l) => hreflang[l]).map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(hreflang[l])}">`).join('') + (hreflang.en ? `<link rel="alternate" hreflang="x-default" href="${url(hreflang.en)}">` : '') : '';
   // Language links: the page's own translations; every language's home is always reachable (zh/ko home = /zh/, /ko/).
   const langLinks = ALL_LANGS.filter((l) => l !== lang).map((l) => `<a class="lang" href="${alt?.[l] || pathOf('home', l)}" hreflang="${HREFLANG[l]}" lang="${HREFLANG[l]}">${LANG_NAME[l]}</a>`).join('');
   const graph = [
@@ -683,7 +685,11 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           const publishers = [...new Set(names.map((n) => n.split(/,\s|:\s/)[0].trim()))];
           const hosts = [...new Set(srcs.map((g) => new URL(g.url).hostname.replace(/^www\./, '')))];
           const faqOf = (who) => c.faq({ state: S, names: who.join('; '), date: fmtDate(l, first), va });
-          const others = subs.filter((o) => o !== s && o.states.some((x) => x.code === code && x.byLang[l]));
+          const inSearch = (o, l2 = l) => stateIndexed(l2, k, o.data.subtopic), index = inSearch(s);
+          // A page out of search has no hreflang, and no page in search names it as a translation: a pair needs both sides.
+          const hreflang = index ? altOf(langs.filter((l2) => inSearch(s, l2)), (l2) => alt[l2]) : null;
+          // Pages in search are linked first.
+          const others = subs.filter((o) => o !== s && o.states.some((x) => x.code === code && x.byLang[l])).sort((a, b) => inSearch(b) - inSearch(a));
           const near = neighbours(code, s.states.filter((x) => x.byLang[l]).map((x) => x.code));
           // Each source's checked date is shown once: on its line only when the sources were checked
           // on different days (the same "Checked <date>" after every source was a repeated phrase).
@@ -734,7 +740,7 @@ ${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           for (const step of ladder) { const p = step(); if (!p[0]) continue; parts = p; body = render(...p); if (!repeats(body)) break; }
           if (repeats(body)) stops.push(`NAMED NOTE [REPEATED_PHRASE] ${k}/${s.data.subtopic}/${code} ${l}: an 8-word phrase still repeats 4+ times`);
           const faq = parts[2];
-          add({ path, alt, group: k, updated: last, state: { folder: k, subtopic: s.data.subtopic, code, lang: l, facts: facts.length }, html: shell({ lang: l, path, alt, updated: last, title, desc, body, speakable: true,
+          add({ path, alt, hreflang, index, group: k, updated: last, state: { folder: k, subtopic: s.data.subtopic, code, lang: l, facts: facts.length }, html: shell({ lang: l, path, alt, hreflang, index, updated: last, title, desc, body, speakable: true,
             crumbs: [{ name: hub(l).h1, path: P.hub(l) }, { name: s.label[l], path: P.sub(s, l) }, { name: S, path }],
             schema: [article(l, path, h1, desc, first, last, facts.map((f) => ({ name: f.source_name, url: f.source_url }))), faqSchema(l, faq), appSchema(l)] }) });
         }
@@ -1194,7 +1200,8 @@ export function renderAll(input = loadFacts()) {
 
   // Sitemaps split by folder; sitemap.xml is the index.
   const groups = [...new Set(pages.filter((p) => p.index).map((p) => p.group))];
-  const loc = (p) => `<url><loc>${url(p.path)}</loc><lastmod>${p.updated ?? SITE.updated}</lastmod>${p.alt ? ALL_LANGS.filter((l) => p.alt[l]).map((l) => `<xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(p.alt[l])}"/>`).join('') : ''}</url>`;
+  const twins = (p) => (p.hreflang === undefined ? p.alt : p.hreflang);
+  const loc = (p) => `<url><loc>${url(p.path)}</loc><lastmod>${p.updated ?? SITE.updated}</lastmod>${twins(p) ? ALL_LANGS.filter((l) => twins(p)[l]).map((l) => `<xhtml:link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(twins(p)[l])}"/>`).join('') : ''}</url>`;
   for (const g of groups) files[`sitemap-${g}.xml`] = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${pages.filter((p) => p.index && p.group === g).map(loc).join('\n')}\n</urlset>\n`;
   files['sitemap.xml'] = `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${groups.map((g) => `<sitemap><loc>${SITE.origin}/sitemap-${g}.xml</loc><lastmod>${SITE.updated}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`;
   files['robots.txt'] = `User-agent: *\nAllow: /\n\n# AI answer engines are welcome to read and cite this site.\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ChatGPT-User\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: Claude-SearchBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\nUser-agent: Applebot-Extended\nAllow: /\n\nSitemap: ${SITE.origin}/sitemap.xml\n`;

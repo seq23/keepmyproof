@@ -5,6 +5,7 @@ import { SITE, PAGES } from '../site/config.mjs';
 import { render, renderAll, legalSections, questionGate } from '../site/build.mjs';
 import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { fixture } from './site-fixture';
+import { stateIndexed } from '../site/lib/indexed-states.mjs';
 import { approvedListPrice } from '../src/billing/provider';
 import { FREE_LIMIT } from '../src/core/vault';
 import topics from '../topics.json';
@@ -42,7 +43,7 @@ test('every language home links to every other language home, and llms.txt links
   for (const l of langs) assert.ok(files['llms.txt'].includes(`(${SITE.origin}${home(l)})`), `llms.txt links ${l} home`);
 });
 
-test('every page has a self canonical and hreflang twins that exist and link back; noindex only on utility pages; the split sitemaps list exactly the indexable pages', () => {
+test('every page has a self canonical and hreflang twins that exist and link back; noindex only on utility pages and on state pages kept out of search; the split sitemaps list exactly the indexable pages', () => {
   const { files, pages } = renderAll(fixture());
   assert.ok(pages.some((p) => p.state), 'fixture state pages rendered');
   const byPath = new Map(pages.map((p) => [p.path, p]));
@@ -50,14 +51,16 @@ test('every page has a self canonical and hreflang twins that exist and link bac
     const s = files[p.file];
     assert.ok(s, `${p.path} emitted`);
     assert.ok(s.includes(`<link rel="canonical" href="${SITE.origin}${p.path}">`), `${p.path} canonical`);
+    const inSearch = !p.state || stateIndexed(p.state.lang, p.state.folder, p.state.subtopic);
     for (const [l, path] of Object.entries(p.alt || {})) {
       const twin = byPath.get(path as string);
       assert.ok(twin, `${p.path} twin ${l} ${path} exists`);
-      assert.ok(s.includes(`hreflang="${l === 'zh' ? 'zh-Hans' : l}" href="${SITE.origin}${path}"`), `${p.path} hreflang ${l}`);
+      const twinIn = !twin!.state || stateIndexed(twin!.state.lang, twin!.state.folder, twin!.state.subtopic);
+      assert.equal(s.includes(`hreflang="${l === 'zh' ? 'zh-Hans' : l}" href="${SITE.origin}${path}"`), inSearch && twinIn, `${p.path} hreflang ${l}`);
       assert.equal(twin!.alt?.[Object.entries(p.alt!).find(([, v]) => v === p.path)![0]], p.path, `${path} links back to ${p.path}`);
     }
     const fixed = PAGES.find((x) => Object.values(x).includes(p.path));
-    assert.equal(s.includes('noindex'), fixed ? !fixed.index : false, `${p.path} robots`);
+    assert.equal(s.includes('noindex'), fixed ? !fixed.index : !inSearch, `${p.path} robots`);
   }
   const children = [...files['sitemap.xml'].matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1].replace(SITE.origin + '/', ''));
   assert.ok(children.length >= 2 && children.every((c) => files[c]), 'sitemap index points at emitted sitemaps');
