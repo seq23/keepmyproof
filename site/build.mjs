@@ -755,11 +755,13 @@ ${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
           const host = (u) => new URL(u).hostname.replace(/^www\./, '');
           const fewer = extra.filter((x) => !srcs.some((g) => host(g.url) === host(x.url) && String(x[`label_${l}`] || x.label_en || '').startsWith(g.name)));
           const stateList = shortenNames(claims, l, quotes, S);
-          const full = quotableAnswer(said, tl, l);
+          // A legal rule longer than the answer limit opens the page whole: never dropped for a sentence that fits.
+          const opening = (xs) => (kept?.whole && measure(l, kept.whole) > RANGE[l][1] ? kept.whole : quotableAnswer(xs, tl, l));
+          const full = opening(said);
           const ladder = [
             () => [full, claims, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(said, l, quotes), tl, l), shortList, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(said, l, quotes, '', h1), tl, l), shortList, faqOf(publishers)],
+            () => [opening(shortenNames(said, l, quotes)), shortList, faqOf(publishers)],
+            () => [opening(shortenNames(said, l, quotes, '', h1)), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(publishers)), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(hosts)), shortList, faqOf(hosts)],
             () => [greedy(shortList, faqOf(hosts), fewer), shortList, faqOf(hosts), fewer],

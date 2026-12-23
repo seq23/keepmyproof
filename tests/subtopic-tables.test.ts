@@ -60,6 +60,11 @@ test('each record is complete: official link, the words, the day it was read, an
   assert.equal(periodText({ parts: two, join: 'earlier' }), '6 months after the death or 2 months after the notice, whichever is earlier');
 });
 
+test('a line resting on another section of the law links that section', () => {
+  for (const [key, code, n] of [[CREDITOR, 'OH', '2117.07'], [CREDITOR, 'OH', '2117.061'], [DEPOSIT, 'MI', '554-611']]) assert.ok(statePage(key, code).includes(`${n}"`), `${code} ${n}`);
+  for (const [key, code, r] of all) for (const x of Object.values(r.line_sources ?? {}) as any[]) assert.ok(officialSource(x.source_url) && x.quote.length > 20 && x.source_name, `${key}/${code}`);
+});
+
 test('no condition of a record is dropped: the table row, the first line and the opening answer say all of it', () => {
   for (const [key, code, r] of all.filter(([k]) => k === DEPOSIT || k === CREDITOR)) {
     const at = `${key}/${code}`, html = statePage(key, code), page = main(html), said = recordText(r), claims = keptPage(key, code, name(code), [], ctx)!;
@@ -98,6 +103,10 @@ test('the states the review found wrong now say the right rule (statutes read 23
   says(DEPOSIT, 'CT', /21 days after the tenancy ends or 15 days after .{5,70}, whichever is later/);
   says(DEPOSIT, 'WY', /whichever is later/, /30 more days/);
   says(DEPOSIT, 'KS', /whichever is earlier/);
+  says(CREDITOR, 'OH', /6 months after the death/, /If the executor sends written notice: that date, or 30 days after the creditor receives it if that is earlier/, /Medicaid recovery: 90 days after the program receives the notice form or 1 year after the death, whichever is later/);
+  says(DEPOSIT, 'MI', /within 4 days after you move out/, /you can still claim the deposit/);
+  says(DEPOSIT, 'FL', /at least 7 days of written notice/, /unless your written lease says otherwise/, /you keep your right to the deposit/);
+  says(DEPOSIT, 'VA', /45 days/, /the itemized list may come 15 days later/);
   says(DEPOSIT, 'FL', /if the landlord claims nothing: 15 days/, /if the landlord claims any of it: 30 days/);
   says(DEPOSIT, 'NC', /30 days/, /60 days/); says(DEPOSIT, 'MT', /30 days/, /within 10 days/);
 });

@@ -128,7 +128,10 @@
    "source_name": "Florida Statutes 83.49",
    "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html",
    "quote": "if the landlord does not intend to impose a claim on the security deposit, the landlord must return the security deposit, together with interest if otherwise required, within 15 days after the termination of the rental agreement. If the landlord intends to impose a claim on the deposit, the landlord must, within 30 days after the termination of the rental agreement, provide the tenant written notice",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "notes": [
+    "If you leave before the lease ends, or leave a month-to-month or other periodic tenancy, first give at least 7 days of written notice with your new address, by certified mail or in person, unless your written lease says otherwise. Without it, the landlord need not send that written notice, but you keep your right to the deposit."
+   ]
   },
   "ID": {
    "rules": [
@@ -297,7 +300,17 @@
    "source_name": "Michigan Compiled Laws 554.609",
    "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609",
    "quote": "the landlord shall mail to the tenant, within 30 days after the termination of occupancy, a notice of damages that contains an itemized list of damages claimed",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "notes": [
+    "Give the landlord your new address in writing within 4 days after you move out. If you do not, the landlord does not have to send an itemized list of damages, but you can still claim the deposit."
+   ],
+   "line_sources": {
+    "1": {
+     "source_name": "Michigan Compiled Laws 554.611",
+     "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-611",
+     "quote": "Failure to comply with this requirement relieves the landlord of the requirement of notice of damages but does not prejudice a tenant's subsequent claim for the security deposit."
+    }
+   }
   },
   "MN": {
    "rules": [
@@ -738,7 +751,8 @@
     }
    ],
    "notes": [
-    "Without a forwarding address, the landlord may keep holding the deposit."
+    "Without a forwarding address, the landlord may keep holding the deposit.",
+    "If repairs cost more than the deposit, need an outside contractor, and the landlord tells you so in writing within the 45 days, the itemized list may come 15 days later."
    ],
    "replaces": [
     "Virginia law says the deposit and any deductions"
@@ -1469,10 +1483,28 @@
        "event": "the person dies"
       }
      ]
+    },
+    {
+     "label": "If the executor sends written notice",
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the creditor receives it"
+      }
+     ],
+     "join": "earlier"
     }
    ],
    "notes": [
-    "The 6 months run even if no executor has been appointed. Section 2117.061 sets a separate rule."
+    "The 6 months run even with no executor appointed.",
+    "Medicaid recovery: 90 days after the program receives the notice form or 1 year after the death, whichever is later."
    ],
    "replaces": [
     "In Ohio, claims must be presented"
@@ -1480,7 +1512,19 @@
    "source_name": "Ohio Revised Code 2117.06",
    "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
    "quote": "Except as provided in section 2117.061 of the Revised Code, all claims shall be presented within six months after the death of the decedent, whether or not the estate is released from administration or an executor or administrator is appointed during that six-month period.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-23",
+   "line_sources": {
+    "1": {
+     "source_name": "Ohio Revised Code 2117.07",
+     "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.07",
+     "quote": "within the earlier of thirty days after receipt of the notice by the potential claimant or six months after the date of the death of the decedent"
+    },
+    "3": {
+     "source_name": "Ohio Revised Code 2117.061",
+     "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.061",
+     "quote": "not later than ninety days after the date on which the medicaid estate recovery notice form is received under division (B) of this section or one year after the decedent's death, whichever is later."
+    }
+   }
   },
   "OR": {
    "rules": [

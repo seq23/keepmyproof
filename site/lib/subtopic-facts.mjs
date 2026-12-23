@@ -160,10 +160,11 @@ export function subtopicTable(key, lang, states, { today, date }) {
 
 const titled = (n, ...wordings) => (n ? wordings.map((w) => `${w}: ${n}`) : []);
 /** A record as facts of the page: the lead line first, each with its official source and the day it was read. */
-const asFacts = (rec, ...claims) => claims.map(([claim, src = rec]) => ({ claim, source_name: src.source_name, source_url: src.source_url, quote: src.quote, verifiedOn: src.checked, stateSpecific: src === rec }));
+const asFacts = (rec, ...claims) => claims.map(([claim, src = rec]) => ({ claim, source_name: src.source_name, source_url: src.source_url, quote: src.quote, verifiedOn: src.checked, stateSpecific: src === rec || !!src.ownState }));
 const deadlinePage = (what) => ({
   whole: (rec, S) => `${S} ${what}. ${recordText(rec)}`,
-  facts: (rec, S) => asFacts(rec, ...recordLines(rec).map((x, i) => [i ? x : `${S} ${what}. ${x}`])),
+  // A line that rests on another section of the same law links that section (line_sources, by line number).
+  facts: (rec, S) => asFacts(rec, ...recordLines(rec).map((x, i) => [i ? x : `${S} ${what}. ${x}`, rec.line_sources?.[i] ? { ...rec, ...rec.line_sources[i], ownState: true } : rec])),
   title: (S, rec) => { const r = soleRule(rec); return titled(r && periodText(r), `${S} ${what}`, `${S} ${what.replace(/ (?:return )?deadline$/, '')}`, `${S} ${what.replace(/^security | (?:return )?deadline$/g, '')}`); },
   near: (rec) => { const r = soleRule(rec); return r && periodText(r); },
   example: (rec, day, date) => workedExample(rec, day, date), quote: true,
