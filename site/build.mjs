@@ -19,7 +19,7 @@ import { gateState, bannedWord, htmlText, officialSource, claimCounts, factKey, 
 import { checklistPdf } from './pdf.mjs';
 import { repeatsPhrase, shortenNames, leansBack } from './lib/names.mjs';
 import { TOOLS, calcData } from './tools.mjs';
-import { subtopicTable, hasTable, KEPT, leadFirst, exampleDay } from './lib/subtopic-facts.mjs';
+import { subtopicTable, hasTable, keptPage, sharedExample, exampleDay } from './lib/subtopic-facts.mjs';
 import { GUIDES, GUIDE_COPY } from './guides.mjs';
 import { VAULT_HUB, LANDINGS, LIMITS } from './landings.mjs';
 import { CJK_COPY } from './landings-cjk.mjs';
@@ -584,12 +584,12 @@ const hostOf = (u) => new URL(u).hostname.replace(/^www\./, '');
 /** Every state in one table: its name (linked to its page), its one fact, and the official page the fact is on. */
 function stateTable(key, l, states, hrefOf, today) {
   const t = TABLE_COPY[l], date = (iso) => fmtDate(l, iso);
-  const { heads, rows } = subtopicTable(key, l, states, { today, name: (c) => stateName(c, l), date });
+  const { heads, rows, note, noteSource } = subtopicTable(key, l, states, { today, date });
   // Three columns with a sentence in the last one do not fit a phone: there the sentence takes its own line.
-  const long = heads.length > 1 && rows.some((r) => !r.whole && r.cells.at(-1).length > 24);
-  const days = rows.map((r) => r.fact.verifiedOn).filter(Boolean).sort();
-  return `<h2>${esc(t.h)}</h2><table class="cmp states${long ? ' long' : ''}"><thead><tr>${[t.state, ...heads].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row"><a href="${hrefOf(r.code)}">${esc(stateName(r.code, l))}</a></th>${
-    r.cells.map((x, i) => `<td${r.whole && heads.length > 1 ? ` colspan="${heads.length}"` : ''}>${esc(x)}${i === r.cells.length - 1 ? ` <a class="src" href="${esc(r.fact.source_url)}" rel="noopener" aria-label="${esc(r.fact.source_name)}">${esc(hostOf(r.fact.source_url))}</a>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>${
+  const long = heads.length > 1 && rows.some((r) => r.fact && r.cells.at(-1).length > 24);
+  const days = rows.map((r) => r.fact?.verifiedOn).filter(Boolean).sort();
+  return `<h2>${esc(t.h)}</h2>${note ? `<p>${esc(note)}${noteSource ? ` <a href="${esc(noteSource.source_url)}" rel="noopener">${esc(noteSource.source_name)}</a>` : ''}</p>` : ''}<table class="cmp states${long ? ' long' : ''}"><thead><tr>${[t.state, ...heads].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row"><a href="${hrefOf(r.code)}">${esc(stateName(r.code, l))}</a></th>${
+    r.cells.map((x, i) => `<td${!r.fact && heads.length > 1 ? ` colspan="${heads.length}"` : ''}>${esc(x)}${r.fact && i === r.cells.length - 1 ? ` <a class="src" href="${esc(r.fact.source_url)}" rel="noopener" aria-label="${esc(r.fact.source_name)}">${esc(hostOf(r.fact.source_url))}</a>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>${
     days.length ? `<p class="sub">${esc(t.checked(date(days[0]), date(days.at(-1))))}</p>` : ''}`;
 }
 
@@ -670,7 +670,7 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
         const c = CC[l], path = P.sub(s, l), pub = s.states.filter((x) => x.byLang[l]).map((x) => x.code), n = pub.length - (pub.includes('DC') ? 1 : 0);
         const intro = c.subtopicIntro(s.label[l], n, pub.includes('DC'));
         const answer = quotableAnswer([intro], c.tails({ en: 'your state', es: 'su estado', zh: '您所在的州', ko: '거주하는 주' }[l]), l) || intro;
-        const shared = l === 'en' && KEPT[key]?.shared?.({ facts: s.states.flatMap((x) => x.byLang.en || []), day: exampleDay(today), date: (iso) => fmtDate('en', iso) });
+        const shared = l === 'en' && sharedExample(key, { facts: s.states.flatMap((x) => x.byLang.en || []), day: exampleDay(today), date: (iso) => fmtDate('en', iso) });
         const h1 = c.subH1 ? c.subH1(s.label[l]) : `${s.label[l]}${l === 'es' ? ' en Estados Unidos' : ''}`;
         const title = [`${l === 'en' ? `${s.label[l]}, state by state` : h1}`, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => t.replace('{state}', l === 'en' ? 'every state' : 'Estados Unidos'))];
         const body = `<p class="lbl">${esc(folderName(topic, l))}${esc(usTag(l))}</p><h1>${esc(h1)}</h1><p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)}</p>
@@ -687,17 +687,19 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
         const code = st.code, langs = stLangs(st), alt = altOf(langs, (l) => P.state(s, code, l));
         for (const l of langs) {
           // A kept page (lib/subtopic-facts.mjs) opens with the fact that answers the search, and says it in its title.
-          const kept = l === 'en' ? KEPT[key] : null;
-          const facts = kept ? leadFirst(kept, st.byLang[l]) : st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
+          const day = exampleDay(today), date = (iso) => fmtDate(l, iso), kept = l === 'en' ? keptPage(key, code, stateName(code, l), st.byLang[l], { day, date }) : null;
+          const facts = kept ? kept.facts : st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
           const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), turn = rateTurn(facts, l, today, S);
           const claims = facts.map((f, i) => (turn?.ends.has(i) ? `${f.claim} ${turn.ends.get(i)}` : f.claim));
           // What the opening answer is built from: around a rate change, the two-date line comes first.
           const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : claims;
           const tl = [...c.tails(S), ...(va ? [c.vaTail] : [])];
-          const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), ...(kept?.title(S, facts) || []), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
+          const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), ...(kept?.title || []), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
           const tailDesc = { en: ` From official ${S} sources.`, es: ` Fuentes oficiales de ${S}, Estados Unidos.`, zh: `（美国${S}官方来源）`, ko: ` (미국 ${S} 공식 출처)` }[l];
           let desc = `${said[0]}${tailDesc}`;
           if (turn) desc = desc.length > 160 ? turn.lead : desc; // never clipped: the second figure would go
+          // A legal deadline is never clipped mid-condition: too long for the description, it is described instead.
+          else if (kept?.whole && desc.length > 160) desc = `${h1}: every rule and condition, with the official source, read on ${date(facts[0].verifiedOn)}.`;
           else if (desc.length > 160) {
             const clipped = claims[0].slice(0, 155 - tailDesc.length);
             desc = `${l === 'zh' ? clipped : clipped.replace(/\s+\S*$/, '')}…${tailDesc}`;
@@ -718,12 +720,12 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
           const extra = st.links.filter((x) => !srcs.some((g) => g.url === x.url));
           const subShort = s.label[l].split(/[:：]/)[0].trim();
           // The kept page's own parts: the counting done once, the calculator, and the source's words, quoted once.
-          const example = kept?.example({ S, facts, day: exampleDay(today), date: (iso) => fmtDate(l, iso) }), lawFact = kept?.quote?.(facts), law = lawFact && !bannedWord(lawFact.quote) ? lawFact : null;
-          const tool = kept?.tool && kept.number(facts) ? TOOLS.find((t) => t.id === kept.tool) : null, T = TABLE_COPY.en;
+          const example = kept?.example, law = kept?.quote && !bannedWord(kept.quote.quote) ? kept.quote : null;
+          const tool = kept?.tool ? TOOLS.find((t) => t.id === kept.tool) : null, T = TABLE_COPY.en;
           const own = [example && `<h2>${esc(T.example)}</h2><p>${esc(example)}</p>`, tool && `<p><a class="btn" href="${pathOf('tools', l)}${pathOf('tools', l).endsWith('/') ? '' : '/'}${tool.slug[l]}">${esc(T.calc)}</a></p>`,
             law && `<h2>${esc(T.law)}</h2><blockquote class="box">“${esc(law.quote)}” <a href="${esc(law.source_url)}" rel="noopener">${esc(law.source_name)}</a></blockquote>`].filter(Boolean).join('');
           // A neighbour's own figure beside its name, where the subtopic has a short one (no bare list of names).
-          const nearFact = Object.fromEntries((kept ? subtopicTable(key, l, s.states.filter((x) => near.includes(x.code)).map((x) => ({ code: x.code, facts: x.byLang[l] })), { today, name: (c2) => stateName(c2, l), date: (iso) => fmtDate(l, iso) }).rows : []).filter((r) => !r.whole).map((r) => [r.code, r.cells[0]]));
+          const nearFact = Object.fromEntries((kept ? s.states.filter((x) => near.includes(x.code)) : []).map((x) => [x.code, keptPage(key, x.code, stateName(x.code, l), x.byLang[l], { day, date })?.near]));
           const render = (answer, shown, faq, links = extra) => `<p class="lbl">${esc(c.stateLabel(folderName(topic, l), S))}</p><h1>${esc(h1)}</h1>
 <p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)} ${esc(c.sourcesChecked(fmtDate(l, first)))}</p>
 <h2>${esc(c.sourcesH)}</h2><ul class="facts">${facts.map((f, i) => { const n = srcs.findIndex((g) => g.url === f.source_url) + 1; return `<li>${esc(shown[i])} <a href="${esc(f.source_url)}" rel="noopener" aria-label="${esc(f.source_name)}">[${n}]</a></li>`; }).join('')}</ul>

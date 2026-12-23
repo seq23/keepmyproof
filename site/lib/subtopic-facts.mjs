@@ -1,222 +1,209 @@
-// The one fact each state shows in a subtopic page's table, and what a kept state page leads with.
+// What each state shows in a subtopic page's table, and what a kept state page leads with.
 //
-// WHY (22 Dec 2026, search recovery): the subtopic pages were bare lists of 51 state names and the state
-// pages were near copies of each other. A cell holds only words and numbers its verified claim states: a rule
-// reads the claim, and a claim no rule reads is shown whole. Nothing here is typed by hand per state.
-import { durations } from '../tools.mjs';
+// LEGAL FACTS are never picked out of a sentence by a word rule (review of #177: that printed "24 months" for
+// Washington creditors and dropped "the earlier of" in Maryland). Each comes from one checked record in
+// ../data/legal-records.json, and this file only prints it: a period is always printed with the day it runs
+// from, its joiner and its conditions. A state or topic without a record keeps the plain wording.
+// Directory facts (an office's city, an agency's phone, a price the CDC lists) are read from the fixed
+// sentences our own facts files write them in.
+import { readFileSync } from 'node:fs';
 
-const SMALL = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, eleven: 11, thirteen: 13, fourteen: 14, fifteen: 15, sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, forty: 40, fifty: 50 };
-const TENS = { twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60 };
+const RECORDS = JSON.parse(readFileSync(new URL('../data/legal-records.json', import.meta.url), 'utf8'));
+export const DEPOSIT = 'tenant/security-deposit-return-deadline', CREDITOR = 'executor/creditor-claims-deadlines',
+  TEEN = 'workplace/teen-work-hours-and-permits', EEOC = 'workplace/discrimination-complaint-deadlines';
+const WAGE_KEY = 'workplace/minimum-wage';
+export const FEDERAL_TEEN = RECORDS['federal/teen-hours'];
+/** The checked record of a state, or null: then the page says nothing beyond its plain facts. */
+export const recordOf = (key, code) => RECORDS[key]?.[code] ?? null;
+
 const uniq = (xs) => [...new Set(xs)];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const first = (facts, ...res) => { for (const re of res) { const f = facts.find((x) => re.test(x.claim)); if (f) return f; } return null; };
+const listOf = (xs, word) => (xs.length < 3 ? xs.join(` ${word} `) : `${xs.slice(0, -1).join(', ')} ${word} ${xs.at(-1)}`);
+const sentence = (s) => (/[.!?]$/.test(s) ? s : `${s}.`);
+
+// ---------- periods ----------
+
+const span = (p) => `${p.n} ${p.kind ? `${p.kind} ` : ''}${p.unit}${p.n === 1 ? '' : 's'}`;
+/** "30 days after the tenancy ends"; "6 months after A or 2 months after B, whichever is earlier". Throws rather than print a pair without its joiner. */
+export function periodText(rule) {
+  if (rule.text) return rule.text;
+  const ps = rule.parts;
+  if (!ps.every((p) => p.n && p.unit && p.after)) throw Error('LEGAL_RECORD: a period without the day it runs from');
+  if (ps.length === 1) return `${span(ps[0])} after ${ps[0].after}`;
+  if (!['later', 'earlier'].includes(rule.join)) throw Error('LEGAL_RECORD: two periods without "later" or "earlier"');
+  const word = ps.length > 2 ? { later: 'latest', earlier: 'earliest' }[rule.join] : rule.join;
+  if (new Set(ps.map(span)).size === 1) return `${span(ps[0])} after ${listOf(ps.map((p) => p.after), 'or')}, whichever is ${word}`;
+  return `${listOf(ps.map((p) => `${span(p)} after ${p.after}`), 'or')}, whichever is ${word}`;
+}
+const same = (a, b) => a.n === b.n && a.unit === b.unit && a.after === b.after;
+/** A second rule that repeats the first one's date says "that date, or … if that is later": the same rule in fewer words. */
+function ruleText(r, i, all) {
+  const base = i && r.join && all[0].parts?.length === 1 ? all[0].parts[0] : null, rest = base && r.parts.filter((p) => !same(p, base));
+  const text = rest?.length === 1 && r.parts.length === 2 ? `that date, or ${periodText({ parts: rest })} if that is ${r.join}` : periodText(r);
+  return `${r.label ? `${r.label}: ` : ''}${text}`;
+}
+/** Every rule and every note of a record, as sentences. Nothing in the record is left out. */
+export const recordText = (rec) => [...rec.rules.map((r, i, all) => sentence(cap(ruleText(r, i, all)))), ...(rec.notes || [])].join(' ');
+/** The one period a title may carry: the only rule, with no label, joiner or note that a title would drop. */
+const soleRule = (rec) => (rec.rules.length === 1 && !rec.notes?.length && !rec.rules[0].label && !rec.rules[0].text && rec.rules[0].parts.length === 1 ? rec.rules[0] : null);
+
+const addSpan = (iso, p) => {
+  const t = new Date(`${iso}T12:00:00Z`);
+  if (p.unit === 'year') t.setUTCFullYear(t.getUTCFullYear() + p.n); else if (p.unit === 'month') t.setUTCMonth(t.getUTCMonth() + p.n);
+  else t.setUTCDate(t.getUTCDate() + p.n * (p.unit === 'week' ? 7 : 1));
+  return t.toISOString().slice(0, 10);
+};
+/**
+ * The counting done once. Each period counts from its own named day; where two apply, both are counted and the
+ * joiner picks. null when a rule cannot be counted on a calendar, so no example ever shows half a rule.
+ */
+export function workedExample(rec, day, date) {
+  if (rec.rules.some((r) => r.text || r.parts.some((p) => p.kind))) return null;
+  const lines = rec.rules.map((r, n, all) => {
+    const head = all.length > 1 ? `${['First', 'Second', 'Third'][n]} rule: ` : '', open = head ? 'if' : 'If';
+    const ends = r.parts.map((p, i) => { const from = addSpan(day, { n: 9 * i, unit: 'day' }); return { p, from, end: addSpan(from, p) }; });
+    const said = ends.map(({ p, from, end }, i) => `${i ? 'If' : open} ${p.event || p.after} on ${date(from)}, ${span(p)} later is ${date(end)}.`).join(' ');
+    if (ends.length === 1) return `${head}${said}`;
+    const by = ends.map((e) => e.end).sort();
+    return `${head}${said} The ${ends.length > 2 ? { later: 'latest', earlier: 'earliest' }[r.join] : r.join} date counts: ${date(r.join === 'later' ? by.at(-1) : by[0])}.`;
+  });
+  return `${lines.join(' ')}${rec.notes?.length ? ' The other conditions above can change the date.' : ''}`;
+}
+
+// ---------- teen hours: the state limit is never shown without the federal one ----------
+
+const pair = (x) => (x.day ? `${x.day} / ${x.week}` : `– / ${x.week}`);
+const looser = (own, fed) => (own.day || 0) > fed.day || own.week > fed.week;
+const teenCell = (own, fed, days) => `${pair(own)}${days ? ` / ${days}` : ''}${looser(own, fed) ? ' (above)' : ''}`;
+const hours = (x) => (x.day ? `${x.day} hours a day and ${x.week} a week` : `${x.week} hours a week`);
+const teenText = (rec, S) => `The federal limit at 14 and 15 is ${hours(FEDERAL_TEEN.school)} in a school week. ${S}’s own limit under 16 is ${
+  rec.sameAllYear ? `${hours(rec.school)} all year` : `${rec.school.day} and ${rec.school.week} in school weeks, ${rec.other.day ? `${rec.other.day} and ` : ''}${rec.other.week} in others`}, on the U.S. Department of Labor’s table. Where both apply, the stricter counts.${
+  rec.daysPerWeek ? ` ${rec.daysPerWeek} days a week at most.` : ''}${rec.notes ? ` ${rec.notes.join(' ')}` : ''}`;
+const FEDERAL_CLAIM = `Federal rules also cap weeks without school at ${hours(FEDERAL_TEEN.other)} for ages 14 and 15, with exceptions for some teens, such as high school graduates.`;
+
+// ---------- directory facts, from our own fixed sentences ----------
+
 const got = (facts, re) => { for (const f of facts) { const m = re.exec(f.claim); if (m) return { f, m }; } return null; };
-
-/** Days, weeks, months and years a claim states, spelled numbers included ("twenty-one days", "three weeks"). */
-export function spans(claim) {
-  const t = String(claim).toLowerCase()
-    .replace(/\b(twenty|thirty|forty|fifty|sixty)-(one|two|three|four|five|six|seven|eight|nine)\b/g, (_, a, b) => String(TENS[a] + SMALL[b]))
-    .replace(/\b(eleven|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|forty|fifty)\b/g, (w) => String(SMALL[w]))
-    .replace(/\b(\d+|one|two|three|four|five|six|seven|eight|nine)\s+weeks?\b(?! in a row)/g, (_, n) => `${(SMALL[n] || Number(n)) * 7} days`);
-  // Days that skip weekends or holidays are not calendar days, whatever the noun says.
-  const skip = /not counting weekends|excluding (?:saturdays|weekends)/.test(t);
-  return durations(t).map((d) => (skip && d.unit === 'day' ? { ...d, kind: 'business' } : d));
-}
-const unitWord = (d) => `${d.kind === 'calendar' ? '' : `${d.kind} `}${d.unit}${d.n === 1 ? '' : 's'}`;
-/** "30 days", "21 or 45 days", "4 months or 60 days". null when the claims state none, or more than two. */
-export function spanText(ds) {
-  const list = [...new Map(ds.map((d) => [`${d.n} ${unitWord(d)}`, d])).values()];
-  if (!list.length || list.length > 2) return null;
-  if (list.length === 2 && unitWord(list[0]) === unitWord(list[1])) { const [a, b] = list.sort((x, y) => x.n - y.n); return `${a.n} or ${b.n} ${unitWord(b)}`; }
-  return list.map((d) => `${d.n} ${unitWord(d)}`).join(' or ');
-}
-
-// The rule a reader came for, not a side rule: when creditors must present claims; when the deposit comes back.
-const CREDITOR = { is: /creditors?\b.*\b(?:must|to) (?:present|file)|creditors file claims|claims? (?:must be|deadline is|that arose before)|present the claim|present their claims/i,
-  not: /arise at or after|arise after|based on a contract|conduct or contract|object|insurance|Medicaid|once a week|allow or reject|Health Care|not reasonably ascertainable/i };
-const DEPOSIT = { is: /\b(?:return|refund|itemiz|balance|accounting|statement|list\b|deposit is due|mail the deposit|tell the tenant|written notice)/i,
-  not: /\blimits\b|utilities deposit|liable|double|forfeit|damages for|may sue|times the|misses|tenancy starts|condition of the home|estimated cost|says to give the landlord|recover/i };
-const ruled = (facts, r) => facts.filter((f) => f.stateSpecific !== false && r.is.test(f.claim) && !r.not.test(f.claim) && spans(f.claim).length);
-const creditor = (facts) => ruled(facts, CREDITOR).slice(0, 1);
-const deposit = (facts) => ruled(facts, DEPOSIT);
-const ruleSpan = (rows) => spanText(rows.flatMap((f) => spans(f.claim)));
-
-const evalFact = (facts) => first(facts, /evaluation timeline as /, /uses the federal \d+-day/, /has set its own timeline/);
-const evalDays = (f) => (f && !/has set its own/.test(f.claim) ? spans(f.claim.replace(/school working days/, 'school days').replace(/(\d+)-day/, '$1 days'))[0] : null);
-const evalText = (f, d) => `${d.n} ${/calendar days/.test(f.claim) ? 'calendar days' : /school working days/.test(f.claim) ? 'school working days' : unitWord(d)}`;
-const teen = (facts) => {
-  const f = first(facts, /maximum work hours for minors under sixteen/);
-  if (!f) return null;
-  const hs = [...f.claim.matchAll(/(\d+) hours a day and (\d+) hours a week/g)].map((m) => [Number(m[1]), Number(m[2])]);
-  const split = /non-school/.test(f.claim), school = split ? hs[1] : hs[0];
-  return hs[0] && school ? { f, other: hs[0], school, split } : null;
-};
 const offices = (facts) => facts.map((f) => [f, /^The (.+?) is in (.+?), [A-Z]{2} \d{5}/.exec(f.claim)]).filter(([, m]) => m);
-const joinAnd = (xs) => (xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs.at(-1)}`);
+const cities = (facts) => listOf(uniq(offices(facts).map(([, m]) => m[2].replace(/^ST\. /, 'St. '))), 'and');
 const phone = (facts) => got(facts, /phone number (?:of the .+? as|is) (\d{3}-\d{3}-\d{4})/);
-const planning = (facts) => {
-  const age = got(facts, /report names age (\d+)/), grade = got(facts, /ties transition planning to (.+?)\.$/), early = first(facts, /begin at an age younger than 16/), none = first(facts, /do not require IEP transition planning/);
-  return age ? [age.f, `Age ${age.m[1]}`] : grade ? [grade.f, cap(grade.m[1])] : early ? [early, 'Before age 16'] : none && [none, 'By age 16'];
-};
-
-/** The fact shown whole, without the opening words the table's own first column or heading (`said`) already gives. */
-function sentence(f, state, said) {
-  const lead = [`In ${state}, `, `${state} law says that `, `${state} law says `].find((x) => f.claim.startsWith(x)) || '';
-  return cap(cap(f.claim.slice(lead.length)).replace(said || /^$/, ''));
-}
-const WHAT = 'What the official source says';
-const TIME = /\b(?:\d+|one|two|three|four|six|nine|twelve|thirty|sixty|ninety)[\s-](?:full )?(?:days?|weeks?|months?|years?)\b/i;
 const col = (head, re, words = (m) => m[1]) => ({ head, get: (fs) => { const g = got(fs, re); return g && [g.f, words(g.m)]; } });
-const sayAs = (head, said, ...res) => [{ head, get: (fs, S) => { const f = first(fs, ...res) || fs.find((x) => x.stateSpecific !== false) || fs[0]; return [f, sentence(f, S, said)]; } }];
-const say = (...res) => sayAs(WHAT, null, ...res);
-const deadline = (rows, head = WHAT, said) => [{ head: 'Deadline', get: (fs) => { const r = rows(fs), t = ruleSpan(r); return t && [r[0], t]; } },
-  { head, get: (fs, S) => { const [r] = rows(fs); return r && [r, sentence(r, S, said)]; } }];
 const AGENCY = [{ head: 'State veterans agency', get: (fs) => { const a = got(fs, /lists the (.+?) as .+? state veterans agency/) || got(fs, /state veterans affairs offices is the (.+?)\.$/); return a && [a.f, a.m[1]]; } },
   { head: 'Phone', get: (fs) => { const p = phone(fs); return p && [p.f, p.m[1]]; } }];
 
-/** Columns per subtopic (English). A column with no answer for a state shows a dash; a row with none shows the fact whole. */
+/** Tables of directory facts (English). A column with no answer for a state shows a dash. */
 const COLS = {
-  'divorce/child-support-guidelines': say(/\b(?:ends?|until|stops?)\b.*\b(?:1[89]|2[0-3])\b/i, /income shares|percent|formula/i),
-  'divorce/custody-and-parenting-plans': say(/parenting (?:plan|class|course)/i),
-  'divorce/divorce-records': [{ head: WHAT, get: (fs, S) => { const g = got(fs, /^The CDC lists (\$[\d.]+) (?:as the cost of|for) (.+)$/), [c] = say(/\$\d/); return g ? [g.f, `${g.m[1]} for ${g.m[2].replace('a divorce record copy', 'a copy')}`] : c.get(fs, S); } }],
-  'divorce/protective-orders': say(/\blasts?\b.*(?:day|month|year)/i, /\bhearing\b.*\bdays?\b/i, /\b(?:fee|cost)\b/i),
-  'divorce/residency-and-where-to-file': say(/^(?!Children).*\b(?:lived?|resid\w+|domicil\w+)\b.*\b(?:days?|weeks?|months?|years?)\b/i),
-  'executor/creditor-claims-deadlines': deadline(creditor),
+  'divorce/divorce-records': [col('Price the CDC lists for a copy', /^The CDC lists (\$[\d.]+) (?:as the cost of|for) /)],
   'executor/death-certificates': [col('Price of one certified copy', /(?:certified copy of|death certificate is listed|fee is)\b.*?\$(\d+(?:\.\d\d)?)/, (m) => `$${m[1]}`)],
-  'executor/executor-duties': sayAs('What the executor (personal representative) must do', /^The personal representative must /, /^(?!.*safe-deposit)(?:.*inventory.*\b(?:days?|months?)\b|.*\b(?:days?|months?)\b.*inventory)/i, TIME),
-  'executor/probate-process': say(TIME),
-  'executor/small-estate': say(/\$[\d,]{4,}/, TIME, /affidavit (?:is|can|lets|may)|simplified/i),
-  'executor/transfer-on-death-deed': say(/record/i),
   'iep/dispute-resolution': [col('Mediations held', /^([\d,]+) special education mediations were held/), col('School year', /mediations were held in .+? in school year (\d{4}-\d\d)/)],
   'iep/early-intervention-to-iep': [col('Eligible children with an IEP by their third birthday', /reported (\d[\d.]*%) of eligible children/)],
-  'iep/evaluation-timeline': [{ head: 'Time to finish the first evaluation', get: (fs) => { const f = evalFact(fs), d = evalDays(f); return f && [f, !d ? 'Own state timeline' : `${evalText(f, d)}${/uses the federal/.test(f.claim) ? ', federal rule' : ''}`]; } }],
   'iep/parent-training-center': [{ head: 'Parent center', get: (fs) => { const a = got(fs, /lists (.+?) as the Parent Training/), b = got(fs, /for .+?, including (.+?)\.$/); return a ? [a.f, a.m[1]] : b && [b.f, `${b.m[1]}, and others`]; } }],
-  'iep/transition-planning': [{ head: 'Transition planning starts', get: planning }],
   'va/dd214-and-military-records': AGENCY,
-  'va/disabled-veteran-property-tax': say(/\$\d|\d+%|\bpercent\b/),
   'va/free-claim-help': AGENCY,
   'va/state-veterans-affairs-office': AGENCY,
-  'va/va-regional-office': [{ head: 'Office city', get: (fs) => { const o = offices(fs); return o.length ? [o[0][0], joinAnd(uniq(o.map(([, m]) => m[2])))] : null; } },
+  'va/va-regional-office': [{ head: 'Office city', get: (fs) => { const o = offices(fs); return o.length ? [o[0][0], cities(fs)] : null; } },
     col('Street address of the first office', /street address of .+? as (.+?)\.$/)],
-  'workplace/discrimination-complaint-deadlines': [{ head: 'Time to file a charge with the EEOC', get: (fs) => {
-    const rows = fs.map((f) => [f, /has (\d+) days from the date of alleged harm/.exec(f.claim)]).filter(([, m]) => m);
-    return uniq(rows.map(([, m]) => m[1])).length === 1 ? [rows[0][0], `${rows[0][1][1]} days`] : null; } }],
-  'workplace/meal-and-rest-breaks': [col('Meal period', /meal-period laws lists, for .+?, (.+?)\.?$/, (m) => cap(m[1]))],
-  'workplace/minimum-wage': [],
-  'workplace/overtime-rules': [{ head: 'Overtime starts', get: (fs) => { const d = got(fs, /starts after (\d+) hours in a day and (\d+) hours in a week/), w = got(fs, /starts after (\d+) hours in a week/);
-    return d ? [d.f, `After ${d.m[1]} hours a day or ${d.m[2]} a week`] : w && [w.f, `After ${w.m[1]} hours a week`]; } }],
-  'workplace/teen-work-hours-and-permits': [{ head: 'Under 16, school weeks: hours a day / a week', get: (fs) => { const t = teen(fs); return t && [t.f, t.school.join(' / ')]; } },
-    { head: 'Under 16, other weeks: hours a day / a week', get: (fs) => { const t = teen(fs); return t && [t.f, t.other.join(' / ')]; } }],
-  'workplace/unpaid-wages-and-final-paycheck': [col('Paydays the U.S. Department of Labor lists (biweekly: every two weeks; semimonthly: twice a month)', /marks these pay frequencies for .+?: (.+?)\.$/, (m) => cap(m[1].replace('every two weeks', 'biweekly').replace('twice a month', 'semimonthly')))],
-  'tenant/security-deposit-return-deadline': deadline(deposit, 'What the landlord must do', /^The landlord must /),
 };
 
-const WAGE_KEY = 'workplace/minimum-wage';
+/** Tables of checked records (English). cells(rec): one string per column. */
+const LEGAL = {
+  [DEPOSIT]: { heads: ['Deadline and what it depends on'], cells: (r) => [recordText(r)] },
+  [CREDITOR]: { heads: ['Deadline for claims from before the death'], cells: (r) => [recordText(r)] },
+  [TEEN]: { heads: ['State limit under 16, school weeks: hours a day / a week', 'State limit under 16, other weeks: hours a day / a week'],
+    cells: (r) => [teenCell(r.school, FEDERAL_TEEN.school), `${teenCell(r.other, FEDERAL_TEEN.other, r.daysPerWeek)}${r.notes ? `. ${r.notes.join(' ')}` : ''}`],
+    note: `Federal limits at ages 14 and 15 are ${hours(FEDERAL_TEEN.school)} in a school week, and ${hours(FEDERAL_TEEN.other)} in other weeks. “Above” marks a state figure higher than the federal one. Where both limits apply, the stricter one counts. A third number is the most days a week the state allows, in school weeks too.`, noteSource: FEDERAL_TEEN },
+  [EEOC]: { heads: ['Days to file with the EEOC, counted from the harm', 'Days for an age claim'], cells: (r) => [`${r.days} days`, `${r.ageDays} days${r.notes ? `. ${r.notes.join(' ')}` : ''}`],
+    note: 'These are EEOC limits, not state agency ones. They cover employers with 15 or more employees, or 20 or more for age claims. Equal Pay Act claims follow different rules.' },
+};
+
 const WAGE = {
-  en: { heads: ['Basic minimum wage now', 'Next change'], fed: (s) => `$7.25 federal (state: $${s})`, from: (usd, d) => `$${usd} from ${d}` },
-  es: { heads: ['Salario mínimo básico hoy', 'Próximo cambio'], fed: (s) => `$7.25 federal (estatal: $${s})`, from: (usd, d) => `$${usd} (${d})` },
+  en: { heads: ['Basic minimum wage now', 'Next change'], fed: (s) => `$7.25 federal (state: $${s})`, from: (usd, d) => `$${usd} from ${d}`, none: 'None listed' },
+  es: { heads: ['Salario mínimo básico hoy', 'Próximo cambio'], fed: (s) => `$7.25 federal (estatal: $${s})`, from: (usd, d) => `$${usd} (${d})`, none: 'Ninguno indicado' },
+};
+// Where the basic rate is not the whole state's or every employer's, the cell says whose it is. `until`: the last
+// day the note was true on the official page. New York and Oregon read on the state's own page, 23 Dec 2026.
+const WAGE_WHOSE = {
+  NY: { rate: '17.00', en: 'New York City, Long Island and Westchester; $16.00 elsewhere', es: 'Ciudad de Nueva York, Long Island y Westchester; $16.00 en el resto' },
+  OR: { rate: '15.55', en: 'standard; $16.80 Portland metro, $14.55 nonurban counties', es: 'estándar; $16.80 área de Portland, $14.55 condados no urbanos' },
+  MT: { rate: '10.85', en: 'businesses with over $110,000 in yearly sales', es: 'negocios con más de $110,000 en ventas al año' },
+  OH: { rate: '11.00', en: 'employers with $405,000 or more in yearly receipts', es: 'empleadores con $405,000 o más de ingresos al año' },
+  OK: { rate: '7.25', en: '10 or more full-time employees at one location, or over $100,000 in yearly sales', es: '10 o más empleados de tiempo completo en un lugar, o más de $100,000 en ventas al año' },
 };
 /** The wage row reads the dated `rate` data, so it works in both languages. A state rate under $7.25 shows the federal one its claim names. */
-function wageRow(facts, today, w, date) {
-  const basic = facts.filter((f) => [].concat(f.rate?.kind || [])[0] === 'basic'), now = basic.find((f) => !(f.rate.from > today));
+function wageRow(code, facts, today, l, date) {
+  const w = WAGE[l], basic = facts.filter((f) => [].concat(f.rate?.kind || [])[0] === 'basic'), now = basic.find((f) => !(f.rate.from > today));
   if (!now) return null;
   const next = basic.filter((f) => f.rate.from > today && f.rate.usd !== now.rate.usd).sort((a, b) => a.rate.from.localeCompare(b.rate.from))[0];
-  return { fact: now, cells: [Number(now.rate.usd) < 7.25 ? w.fed(now.rate.usd) : `$${now.rate.usd}`, next ? w.from(next.rate.usd, date(next.rate.from)) : '–'] };
+  const whose = WAGE_WHOSE[code]?.rate === now.rate.usd ? ` (${WAGE_WHOSE[code][l]})` : '';
+  return { fact: now, cells: [Number(now.rate.usd) < 7.25 ? w.fed(now.rate.usd) : `$${now.rate.usd}${whose}`, next ? w.from(next.rate.usd, date(next.rate.from)) : w.none] };
 }
 
-/** English subtopics, plus the Spanish wage table: its figures are data, not words read out of an English claim. */
-export const hasTable = (key, lang) => key in COLS && (lang === 'en' || (lang === 'es' && key === WAGE_KEY));
+/** English topics with records or directory facts, plus the wage table in Spanish (its figures are data). */
+export const hasTable = (key, lang) => (lang === 'en' && (key in COLS || key in LEGAL)) || (key === WAGE_KEY && (lang === 'en' || lang === 'es'));
 
-/** { heads, rows: [{ code, fact, cells, whole }] }; `whole` marks a row that shows its fact as written. */
-export function subtopicTable(key, lang, states, { today, name, date }) {
-  const wage = key === WAGE_KEY, cols = COLS[key];
+const PLAIN = { en: 'See the state page', es: 'Vea la página del estado' };
+/** { heads, note, noteSource, rows: [{ code, fact, cells }] }. A state with no record or figure has fact null and points to its own page. */
+export function subtopicTable(key, lang, states, { today, date }) {
+  const legal = LEGAL[key], cols = COLS[key], heads = key === WAGE_KEY ? WAGE[lang].heads : legal ? legal.heads : cols.map((c) => c.head);
   const rows = states.map(({ code, facts }) => {
-    if (wage) { const r = wageRow(facts, today, WAGE[lang], date); if (r) return { code, ...r }; }
-    const hit = cols.map((c) => c.get(facts, name(code)));
-    if (hit.some(Boolean)) return { code, fact: hit.find(Boolean)[0], cells: hit.map((h) => h?.[1] ?? '–') };
-    const fact = facts.find((x) => x.stateSpecific !== false) || facts[0];
-    return { code, fact, whole: true, cells: [sentence(fact, name(code))] };
+    if (key === WAGE_KEY) { const r = wageRow(code, facts, today, lang, date); if (r) return { code, ...r }; }
+    else if (legal) { const r = recordOf(key, code); if (r) return { code, fact: { ...r, verifiedOn: r.checked }, cells: legal.cells(r) }; }
+    else { const hit = cols.map((c) => c.get(facts)); if (hit.some(Boolean)) return { code, fact: hit.find(Boolean)[0], cells: hit.map((h) => h?.[1] ?? '–') }; }
+    return { code, fact: null, cells: [PLAIN[lang]] };
   });
-  return { heads: wage ? WAGE[lang].heads : cols.map((c) => c.head), rows };
+  return { heads, note: legal?.note, noteSource: legal?.noteSource, rows };
 }
 
 // ---------- the kept state pages (English) ----------
 
-const addSpan = (iso, d) => {
-  const t = new Date(`${iso}T12:00:00Z`);
-  if (d.unit === 'day') t.setUTCDate(t.getUTCDate() + d.n); else if (d.unit === 'month') t.setUTCMonth(t.getUTCMonth() + d.n); else t.setUTCFullYear(t.getUTCFullYear() + d.n);
-  return t.toISOString().slice(0, 10);
-};
-/** "30 days from March 1, 2027 is March 31, 2027". null unless every span can be counted on a calendar. */
-const counted = (rows, from, date) => {
-  const ds = [...new Map(rows.flatMap((f) => spans(f.claim)).map((d) => [`${d.n} ${unitWord(d)}`, d])).values()];
-  return ds.length && ds.every((d) => d.kind === 'calendar') ? ds.map((d) => `${d.n} ${unitWord(d)} from ${date(from)} is ${date(addSpan(from, d))}`).join('; ') : null;
-};
 const titled = (n, ...wordings) => (n ? wordings.map((w) => `${w}: ${n}`) : []);
-
-/**
- * What a kept page adds. lead(facts): the facts that answer the search, put first. title(S, facts): wordings with
- * the state's own number, longest first. example(ctx): the counting done once with a plain date. quote(facts): the
- * fact whose source words are shown. tool: a calculator, linked only when number(facts) gives it something to count.
- * shared(ctx): an example that is the same in every state, so it is written once, on the subtopic page.
- */
-export const KEPT = {
-  'iep/evaluation-timeline': {
-    tool: 'deadline-iep-evaluation', number: (fs) => evalDays(evalFact(fs)), quote: (fs) => first(fs, /evaluation timeline as /),
-    lead: (fs) => [evalFact(fs)],
-    title: (S, fs) => { const f = evalFact(fs), d = evalDays(f); return titled(d && evalText(f, d), `${S} special education evaluation timeline`, `${S} IEP evaluation timeline`, `${S} IEP evaluation`); },
-    example: ({ S, facts, day, date }) => {
-      const f = evalFact(facts), d = evalDays(f);
-      if (!d) return `${S}'s report does not state the number of days. Ask the school in writing which timeline it follows, and keep a copy of the consent form with the date on it.`;
-      if (/uses the federal/.test(f.claim)) return `If the school receives your signed consent on ${date(day)}, ${d.n} days later is ${date(addSpan(day, d))}.`;
-      // A state's own clock may start at the referral (Connecticut) or at the consent, so the example never says which.
-      const start = `Check which day starts the count in ${S}: the written referral or your signed consent.`, r = d.n % 5;
-      if (d.kind === 'calendar') return `${evalText(f, d)} from ${date(day)} is ${date(addSpan(day, d))}. ${start}`;
-      return `${evalText(f, d)} is ${Math.floor(d.n / 5)} full five-day school weeks${r ? ` and ${r} more day${r > 1 ? 's' : ''}` : ''}. Days without school do not count, so it takes longer than ${d.n} days on the calendar. ${start}`;
-    },
+/** A record as facts of the page: the lead line first, each with its official source and the day it was read. */
+const asFacts = (rec, ...claims) => claims.map(([claim, src = rec]) => ({ claim, source_name: src.source_name, source_url: src.source_url, quote: src.quote, verifiedOn: src.checked, stateSpecific: src === rec }));
+const deadlinePage = (what) => ({
+  facts: (rec, S) => asFacts(rec, [`${S} ${what}. ${recordText(rec)}`]),
+  title: (S, rec) => { const r = soleRule(rec); return titled(r && periodText(r), `${S} ${what}`, `${S} ${what.replace(/ (?:return )?deadline$/, '')}`, `${S} ${what.replace(/^security | (?:return )?deadline$/g, '')}`); },
+  near: (rec) => { const r = soleRule(rec); return r && periodText(r); },
+  example: (rec, day, date) => workedExample(rec, day, date), quote: true,
+});
+/** Pages built on a checked record. No record for the state: the page is exactly what it was. */
+const KEPT_LEGAL = {
+  [DEPOSIT]: deadlinePage('security deposit return deadline'),
+  [CREDITOR]: { ...deadlinePage('creditor claim deadline'), tool: 'deadline-creditor-claims' },
+  [TEEN]: {
+    facts: (rec, S) => asFacts(rec, [teenText(rec, S)]),
+    after: () => asFacts(FEDERAL_TEEN, [FEDERAL_CLAIM]),
+    // A state figure looser than the federal one never stands in a title.
+    title: (S, rec) => (looser({ day: 0, week: rec.school.week }, FEDERAL_TEEN.school) ? titled(`federal limit ${FEDERAL_TEEN.school.week} a school week`, `${S} teen work hours`, `${S} teen hours`) : titled(`${rec.school.week} a school week under 16`, `${S} teen work hours`, `${S} teen hours`)),
+    near: (rec) => `${Math.min(rec.school.week, FEDERAL_TEEN.school.week)} hours a school week`,
   },
-  'iep/transition-planning': {
-    lead: (fs) => [first(fs, /policies (?:do not )?require/), first(fs, /names age|ties transition/)],
-    title: (S, fs) => { const t = planning(fs)?.[1]; return titled(t && t.charAt(0).toLowerCase() + t.slice(1), `IEP transition planning in ${S}`, `${S} IEP transition planning`, `${S} IEP transition`); },
-    example: ({ S, facts, day, date }) => {
-      const y = Number(day.slice(0, 4)), own = Number(got(facts, /report names age (\d+)/)?.m[1]);
-      return own ? `A student born on ${date(`${y - own}-05-15`)} turns ${own}, the age ${S}'s report names, on ${date(`${y}-05-15`)}.` : null;
-    },
-    shared: ({ day, date }) => { const y = Number(day.slice(0, 4)); return `A student born on ${date(`${y - 16}-05-15`)} turns 16 on ${date(`${y}-05-15`)}. Under the federal rule, the IEP in effect that day must already include transition planning.`; },
-  },
-  'workplace/teen-work-hours-and-permits': {
-    lead: (fs) => [teen(fs)?.f],
-    title: (S, fs) => { const t = teen(fs); return titled(t && `${t.school[1]} a ${t.split ? 'school ' : ''}week under 16`, `${S} teen work hours`, `${S} teen hours`); },
-    example: ({ facts }) => {
-      const t = teen(facts); if (!t) return null;
-      const [d, w] = t.school, k = Math.min(5, Math.floor(w / d)), left = w - k * d;
-      return `For someone under 16${t.split ? ' in a school week' : ''}, ${k} days of ${d} hours is ${k * d} hours, which ${left ? `leaves ${left} of the ${w} weekly hours` : `reaches the ${w}-hour weekly limit`}.`;
-    },
-  },
+};
+/** Pages built on directory facts. shared(ctx): an example that is the same in every state, so it is written once, on the subtopic page. */
+const KEPT_DIRECTORY = {
   'va/dd214-and-military-records': {
-    lead: () => [],
     title: (S, fs) => titled(phone(fs)?.m[1], `Get your DD214 in ${S}, state veterans agency`, `DD214 in ${S}, state veterans agency`, `DD214 in ${S}, veterans agency`),
-    example: () => null,
-    shared: ({ facts, day, date }) => (first(facts, /before 90 days have passed/) ? `The National Archives asks you not to follow up on a request before 90 days have passed. For a request sent on ${date(day)}, that is ${date(addSpan(day, { n: 90, unit: 'day' }))}.` : null),
+    near: (fs) => phone(fs)?.m[1],
+    shared: ({ facts, day, date }) => (got(facts, /before 90 days have passed/) ? `The National Archives asks you not to follow up on a request before 90 days have passed. For a request sent on ${date(day)}, that is ${date(addSpan(day, { n: 90, unit: 'day' }))}.` : null),
   },
   'va/va-regional-office': {
     lead: (fs) => offices(fs).flatMap(([f, m]) => [fs.find((x) => x.claim.startsWith('VA lists the street address') && x.claim.includes(m[1])), f]),
-    title: (S, fs) => titled(joinAnd(uniq(offices(fs).map(([, m]) => m[2]))), `VA regional benefit office in ${S}`, `VA regional office in ${S}`, `${S} VA regional office`),
-    example: () => null, // an address has nothing to count
-  },
-  'executor/creditor-claims-deadlines': {
-    tool: 'deadline-creditor-claims', number: (fs) => ruleSpan(creditor(fs)), quote: (fs) => creditor(fs)[0], lead: creditor,
-    title: (S, fs) => titled(ruleSpan(creditor(fs)), `${S} creditor claim deadline`, `${S} creditor deadline`, `${S} creditor claims`),
-    example: ({ facts, day, date }) => { const n = counted(creditor(facts), day, date); return n && `${n}. Count from the day the rule above names, not from this example's date.`; },
-  },
-  'tenant/security-deposit-return-deadline': {
-    quote: (fs) => deposit(fs)[0], lead: deposit,
-    title: (S, fs) => titled(ruleSpan(deposit(fs)), `${S} security deposit return deadline`, `${S} security deposit return`, `${S} security deposit`),
-    example: ({ facts, day, date }) => { const n = counted(deposit(facts), day, date); return n && `${n}. Count from the day the law above names, such as the day the tenancy ends.`; },
+    title: (S, fs) => titled(offices(fs).length && cities(fs), `VA regional benefit office in ${S}`, `VA regional office in ${S}`, `${S} VA regional office`),
+    near: (fs) => (offices(fs).length ? cities(fs) : null),
   },
 };
+export const KEPT_KEYS = [...Object.keys(KEPT_LEGAL), ...Object.keys(KEPT_DIRECTORY)];
+export const sharedExample = (key, ctx) => KEPT_DIRECTORY[key]?.shared?.(ctx) || null;
 
-/** The page's facts with the ones that answer the search first; every fact stays. */
-export const leadFirst = (kept, facts) => uniq([...kept.lead(facts).filter(Boolean), ...facts]);
+/** What a kept page adds, or null for a page that stays as it was. `whole`: the lead claim, which no summary may clip. */
+export function keptPage(key, code, S, facts, { day, date }) {
+  const L = KEPT_LEGAL[key], D = KEPT_DIRECTORY[key];
+  if (L) {
+    const rec = recordOf(key, code); if (!rec) return null;
+    const own = L.facts(rec, S);
+    // The record says in full what these older sentences said in part.
+    return { facts: [...own, ...facts.filter((f) => !rec.replaces.some((r) => f.claim.startsWith(r))), ...(L.after?.() || [])], whole: own[0].claim, title: L.title(S, rec), near: L.near(rec), example: L.example?.(rec, day, date) || null, quote: L.quote ? own[0] : null, tool: L.tool };
+  }
+  return D ? { facts: uniq([...(D.lead?.(facts) || []).filter(Boolean), ...facts]), whole: null, title: D.title(S, facts), near: D.near(facts), example: null, quote: null } : null;
+}
+
 /** Every example counts from 1 March of the coming year: a plain date, never a deadline of the reader's. */
 export const exampleDay = (today) => `${Number(today.slice(0, 4)) + 1}-03-01`;
