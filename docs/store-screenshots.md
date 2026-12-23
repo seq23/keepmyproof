@@ -22,7 +22,7 @@ Shots 1–3 sell on their own: a full vault, the photo vault, the folders. No em
 | # | Headline | Line under it | Screen |
 |---|---|---|---|
 | 1 | Your private vault for photos and papers. | Locked, encrypted and kept on your phone. | Home, full vault |
-| 2 | Your phone becomes the vault. | Save a photo, then remove it from your camera roll in one tap. (Play: Kept on your phone, locked behind your own passcode. Android keeps the original.) | Private folder with photos |
+| 2 | Your phone becomes the vault. | Save a photo, then choose to delete the original. (Play: Kept on your phone, locked behind your own passcode. Android keeps the original.) | Private folder with photos |
 | 3 | Every paper in its place. | Folders and checklists for custody, renting, VA claims, IEPs and more. | Co-parenting folder, checklist ticked |
 | 4 | The day it happened, next to the day you saved it. | Your dates and notes, with every change kept. | A photo's detail page |
 | 5 | Snap it straight into the vault. | Take a photo, pick a file or write a note. | Add (App Store only) |

@@ -18,9 +18,9 @@ export const SHOTS = [
       en: 'Your phone becomes the vault.', es: 'Tu teléfono se convierte en tu bóveda.',
       zh: '让你的手机|变成保险库。', ko: '내 휴대폰이 금고가 됩니다.' },
     // iPhone/iPad only: after a photo is saved the app offers "Remove from Photos" (src/strings.ts removeAsk/removeWhy);
-    // one tap plus the device's own confirm, never automatic. Android keeps the original (photoCopyAndroid): Play gets playSub.
-    sub: { en: 'Save a photo, then remove it from your camera roll in one tap.', es: 'Guarda la foto y quítala de tu carrete con un toque.',
-      zh: '保存照片后，一键从系统相册移除。', ko: '사진을 저장하고, 탭 한 번으로 사진 앱에서 지우세요.' },
+    // only if that option is on, then Remove plus the device's own confirm, so the line says "choose", never "one tap". Android keeps the original (photoCopyAndroid): Play gets playSub.
+    sub: { en: 'Save a photo, then choose to delete the original.', es: 'Guarda la foto y elige si borras el original.',
+      zh: '保存照片后，可选择删除原图。', ko: '사진을 저장한 뒤, 원본을 삭제할지 선택하세요.' },
     playSub: { en: 'Kept on your phone, locked behind your own passcode.', es: 'Guardado en tu teléfono, con tu propio código.',
       zh: '存在你的手机上，用你自己的密码锁住。', ko: '내 휴대폰에 보관하고, 나만의 비밀번호로 잠급니다.' } },
   { n: '03', screen: 'divorce', head: {
