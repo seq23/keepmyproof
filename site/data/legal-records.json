@@ -330,7 +330,7 @@
       {
        "n": 5,
        "unit": "day",
-       "after": "you leave a building that was legally condemned"
+       "after": "you leave a building that was legally condemned for reasons not due to your willful, malicious, or irresponsible conduct"
       }
      ]
     }
@@ -343,7 +343,7 @@
    ],
    "source_name": "Minnesota Statutes 504B.178",
    "source_url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
-   "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building",
+   "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building or dwelling in which the tenant lives for reasons not due to willful, malicious, or irresponsible conduct of the tenant",
    "checked": "2026-12-23"
   },
   "MO": {
@@ -916,8 +916,16 @@
     }
    ],
    "notes": [
-    "The 8 months run whether or not a notice was given. Debts covered by section 2103 are excepted."
+    "The 8 months run whether or not a notice was given.",
+    "Not barred by this rule: debts the executor or administrator is treated as knowing about. These are only mortgages (not the bonds that go with them) and judgments that would be liens on real estate at the date of death, recorded in the county where letters were granted, unless they were left out of the recording office’s general indices."
    ],
+   "line_sources": {
+    "2": {
+     "source_name": "Delaware Code, title 12, section 2103",
+     "source_url": "https://delcode.delaware.gov/title12/c021/index.html#2103",
+     "quote": "An executor or administrator shall be deemed to have notice only to mortgages (but not of the bonds accompanying such mortgages) and of such judgments as would be liens against real estate at the date of death of the decedent, which mortgages and judgments are of record in the county of this State in which letters were granted upon the estate of the decedent, unless there has been a failure to insert them in the general indices of the office wherein it is proper that they be recorded."
+    }
+   },
    "replaces": [],
    "source_name": "Delaware Code, title 12, section 2102",
    "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
@@ -1191,7 +1199,8 @@
    ],
    "replaces": [
     "In Michigan, creditors generally must",
-    "In Michigan, a creditor the personal representative learns",
+    "In Michigan, a creditor the personal representative learns of by the end",
+    "In Michigan, a creditor the personal representative learns of less than 28 days",
     "In Michigan, if the notice to creditors"
    ],
    "source_name": "Michigan Compiled Laws 700.3803",
@@ -2581,6 +2590,7 @@
   "AZ": {
    "days": 300,
    "ageDays": 300,
+   "notes_column": "days",
    "notes": [
     "The EEOC page says “usually”."
    ],
@@ -2592,6 +2602,7 @@
   "UT": {
    "days": 300,
    "ageDays": 300,
+   "notes_column": "days",
    "notes": [
     "The EEOC page says “usually” for claims other than age."
    ],

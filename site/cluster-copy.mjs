@@ -27,6 +27,7 @@ export const CC = {
     sourcesH: 'What the official sources say',
     checked: (d) => `Checked ${d}`,
     sourcesChecked: (d) => `Sources checked ${d}.`,
+    sourcesCheckedRange: (a, b) => `Sources checked ${a} to ${b}.`,
     linksH: 'Official links', sourcesList: 'Sources:',
     keepH: 'How to keep these papers',
     keepBody: 'Keep dated copies of the papers you already have in one place, and write the day something happened on the same day. KeepMyProof is a private phone app for that: folders with checklists, the day it happened next to the day you saved it, and one PDF of a folder when someone asks.',
@@ -48,8 +49,8 @@ export const CC = {
     // A state page's questions are only the ones its own state answers. The folder's papers and the app
     // are the hub's and the subtopic page's to explain (the same two answers on 2,501 state pages made
     // every pair of them more than half identical: the q1 template-filler test).
-    faq: ({ state, names, date, va }) => [
-      [`Where do these ${state} facts come from?`, `Each fact on this page comes from an official source: ${names}. We checked that each source still says it on ${date}. Rules and forms change, so open the official link and read the current version before you rely on it.`],
+    faq: ({ state, names, date, from = date, to = date, va }) => [
+      [`Where do these ${state} facts come from?`, `Each fact on this page comes from an official source: ${names}. We checked that each source still says it ${date ? `on ${date}` : `between ${from} and ${to}`}. Rules and forms change, so open the official link and read the current version before you rely on it.`],
       ['Is this legal advice?', `No. This page is educational only and is not legal advice. KeepMyProof is not a law firm${va ? ', is not affiliated with the VA, and does not prepare, file or judge a claim' : ''}. For advice about your situation, ask ${va ? 'a free VA-accredited representative; VA.gov lists them by state' : `a lawyer licensed in ${state} or your court's self-help center`}.`],
     ],
     storeLine: () => storeLine('en'),
@@ -77,6 +78,7 @@ export const CC = {
     sourcesH: '¿Qué dicen las fuentes oficiales?',
     checked: (d) => `Revisado el ${d}`,
     sourcesChecked: (d) => `Fuentes revisadas el ${d}.`,
+    sourcesCheckedRange: (a, b) => `Fuentes revisadas entre el ${a} y el ${b}.`,
     linksH: 'Enlaces oficiales', sourcesList: 'Fuentes:',
     keepH: '¿Cómo guardar estos papeles?',
     keepBody: 'Guarde copias con fecha de los papeles que ya tiene en un solo lugar, y anote el día en que pasó algo ese mismo día. KeepMyProof es una app privada para el teléfono que sirve para eso: carpetas con listas, el día en que pasó junto al día en que lo guardó, y un solo PDF de una carpeta cuando alguien se lo pide.',
@@ -95,8 +97,8 @@ export const CC = {
       `Las reglas cambian: revise cada fuente oficial de abajo y consulte con un abogado con licencia en ${state} sobre su caso.`,
     ],
     vaTail: 'VA.gov tiene una lista de representantes acreditados gratis que pueden ayudar con un reclamo.',
-    faq: ({ state, names, date, va }) => [
-      [`¿De dónde salen estos datos de ${state}?`, `Cada dato de esta página sale de una fuente oficial: ${names}. El ${date} revisamos que cada fuente todavía lo dice. Las reglas y los formularios cambian, así que abra el enlace oficial y lea la versión vigente antes de basarse en él.`],
+    faq: ({ state, names, date, from = date, to = date, va }) => [
+      [`¿De dónde salen estos datos de ${state}?`, `Cada dato de esta página sale de una fuente oficial: ${names}. ${date ? `El ${date}` : `Entre el ${from} y el ${to}`} revisamos que cada fuente todavía lo dice. Las reglas y los formularios cambian, así que abra el enlace oficial y lea la versión vigente antes de basarse en él.`],
       ['¿Esto es asesoría legal?', `No. Esta página es solo informativa y no es asesoría legal. KeepMyProof no es un bufete de abogados${va ? ', no está afiliado al VA y no prepara, presenta ni evalúa reclamos' : ''}. Para un consejo sobre su caso, consulte ${va ? 'a un representante acreditado por el VA, que es gratis; VA.gov los muestra por estado' : `a un abogado con licencia en ${state} o al centro de ayuda de su corte`}.`],
     ],
     storeLine: () => storeLine('es'),

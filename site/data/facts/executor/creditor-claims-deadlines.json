@@ -314,12 +314,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Ohio, a claim not presented within six months after the death is barred for good.",
-          "claim_es": "En Ohio, un reclamo no presentado dentro de seis meses después de la muerte queda prohibido para siempre.",
+          "claim_en": "In Ohio, a claim not presented within six months after the death is barred for good, except Medicaid estate recovery and contingent claims (ones that depend on a future event), which have their own rules.",
+          "claim_es": "En Ohio, un reclamo no presentado dentro de seis meses después de la muerte queda prohibido para siempre, salvo la recuperación de Medicaid contra la herencia y los reclamos contingentes (los que dependen de un hecho futuro), que tienen sus propias reglas.",
           "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
           "source_name": "Ohio Revised Code § 2117.06",
-          "quote": "a claim that is not presented within six months after the death of the decedent shall be forever barred as to all parties",
-          "checked": "2026-11-02"
+          "quote": "Except as provided in section 2117.061 of the Revised Code, a claim that is not presented within six months after the death of the decedent shall be forever barred as to all parties, including, but not limited to, devisees, legatees, and distributees. No payment shall be made on the claim and no action shall be maintained on the claim, except as otherwise provided in sections 2117.37 to 2117.42 of the Revised Code with reference to contingent claims.",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Ohio, the executor or administrator must allow or reject claims (other than tax assessments) within thirty days after they are presented.",
@@ -749,12 +749,22 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Michigan, a creditor the personal representative learns of late gets 28 days from when the representative first knows of them.",
-          "claim_es": "En Míchigan, un acreedor del que el representante personal se entera tarde tiene 28 días desde que el representante lo conoce.",
+          "claim_en": "In Michigan, a creditor the personal representative learns of by the end of the 4 months after the notice to creditors is published must present the claim within 1 month after notice is sent to them or 4 months after publication, whichever is later.",
+          "claim_es": "En Míchigan, si el representante personal sabe de un acreedor al publicar el aviso o en los 4 meses siguientes, este debe reclamar dentro de 1 mes tras enviársele el aviso o 4 meses tras la publicación, lo que sea posterior.",
+          "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-700-3803",
+          "source_name": "Michigan Compiled Laws § 700.3803",
+          "quote": "For a creditor known to the personal representative at the time of publication or during the 4 months following publication, within 1 month after the subsequent sending of notice or 4 months after the date of the publication of notice to creditors, whichever is later.",
+          "checked": "2026-12-23",
+          "calculator": false
+        },
+        {
+          "claim_en": "In Michigan, a creditor the personal representative learns of less than 28 days before the 4-month time for sending notice ends must be sent notice within 28 days after the representative first knows of them. The 28 days are for sending the notice, not for making the claim.",
+          "claim_es": "En Míchigan, si el representante personal se entera de un acreedor menos de 28 días antes de que termine el plazo de 4 meses para enviar el aviso, debe enviarle el aviso dentro de 28 días desde que se entera de él. Esos 28 días son para enviar el aviso, no para presentar el reclamo.",
           "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-700-3801",
           "source_name": "Michigan Compiled Laws § 700.3801",
-          "quote": "within 28 days after the personal representative first knows of the creditor",
-          "checked": "2026-11-02"
+          "quote": "Within 4 months after the date of the publication of notice to creditors. (b) If the personal representative first knows of an estate creditor less than 28 days before the expiration of the time limit in subdivision (a), within 28 days after the personal representative first knows of the creditor.",
+          "checked": "2026-12-23",
+          "calculator": false
         },
         {
           "claim_en": "In Michigan, if the notice to creditors was not properly given, claims can be presented up to 3 years after the death.",

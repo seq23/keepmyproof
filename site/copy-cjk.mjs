@@ -47,7 +47,7 @@ export const CC_CJK = {
     byStateDesc: (folder, n, dc) => `${folder}：来自美国 ${n} 个州${dc ? '和华盛顿特区' : ''}官方来源的信息，每条都附有来源链接。仅供参考，不构成法律建议。`,
     statesIntro: '每个页面列出来自官方来源的信息，附上每个来源的链接和我们核对的日期。请选择您所在的州。',
     allStates: '所有州', stateLabel: (folder, state) => `${folder} · 美国${state}`,
-    sourcesH: '官方来源怎么说？', checked: (d) => `核对于 ${d}`, sourcesChecked: (d) => `来源核对于 ${d}。`, linksH: '官方链接', sourcesList: '来源：',
+    sourcesH: '官方来源怎么说？', checked: (d) => `核对于 ${d}`, sourcesChecked: (d) => `来源核对于 ${d}。`, sourcesCheckedRange: (a, b) => `来源核对于 ${a} 至 ${b}。`, linksH: '官方链接', sourcesList: '来源：',
     keepH: '如何保存这些文件？',
     keepBody: '把您已有文件的副本按日期集中保存，事情发生当天就记下日期。KeepMyProof 是一款为此设计的私密手机应用：带清单的文件夹，每项都记录事情发生的日期和保存的日期，需要时可把整个文件夹做成一个 PDF。应用界面有英文、西班牙文、中文和韩文。',
     checklistCta: '下载免费可打印清单（PDF）', checklistNote: '一页纸，无需填写邮箱。', hubLink: (h) => `${h}：完整指南`,
@@ -57,8 +57,8 @@ export const CC_CJK = {
     faqH: '常见问题', notAdvice: '仅供参考，不构成法律建议。',
     tails: (state) => ['请把您自己文件的副本按日期集中保存。', '采取行动前，请打开下面的官方链接查看最新规定。', `规定可能变化，请核对下面的每个官方来源，并就您的情况咨询在${state}执业的律师。`],
     vaTail: 'VA.gov 列出了可以免费协助索赔的认可代表。',
-    faq: ({ state, names, date, va }) => [
-      [`这些关于${state}的信息从哪里来？`, `本页每条信息都来自官方来源：${names}。我们在 ${date} 核对过每个来源仍然这样写。规定和表格可能变化，依据之前请打开官方链接阅读最新版本。`],
+    faq: ({ state, names, date, from = date, to = date, va }) => [
+      [`这些关于${state}的信息从哪里来？`, `本页每条信息都来自官方来源：${names}。我们在 ${date || `${from} 至 ${to} 期间`} 核对过每个来源仍然这样写。规定和表格可能变化，依据之前请打开官方链接阅读最新版本。`],
       ['这是法律建议吗？', `不是。本页仅供参考，不构成法律建议。KeepMyProof 不是律师事务所${va ? '，与 VA 无关联，也不准备、提交或评估索赔' : ''}。关于您的具体情况，请咨询${va ? 'VA 认可的免费代表（VA.gov 按州列出）' : `在${state}执业的律师或法院的自助服务中心`}。`],
     ],
     storeLine: () => storeLine('zh'),
@@ -73,7 +73,7 @@ export const CC_CJK = {
     byStateDesc: (folder, n, dc) => `${folder}: 미국 ${n}개 주${dc ? '와 워싱턴 DC' : ''}의 공식 출처에서 가져온 정보이며, 출처마다 링크가 있습니다. 교육용 정보일 뿐이며 법률 자문이 아닙니다.`,
     statesIntro: '각 페이지에는 공식 출처에서 가져온 정보와 출처 링크, 저희가 확인한 날짜가 있습니다. 거주하는 주를 고르세요.',
     allStates: '모든 주', stateLabel: (folder, state) => `${folder} · 미국 ${state}`,
-    sourcesH: '공식 출처에는 무엇이 나와 있나요?', checked: (d) => `${d} 확인`, sourcesChecked: (d) => `출처 확인일: ${d}.`, linksH: '공식 링크', sourcesList: '출처:',
+    sourcesH: '공식 출처에는 무엇이 나와 있나요?', checked: (d) => `${d} 확인`, sourcesChecked: (d) => `출처 확인일: ${d}.`, sourcesCheckedRange: (a, b) => `출처 확인일: ${a}~${b}.`, linksH: '공식 링크', sourcesList: '출처:',
     keepH: '이 서류는 어떻게 보관하나요?',
     keepBody: '가지고 있는 서류의 사본을 날짜별로 한곳에 모으고, 일이 생긴 날에 바로 날짜를 적어 두세요. KeepMyProof는 이를 위한 비공개 휴대폰 앱입니다. 체크리스트가 있는 폴더, 일이 일어난 날과 저장한 날, 필요할 때 폴더 전체를 PDF 하나로 만드는 기능이 있습니다. 앱은 영어, 스페인어, 중국어, 한국어로 제공됩니다.',
     checklistCta: '무료 인쇄용 체크리스트 받기(PDF)', checklistNote: '한 페이지, 이메일 없이 받을 수 있습니다.', hubLink: (h) => `${h}: 전체 안내`,
@@ -83,8 +83,8 @@ export const CC_CJK = {
     faqH: '자주 묻는 질문', notAdvice: '교육용 정보일 뿐이며 법률 자문이 아닙니다.',
     tails: (state) => ['내 서류의 사본은 날짜별로 한곳에 보관하세요.', '행동하기 전에 아래 공식 링크에서 현재 규정을 확인하세요.', `규정은 바뀔 수 있으니 아래 공식 출처를 모두 확인하고, 본인 상황은 ${state}에서 자격이 있는 변호사와 상담하세요.`],
     vaTail: 'VA.gov에는 청구를 무료로 도와주는 공인 대리인 목록이 있습니다.',
-    faq: ({ state, names, date, va }) => [
-      [`${state} 정보는 어디에서 왔나요?`, `이 페이지의 정보는 모두 공식 출처에서 가져왔습니다: ${names}. ${date}에 각 출처가 여전히 같은 내용을 담고 있는지 확인했습니다. 규정과 양식은 바뀔 수 있으니 판단하기 전에 공식 링크에서 최신 내용을 읽어 보세요.`],
+    faq: ({ state, names, date, from = date, to = date, va }) => [
+      [`${state} 정보는 어디에서 왔나요?`, `이 페이지의 정보는 모두 공식 출처에서 가져왔습니다: ${names}. ${date ? `${date}에` : `${from}부터 ${to}까지`} 각 출처가 여전히 같은 내용을 담고 있는지 확인했습니다. 규정과 양식은 바뀔 수 있으니 판단하기 전에 공식 링크에서 최신 내용을 읽어 보세요.`],
       ['법률 자문인가요?', `아닙니다. 이 페이지는 교육용 정보일 뿐이며 법률 자문이 아닙니다. KeepMyProof는 법률 사무소가 아닙니다${va ? '. VA와 관련이 없으며 청구를 준비, 제출, 평가하지 않습니다' : ''}. 본인 상황에 대한 조언은 ${va ? 'VA 공인 무료 대리인(VA.gov에서 주별로 찾을 수 있습니다)' : `${state}에서 자격이 있는 변호사나 법원의 셀프 헬프 센터`}에 문의하세요.`],
     ],
     storeLine: () => storeLine('ko'),

@@ -118,6 +118,8 @@ export function calcData(tool, model, toolFacts = []) {
     if (tool.facts.subtopic && s.data.subtopic !== tool.facts.subtopic) continue;
     for (const st of s.states) for (const f of st.byLang.en) {
       if (tool.facts.match && !tool.facts.match.test(f.claim_en)) continue;
+      // The calculator counts from the date the reader typed. A fact marked `calculator: false` runs from another day.
+      if (f.calculator === false) continue;
       const d = durations(f.claim_en);
       if (!d.length) continue;
       const key = tool.facts.national ? 'US' : st.code;
