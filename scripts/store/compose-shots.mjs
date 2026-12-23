@@ -42,7 +42,7 @@ function render(kind, lang, s, play, dest) {
   const k = KINDS[kind], name = PICK[s.screen] ?? s.screen, src = join(rawDir, k.src, lang, `${name}.png`);
   if (!existsSync(src)) throw Error(`NAMED STOP [SHOT_SOURCE_MISSING] ${src}`);
   const [iw, ih] = size(src), card = k.w - 2 * k.pad, scale = card / iw;
-  const f = frame(s, lang, play);
+  const f = frame(s, lang, play, kind === 'ipad');
   const head = f.head.split('|').map(x => `<span style="display:inline-block">${x}</span>`).join(''), sub = f.sub?.split('|').map(x => `<span style="display:inline-block">${x}</span>`).join('');
   const cjk = lang === 'zh' || lang === 'ko';
   // Korean wraps between words (keep-all); Chinese has no spaces, so it may break between any two characters.
