@@ -20,6 +20,7 @@ import { checklistPdf } from './pdf.mjs';
 import { stateIndexed } from './lib/indexed-states.mjs';
 import { repeatsPhrase, shortenNames, leansBack } from './lib/names.mjs';
 import { TOOLS, calcData } from './tools.mjs';
+import { subtopicTable, hasTable, keptPage, sharedExample, exampleDay } from './lib/subtopic-facts.mjs';
 import { GUIDES, GUIDE_COPY } from './guides.mjs';
 import { VAULT_HUB, LANDINGS, LIMITS } from './landings.mjs';
 import { CJK_COPY } from './landings-cjk.mjs';
@@ -116,6 +117,8 @@ label{display:inline-block;margin:0 8px 8px 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:4px 0 12px}.chips li{margin:0}
 .chips a{display:inline-flex;align-items:center;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--fg);font-size:14px;text-decoration:none}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.store{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid var(--brass);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}.store small{font:500 12px var(--mono);color:var(--mut);margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
+.states{margin:0 0 12px}.states tbody th{font-weight:600}.states a{display:inline-block;padding:4px 0}.states .src{display:block;font-size:14px;overflow-wrap:anywhere}
+@media (max-width:560px){.long,.long thead,.long tbody{display:block}.long tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0}.long thead tr{border-top:1px solid var(--line)}.long th,.long td{border:0}.long tr>:last-child{grid-column:1/-1;padding-top:0}.long td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
 .mainnav{display:flex}.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}`;
 const STYLE = CSS + CSS_EXTRA;
 /** The approved logo (light and dark files, byte-identical to the design system); its alt keeps the header link's text "KeepMyProof". */
@@ -510,7 +513,7 @@ export function bySource(facts) {
   for (const f of facts) {
     if (!out.has(f.source_url)) out.set(f.source_url, { name: f.source_name, url: f.source_url, claims: [], verifiedOn: f.verifiedOn });
     const g = out.get(f.source_url);
-    g.claims.push(f.claim); if (String(f.verifiedOn) > String(g.verifiedOn)) g.verifiedOn = f.verifiedOn;
+    g.claims.push(f.claim); if (String(f.verifiedOn) < String(g.verifiedOn)) g.verifiedOn = f.verifiedOn;
   }
   return [...out.values()];
 }
@@ -572,6 +575,24 @@ export function rateTurn(facts, l, today, state) {
     lead: words.lead(state, now, fmtDate(l, last), next?.rate.usd, next && fmtDate(l, next.rate.from)),
     pair: new Set(next ? [a, b] : [a]), ends,
   };
+}
+
+// Words of the state tables and the kept state pages (lib/subtopic-facts.mjs). Spanish has the wage table only.
+const TABLE_COPY = {
+  en: { h: 'State by state', state: 'State', checked: (a, b) => `The link under each fact opens its official source. ${a === b ? `Each source was checked on ${a}.` : `Sources were checked between ${a} and ${b}.`}`, example: 'A worked example', law: 'In the source’s own words', calc: 'Count your own dates' },
+  es: { h: 'Estado por estado', state: 'Estado', checked: (a, b) => `El enlace bajo cada dato abre su fuente oficial. ${a === b ? `Cada fuente se revisó el ${a}.` : `Las fuentes se revisaron entre el ${a} y el ${b}.`}` },
+};
+const hostOf = (u) => new URL(u).hostname.replace(/^www\./, '');
+/** Every state in one table: its name (linked to its page), its one fact, and the official page the fact is on. */
+function stateTable(key, l, states, hrefOf, today) {
+  const t = TABLE_COPY[l], date = (iso) => fmtDate(l, iso);
+  const { heads, rows, note, noteSource } = subtopicTable(key, l, states, { today, date });
+  // Three columns with a sentence in the last one do not fit a phone: there the sentence takes its own line.
+  const long = heads.length > 1 && rows.some((r) => r.fact && r.cells.at(-1).length > 24);
+  const days = rows.map((r) => r.fact?.verifiedOn).filter(Boolean).sort();
+  return `<h2>${esc(t.h)}</h2>${note ? `<p>${esc(note)}${noteSource ? ` <a href="${esc(noteSource.source_url)}" rel="noopener">${esc(noteSource.source_name)}</a>` : ''}</p>` : ''}<table class="cmp states${long ? ' long' : ''}"><thead><tr>${[t.state, ...heads].map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr><th scope="row"><a href="${hrefOf(r.code)}">${esc(stateName(r.code, l))}</a></th>${
+    r.cells.map((x, i) => `<td${!r.fact && heads.length > 1 ? ` colspan="${heads.length}"` : ''}${long && r.fact && i === r.cells.length - 1 ? ` data-h="${esc(heads[i])}"` : ''}>${esc(x)}${r.fact && i === r.cells.length - 1 ? ` <a class="src" href="${esc(r.fact.source_url)}" rel="noopener" aria-label="${esc(r.fact.source_name)}">${esc(hostOf(r.fact.source_url))}</a>` : ''}</td>`).join('')}</tr>`).join('')}</tbody></table>${
+    days.length ? `<p class="sub">${esc(t.checked(date(days[0]), date(days.at(-1))))}</p>` : ''}`;
 }
 
 /** Only real land neighbours that have a page in this language (never padded with other states). */
@@ -644,16 +665,19 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
     }
 
     for (const s of subs) {
-      // Subtopic page: every state for this subtopic.
+      const key = `${k}/${s.data.subtopic}`;
+      // Subtopic page: every state for this subtopic, as one table where the facts can be read into one.
       const sl = subLangs(s), subAlt = altOf(sl, (l) => P.sub(s, l));
       for (const l of sl) {
         const c = CC[l], path = P.sub(s, l), pub = s.states.filter((x) => x.byLang[l]).map((x) => x.code), n = pub.length - (pub.includes('DC') ? 1 : 0);
         const intro = c.subtopicIntro(s.label[l], n, pub.includes('DC'));
         const answer = quotableAnswer([intro], c.tails({ en: 'your state', es: 'su estado', zh: '您所在的州', ko: '거주하는 주' }[l]), l) || intro;
+        const shared = l === 'en' && sharedExample(key, { facts: s.states.flatMap((x) => x.byLang.en || []), day: exampleDay(today), date: (iso) => fmtDate('en', iso) });
         const h1 = c.subH1 ? c.subH1(s.label[l]) : `${s.label[l]}${l === 'es' ? ' en Estados Unidos' : ''}`;
         const title = [`${l === 'en' ? `${s.label[l]}, state by state` : h1}`, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => t.replace('{state}', l === 'en' ? 'every state' : 'Estados Unidos'))];
         const body = `<p class="lbl">${esc(folderName(topic, l))}${esc(usTag(l))}</p><h1>${esc(h1)}</h1><p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)}</p>
-<ul class="links">${pub.map((code) => `<li><a href="${P.state(s, code, l)}">${esc(stateName(code, l))}</a></li>`).join('')}</ul>
+${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map((x) => ({ code: x.code, facts: x.byLang[l] })), (code) => P.state(s, code, l), today)
+    : `<ul class="links">${pub.map((code) => `<li><a href="${P.state(s, code, l)}">${esc(stateName(code, l))}</a></li>`).join('')}</ul>`}${shared ? `<h2>${esc(TABLE_COPY.en.example)}</h2><p>${esc(shared)}</p>` : ''}
 <p><a href="${P.hub(l)}">${esc(c.hubLink(hub(l).h1))}</a> · <a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>${keep(l, s)}`;
         const desc = answer.length > 160 ? answer.slice(0, 157).replace(/\s+\S*$/, '') + '…' : answer;
         const checks = s.states.flatMap((x) => (x.byLang[l] || []).map((f) => f.verifiedOn)).filter(Boolean).sort(), subPub = [F.published, checks[0]].filter(Boolean).sort().at(-1), subUpd = [subPub, checks.at(-1)].filter(Boolean).sort().at(-1);
@@ -664,16 +688,20 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
       for (const st of s.states) {
         const code = st.code, langs = stLangs(st), alt = altOf(langs, (l) => P.state(s, code, l));
         for (const l of langs) {
-          const facts = st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
+          // A kept page (lib/subtopic-facts.mjs) opens with the fact that answers the search, and says it in its title.
+          const day = exampleDay(today), date = (iso) => fmtDate(l, iso), kept = l === 'en' ? keptPage(key, code, stateName(code, l), st.byLang[l], { day, date }) : null;
+          const facts = kept ? kept.facts : st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
           const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), turn = rateTurn(facts, l, today, S);
           const claims = facts.map((f, i) => (turn?.ends.has(i) ? `${f.claim} ${turn.ends.get(i)}` : f.claim));
           // What the opening answer is built from: around a rate change, the two-date line comes first.
-          const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : claims;
+          const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : kept?.answer || claims;
           const tl = [...c.tails(S), ...(va ? [c.vaTail] : [])];
-          const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
+          const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), ...(kept?.title || []), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
           const tailDesc = { en: ` From official ${S} sources.`, es: ` Fuentes oficiales de ${S}, Estados Unidos.`, zh: `（美国${S}官方来源）`, ko: ` (미국 ${S} 공식 출처)` }[l];
           let desc = `${said[0]}${tailDesc}`;
           if (turn) desc = desc.length > 160 ? turn.lead : desc; // never clipped: the second figure would go
+          // A legal deadline is never clipped mid-condition: too long for the description, it is described instead.
+          else if (kept?.whole && desc.length > 160) desc = `${h1}: every rule and condition, with the official source, read on ${date(facts[0].verifiedOn)}.`;
           else if (desc.length > 160) {
             const clipped = claims[0].slice(0, 155 - tailDesc.length);
             desc = `${l === 'zh' ? clipped : clipped.replace(/\s+\S*$/, '')}…${tailDesc}`;
@@ -697,15 +725,22 @@ ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           // An official link that is already a numbered source is not listed twice.
           const extra = st.links.filter((x) => !srcs.some((g) => g.url === x.url));
           const subShort = s.label[l].split(/[:：]/)[0].trim();
+          // The kept page's own parts: the counting done once, the calculator, and the source's words, quoted once.
+          const example = kept?.example, law = kept?.quote && !bannedWord(kept.quote.quote) ? kept.quote : null;
+          const tool = kept?.tool ? TOOLS.find((t) => t.id === kept.tool) : null, T = TABLE_COPY.en;
+          const own = [example && `<h2>${esc(T.example)}</h2><p>${esc(example)}</p>`, tool && `<p><a class="btn" href="${pathOf('tools', l)}${pathOf('tools', l).endsWith('/') ? '' : '/'}${tool.slug[l]}">${esc(T.calc)}</a></p>`,
+            law && `<h2>${esc(T.law)}</h2><blockquote class="box">“${esc(law.quote)}” <a href="${esc(law.source_url)}" rel="noopener">${esc(law.source_name)}</a></blockquote>`].filter(Boolean).join('');
+          // A neighbour's own figure beside its name, where the subtopic has a short one (no bare list of names).
+          const nearFact = Object.fromEntries((kept ? s.states.filter((x) => near.includes(x.code)) : []).map((x) => [x.code, keptPage(key, x.code, stateName(x.code, l), x.byLang[l], { day, date })?.near]));
           const render = (answer, shown, faq, links = extra) => `<p class="lbl">${esc(c.stateLabel(folderName(topic, l), S))}</p><h1>${esc(h1)}</h1>
 <p class="definition answer">${esc(answer)}</p><p class="sub">${esc(c.notAdvice)} ${esc(c.sourcesChecked(fmtDate(l, first)))}</p>
 <h2>${esc(c.sourcesH)}</h2><ul class="facts">${facts.map((f, i) => { const n = srcs.findIndex((g) => g.url === f.source_url) + 1; return `<li>${esc(shown[i])} <a href="${esc(f.source_url)}" rel="noopener" aria-label="${esc(f.source_name)}">[${n}]</a></li>`; }).join('')}</ul>
 <p class="sub">${esc(c.sourcesList)}</p><ol class="sources">${srcs.map((g) => `<li><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a>${oneDate ? '' : `. <span class="sub">${esc(c.checked(fmtDate(l, g.verifiedOn)))}</span>`}</li>`).join('')}</ol>
-${links.length ? `<h2>${esc(c.linksH)}</h2><ul>${links.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x[`label_${l}`] || x.label_en || x.url)}</a></li>`).join('')}</ul>` : ''}
+${own}${links.length ? `<h2>${esc(c.linksH)}</h2><ul>${links.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x[`label_${l}`] || x.label_en || x.url)}</a></li>`).join('')}</ul>` : ''}
 ${keep(l, s, true)}
 <h2>${esc(c.moreHere(S))}</h2><ul>${others.map((o) => `<li><a href="${P.state(o, code, l)}">${esc(fill(o.titles[l], code, l))}</a></li>`).join('')}<li><a href="${P.hub(l)}">${esc(c.hubLink(hub(l).h1))}</a></li><li><a href="${P.sub(s, l)}">${esc(subShort)}${l === 'zh' ? '：' : ': '}${esc(c.allStates.toLowerCase())}</a></li></ul>
-${near.length ? `<h2>${esc(c.nearby)}</h2><ul class="links">${near.map((n) => `<li><a href="${P.state(s, n, l)}">${esc(stateName(n, l))}</a></li>`).join('')}</ul>` : ''}
-${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
+${near.length ? `<h2>${esc(c.nearby)}</h2><ul class="links">${near.map((n) => `<li><a href="${P.state(s, n, l)}">${esc(stateName(n, l))}</a>${nearFact[n] ? `: ${esc(nearFact[n])}` : ''}</li>`).join('')}</ul>` : ''}
+${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
           // What the Monday sample reads: the breadcrumb trail inside <main>, then the body.
           const crumbText = `${COPY[l].nav.home} ${hub(l).h1} ${s.label[l]}`;
           const repeats = (body) => repeatsPhrase(`${crumbText} ${htmlText(body)}`);
@@ -726,11 +761,13 @@ ${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           const host = (u) => new URL(u).hostname.replace(/^www\./, '');
           const fewer = extra.filter((x) => !srcs.some((g) => host(g.url) === host(x.url) && String(x[`label_${l}`] || x.label_en || '').startsWith(g.name)));
           const stateList = shortenNames(claims, l, quotes, S);
-          const full = quotableAnswer(said, tl, l);
+          // A legal rule longer than the answer limit opens the page whole: never dropped for a sentence that fits.
+          const opening = (xs) => (kept?.whole && measure(l, kept.whole) > RANGE[l][1] ? kept.whole : quotableAnswer(xs, tl, l));
+          const full = opening(said);
           const ladder = [
             () => [full, claims, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(said, l, quotes), tl, l), shortList, faqOf(publishers)],
-            () => [quotableAnswer(shortenNames(said, l, quotes, '', h1), tl, l), shortList, faqOf(publishers)],
+            () => [opening(shortenNames(said, l, quotes)), shortList, faqOf(publishers)],
+            () => [opening(shortenNames(said, l, quotes, '', h1)), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(publishers)), shortList, faqOf(publishers)],
             () => [greedy(shortList, faqOf(hosts)), shortList, faqOf(hosts)],
             () => [greedy(shortList, faqOf(hosts), fewer), shortList, faqOf(hosts), fewer],
@@ -742,7 +779,7 @@ ${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
           const faq = parts[2];
           add({ path, alt, hreflang, index, group: k, updated: last, state: { folder: k, subtopic: s.data.subtopic, code, lang: l, facts: facts.length }, html: shell({ lang: l, path, alt, hreflang, index, updated: last, title, desc, body, speakable: true,
             crumbs: [{ name: hub(l).h1, path: P.hub(l) }, { name: s.label[l], path: P.sub(s, l) }, { name: S, path }],
-            schema: [article(l, path, h1, desc, first, last, facts.map((f) => ({ name: f.source_name, url: f.source_url }))), faqSchema(l, faq), appSchema(l)] }) });
+            schema: [article(l, path, h1, desc, first, last, facts.map((f) => ({ name: f.source_name, url: f.source_url }))), ...(kept ? [] : [faqSchema(l, faq)]), appSchema(l)] }) });
         }
       }
     }

@@ -1,0 +1,3003 @@
+{
+ "about": "One checked record per state and topic: the main figure, its unit, the day it runs from, every condition, the official words, the link and the day a reader opened that page. site/lib/subtopic-facts.mjs only prints these. A state without a record keeps the plain wording: never fill one in from memory or from a word rule.",
+ "tenant/security-deposit-return-deadline": {
+  "AZ": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "the tenancy ends, you give back the home and you ask for the deposit",
+       "kind": "business"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Weekends and legal holidays do not count."
+   ],
+   "replaces": [
+    "Arizona law gives the landlord fourteen days"
+   ],
+   "source_name": "Arizona Revised Statutes 33-1321",
+   "source_url": "https://www.azleg.gov/ars/33/01321.htm",
+   "quote": "Within fourteen days, excluding Saturdays, Sundays or other legal holidays, after termination of the tenancy and delivery of possession and demand by the tenant the landlord shall provide the tenant an itemized list of all deductions together with the amount due and payable to the tenant, if any.",
+   "checked": "2026-12-23"
+  },
+  "CT": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 15,
+       "unit": "day",
+       "after": "the landlord gets your forwarding address in writing"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "replaces": [
+    "Connecticut law says the landlord must return the deposit, or the balance"
+   ],
+   "source_name": "Connecticut General Statutes, chapter 831",
+   "source_url": "https://www.cga.ct.gov/current/pub/chap_831.htm",
+   "quote": "Not later than twenty-one days after termination of a tenancy or fifteen days after receiving written notification of such tenant's forwarding address, whichever is later",
+   "checked": "2026-12-23"
+  },
+  "DE": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 20,
+       "unit": "day",
+       "after": "the rental agreement ends"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Give a forwarding address in writing by the end of the agreement, or the landlord does not have to send you notice."
+   ],
+   "replaces": [
+    "Delaware law says that within 20 days"
+   ],
+   "source_name": "Delaware Code, title 25, chapter 55",
+   "source_url": "https://delcode.delaware.gov/title25/c055/index.html",
+   "quote": "Within 20 days after the termination or expiration of any rental agreement, the landlord shall provide the tenant with an itemized list of damages to the premises and the estimated costs of repair for each and shall tender payment for the difference",
+   "checked": "2026-12-23"
+  },
+  "DC": {
+   "rules": [
+    {
+     "label": "Written notice of anything the housing provider claims",
+     "parts": [
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "This section names no separate date for paying the deposit back."
+   ],
+   "replaces": [
+    "D.C. law says that within 45 days"
+   ],
+   "source_name": "D.C. Code 42-3502.17",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/42-3502.17",
+   "quote": "Within 45 days after termination of the tenancy, the housing provider shall notify the tenant in writing, either personally, by email, or by certified mail at the tenant's forwarding address, of any alleged unpaid amounts",
+   "checked": "2026-12-23"
+  },
+  "FL": {
+   "rules": [
+    {
+     "label": "Deposit back, if the landlord claims nothing",
+     "parts": [
+      {
+       "n": 15,
+       "unit": "day",
+       "after": "the rental agreement ends"
+      }
+     ]
+    },
+    {
+     "label": "Written notice, if the landlord claims any of it",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the rental agreement ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Florida law says that if the landlord does not intend",
+    "Florida law says a landlord who intends"
+   ],
+   "source_name": "Florida Statutes 83.49",
+   "source_url": "http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0000-0099/0083/Sections/0083.49.html",
+   "quote": "if the landlord does not intend to impose a claim on the security deposit, the landlord must return the security deposit, together with interest if otherwise required, within 15 days after the termination of the rental agreement. If the landlord intends to impose a claim on the deposit, the landlord must, within 30 days after the termination of the rental agreement, provide the tenant written notice",
+   "checked": "2026-12-23",
+   "notes": [
+    "If you leave before the lease ends, or leave a month-to-month or other periodic tenancy, first give at least 7 days of written notice with your new address, by certified mail or in person, unless your written lease says otherwise. Without it, the landlord need not send that written notice, but you keep your right to the deposit."
+   ]
+  },
+  "ID": {
+   "rules": [
+    {
+     "label": "If the lease sets no time",
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "you give back the home"
+      }
+     ]
+    },
+    {
+     "label": "If the lease sets a time",
+     "text": "that time, but never more than 30 days after you give back the home"
+    }
+   ],
+   "replaces": [
+    "Idaho law says refunds are due"
+   ],
+   "source_name": "Idaho Code 6-321",
+   "source_url": "https://legislature.idaho.gov/statutesrules/idstat/Title6/T6CH3/SECT6-321/",
+   "quote": "Refunds shall be made within twenty-one (21) days if no time is fixed by agreement and, in any event, within thirty (30) days after surrender of the premises by the tenant.",
+   "checked": "2026-12-23"
+  },
+  "IA": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends and the landlord gets your mailing address"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Iowa law says the landlord must return the deposit"
+   ],
+   "source_name": "Iowa Code 562A.12",
+   "source_url": "https://www.legis.iowa.gov/docs/code/562A.12.pdf",
+   "quote": "within thirty days from the date of termination of the tenancy and receipt of the tenant’s mailing address or delivery instructions, return the rental deposit to the tenant",
+   "checked": "2026-12-23"
+  },
+  "KS": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "the landlord works out the deductions"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends, the home is returned and you ask for the deposit"
+      }
+     ],
+     "join": "earlier"
+    }
+   ],
+   "notes": [
+    "If you do not ask within 30 days of the end, the landlord must mail what is due to your last known address."
+   ],
+   "replaces": [
+    "Kansas law says the landlord must return the balance"
+   ],
+   "source_name": "Kansas Statutes 58-2550",
+   "source_url": "https://www.ksrevisor.gov/statutes/chapters/ch58/058_025_0050.html",
+   "quote": "the landlord shall return the balance of the security deposit to the tenant within 14 days after the determination of the amount of such expenses, damages or other charges, but in no event to exceed 30 days after termination of the tenancy, delivery of possession and demand by the tenant.",
+   "checked": "2026-12-23"
+  },
+  "ME": {
+   "rules": [
+    {
+     "label": "Written lease",
+     "text": "the time the lease states, never more than 30 days"
+    },
+    {
+     "label": "No written lease (tenancy at will)",
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "you give back the home and the landlord accepts it"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "replaces": [
+    "Maine law says that for a tenancy at will"
+   ],
+   "source_name": "Maine Revised Statutes, title 14, section 6033",
+   "source_url": "https://legislature.maine.gov/statutes/14/title14sec6033.html",
+   "quote": "A. In the case of a written rental agreement, within the time, not to exceed 30 days, stated in the agreement; and [PL 1977, c. 359 (NEW).] B. In the case of a tenancy at will, within 21 days after the termination of the tenancy or the surrender and acceptance of the premises, whichever occurs later.",
+   "checked": "2026-12-23"
+  },
+  "MD": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "A tenant who was evicted or left early must ask for it in writing within 45 days, and has a separate rule."
+   ],
+   "replaces": [
+    "Maryland law says the landlord must return"
+   ],
+   "source_name": "Maryland Code, Real Property 8-203",
+   "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203&enactments=false",
+   "quote": "Within 45 days after the end of the tenancy, the landlord shall return the security deposit to the tenant together with simple interest",
+   "checked": "2026-12-23"
+  },
+  "MA": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Massachusetts law says the landlord must return"
+   ],
+   "source_name": "Massachusetts General Laws, chapter 186, section 15B",
+   "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B",
+   "quote": "The lessor shall, within thirty days after the termination of occupancy under a tenancy-at-will or the end of the tenancy as specified in a valid written lease agreement, return to the tenant the security deposit or any balance thereof",
+   "checked": "2026-12-23"
+  },
+  "MI": {
+   "rules": [
+    {
+     "label": "Itemized list, if the landlord claims damage or money owed",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "you move out"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Michigan law says that if the landlord claims damages"
+   ],
+   "source_name": "Michigan Compiled Laws 554.609",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-609",
+   "quote": "the landlord shall mail to the tenant, within 30 days after the termination of occupancy, a notice of damages that contains an itemized list of damages claimed",
+   "checked": "2026-12-23",
+   "notes": [
+    "Give the landlord your new address in writing within 4 days after you move out. If you do not, the landlord does not have to send an itemized list of damages, but you can still claim the deposit."
+   ],
+   "line_sources": {
+    "1": {
+     "source_name": "Michigan Compiled Laws 554.611",
+     "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-554-611",
+     "quote": "Failure to comply with this requirement relieves the landlord of the requirement of notice of damages but does not prejudice a tenant's subsequent claim for the security deposit."
+    }
+   }
+  },
+  "MN": {
+   "rules": [
+    {
+     "label": "Most tenancies",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "week",
+       "after": "the tenancy ends"
+      }
+     ]
+    },
+    {
+     "label": "Condemned building",
+     "parts": [
+      {
+       "n": 5,
+       "unit": "day",
+       "after": "you leave a building that was legally condemned"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "The landlord also needs your mailing address or delivery instructions."
+   ],
+   "replaces": [
+    "Minnesota law says the landlord must return"
+   ],
+   "source_name": "Minnesota Statutes 504B.178",
+   "source_url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
+   "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building",
+   "checked": "2026-12-23"
+  },
+  "MO": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Missouri law says that within thirty days"
+   ],
+   "source_name": "Missouri Revised Statutes 535.300",
+   "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=535.300",
+   "quote": "Within thirty days after the date of termination of the tenancy, the landlord shall: (1) Return the full amount of the security deposit; or (2) Furnish to the tenant a written itemized list of the damages",
+   "checked": "2026-12-23"
+  },
+  "MT": {
+   "rules": [
+    {
+     "label": "Written list of charges and the balance",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "you give back the home and the landlord accepts it"
+      }
+     ],
+     "join": "earlier"
+    }
+   ],
+   "notes": [
+    "With no damage, cleaning, unpaid rent or unpaid utilities, the deposit is due within 10 days; the law does not name the day that count starts."
+   ],
+   "replaces": [
+    "Montana law says the landlord must give",
+    "Montana law says that if there is no damage"
+   ],
+   "source_name": "Montana Code 70-25-202",
+   "source_url": "https://archive.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html",
+   "quote": "Each landlord, within 30 days subsequent to the termination of a tenancy or within 30 days subsequent to a surrender and acceptance of the leasehold premises, whichever occurs first, shall provide the departing tenant with a written list",
+   "checked": "2026-12-23"
+  },
+  "NE": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Nebraska law says the balance"
+   ],
+   "source_name": "Nebraska Revised Statutes 76-1416",
+   "source_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=76-1416",
+   "quote": "The balance, if any, and a written itemization shall be delivered or mailed to the tenant within fourteen days after the date of termination of the tenancy.",
+   "checked": "2026-12-23"
+  },
+  "NV": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Nevada law says the landlord must give"
+   ],
+   "source_name": "Nevada Revised Statutes 118A.242",
+   "source_url": "https://www.leg.state.nv.us/nrs/nrs-118a.html",
+   "quote": "return any remaining portion of the security deposit to the tenant no later than 30 days after the termination of the tenancy",
+   "checked": "2026-12-23"
+  },
+  "NH": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "New Hampshire law says the landlord must return"
+   ],
+   "source_name": "New Hampshire RSA 540-A:7",
+   "source_url": "https://gc.nh.gov/rsa/html/LV/540-A/540-A-7.htm",
+   "quote": "a landlord shall return a security deposit to a tenant and pay the interest due, if any, within 30 days from the termination of the tenancy.",
+   "checked": "2026-12-23"
+  },
+  "NY": {
+   "rules": [
+    {
+     "label": "Homes that are not rent stabilized or rent controlled",
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "you move out"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "New York law says that within fourteen days"
+   ],
+   "source_name": "New York Attorney General, Residential Tenants’ Rights Guide",
+   "source_url": "https://ag.ny.gov/publications/residential-tenants-rights-guide",
+   "quote": "For tenants in units that are not rent stabilized or rent controlled, the landlord must return the security deposit within 14 days of the tenant moving out.",
+   "checked": "2026-12-23"
+  },
+  "NC": {
+   "rules": [
+    {
+     "label": "Itemized list and the balance",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends and you give back the home"
+      }
+     ]
+    },
+    {
+     "label": "Final accounting, if the claim takes longer to work out (an interim one is due at 30 days)",
+     "parts": [
+      {
+       "n": 60,
+       "unit": "day",
+       "after": "that same day",
+       "event": "both have happened"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "North Carolina law says the landlord must mail",
+    "North Carolina law says that if the landlord"
+   ],
+   "source_name": "North Carolina General Statutes 42-52",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_42/GS_42-52.html",
+   "quote": "no later than 30 days after termination of the tenancy and delivery of possession of the premises to the landlord. If the extent of the landlord's claim against the security deposit cannot be determined within 30 days, the landlord shall provide the tenant with an interim accounting no later than 30 days",
+   "checked": "2026-12-23"
+  },
+  "ND": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the lease ends and you give back the home"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "North Dakota law says an itemized list"
+   ],
+   "source_name": "North Dakota Century Code 47-16-07.1",
+   "source_url": "https://ndlegis.gov/cencode/t47c16.pdf",
+   "quote": "Such itemization together with the amount due must be delivered or mailed to the lessee at the last address furnished lessor, along with a written notice within thirty days after termination of the lease and delivery of possession by the lessee.",
+   "checked": "2026-12-23"
+  },
+  "OH": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the rental agreement ends and you give back the home"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Give a forwarding address in writing: without it you cannot claim damages or attorney fees."
+   ],
+   "replaces": [
+    "Ohio law says any deduction"
+   ],
+   "source_name": "Ohio Revised Code 5321.16",
+   "source_url": "https://codes.ohio.gov/ohio-revised-code/section-5321.16",
+   "quote": "together with the amount due, within thirty days after termination of the rental agreement and delivery of possession. The tenant shall provide the landlord in writing with a forwarding address",
+   "checked": "2026-12-23"
+  },
+  "OR": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 31,
+       "unit": "day",
+       "after": "the tenancy ends and you give back the home"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "An abandoned manufactured or floating home that you own has its own timing."
+   ],
+   "replaces": [
+    "Oregon law says that to claim any",
+    "Oregon law says any part"
+   ],
+   "source_name": "Oregon Revised Statutes 90.300",
+   "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
+   "quote": "within 31 days after the tenancy terminates and the tenant delivers possession the landlord shall give to the tenant a written accounting",
+   "checked": "2026-12-23"
+  },
+  "RI": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 20,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 20,
+       "unit": "day",
+       "after": "you give back the home"
+      },
+      {
+       "n": 20,
+       "unit": "day",
+       "after": "you give a forwarding address"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "replaces": [
+    "Rhode Island law says the landlord must deliver"
+   ],
+   "source_name": "Rhode Island General Laws 34-18-19",
+   "source_url": "http://webserver.rilegislature.gov/Statutes/TITLE34/34-18/34-18-19.htm",
+   "quote": "within twenty (20) days after the later of either termination of the tenancy, delivery of possession, or the tenant’s providing the landlord with a forwarding address",
+   "checked": "2026-12-23"
+  },
+  "SC": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "you give back the home"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "you ask for the deposit"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Give a forwarding address in writing: without it you may lose the right to extra damages."
+   ],
+   "replaces": [
+    "South Carolina law says deductions"
+   ],
+   "source_name": "South Carolina Code 27-40-410",
+   "source_url": "https://www.scstatehouse.gov/code/t27c040.php",
+   "quote": "within thirty days after termination of the tenancy and delivery of possession and demand by the tenant, whichever is later. The tenant shall provide the landlord in writing with a forwarding address",
+   "checked": "2026-12-23"
+  },
+  "SD": {
+   "rules": [
+    {
+     "label": "Deposit or written reasons",
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "the tenancy ends and the landlord has your mailing address"
+      }
+     ]
+    },
+    {
+     "label": "Itemized accounting, only if you ask for it",
+     "parts": [
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "the tenancy ends"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "South Dakota law says that within forty-five days",
+    "South Dakota law says the landlord must return"
+   ],
+   "source_name": "South Dakota Codified Laws 43-32-24",
+   "source_url": "https://sdlegislature.gov/api/Statutes/43-32-24.html",
+   "quote": "Every lessor of residential premises shall, within twenty-one days after the termination of the tenancy and receipt of the tenant's mailing address or delivery instructions, return the security deposit described in § 43-32-6.1 to the tenant or furnish to the tenant a written statement",
+   "checked": "2026-12-23"
+  },
+  "TX": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "you give back the home"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "The landlord does not have to return the deposit until you give a forwarding address in writing. Giving no address does not lose you the right to the refund."
+   ],
+   "replaces": [
+    "The Texas Attorney General says the landlord must return"
+   ],
+   "source_name": "Texas Property Code 92.103 and 92.107",
+   "source_url": "https://tcss.legis.texas.gov/resources/PR/htm/PR.92.htm",
+   "quote": "Except as provided by Section 92.107, the landlord shall refund a security deposit to the tenant on or before the 30th day after the date the tenant surrenders the premises.",
+   "checked": "2026-12-23"
+  },
+  "VT": {
+   "rules": [
+    {
+     "label": "If you told the landlord your move-out date",
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "you move out"
+      }
+     ]
+    },
+    {
+     "label": "If you did not",
+     "parts": [
+      {
+       "n": 14,
+       "unit": "day",
+       "after": "the landlord finds out you have left"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "A seasonal rental that is not a main home has 60 days."
+   ],
+   "replaces": [
+    "Vermont law says the landlord must return"
+   ],
+   "source_name": "Vermont Statutes, title 9, section 4461",
+   "source_url": "https://legislature.vermont.gov/statutes/section/09/137/04461",
+   "quote": "within 14 days from the date on which the landlord discovers that the tenant vacated or abandoned the dwelling unit or the date the tenant vacated the dwelling unit, provided the landlord received notice from the tenant of that date.",
+   "checked": "2026-12-23"
+  },
+  "VA": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "the tenancy ends"
+      },
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "you move out"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Without a forwarding address, the landlord may keep holding the deposit.",
+    "If repairs cost more than the deposit, need an outside contractor, and the landlord tells you so in writing within the 45 days, the itemized list may come 15 days later."
+   ],
+   "replaces": [
+    "Virginia law says the deposit and any deductions"
+   ],
+   "source_name": "Code of Virginia 55.1-1226",
+   "source_url": "https://law.lis.virginia.gov/vacode/title55.1/chapter12/section55.1-1226/",
+   "quote": "within 45 days after the termination date of the tenancy or the date the tenant vacates the dwelling unit, whichever occurs last.",
+   "checked": "2026-12-23"
+  },
+  "WA": {
+   "rules": [
+    {
+     "label": "Most tenancies",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the rental agreement ends and you move out"
+      }
+     ]
+    },
+    {
+     "label": "Abandoned home",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the landlord learns the home was abandoned"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Washington law gives the landlord 30 days"
+   ],
+   "source_name": "Revised Code of Washington 59.18.280",
+   "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280",
+   "quote": "Within 30 days after the termination of the rental agreement and vacation of the premises or, if the tenant abandons the premises as defined in RCW 59.18.310, within 30 days after the landlord learns of the abandonment",
+   "checked": "2026-12-23"
+  },
+  "WI": {
+   "rules": [
+    {
+     "label": "If you leave on the end date",
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "the rental agreement ends"
+      }
+     ]
+    },
+    {
+     "label": "If you leave early",
+     "text": "21 days after the agreement ends, or after a new tenant’s tenancy begins if that is sooner"
+    },
+    {
+     "label": "If you leave late",
+     "parts": [
+      {
+       "n": 21,
+       "unit": "day",
+       "after": "the landlord learns you have left"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "Wisconsin's rule says the landlord must deliver"
+   ],
+   "source_name": "Wisconsin Administrative Code ATCP 134.06",
+   "source_url": "https://docs.legis.wisconsin.gov/code/admin_code/atcp/090/134/06",
+   "quote": "within 21 days after any of the following: ATCP 134.06(2)(a)(a) If the tenant vacates the premises on the termination date of the rental agreement, the date on which the rental agreement terminates.",
+   "checked": "2026-12-23"
+  },
+  "WY": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the rental agreement ends"
+      },
+      {
+       "n": 15,
+       "unit": "day",
+       "after": "the landlord gets your new mailing address"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "If the home is damaged, the landlord gets 30 more days."
+   ],
+   "replaces": [
+    "Wyoming law says the balance"
+   ],
+   "source_name": "Wyoming Statutes 1-21-1208",
+   "source_url": "https://wyoleg.gov/statutes/compress/title01.pdf",
+   "quote": "within thirty (30) days after termination of the rental agreement or within fifteen (15) days after receipt of the renter's new mailing address, whichever is later. If there is damage to the residential rental unit, this period shall be extended by thirty (30) days.",
+   "checked": "2026-12-23"
+  }
+ },
+ "executor/creditor-claims-deadlines": {
+  "AZ": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Known creditors, who are sent one",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 60,
+       "unit": "day",
+       "after": "mailing or delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "A separate outer limit, tied to 2 years after the death, also applies."
+   ],
+   "replaces": [
+    "In Arizona, known creditors must present"
+   ],
+   "source_name": "Arizona Revised Statutes 14-3801",
+   "source_url": "https://www.azleg.gov/ars/14/03801.htm",
+   "quote": "present the creditor's claim within four months after the published notice, if notice is given as provided in subsection A, or within sixty days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+   "checked": "2026-12-23"
+  },
+  "DE": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 8,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "The 8 months run whether or not a notice was given. Debts covered by section 2103 are excepted."
+   ],
+   "replaces": [],
+   "source_name": "Delaware Code, title 12, section 2102",
+   "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
+   "quote": "are barred against the estate, the personal representative and the heirs and devisees of the decedent unless presented as provided in § 2104 of this title within 8 months of the decedent’s death whether or not the notice referred to in § 2101 of this title has been given.",
+   "checked": "2026-12-23"
+  },
+  "DC": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "Other laws can set different rules for claims of the United States and the District."
+   ],
+   "replaces": [
+    "In DC, creditors must present claims"
+   ],
+   "source_name": "D.C. Code 20-903",
+   "source_url": "https://code.dccouncil.gov/us/dc/council/code/sections/20-903",
+   "quote": "unless presented within 6 months after the date of the first publication of notice of the appointment of a personal representative",
+   "checked": "2026-12-23"
+  },
+  "FL": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors who must be served",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "service",
+       "event": "the creditor is served"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Claims generally end 2 years after the death in any case."
+   ],
+   "replaces": [
+    "In Florida, 2 years after a death"
+   ],
+   "source_name": "Florida Statutes 733.702 and 733.710",
+   "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
+   "quote": "on or before the later of the date that is 3 months after the time of the first publication of the notice to creditors or, as to any creditor required to be served with a copy of the notice to creditors, 30 days after the date of service on the creditor",
+   "checked": "2026-12-23"
+  },
+  "ID": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors sent one",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 60,
+       "unit": "day",
+       "after": "mailing or delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Claims end 3 years after the death at the latest."
+   ],
+   "replaces": [
+    "In Idaho, a mailed notice tells"
+   ],
+   "source_name": "Idaho Code 15-3-801 and 15-3-803",
+   "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-801/",
+   "quote": "within four (4) months after the published notice if given as provided in subsection (a) of this section or within sixty (60) days after the mailing or delivery of the notice, whichever is later, or be forever barred.",
+   "checked": "2026-12-23"
+  },
+  "IA": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "the second publication",
+       "event": "the notice is published the second time"
+      }
+     ]
+    },
+    {
+     "label": "Creditors who can reasonably be identified",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "the second publication",
+       "event": "the notice is published the second time"
+      },
+      {
+       "n": 1,
+       "unit": "month",
+       "after": "mailing",
+       "event": "the notice is mailed"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Medicaid recovery claims have their own 6-month rule."
+   ],
+   "replaces": [],
+   "source_name": "Iowa Code 633.410",
+   "source_url": "https://www.legis.iowa.gov/docs/code/633.410.pdf",
+   "quote": "within the later to occur of four months after the date of the second publication of the notice to creditors or, as to each claimant whose identity is reasonably ascertainable, one month after service of notice by ordinary mail",
+   "checked": "2026-12-23"
+  },
+  "ME": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "A creditor who was sent one",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 60,
+       "unit": "day",
+       "after": "mailing or delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Claims end 9 months after the death at the latest."
+   ],
+   "replaces": [
+    "In Maine, the published notice tells",
+    "In Maine, a creditor who gets a mailed notice"
+   ],
+   "source_name": "Maine Revised Statutes, title 18-C, sections 3-801 and 3-803",
+   "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
+   "quote": "within 4 months after the published notice, if given as provided in subsection 1, or within 60 days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+   "checked": "2026-12-23"
+  },
+  "MD": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      },
+      {
+       "n": 2,
+       "unit": "month",
+       "after": "the personal representative mails or delivers a written notice to the creditor"
+      }
+     ],
+     "join": "earlier"
+    }
+   ],
+   "replaces": [
+    "In Maryland, the claim deadline is tied"
+   ],
+   "source_name": "Maryland Code, Estates and Trusts 8-103",
+   "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=get&section=8-103&enactments=false",
+   "quote": "unless presented within the earlier of the following dates: (1) 6 months after the date of the decedent’s death; or (2) 2 months after the personal representative mails or otherwise delivers to the creditor a copy of a notice",
+   "checked": "2026-12-23"
+  },
+  "MI": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "publication",
+       "event": "the notice is published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors the estate knows of",
+     "parts": [
+      {
+       "n": 1,
+       "unit": "month",
+       "after": "the notice is sent",
+       "event": "the notice is sent"
+      },
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "publication",
+       "event": "the notice is published"
+      }
+     ],
+     "join": "later"
+    },
+    {
+     "label": "Notice rules not met",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "year",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "In Michigan, creditors generally must",
+    "In Michigan, a creditor the personal representative learns",
+    "In Michigan, if the notice to creditors"
+   ],
+   "source_name": "Michigan Compiled Laws 700.3803",
+   "source_url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-700-3803",
+   "quote": "within 1 month after the subsequent sending of notice or 4 months after the date of the publication of notice to creditors, whichever is later. (c) If the notice requirements of section 3801 or 7608 have not been met, within 3 years after the decedent's death.",
+   "checked": "2026-12-23"
+  },
+  "MN": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "the date on the court’s published notice",
+       "event": "the court’s published notice is dated"
+      }
+     ]
+    },
+    {
+     "label": "Creditors served with one",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 1,
+       "unit": "month",
+       "after": "service",
+       "event": "the creditor is served"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Most claims end 1 year after the death, notice or not."
+   ],
+   "replaces": [],
+   "source_name": "Minnesota Statutes 524.3-803",
+   "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
+   "quote": "within the later to expire of four months after the date of the first publication of notice to creditors or one month after the service; (3) within one year after the decedent's death, whether or not notice to creditors has been published or served",
+   "checked": "2026-12-23"
+  },
+  "MO": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors sent one",
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 2,
+       "unit": "month",
+       "after": "mailing or service",
+       "event": "the notice is mailed or served"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Neither the 6 months nor the 2 months extends the bar 1 year after the death."
+   ],
+   "replaces": [
+    "In Missouri, the notice tells",
+    "In Missouri, a creditor who was mailed",
+    "In Missouri, these notice periods"
+   ],
+   "source_name": "Missouri Revised Statutes 473.033",
+   "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=473.033",
+   "quote": "within six months from the date of first publication of this notice or if a copy of this notice was mailed to, or served upon, such creditor by the personal representative, then within two months from the date it was mailed or served, whichever is later",
+   "checked": "2026-12-23"
+  },
+  "MT": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Mailed or delivered notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "mailing or other delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Claims end 1 year after the death at the latest."
+   ],
+   "replaces": [
+    "In Montana, a creditor must present"
+   ],
+   "source_name": "Montana Code 72-3-801 and 72-3-803",
+   "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0010/0720-0030-0080-0010.html",
+   "quote": "within 4 months from the published notice if given as provided in subsection (1) or within 30 days from the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+   "checked": "2026-12-23"
+  },
+  "NE": {
+   "rules": [
+    {
+     "label": "Notice properly given",
+     "parts": [
+      {
+       "n": 2,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Notice not properly given",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "year",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "A creditor who missed the 2 months has 60 days to ask the court for more time."
+   ],
+   "replaces": [
+    "In Nebraska, claims that arose before"
+   ],
+   "source_name": "Nebraska Revised Statutes 30-2485",
+   "source_url": "https://nebraskalegislature.gov/laws/statutes.php?statute=30-2485",
+   "quote": "Within two months after the date of the first publication of notice to creditors if notice is given in compliance with sections 25-520.01 and 30-2483",
+   "checked": "2026-12-23"
+  },
+  "NV": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 90,
+       "unit": "day",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors who must be mailed it",
+     "parts": [
+      {
+       "n": 90,
+       "unit": "day",
+       "after": "mailing",
+       "event": "the notice is mailed"
+      }
+     ]
+    },
+    {
+     "label": "Mailed under NRS 155.020(5)",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "mailing",
+       "event": "the notice is mailed"
+      },
+      {
+       "n": 90,
+       "unit": "day",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "The 90 days become 60 in a summary administration."
+   ],
+   "replaces": [
+    "In Nevada, creditors generally must file",
+    "In Nevada, the 90-day claim period"
+   ],
+   "source_name": "Nevada Revised Statutes 147.040",
+   "source_url": "https://www.leg.state.nv.us/NRS/NRS-147.html",
+   "quote": "must file the claim with the clerk within 90 days after the mailing for those required to be mailed, or 90 days after the first publication of the notice to creditors pursuant to NRS 155.020.",
+   "checked": "2026-12-23"
+  },
+  "NC": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "text": "the date named in the notice, at least 3 months after it is first published"
+    },
+    {
+     "label": "Creditors sent one",
+     "text": "the date named in the notice or 90 days after it is mailed or delivered, whichever is later"
+    }
+   ],
+   "notes": [
+    "Federal and North Carolina tax claims are excepted."
+   ],
+   "replaces": [],
+   "source_name": "North Carolina General Statutes 28A-14-1 and 28A-19-3",
+   "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_28A/GS_28A-19-3.html",
+   "quote": "within 90 days after the date of the delivery or mailing of the notice if the expiration of said 90-day period is later than the date specified in the general notice to creditors, are forever barred",
+   "checked": "2026-12-23"
+  },
+  "ND": {
+   "rules": [
+    {
+     "label": "Notice given",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "month",
+       "after": "first publication and mailing",
+       "event": "the notice is first published and mailed"
+      }
+     ]
+    },
+    {
+     "label": "Notice not published and mailed",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "year",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "In North Dakota, the notice tells"
+   ],
+   "source_name": "North Dakota Century Code 30.1-19-03",
+   "source_url": "https://ndlegis.gov/cencode/t30-1c19.pdf",
+   "quote": "Within three months after the date of the first publication and mailing of notice to creditors if notice is given in compliance with section 30.1-19-01",
+   "checked": "2026-12-23"
+  },
+  "OH": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    },
+    {
+     "label": "If the executor sends written notice",
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "the creditor receives it"
+      }
+     ],
+     "join": "earlier"
+    }
+   ],
+   "notes": [
+    "The 6 months run even with no executor appointed.",
+    "Medicaid recovery: 90 days after the program receives the notice form or 1 year after the death, whichever is later."
+   ],
+   "replaces": [
+    "In Ohio, claims must be presented"
+   ],
+   "source_name": "Ohio Revised Code 2117.06",
+   "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.06",
+   "quote": "Except as provided in section 2117.061 of the Revised Code, all claims shall be presented within six months after the death of the decedent, whether or not the estate is released from administration or an executor or administrator is appointed during that six-month period.",
+   "checked": "2026-12-23",
+   "line_sources": {
+    "1": {
+     "source_name": "Ohio Revised Code 2117.07",
+     "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.07",
+     "quote": "within the earlier of thirty days after receipt of the notice by the potential claimant or six months after the date of the death of the decedent"
+    },
+    "3": {
+     "source_name": "Ohio Revised Code 2117.061",
+     "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.061",
+     "quote": "not later than ninety days after the date on which the medicaid estate recovery notice form is received under division (B) of this section or one year after the decedent's death, whichever is later."
+    }
+   }
+  },
+  "OR": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "publication",
+       "event": "the notice is published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors who must be sent one",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "publication",
+       "event": "the notice is published"
+      },
+      {
+       "n": 45,
+       "unit": "day",
+       "after": "mailing or other delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "notes": [
+    "Some creditors who were not sent a notice may claim later, before the final account is filed."
+   ],
+   "replaces": [
+    "In Oregon, the general claim deadline"
+   ],
+   "source_name": "Oregon Revised Statutes 115.005",
+   "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors115.html",
+   "quote": "(a) Four months after the date of publication of notice to interested persons; or",
+   "checked": "2026-12-23"
+  },
+  "RI": {
+   "rules": [
+    {
+     "parts": [
+      {
+       "n": 6,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    }
+   ],
+   "notes": [
+    "The probate court can allow a late claim in some cases, before the estate is distributed."
+   ],
+   "replaces": [
+    "In Rhode Island, claims must be presented"
+   ],
+   "source_name": "Rhode Island General Laws 33-11-5",
+   "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE33/33-11/33-11-5.htm",
+   "quote": "Claims shall be presented within six (6) months from the first publication or be forever barred, subject to extensions granted pursuant to subsection 33-11-5(b).",
+   "checked": "2026-12-23"
+  },
+  "SC": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 8,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors sent one",
+     "parts": [
+      {
+       "n": 1,
+       "unit": "year",
+       "after": "the death",
+       "event": "the person dies"
+      },
+      {
+       "n": 60,
+       "unit": "day",
+       "after": "mailing or delivery",
+       "event": "the notice is mailed or delivered"
+      }
+     ],
+     "join": "earlier"
+    }
+   ],
+   "notes": [
+    "Claims end 1 year after the death at the latest."
+   ],
+   "replaces": [],
+   "source_name": "South Carolina Code 62-3-801 and 62-3-803",
+   "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
+   "quote": "notifying the creditor to present his claim within one year of the decedent's death, or within sixty days from the mailing or other delivery of such notice, whichever is earlier, or be forever barred.",
+   "checked": "2026-12-23"
+  },
+  "TX": {
+   "rules": [
+    {
+     "label": "In general",
+     "text": "any time before the estate closes, while a lawsuit on the claim would still be in time"
+    },
+    {
+     "label": "Unsecured creditors given a notice under section 308.054",
+     "text": "before the 121st day after the creditor receives it"
+    }
+   ],
+   "replaces": [
+    "In Texas, a claim can be presented to"
+   ],
+   "source_name": "Texas Estates Code 355.001 and 355.060",
+   "source_url": "https://tcss.legis.texas.gov/resources/ES/htm/ES.355.htm",
+   "quote": "If a personal representative gives a notice permitted by Section 308.054 to an unsecured creditor for money and the creditor's claim is not presented before the 121st day after the date of receipt of the notice, the claim is barred.",
+   "checked": "2026-12-23"
+  },
+  "WA": {
+   "rules": [
+    {
+     "label": "Creditors sent one",
+     "parts": [
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "mailing or service",
+       "event": "the notice is mailed or served"
+      },
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ],
+     "join": "later"
+    },
+    {
+     "label": "Creditors who could not reasonably be found",
+     "parts": [
+      {
+       "n": 4,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors who could be found but were not notified, or no notice at all",
+     "parts": [
+      {
+       "n": 24,
+       "unit": "month",
+       "after": "the death",
+       "event": "the person dies"
+      }
+     ]
+    }
+   ],
+   "replaces": [
+    "In Washington, a creditor who was not",
+    "In some Washington cases",
+    "In Washington, if no notice to creditors"
+   ],
+   "source_name": "Revised Code of Washington 11.40.051",
+   "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=11.40.051",
+   "quote": "the creditor must present the claim within the later of: (i) Thirty days after the personal representative's service or mailing of notice to the creditor; and (ii) four months after the date of first publication of the notice",
+   "checked": "2026-12-23"
+  },
+  "WI": {
+   "rules": [
+    {
+     "text": "the date the court sets, 3 to 4 months after its order"
+    }
+   ],
+   "notes": [
+    "Some claims, such as certain taxes and torts, are not cut off by the court’s date."
+   ],
+   "replaces": [
+    "In Wisconsin, when an application"
+   ],
+   "source_name": "Wisconsin Statutes 859.01 and 859.02",
+   "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/859/01",
+   "quote": "shall by order set a date as the deadline for filing a claim against the decedent’s estate. The date shall be not less than 3 nor more than 4 months from the date of the order.",
+   "checked": "2026-12-23"
+  },
+  "WY": {
+   "rules": [
+    {
+     "label": "Published notice",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      }
+     ]
+    },
+    {
+     "label": "Creditors mailed one",
+     "parts": [
+      {
+       "n": 3,
+       "unit": "month",
+       "after": "first publication",
+       "event": "the notice is first published"
+      },
+      {
+       "n": 30,
+       "unit": "day",
+       "after": "mailing",
+       "event": "the notice is mailed"
+      }
+     ],
+     "join": "later"
+    }
+   ],
+   "replaces": [
+    "In Wyoming, creditors file claims with",
+    "In Wyoming, a creditor who was mailed"
+   ],
+   "source_name": "Wyoming Statutes 2-7-201 and 2-7-703",
+   "source_url": "https://wyoleg.gov/statutes/compress/title02.pdf",
+   "quote": "shall file his claim within three (3) months after the date of first publication of the notice in the newspaper, or before the expiration of thirty (30) days after the mailing, whichever date is later",
+   "checked": "2026-12-23"
+  }
+ },
+ "workplace/teen-work-hours-and-permits": {
+  "AL": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Alabama 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "AZ": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Arizona 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "AR": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Arkansas 8-48-6",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "CA": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "California 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "CO": {
+   "school": {
+    "day": 6,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Colorado 8-40 non-school day/week 6-40 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "DE": {
+   "school": {
+    "day": 4,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Delaware 8-40-6 non-school day/week 4-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "DC": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "District of Columbia 8-48-6",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "GA": {
+   "school": {
+    "day": 4,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Georgia 8-40 non-school day/week 4-40 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "HI": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Hawaii 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ID": {
+   "school": {
+    "day": 9,
+    "week": 54
+   },
+   "other": {
+    "day": 9,
+    "week": 54
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Idaho 9-54",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "IL": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Illinois 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "IN": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Indiana 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "IA": {
+   "school": {
+    "day": 6,
+    "week": 28
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Iowa 8-40 non-school day/week 6-28 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "KS": {
+   "school": {
+    "day": 8,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Kansas 8-40",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "KY": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Kentucky 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LA": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Louisiana 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ME": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Maine 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MD": {
+   "school": {
+    "day": 4,
+    "week": 23
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Maryland 8-40 non-school day/week 4-23 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MA": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Massachusetts 8-48-6",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MN": {
+   "school": {
+    "day": 8,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Minnesota 8-40",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MO": {
+   "school": {
+    "day": 3,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Missouri 8-40-6 non-school day/week 3-40-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MT": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Montana 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NE": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Nebraska 8-48",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NV": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Nevada 8-48",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NH": {
+   "school": {
+    "day": 3,
+    "week": 23
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "New Hampshire 8-48 non-school days/week 3-23 school days/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NJ": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "New Jersey 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NY": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "New York 8-40-6 non- school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NC": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "North Carolina 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ND": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "North Dakota 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "OR": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Oregon 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "PA": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "notes": [
+    "Other weeks: 6 days at most."
+   ],
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Pennsylvania 8-40-6 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "RI": {
+   "school": {
+    "day": 8,
+    "week": 40
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Rhode Island 8-40",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SC": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "South Carolina 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SD": {
+   "school": {
+    "day": 4,
+    "week": 20
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "South Dakota 8-40 non-school day/week 4-20 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "TN": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Tennessee 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "TX": {
+   "school": {
+    "day": 8,
+    "week": 48
+   },
+   "other": {
+    "day": 8,
+    "week": 48
+   },
+   "sameAllYear": true,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Texas 8-48",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "UT": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Utah 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "VT": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Vermont 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "VA": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Virginia 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "WA": {
+   "school": {
+    "day": 3,
+    "week": 16
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "notes": [
+    "Weekends: 8 hours."
+   ],
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Washington 8-40-6 non-school day/week 3 (8 Saturday and Sunday) 16-6 school day/week",
+   "replaces": [],
+   "checked": "2026-12-23"
+  },
+  "WV": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "West Virginia 8-40 non-school day/week 3-18 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "WI": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": 8,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "daysPerWeek": 6,
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "Wisconsin 8-40-6 non-school day/week 3-18-6 school day/week",
+   "replaces": [
+    "The U.S. Department of Labor's state child labor table lists these maximum work hours for minors under sixteen"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MI": {
+   "school": {
+    "day": 3,
+    "week": 18
+   },
+   "other": {
+    "day": null,
+    "week": 40
+   },
+   "sameAllYear": false,
+   "notes": [
+    "No daily figure is printed for other weeks."
+   ],
+   "source_name": "U.S. Department of Labor, state child labor table, as of July 15, 2025",
+   "source_url": "https://www.dol.gov/agencies/whd/state/child-labor",
+   "quote": "40 non-school day/week 3-18 school day/week",
+   "replaces": [],
+   "checked": "2026-12-23"
+  }
+ },
+ "workplace/discrimination-complaint-deadlines": {
+  "AL": {
+   "days": 180,
+   "ageDays": 180,
+   "source_name": "EEOC, mobile",
+   "source_url": "https://www.eeoc.gov/field-office/mobile/timeliness",
+   "quote": "In the State of Alabama, an individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
+   "checked": "2026-12-23"
+  },
+  "AK": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, sanfrancisco",
+   "source_url": "https://www.eeoc.gov/field-office/sanfrancisco/timeliness",
+   "quote": "In the States of Alaska, California, Idaho, Montana, Nevada, Oregon, and Washington, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual also has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in these States.",
+   "checked": "2026-12-23"
+  },
+  "AZ": {
+   "days": 300,
+   "ageDays": 300,
+   "notes": [
+    "The EEOC page says “usually”."
+   ],
+   "source_name": "EEOC, phoenix",
+   "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
+   "quote": "An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
+   "checked": "2026-12-23"
+  },
+  "UT": {
+   "days": 300,
+   "ageDays": 300,
+   "notes": [
+    "The EEOC page says “usually” for claims other than age."
+   ],
+   "source_name": "EEOC, phoenix",
+   "source_url": "https://www.eeoc.gov/field-office/phoenix/timeliness",
+   "quote": "An individual usually has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Arizona, Colorado, New Mexico, Utah, and Wyoming.",
+   "checked": "2026-12-23"
+  },
+  "AR": {
+   "days": 180,
+   "ageDays": 180,
+   "source_name": "EEOC, littlerock",
+   "source_url": "https://www.eeoc.gov/field-office/littlerock/timeliness",
+   "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Arkansas. An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Arkansas.",
+   "checked": "2026-12-23"
+  },
+  "CA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, fresno",
+   "source_url": "https://www.eeoc.gov/field-office/fresno/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of California. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of California.",
+   "checked": "2026-12-23"
+  },
+  "CO": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, denver",
+   "source_url": "https://www.eeoc.gov/field-office/denver/timeliness",
+   "quote": "An individual has 300 days from the date of the alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion and/or disability in the States of Colorado and Wyoming. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age the States of Colorado and Wyoming.",
+   "checked": "2026-12-23"
+  },
+  "WY": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, denver",
+   "source_url": "https://www.eeoc.gov/field-office/denver/timeliness",
+   "quote": "An individual has 300 days from the date of the alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion and/or disability in the States of Colorado and Wyoming. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age the States of Colorado and Wyoming.",
+   "checked": "2026-12-23"
+  },
+  "CT": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "ME": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "MA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "NH": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "RI": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "VT": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, boston",
+   "source_url": "https://www.eeoc.gov/field-office/boston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the states of Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, and Vermont.",
+   "checked": "2026-12-23"
+  },
+  "DE": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, philadelphia",
+   "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
+   "checked": "2026-12-23"
+  },
+  "PA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, philadelphia",
+   "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
+   "checked": "2026-12-23"
+  },
+  "WV": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, philadelphia",
+   "source_url": "https://www.eeoc.gov/field-office/philadelphia/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Delaware, Maryland, New Jersey, Ohio, Pennsylvania, and West Virginia.",
+   "checked": "2026-12-23"
+  },
+  "DC": {
+   "days": 300,
+   "ageDays": 300,
+   "notes": [
+    "180 for charges against the transit and airports authorities, the DC Courts and embassies."
+   ],
+   "source_name": "EEOC, washington",
+   "source_url": "https://www.eeoc.gov/field-office/washington/timeliness",
+   "quote": "Except as noted below, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the District of Columbia and in the Virginia counties under this office's jurisdiction. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the District of Columbia and the Virginia counties under this office's jurisdiction.",
+   "checked": "2026-12-23"
+  },
+  "FL": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, miami",
+   "source_url": "https://www.eeoc.gov/field-office/miami/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Florida. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Florida.",
+   "checked": "2026-12-23"
+  },
+  "GA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, atlanta",
+   "source_url": "https://www.eeoc.gov/field-office/atlanta/timeliness",
+   "quote": "In the State of Georgia, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
+   "checked": "2026-12-23"
+  },
+  "HI": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, honolulu",
+   "source_url": "https://www.eeoc.gov/field-office/honolulu/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Hawaii. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Hawaii.",
+   "checked": "2026-12-23"
+  },
+  "ID": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, seattle",
+   "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Alaska, Idaho, Montana, Oregon, and Washington. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
+   "checked": "2026-12-23"
+  },
+  "MT": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, seattle",
+   "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Alaska, Idaho, Montana, Oregon, and Washington. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
+   "checked": "2026-12-23"
+  },
+  "OR": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, seattle",
+   "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Alaska, Idaho, Montana, Oregon, and Washington. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
+   "checked": "2026-12-23"
+  },
+  "WA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, seattle",
+   "source_url": "https://www.eeoc.gov/field-office/seattle/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Alaska, Idaho, Montana, Oregon, and Washington. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Alaska, Idaho, Montana, Oregon, and Washington.",
+   "checked": "2026-12-23"
+  },
+  "IL": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, chicago",
+   "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
+   "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex (including pregnancy, gender identity and sexual orientation), religion, genetic information and/or disability. In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin",
+   "checked": "2026-12-23"
+  },
+  "ND": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, chicago",
+   "source_url": "https://www.eeoc.gov/field-office/chicago/timeliness",
+   "quote": "In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex (including pregnancy, gender identity and sexual orientation), religion, genetic information and/or disability. In the following states, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age (40 or older). • Illinois • Iowa • Minnesota • North Dakota • South Dakota • Wisconsin",
+   "checked": "2026-12-23"
+  },
+  "IN": {
+   "days": 300,
+   "ageDays": 180,
+   "source_name": "EEOC, indianapolis",
+   "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
+   "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Indiana.",
+   "checked": "2026-12-23"
+  },
+  "MI": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, indianapolis",
+   "source_url": "https://www.eeoc.gov/field-office/indianapolis/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Indiana, Michigan and Ohio, and Commonwealth of Kentucky. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Michigan and Ohio, and in the Commonwealth of Kentucky.",
+   "checked": "2026-12-23"
+  },
+  "IA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, milwaukee",
+   "source_url": "https://www.eeoc.gov/field-office/milwaukee/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Iowa and Wisconsin. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Iowa and Wisconsin.",
+   "checked": "2026-12-23"
+  },
+  "WI": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, milwaukee",
+   "source_url": "https://www.eeoc.gov/field-office/milwaukee/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Iowa and Wisconsin. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Iowa and Wisconsin.",
+   "checked": "2026-12-23"
+  },
+  "KS": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, kansascity",
+   "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska. Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
+   "checked": "2026-12-23"
+  },
+  "MO": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, kansascity",
+   "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska. Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
+   "checked": "2026-12-23"
+  },
+  "NE": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, kansascity",
+   "source_url": "https://www.eeoc.gov/field-office/kansascity/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the states of Kansas, Missouri and Nebraska. Also, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of Kansas, Missouri and Nebraska.",
+   "checked": "2026-12-23"
+  },
+  "KY": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, cincinnati",
+   "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Ohio and the Commonwealth of Kentucky. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Ohio and the Commonwealth of Kentucky.",
+   "checked": "2026-12-23"
+  },
+  "OH": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, cincinnati",
+   "source_url": "https://www.eeoc.gov/field-office/cincinnati/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Ohio and the Commonwealth of Kentucky. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Ohio and the Commonwealth of Kentucky.",
+   "checked": "2026-12-23"
+  },
+  "LA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, houston",
+   "source_url": "https://www.eeoc.gov/field-office/houston/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of Louisiana and Texas. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of Louisiana and Texas.",
+   "checked": "2026-12-23"
+  },
+  "MD": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, baltimore",
+   "source_url": "https://www.eeoc.gov/field-office/baltimore/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Maryland. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State Maryland.",
+   "checked": "2026-12-23"
+  },
+  "MN": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, minneapolis",
+   "source_url": "https://www.eeoc.gov/field-office/minneapolis/timeliness",
+   "quote": "In the State of Minnesota, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
+   "checked": "2026-12-23"
+  },
+  "SD": {
+   "days": 300,
+   "ageDays": 180,
+   "notes": [
+    "EEOC offices print both 180 and 300 days for age claims here; the shorter one is shown."
+   ],
+   "source_name": "EEOC, minneapolis",
+   "source_url": "https://www.eeoc.gov/field-office/minneapolis/timeliness",
+   "quote": "In the State of South Dakota, an individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability. An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age.",
+   "checked": "2026-12-23"
+  },
+  "MS": {
+   "days": 180,
+   "ageDays": 180,
+   "source_name": "EEOC, jackson",
+   "source_url": "https://www.eeoc.gov/field-office/jackson/timeliness",
+   "quote": "An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Mississippi. An individual has 180 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Mississippi.",
+   "checked": "2026-12-23"
+  },
+  "NV": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, lasvegas",
+   "source_url": "https://www.eeoc.gov/field-office/lasvegas/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of Nevada. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of Nevada.",
+   "checked": "2026-12-23"
+  },
+  "NJ": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, newark",
+   "source_url": "https://www.eeoc.gov/field-office/newark/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New Jersey. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the states of New Jersey.",
+   "checked": "2026-12-23"
+  },
+  "NM": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, albuquerque",
+   "source_url": "https://www.eeoc.gov/field-office/albuquerque/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New Mexico. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the state of New Mexico.",
+   "checked": "2026-12-23"
+  },
+  "NY": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, buffalo",
+   "source_url": "https://www.eeoc.gov/field-office/buffalo/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the state of New York. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer within 20 or more employees for discrimination based on age in the state of New York.",
+   "checked": "2026-12-23"
+  },
+  "NC": {
+   "days": 300,
+   "ageDays": 180,
+   "notes": [
+    "300 for state and county employees covered by the State Personnel Act."
+   ],
+   "source_name": "EEOC, charlotte",
+   "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of South Carolina, North Carolina, and Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
+   "checked": "2026-12-23"
+  },
+  "SC": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, charlotte",
+   "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of South Carolina, North Carolina, and Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
+   "checked": "2026-12-23"
+  },
+  "VA": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, charlotte",
+   "source_url": "https://www.eeoc.gov/field-office/charlotte/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of South Carolina, North Carolina, and Virginia. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of South Carolina and Virginia, or if the employee is a state or county employee covered by the North Carolina State Personnel Act.",
+   "checked": "2026-12-23"
+  },
+  "OK": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, oklahoma",
+   "source_url": "https://www.eeoc.gov/field-office/oklahoma/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Oklahoma. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Oklahoma.",
+   "checked": "2026-12-23"
+  },
+  "TN": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, memphis",
+   "source_url": "https://www.eeoc.gov/field-office/memphis/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the State of Tennessee. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the State of Tennessee.",
+   "checked": "2026-12-23"
+  },
+  "TX": {
+   "days": 300,
+   "ageDays": 300,
+   "source_name": "EEOC, dallas",
+   "source_url": "https://www.eeoc.gov/field-office/dallas/timeliness",
+   "quote": "An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 15 or more employees for discrimination based on race, color, national origin, sex, religion, and/or disability in the States of New Mexico and Texas and City of Fort Worth, Texas. An individual has 300 days from the date of alleged harm to file a charge with this office against an employer with 20 or more employees for discrimination based on age in the States of New Mexico and Texas and City of Fort Worth, Texas.",
+   "checked": "2026-12-23"
+  }
+ },
+ "federal/teen-hours": {
+  "school": {
+   "day": 3,
+   "week": 18
+  },
+  "other": {
+   "day": 8,
+   "week": 40
+  },
+  "source_name": "Code of Federal Regulations, 29 CFR 570.35",
+  "source_url": "https://www.ecfr.gov/current/title-29/section-570.35",
+  "quote": "Not more than 18 hours in any 1 week when school is in session;",
+  "checked": "2026-12-23"
+ }
+}
