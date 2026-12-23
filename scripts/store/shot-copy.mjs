@@ -8,19 +8,21 @@
 export const LANGS = ['en', 'es', 'zh', 'ko'];
 export const SHOTS = [
   { n: '01', screen: 'home', head: {
-      en: 'Hidden camera roll & private photo vault.', es: 'Carrete oculto y bóveda privada de fotos.',
+      en: 'Your private vault for photos and papers.', es: 'Tu bóveda privada para fotos y papeles.',
       zh: '照片和文件的|私人保险库。', ko: '사진과 서류를 위한 나만의 비밀 금고.' },
-    // Android keeps the original photo in the gallery, so Play never says "hidden camera roll".
+    // Adding a photo makes a copy and backup to your own drive is optional: never "hidden camera roll", "only on your phone" or "no cloud".
     playHead: { en: 'A locked photo vault & a dated log.', es: 'Bóveda de fotos y registro con fechas.' },
-    sub: { en: 'Locked, encrypted offline. 12-word recovery phrase.', es: 'Bajo llave, cifrada sin nube. Frase de 12 palabras.',
-      zh: '上锁、加密，只存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에만 보관.' } },
+    sub: { en: 'Locked, encrypted and kept on your phone.', es: 'Bajo llave, cifrada y guardada en tu teléfono.',
+      zh: '上锁、加密，保存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에 보관.' },
+    playSub: { en: 'Locked, encrypted offline. 12-word recovery phrase.', es: 'Bajo llave, cifrada. Frase de 12 palabras.',
+      zh: '上锁、加密，保存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에 보관.' } },
   { n: '02', screen: 'private', head: {
       en: 'Your phone becomes the vault.', es: 'Tu teléfono se convierte en tu bóveda.',
       zh: '让你的手机|变成保险库。', ko: '내 휴대폰이 금고가 됩니다.' },
     // iPhone/iPad only: after a photo is saved the app offers "Remove from Photos" (src/strings.ts removeAsk/removeWhy);
-    // one tap plus the device's own confirm, never automatic. Android keeps the original (photoCopyAndroid): Play gets playSub.
-    sub: { en: 'Save a photo, then remove it from your camera roll in one tap.', es: 'Guarda la foto y quítala de tu carrete con un toque.',
-      zh: '保存照片后，一键从系统相册移除。', ko: '사진을 저장하고, 탭 한 번으로 사진 앱에서 지우세요.' },
+    // only if that option is on, then Remove plus the device's own confirm, so the line says "choose", never "one tap". Android keeps the original (photoCopyAndroid): Play gets playSub.
+    sub: { en: 'Save a photo, then choose to delete the original.', es: 'Guarda la foto y elige si borras el original.',
+      zh: '保存照片后，可选择删除原图。', ko: '사진을 저장한 뒤, 원본을 삭제할지 선택하세요.' },
     playSub: { en: 'Kept on your phone, locked behind your own passcode.', es: 'Guardado en tu teléfono, con tu propio código.',
       zh: '存在你的手机上，用你自己的密码锁住。', ko: '내 휴대폰에 보관하고, 나만의 비밀번호로 잠급니다.' } },
   { n: '03', screen: 'divorce', head: {
@@ -46,8 +48,8 @@ export const SHOTS = [
     sub: { en: 'Choose what goes in. Send it to whoever needs it.', es: 'Elige qué incluir y envíalo a quien lo necesite.',
       zh: '选好内容，发给需要的人。', ko: '넣을 항목을 고르고 필요한 사람에게 보내세요.' } },
   { n: '08', screen: 'lock', head: {
-      en: 'Locked with Face ID and your own passcode.', es: 'Protegida con Face ID y tu propio código.',
-      zh: '用 Face ID |和你自己的密码上锁。', ko: 'Face ID와 나만의 비밀번호로 잠금.' },
+      en: 'Your passcode locks it. Face ID is optional.', es: 'Tu código la protege. Face ID es opcional.',
+      zh: '用你的密码上锁，|Face ID 可选开启。', ko: '내 비밀번호로 잠금. |Face ID는 선택 사항.' },
     sub: { en: 'A 6-digit passcode only you know.', es: 'Un código de 6 dígitos que solo tú sabes.',
       zh: '只有你知道的6位密码。', ko: '나만 아는 6자리 비밀번호.' } },
   { n: '09', screen: 'backup', head: {

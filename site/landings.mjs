@@ -8,6 +8,9 @@
 import { SRC, src } from './guides.mjs';
 import { appFolderCount, folderCount, folderNames } from './lib/folders.mjs';
 import { storeLine } from './lib/stores.mjs';
+import { SITE } from './config.mjs';
+
+const PRICE = `$${SITE.prices.lifetimeUSD}`;
 
 const CORNELL = (sec) => ({ en: `https://www.law.cornell.edu/cfr/text/34/${sec}`, es: `https://www.law.cornell.edu/cfr/text/34/${sec}` });
 const same = (u) => ({ en: u, es: u });
@@ -128,10 +131,10 @@ export const LANDINGS_BASE = [
       title: 'Private photo vault app for photos and documents | KeepMyProof',
       desc: 'A private photo vault app that keeps photos, screenshots and documents locked on your phone, in dated folders, with no account and no ads.',
       h1: 'A private photo vault app for photos and documents',
-      answer: 'A private photo vault app keeps pictures locked behind a passcode or Face ID so they are not in your camera roll. KeepMyProof is a private vault for photos and documents: it locks photos and screenshots too, and also keeps letters, scans and notes in dated folders with checklists, encrypted on your phone, with no account and no ads.',
+      answer: 'A private photo vault app locks copies of pictures behind a passcode or Face ID, apart from your camera roll. KeepMyProof is a private vault for photos, screenshots, letters, scans and notes, encrypted on your phone in dated folders with checklists, with no account and no ads. Delete any original you do not want seen.',
       bestFor: 'someone looking for a photo vault who also has screenshots, letters or scans to keep in order.',
       sections: [
-        { h: 'What does a private photo vault app do?', a: 'It moves pictures behind a lock, so they stop showing in the main Photos grid.', list: ['Locks with a passcode, Face ID or a fingerprint.', 'Keeps its own copy of each picture inside the app.', 'Often offers a way to remove the original from the camera roll.'] },
+        { h: 'What does a private photo vault app do?', a: 'It locks a copy of each picture. The original stays in Photos until you delete it.', list: ['Locks with a passcode, Face ID or a fingerprint.', 'Keeps its own copy of each picture inside the app.', 'Often offers a way to remove the original from the camera roll.'] },
         { h: 'What does KeepMyProof add?', a: 'Folders, dates and one PDF, for the photos and papers that matter later.', list: [APP.en, `${folderCount('en', true)} folders with suggested checklists: ${folderNames('en')}.`, 'The date something happened next to the date you saved it.'] },
         { h: 'Can it take photos out of my camera roll?', a: 'On iPhone it offers to; on Android you delete the original yourself.', list: [IPHONE.en] },
         { h: 'What does it not do?', a: 'It is a locked app, not an invisible one.', list: LIMITS.en },
@@ -139,17 +142,17 @@ export const LANDINGS_BASE = [
       faq: [
         ['Is KeepMyProof a photo vault app?', 'Yes. It locks photos and screenshots behind a passcode, Face ID or fingerprint, like a photo vault. It also keeps letters, scans, files and notes, sorted into folders with checklists and two dates on every item, and turns a folder into one PDF. ' + storeLine('en') + ''],
         ['Does a photo vault app keep my photos off the cloud?', 'KeepMyProof keeps what you add encrypted on your phone and never uploads it. Its backup is an encrypted file you save to your own cloud drive. The original photo in your library is a separate copy: if iCloud Photos or Google Photos backs it up, delete it there too.'],
-        ['Is a photo vault app free?', 'KeepMyProof is free for your first 25 items, and viewing, PDFs, export, backup and restore never lock. KeepMyProof Plus adds unlimited items, your own folders and tags, and PDFs of a date range with a cover page, for a yearly price or once for life. There are no ads and no account.'],
+        ['Is a photo vault app free?', 'KeepMyProof is free for your first 25 items, and viewing, PDFs, export, backup and restore never lock. KeepMyProof Plus adds unlimited items, your own folders and tags, and PDFs of a date range with a cover page, for ' + PRICE + ' once, with no yearly fee. There are no ads and no account.'],
       ],
     },
     es: {
       title: 'App de bóveda privada de fotos y documentos | KeepMyProof',
       desc: 'Una app de bóveda privada de fotos que guarda fotos, capturas y documentos bloqueados en su teléfono, en carpetas con fecha, sin cuenta ni anuncios.',
       h1: 'Una app de bóveda privada para fotos y documentos',
-      answer: 'Una app de bóveda privada de fotos guarda las fotos bloqueadas con un código o Face ID para que no estén en su carrete. KeepMyProof es una bóveda privada para fotos y documentos: también bloquea fotos y capturas, y además guarda cartas, escaneos y notas en carpetas con fecha y listas, cifrados en su teléfono, sin cuenta ni anuncios.',
+      answer: 'Una app de bóveda privada de fotos bloquea copias con un código o Face ID, aparte de su carrete. KeepMyProof es una bóveda privada para fotos, capturas, cartas, escaneos y notas, cifrados en su teléfono en carpetas con fecha y listas, sin cuenta ni anuncios. Borre allí cualquier original que no quiera que se vea.',
       bestFor: 'quien busca una bóveda de fotos y además tiene capturas, cartas o escaneos que necesita tener en orden.',
       sections: [
-        { h: '¿Qué hace una app de bóveda privada de fotos?', a: 'Pone las fotos detrás de un bloqueo, para que dejen de verse en Fotos.', list: ['Se bloquea con un código, Face ID o huella.', 'Guarda su propia copia de cada foto dentro de la app.', 'A menudo ofrece quitar el original del carrete.'] },
+        { h: '¿Qué hace una app de bóveda privada de fotos?', a: 'Bloquea una copia de cada foto. El original sigue en Fotos hasta que usted lo borre.', list: ['Se bloquea con un código, Face ID o huella.', 'Guarda su propia copia de cada foto dentro de la app.', 'A menudo ofrece quitar el original del carrete.'] },
         { h: '¿Qué agrega KeepMyProof?', a: 'Carpetas, fechas y un PDF, para las fotos y los papeles que importan después.', list: [APP.es, `${folderCount('es', true)} carpetas con listas sugeridas: ${folderNames('es')}.`, 'La fecha en que algo pasó junto a la fecha en que lo guardó.'] },
         { h: '¿Puede sacar las fotos de mi carrete?', a: 'En iPhone se lo ofrece; en Android usted borra el original.', list: [IPHONE.es] },
         { h: '¿Qué no hace?', a: 'Es una app bloqueada, no una app invisible.', list: LIMITS.es },
@@ -157,7 +160,7 @@ export const LANDINGS_BASE = [
       faq: [
         ['¿KeepMyProof es una app de bóveda de fotos?', 'Sí. Bloquea fotos y capturas con un código, Face ID o huella, como una bóveda de fotos. Además guarda cartas, escaneos, archivos y notas en carpetas con listas y dos fechas en cada documento, y convierte una carpeta en un PDF. ' + storeLine('es') + ''],
         ['¿Una bóveda de fotos mantiene mis fotos fuera de la nube?', 'KeepMyProof guarda lo que agrega cifrado en su teléfono y nunca lo sube. Su respaldo es un archivo cifrado que usted guarda en su propia nube. La foto original de su fototeca es otra copia: si Fotos de iCloud o Google Fotos la respaldan, bórrela también ahí.'],
-        ['¿Una app de bóveda de fotos es gratis?', 'KeepMyProof es gratis para sus primeros 25 documentos, y ver, hacer PDF, exportar, respaldar y restaurar nunca se bloquean. KeepMyProof Plus agrega documentos ilimitados, carpetas y etiquetas propias, y PDF de un rango de fechas con portada, por un precio anual o una sola vez. No hay anuncios ni cuenta.'],
+        ['¿Una app de bóveda de fotos es gratis?', 'KeepMyProof es gratis para sus primeros 25 documentos, y ver, hacer PDF, exportar, respaldar y restaurar nunca se bloquean. KeepMyProof Plus agrega documentos ilimitados, carpetas y etiquetas propias, y PDF de un rango de fechas con portada, por un solo pago de ' + PRICE + ', sin cuota anual. No hay anuncios ni cuenta.'],
       ],
     },
   },
@@ -288,7 +291,7 @@ export const LANDINGS_BASE = [
       title: 'How to hide pictures from your camera roll | KeepMyProof',
       desc: 'Hide pictures from your camera roll on iPhone or Android with the built-in tools, or move photos and documents into a private vault with dated folders.',
       h1: 'How to hide pictures from your camera roll',
-      answer: 'To hide pictures from your camera roll, use the Hidden album on iPhone or Locked Folder in Google Photos on Android. To take photos and documents out of the camera roll and keep them in order, add them to a KeepMyProof folder; on iPhone it can also offer to remove the original, if you turn that on.',
+      answer: 'To hide pictures, use the Hidden album on iPhone or Locked Folder in Google Photos on Android. To keep them in order, add copies to a KeepMyProof folder. Each original stays in your camera roll until you delete it; on iPhone the app can offer that, if you turn it on.',
       bestFor: 'someone with screenshots or photos of papers mixed into the camera roll who wants them out of sight and kept.',
       sections: [
         { h: 'How do I hide pictures on iPhone?', a: 'Move them to the Hidden album.', steps: ['In Photos, tap Select and choose the pictures.', 'Tap the More button, then Hide, and confirm.', 'They now show only in the locked Hidden album.'] },
@@ -306,7 +309,7 @@ export const LANDINGS_BASE = [
       title: 'Cómo ocultar fotos de su carrete | KeepMyProof',
       desc: 'Oculte fotos de su carrete en iPhone o Android con las herramientas del teléfono, o pase fotos y documentos a una bóveda privada con carpetas con fecha.',
       h1: 'Cómo ocultar fotos de su carrete',
-      answer: 'Para ocultar fotos de su carrete, use el álbum Oculto en iPhone o la Carpeta bloqueada de Google Fotos en Android. Para sacar fotos y documentos del carrete y tenerlos en orden, agréguelos a una carpeta de KeepMyProof; en iPhone, con esa opción activada en Ajustes, la app luego le ofrece quitar el original de Fotos.',
+      answer: 'Para ocultar fotos, use el álbum Oculto en iPhone o la Carpeta bloqueada de Google Fotos en Android. Para tenerlas en orden, agregue copias a una carpeta de KeepMyProof. Cada original sigue en su carrete hasta que usted lo borre; en iPhone la app puede ofrecerlo, si activa esa opción.',
       bestFor: 'quien tiene capturas o fotos de papeles mezcladas en el carrete y quiere sacarlas de la vista y conservarlas.',
       sections: [
         { h: '¿Cómo oculto fotos en iPhone?', a: 'Páselas al álbum Oculto.', steps: ['En Fotos, toque Seleccionar y elija las fotos.', 'Toque el botón Más, luego Ocultar, y confirme.', 'Ahora solo se ven en el álbum Oculto bloqueado.'] },
