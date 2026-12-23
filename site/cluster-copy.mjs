@@ -49,7 +49,7 @@ export const CC = {
     // A state page's questions are only the ones its own state answers. The folder's papers and the app
     // are the hub's and the subtopic page's to explain (the same two answers on 2,501 state pages made
     // every pair of them more than half identical: the q1 template-filler test).
-    faq: ({ state, names, date, from, to, va }) => [
+    faq: ({ state, names, date, from = date, to = date, va }) => [
       [`Where do these ${state} facts come from?`, `Each fact on this page comes from an official source: ${names}. We checked that each source still says it ${date ? `on ${date}` : `between ${from} and ${to}`}. Rules and forms change, so open the official link and read the current version before you rely on it.`],
       ['Is this legal advice?', `No. This page is educational only and is not legal advice. KeepMyProof is not a law firm${va ? ', is not affiliated with the VA, and does not prepare, file or judge a claim' : ''}. For advice about your situation, ask ${va ? 'a free VA-accredited representative; VA.gov lists them by state' : `a lawyer licensed in ${state} or your court's self-help center`}.`],
     ],
@@ -97,7 +97,7 @@ export const CC = {
       `Las reglas cambian: revise cada fuente oficial de abajo y consulte con un abogado con licencia en ${state} sobre su caso.`,
     ],
     vaTail: 'VA.gov tiene una lista de representantes acreditados gratis que pueden ayudar con un reclamo.',
-    faq: ({ state, names, date, from, to, va }) => [
+    faq: ({ state, names, date, from = date, to = date, va }) => [
       [`¿De dónde salen estos datos de ${state}?`, `Cada dato de esta página sale de una fuente oficial: ${names}. ${date ? `El ${date}` : `Entre el ${from} y el ${to}`} revisamos que cada fuente todavía lo dice. Las reglas y los formularios cambian, así que abra el enlace oficial y lea la versión vigente antes de basarse en él.`],
       ['¿Esto es asesoría legal?', `No. Esta página es solo informativa y no es asesoría legal. KeepMyProof no es un bufete de abogados${va ? ', no está afiliado al VA y no prepara, presenta ni evalúa reclamos' : ''}. Para un consejo sobre su caso, consulte ${va ? 'a un representante acreditado por el VA, que es gratis; VA.gov los muestra por estado' : `a un abogado con licencia en ${state} o al centro de ayuda de su corte`}.`],
     ],
