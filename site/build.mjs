@@ -1067,8 +1067,8 @@ const linkList = (xs) => `<ul class="more">${xs.map(([t, href]) => `<li><a href=
 function landingPages(add, topics, hubs) {
   const folders = launchFolders(topics);
   // Every vault page ends in the free printable lists (the site's one action), in its own language:
-  // the folders people hiding photos keep records for. The footer alone does not reach them in zh and ko.
-  const printLinks = (l) => linkList(['divorce', 'workplace', 'iep'].map((k) => [`${folderName(folders.find((t) => t.id === FOLDERS[k].topic), l)} · ${(l === 'zh' || l === 'ko' ? CJK_COPY : LP_COPY)[l].pdf}`, FOLDERS[k].pdf[l]]));
+  // the renter's list and the folders people hiding photos keep records for. The footer alone does not reach them in zh and ko.
+  const printLinks = (l) => linkList(['tenant', 'divorce', 'workplace', 'iep'].map((k) => [`${folderName(folders.find((t) => t.id === FOLDERS[k].topic), l)} · ${(l === 'zh' || l === 'ko' ? CJK_COPY : LP_COPY)[l].pdf}`, FOLDERS[k].pdf[l]]));
   // The hub, in all four languages.
   const hubAlt = { ...VAULT_HUB.path };
   for (const l of ALL_LANGS) {

@@ -15,7 +15,7 @@ test('every vault page, in all four languages, links a printable checklist in it
     const lang = /^\/(es|zh|ko)\//.exec(p.path)?.[1];
     const main = /<main>([\s\S]*)<\/main>/.exec(files[p.file])?.[1] ?? '';
     const lists = [...main.matchAll(/href="\/checklists\/([^"]+\.pdf)"/g)].map((m) => m[1]);
-    assert.ok(lists.length >= 1, `${p.path}: no printable checklist link`);
+    for (const k of ['tenant', 'divorce', 'workplace', 'iep'] as const) assert.ok(lists.map((n) => `/checklists/${n}`).includes(FOLDERS[k].pdf[(lang ?? 'en') as 'en']), `${p.path}: no ${k} checklist link in its language`);
     for (const name of lists) assert.equal(/^(lista-|zh-|ko-)/.exec(name)?.[1], lang ? prefix[lang] : undefined, `${p.path}: ${name} is not in the page's language`);
     for (const name of lists) assert.ok(published.has(`/checklists/${name}`), `${p.path}: ${name} is not a published checklist`);
   }
