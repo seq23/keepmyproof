@@ -70,3 +70,9 @@ and the photo) and passes only when the why names both and the check walked on t
 
 `node scripts/device-gate/record.mjs <result.json> <run url>` writes `release/device-gate.json` only when all 11
 checks and `store-build-smoke` passed.
+
+## Store builds
+
+`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.
