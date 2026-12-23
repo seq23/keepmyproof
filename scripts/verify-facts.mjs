@@ -12,6 +12,8 @@
 // [NOTHING_VERIFIED]. --keep-on-fetch-error (the weekly refresh) keeps a fact's previous check date
 // when its source cannot be fetched at all, so one flaky government server does not unpublish pages;
 // a page that answers and no longer has the quote always drops the fact.
+// A run that reads no source at all writes nothing: NAMED STOP [NOTHING_READ], exit 2 (3 if the time
+// limit is why), so an outage never looks like a passed check and never drops or deletes a fact.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -155,9 +157,11 @@ async function main() {
   const files = readFactsFiles(only);
   if (!files.length) { console.error('NAMED STOP [NO_FACTS] no files under site/data/facts/<folder>/'); process.exit(2); }
   const previous = Object.fromEntries(only.map((f) => [f, existsSync(join(OUT_DIR, `${f}.json`)) ? JSON.parse(readFileSync(join(OUT_DIR, `${f}.json`), 'utf8')) : {}]));
-  const signal = AbortSignal.timeout(Number(process.env.KMP_FACTS_TIME_LIMIT_MS) || 25 * 60_000), get = politeFetcher(fetchSourceText, { signal }), started = Date.now();
-  let unread = 0;
-  mkdirSync(OUT_DIR, { recursive: true });
+  let reads = 0, unread = 0;
+  const reading = async (url, opts) => { const text = await fetchSourceText(url, opts); reads++; return text; };
+  const signal = AbortSignal.timeout(Number(process.env.KMP_FACTS_TIME_LIMIT_MS) || 25 * 60_000), get = politeFetcher(reading, { signal }), started = Date.now();
+  // Nothing is written until every source has been tried: a run that read none writes nothing.
+  const manifests = [];
   // Federal facts the free tools use (site/data/tool-facts.json): same checks, one manifest. Read first,
   // so the run's time limit (which has no kept-from-last-week rule for these) does not fall on them.
   const toolFile = join(ROOT, 'site', 'data', 'tool-facts.json');
@@ -169,26 +173,34 @@ async function main() {
       try { if (quoteOnPage(f.quote, await get(f.source_url))) ok[factKey(f)] = new Date().toISOString().slice(0, 10); else stops.push(`NAMED STOP [QUOTE_NOT_ON_PAGE] tools/${f.id}`); }
       catch (e) { stops.push(`NAMED STOP [FETCH_FAILED] tools/${f.id}: ${e.message}`); }
     }
-    writeFileSync(join(OUT_DIR, 'tools.json'), JSON.stringify({ schema: 'kmp-verified-v1', folder: 'tools', facts: ok, stops }, null, 1) + '\n');
+    manifests.push({ schema: 'kmp-verified-v1', folder: 'tools', facts: ok, stops });
     unread += stops.filter((x) => x.includes('TIME_LIMIT')).length;
     console.log(`tools: ${facts.length} facts checked, ${Object.keys(ok).length} verified${stops.length ? `; ${stops.join('; ')}` : ''}`);
   }
-  const res = await verifyFacts(files, { previous, signal, keepOnFetchError: args.includes('--keep-on-fetch-error') });
+  const res = await verifyFacts(files, { fetchText: reading, previous, signal, keepOnFetchError: args.includes('--keep-on-fetch-error') });
   let pages = 0;
   for (const folder of only) {
     const r = res[folder];
     if (!r) { console.log(`NAMED STOP [FOLDER_MISSING] ${folder}: no facts files`); continue; }
     pages += r.pages;
     const facts = Object.fromEntries(Object.entries(r.facts).sort(([a], [b]) => a.localeCompare(b)));
-    writeFileSync(join(OUT_DIR, `${folder}.json`), JSON.stringify({ schema: 'kmp-verified-v1', folder, facts, stops: r.stops }, null, 1) + '\n');
+    manifests.push({ schema: 'kmp-verified-v1', folder, facts, stops: r.stops });
     const byCode = {};
     unread += r.stops.filter((x) => x.includes('TIME_LIMIT')).length;
     for (const s of r.stops) { const c = /\[(\w+)\]/.exec(s)[1]; byCode[c] = (byCode[c] || 0) + 1; }
     console.log(`${folder}: ${r.checked} facts checked, ${Object.keys(facts).length} verified, ${r.pages} state pages publishable; stops ${JSON.stringify(byCode)}`);
   }
   console.log(`read in ${Math.round((Date.now() - started) / 1000)} s`);
+  const timeLimit = `NAMED STOP [TIME_LIMIT] ${unread} fact checks had no source read before the time limit`;
+  if (!reads) {
+    console.error('NAMED STOP [NOTHING_READ] no source could be read, so no manifest was written: nothing is changed or dropped');
+    if (unread) console.error(timeLimit);
+    process.exit(unread ? 3 : 2);
+  }
+  mkdirSync(OUT_DIR, { recursive: true });
+  for (const m of manifests) writeFileSync(join(OUT_DIR, `${m.folder}.json`), JSON.stringify(m, null, 1) + '\n');
   if (!pages) { console.error('NAMED STOP [NOTHING_VERIFIED] no state page has 3 verified facts'); process.exit(2); }
-  if (unread) { console.error(`NAMED STOP [TIME_LIMIT] ${unread} fact checks had no source read before the time limit; the manifests say which`); process.exitCode = 3; }
+  if (unread) { console.error(`${timeLimit}; the manifests say which`); process.exitCode = 3; }
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main().catch((e) => { console.error(e.message); process.exit(1); });

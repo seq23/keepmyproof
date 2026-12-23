@@ -3,7 +3,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
-import { copyFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +96,48 @@ test('a run that hits its time limit writes what it honestly has and exits 3, no
     const now = JSON.parse(readFileSync(join(out, 'tenant.json'), 'utf8')), before = JSON.parse(readFileSync(repo('site/data/verified/tenant.json'), 'utf8'));
     for (const [k, date] of Object.entries(now.facts)) assert.equal(date, before.facts[k], 'an unread fact keeps its old date');
   } finally { rmSync(out, { recursive: true, force: true }); }
+});
+
+// The script itself, offline: curl is pointed at `proxy` and Node's fetch is made to fail, so only what
+// the proxy answers can be read.
+async function runScript(proxy: string, seeded: string[], urls: string[], args: string[]) {
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-facts-')), out = join(dir, 'verified');
+  mkdirSync(join(dir, 'facts', 'divorce'), { recursive: true });
+  mkdirSync(out);
+  const facts = urls.map((u, i) => ({ ...fact(u), claim_en: `You may file after six months (${['first', 'second', 'third'][i]} rule).` }));
+  writeFileSync(join(dir, 'facts', 'divorce', 'residency.json'), JSON.stringify({ folder: 'divorce', subtopic: 'residency', states: { TX: { facts } } }));
+  for (const name of seeded) writeFileSync(join(out, name), JSON.stringify({ schema: 'kmp-verified-v1', folder: name.slice(0, -5), facts: Object.fromEntries(facts.map((f) => [factKey(f), '2026-12-14'])), stops: [] }));
+  const before = Object.fromEntries(seeded.map((n) => [n, readFileSync(join(out, n), 'utf8')]));
+  const script = fileURLToPath(new URL('../scripts/verify-facts.mjs', import.meta.url));
+  const child = spawn(process.execPath, ['--import', 'data:text/javascript,globalThis.fetch=async()=>{throw Error("offline")}', script, ...args], {
+    env: { ...process.env, KMP_FACTS_DIR: join(dir, 'facts'), KMP_VERIFIED_DIR: out, http_proxy: proxy, https_proxy: proxy, HTTPS_PROXY: proxy, ALL_PROXY: proxy, no_proxy: '', NO_PROXY: '' },
+  });
+  let stderr = '';
+  child.stderr.on('data', (d) => (stderr += d));
+  child.stdout.resume();
+  const status = await new Promise<number | null>((ok) => child.on('close', ok));
+  const after = Object.fromEntries(readdirSync(out).map((n) => [n, readFileSync(join(out, n), 'utf8')]));
+  rmSync(dir, { recursive: true, force: true });
+  return { status, stderr, before, after, facts };
+}
+
+test('every source unreachable is a named stop that writes, changes and deletes nothing', { timeout: 120000 }, async () => {
+  // Port 9 on this machine refuses the connection: no source answers. A full run also reads the tool facts.
+  for (const args of [['--keep-on-fetch-error'], []]) {
+    const r = await runScript('http://127.0.0.1:9', ['divorce.json', 'tools.json'], pages('a.gov', 3), args);
+    assert.equal(r.status, 2, r.stderr);
+    assert.match(r.stderr, /NAMED STOP \[NOTHING_READ\]/);
+    assert.deepEqual(r.after, r.before, 'no manifest is rewritten, added or removed');
+  }
+});
+
+test('one source read is enough to write the manifest', { timeout: 60000 }, async (t) => {
+  const s = await server(0);
+  t.after(() => s.stop());
+  // http://, so curl sends the request for a.gov to the local server as its proxy.
+  const r = await runScript(s.base, [], [0, 1, 2].map((i) => `http://a.gov/p${i}`), ['--folder', 'divorce']);
+  assert.equal(r.status, 0, r.stderr);
+  assert.deepEqual(Object.keys(JSON.parse(r.after['divorce.json']).facts).sort(), r.facts.map((f) => factKey(f)).sort());
 });
 
 test('a facts refresh started on a branch can never push to main', () => {
