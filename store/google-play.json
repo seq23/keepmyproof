@@ -4,15 +4,15 @@
     "en": {
       "locale": "en-US",
       "title": "KeepMyProof: Photo Vault & Log",
-      "short": "Locked photo vault & dated log. Offline, no cloud, no sub.",
-      "full": "Keep private copies of photos and papers in a locked, encrypted photo vault on this device — and organize dated records when life gets complicated.\n\nYour vault copies stay inside KeepMyProof. The original stays in your Photos or Gallery app, so delete it there if you want it gone. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from your home screen, and keep everything completely offline on this device.\n\nBUILT FOR BOTH A LOCKED PHOTO VAULT & DATED EVIDENCE LOGS\n• Locked photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted vault, then delete the originals from your Photos or Gallery app yourself.\n• Organize photos, files, and notes in seven folders with suggested checklists — plus a Private folder for anything else:\n  - Custody, divorce & co-parenting records\n  - Workplace & HR incident logs\n  - School IEP & special education records\n  - VA disability & service documentation\n  - Estate, executor & family paperwork\n  - Landlord, lease, receipt & warranty records\n• Two dates on every item: write down the date something happened right next to the date you saved it.\n• Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.\n• 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.\n\nZERO CLOUD. ZERO ACCOUNT. ZERO SUBSCRIPTION.\n• No account, no ads, no analytics, and no tracking SDKs.\n• Nothing in your vault is ever uploaded to our servers or sent to any AI service.\n• Free for your first 25 items. Opening your papers, full-folder PDFs, original file exports, encrypted backup, and restore stay free forever.\n• KeepMyProof Plus is $39.99 once, for life — one payment, no subscription, no renewal. Unlocks unlimited items, custom folders and tags, and date-range PDFs with a cover page.\n\nIMPORTANT NOTICE\nEducational and organizational tool only. Not legal, medical, tax, or VA claim advice. KeepMyProof is not a law firm and is not affiliated with the VA. It does not prepare, file, or judge a claim. Your device's save date is a record of saving, not proof that an event happened.\n\nTerms: https://keepmyproof.com/terms\nPrivacy: https://keepmyproof.com/privacy",
+      "short": "Locked photo vault & dated log. Offline, no cloud account, no sub.",
+      "full": "Keep private copies of photos and papers in a locked, encrypted photo vault on this device — and organize dated records when life gets complicated.\n\nYour vault copies stay inside KeepMyProof. The original stays in your Photos or Gallery app, so delete it there if you want it gone. Lock your vault with a separate 6-digit passcode or biometrics, hide individual folders from the app's home screen, and use your vault offline on this device. The app's icon and name stay visible on your device.\n\nBUILT FOR BOTH A LOCKED PHOTO VAULT & DATED EVIDENCE LOGS\n• Locked photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted vault, then delete the originals from your Photos or Gallery app yourself.\n• Organize photos, files, and notes in seven folders with suggested checklists — plus a Private folder for anything else:\n  - Custody, divorce & co-parenting records\n  - Workplace & HR incident logs\n  - School IEP & special education records\n  - VA disability & service documentation\n  - Estate, executor & family paperwork\n  - Landlord, lease, receipt & warranty records\n• Two dates on every item: write down the date something happened right next to the date you saved it.\n• Clean exports: generate a structured PDF with table of contents, dates, notes, photos, and pages — or export original files anytime.\n• 12-word recovery phrase (self-custody encryption): back up an encrypted copy to your own cloud drive locked by a one-time 12-word recovery phrase — just like a crypto wallet, only you hold the keys. We never see your files and cannot unlock or recover a lost phrase.\n\nNO CLOUD ACCOUNT. NO SUBSCRIPTION.\n• No account, no ads, no analytics, and no tracking SDKs.\n• Nothing in your vault is ever uploaded to our servers or sent to any AI service.\n• Free for your first 25 items. Opening your papers, full-folder PDFs, original file exports, encrypted backup, and restore stay free forever.\n• KeepMyProof Plus is $39.99 once, for life — one payment, no subscription, no renewal. Unlocks unlimited items, custom folders and tags, and date-range PDFs with a cover page.\n\nIMPORTANT NOTICE\nEducational and organizational tool only. Not legal, medical, tax, or VA claim advice. KeepMyProof is not a law firm and is not affiliated with the VA. It does not prepare, file, or judge a claim. Your device's save date is a record of saving, not proof that an event happened.\n\nTerms: https://keepmyproof.com/terms\nPrivacy: https://keepmyproof.com/privacy",
       "swaps": [
         [
           "Hide photos and pictures in a hidden camera roll and locked, encrypted photo vault on this device",
           "Keep private copies of photos and papers in a locked, encrypted photo vault on this device"
         ],
         [
-          "Nothing you keep in KeepMyProof shows up in your main photo gallery or camera roll.",
+          "Your vault copies stay inside KeepMyProof. The original stays in Photos until you remove it: turn on the offer at setup or in Settings and, after you import a photo, it asks whether to remove the original. A removed original stays in Recently Deleted for up to 30 days.",
           "Your vault copies stay inside KeepMyProof. The original stays in your Photos or Gallery app, so delete it there if you want it gone."
         ],
         [
@@ -20,7 +20,7 @@
           "BUILT FOR BOTH A LOCKED PHOTO VAULT & DATED EVIDENCE LOGS"
         ],
         [
-          "• Hidden camera roll & photo vault: move sensitive photos, pictures, and screenshots out of your main gallery into an encrypted private picture vault.",
+          "• Hidden camera roll & photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted private picture vault, and remove the originals from Photos if you choose.",
           "• Locked photo vault: save private copies of sensitive photos, pictures, and screenshots in an encrypted vault, then delete the originals from your Photos or Gallery app yourself."
         ]
       ]
@@ -29,11 +29,11 @@
       "locale": "es-US",
       "title": "KeepMyProof: Photo & Doc Vault",
       "short": "Guarde copias privadas de fotos y documentos. Sin cuenta. 25 gratis.",
-      "full": "Guarde copias privadas de sus fotos y documentos en una bóveda en este dispositivo. El original sigue en su app Fotos o Galería. Bórrelo allí si quiere que desaparezca.\n\nOrganice fotos, archivos y notas en siete carpetas con listas sugeridas, y en la carpeta «Privado» todo lo demás. Anote la fecha en que pasó algo, junto a la fecha en que lo guardó. Haga un PDF, guarde los originales y copie sus documentos cifrados a su nube.\n\nSin cuenta. Sin anuncios. Sin análisis de uso. Gratis para sus primeros 25 documentos. Abrir, hacer PDF de carpetas completas, guardar originales, copiar y restaurar siguen gratis. Plus añade documentos sin límite, carpetas y etiquetas propias y PDF de un rango de fechas con portada.\n\nSolo para información. No es asesoría legal. KeepMyProof no es un bufete ni está afiliado al VA. No prepara, presenta ni evalúa un reclamo.\n\nPlus es un solo pago de por vida: sin suscripción ni renovación.\n\nTérminos de uso: https://keepmyproof.com/es/terminos\nPolítica de privacidad: https://keepmyproof.com/es/privacidad",
+      "full": "Guarde copias privadas de sus fotos y documentos en una bóveda en este dispositivo. El original sigue en su app Fotos o Galería. Bórrelo allí si quiere que desaparezca. El icono y el nombre de la app siguen visibles en su dispositivo.\n\nOrganice fotos, archivos y notas en siete carpetas con listas sugeridas, y en la carpeta «Privado» todo lo demás. Anote la fecha en que pasó algo, junto a la fecha en que lo guardó. Haga un PDF, guarde los originales y copie sus documentos cifrados a su nube.\n\nSin cuenta. Sin anuncios. Sin análisis de uso. Gratis para sus primeros 25 documentos. Abrir, hacer PDF de carpetas completas, guardar originales, copiar y restaurar siguen gratis. Plus añade documentos sin límite, carpetas y etiquetas propias y PDF de un rango de fechas con portada.\n\nSolo para información. No es asesoría legal. KeepMyProof no es un bufete ni está afiliado al VA. No prepara, presenta ni evalúa un reclamo.\n\nPlus es un solo pago de por vida: sin suscripción ni renovación.\n\nTérminos de uso: https://keepmyproof.com/es/terminos\nPolítica de privacidad: https://keepmyproof.com/es/privacidad",
       "swaps": [
         [
-          "Oculte sus fotos y documentos en una bóveda privada en este dispositivo.",
-          "Guarde copias privadas de sus fotos y documentos en una bóveda en este dispositivo. El original sigue en su app Fotos o Galería. Bórrelo allí si quiere que desaparezca."
+          "Oculte sus fotos y documentos en una bóveda privada en este dispositivo. El original sigue en Fotos mientras usted no lo quite: si activa la opción al empezar o en Ajustes, después de importar una foto la app le pregunta si quiere quitar el original. Un original que quite sigue en Eliminado recientemente hasta 30 días. El icono y el nombre de la app siguen visibles en su dispositivo.",
+          "Guarde copias privadas de sus fotos y documentos en una bóveda en este dispositivo. El original sigue en su app Fotos o Galería. Bórrelo allí si quiere que desaparezca. El icono y el nombre de la app siguen visibles en su dispositivo."
         ]
       ]
     },
@@ -41,11 +41,11 @@
       "locale": "zh-CN",
       "title": "KeepMyProof：文件和照片保险箱",
       "short": "把照片和文件的私密副本加密保存在设备上。无需账户，前 25 项免费。",
-      "full": "把您的照片和文件的私密副本保存在这台设备上的保险库里。原图仍在您的 Google 相册或图库应用中。如需删除，请在那里删除。\n\n在美国办理离婚、子女抚养和监护，或处理父母的遗产时，用建议清单整理您已有的文件；保护令等法院文件也可以保存在这里。\n\n用七个文件夹和建议清单整理照片、文件和笔记，其他内容可以放进“私人”文件夹。写下事情发生的日期，旁边是您保存它的日期。可以制作 PDF、保存原始文件，并把加密副本备份到您自己的云盘。\n\n无需账户。没有广告。没有使用分析。前 25 项免费。打开文件、整个文件夹的 PDF、原始文件、备份和恢复始终免费。Plus 提供不限数量的项目、自己的文件夹和标签，以及按日期范围导出并带封面的 PDF。\n\n为住在美国的您而设计，提供简体中文、英文、西班牙文和韩文。IEP 指美国学校的特殊教育计划。\n\n仅供参考，不构成法律建议。KeepMyProof 不是律师事务所，与 VA（美国退伍军人事务部）没有任何关联。它不会准备、提交或评估任何索赔。\n\nPlus 一次付款，终身使用：没有订阅，也不会续订。\n\n使用条款：https://keepmyproof.com/terms\n隐私政策：https://keepmyproof.com/privacy",
+      "full": "把您的照片和文件的私密副本保存在这台设备上的保险库里。原图仍在您的 Google 相册或图库应用中。如需删除，请在那里删除。应用的图标和名称在设备上仍然可见。\n\n在美国办理离婚、子女抚养和监护，或处理父母的遗产时，用建议清单整理您已有的文件；保护令等法院文件也可以保存在这里。\n\n用七个文件夹和建议清单整理照片、文件和笔记，其他内容可以放进“私人”文件夹。写下事情发生的日期，旁边是您保存它的日期。可以制作 PDF、保存原始文件，并把加密副本备份到您自己的云盘。\n\n无需账户。没有广告。没有使用分析。前 25 项免费。打开文件、整个文件夹的 PDF、原始文件、备份和恢复始终免费。Plus 提供不限数量的项目、自己的文件夹和标签，以及按日期范围导出并带封面的 PDF。\n\n为住在美国的您而设计，提供简体中文、英文、西班牙文和韩文。IEP 指美国学校的特殊教育计划。\n\n仅供参考，不构成法律建议。KeepMyProof 不是律师事务所，与 VA（美国退伍军人事务部）没有任何关联。它不会准备、提交或评估任何索赔。\n\nPlus 一次付款，终身使用：没有订阅，也不会续订。\n\n使用条款：https://keepmyproof.com/terms\n隐私政策：https://keepmyproof.com/privacy",
       "swaps": [
         [
-          "把您的照片和文件藏进这台设备上的私密保险库。",
-          "把您的照片和文件的私密副本保存在这台设备上的保险库里。原图仍在您的 Google 相册或图库应用中。如需删除，请在那里删除。"
+          "把您的照片和文件藏进这台设备上的私密保险库。原图会留在“照片”中，直到您移除它：在初次设置或“设置”里开启该选项后，每次导入照片，应用都会询问是否移除原图。移除的原图会在“最近删除”中保留最多 30 天。应用的图标和名称在设备上仍然可见。",
+          "把您的照片和文件的私密副本保存在这台设备上的保险库里。原图仍在您的 Google 相册或图库应用中。如需删除，请在那里删除。应用的图标和名称在设备上仍然可见。"
         ]
       ]
     },
@@ -53,11 +53,11 @@
       "locale": "ko-KR",
       "title": "KeepMyProof: 서류·사진 금고",
       "short": "사진과 서류의 비공개 사본을 암호화해 보관하세요. 계정 없음, 25개 무료.",
-      "full": "사진과 서류의 비공개 사본을 이 기기의 보관함에 저장하세요. 원본은 사진 앱이나 갤러리에 그대로 남아 있어요. 없애려면 그 앱에서 삭제하세요.\n\n미국에서 이혼, 양육권과 양육비, 부모님 상속(프로베이트) 서류와 유언장, 사망증명서를 정리할 때 쓰세요. 폴더마다 흔히 보관하는 서류를 적은 추천 체크리스트가 있습니다.\n\n사진, 파일, 메모를 추천 체크리스트가 있는 일곱 개 폴더에 정리하고, 그 밖의 것은 '개인 보관' 폴더에 두세요. 일이 있었던 날짜를 적어 두면, 저장한 날짜와 나란히 남습니다. PDF를 만들고, 원본 파일을 저장하고, 암호화된 사본을 내 클라우드 드라이브에 백업할 수 있습니다.\n\n계정 없음. 광고 없음. 사용 분석 없음. 처음 25개 항목은 무료입니다. 서류 열기, 폴더 전체 PDF, 원본 저장, 백업과 복원은 계속 무료입니다. Plus는 무제한 항목, 나만의 폴더와 태그, 기간을 정하고 표지를 넣은 PDF를 제공합니다.\n\n미국에 사는 분들을 위해 만들었으며 한국어, 영어, 스페인어, 중국어 간체를 지원합니다. IEP는 미국 학교의 특수교육 계획을 말합니다.\n\n정보 제공용입니다. 법률 자문이 아닙니다. KeepMyProof는 법률 사무소가 아니며 VA(미국 보훈부)와 관련이 없습니다. 청구서를 준비하거나 제출하거나 판단하지 않습니다.\n\nPlus는 한 번 결제로 평생 이용합니다. 구독이 아니며 갱신되지 않습니다.\n\n이용약관: https://keepmyproof.com/terms\n개인정보 처리방침: https://keepmyproof.com/privacy",
+      "full": "사진과 서류의 비공개 사본을 이 기기의 보관함에 저장하세요. 원본은 사진 앱이나 갤러리에 그대로 남아 있어요. 없애려면 그 앱에서 삭제하세요. 앱 아이콘과 이름은 기기에 그대로 보입니다.\n\n미국에서 이혼, 양육권과 양육비, 부모님 상속(프로베이트) 서류와 유언장, 사망증명서를 정리할 때 쓰세요. 폴더마다 흔히 보관하는 서류를 적은 추천 체크리스트가 있습니다.\n\n사진, 파일, 메모를 추천 체크리스트가 있는 일곱 개 폴더에 정리하고, 그 밖의 것은 '개인 보관' 폴더에 두세요. 일이 있었던 날짜를 적어 두면, 저장한 날짜와 나란히 남습니다. PDF를 만들고, 원본 파일을 저장하고, 암호화된 사본을 내 클라우드 드라이브에 백업할 수 있습니다.\n\n계정 없음. 광고 없음. 사용 분석 없음. 처음 25개 항목은 무료입니다. 서류 열기, 폴더 전체 PDF, 원본 저장, 백업과 복원은 계속 무료입니다. Plus는 무제한 항목, 나만의 폴더와 태그, 기간을 정하고 표지를 넣은 PDF를 제공합니다.\n\n미국에 사는 분들을 위해 만들었으며 한국어, 영어, 스페인어, 중국어 간체를 지원합니다. IEP는 미국 학교의 특수교육 계획을 말합니다.\n\n정보 제공용입니다. 법률 자문이 아닙니다. KeepMyProof는 법률 사무소가 아니며 VA(미국 보훈부)와 관련이 없습니다. 청구서를 준비하거나 제출하거나 판단하지 않습니다.\n\nPlus는 한 번 결제로 평생 이용합니다. 구독이 아니며 갱신되지 않습니다.\n\n이용약관: https://keepmyproof.com/terms\n개인정보 처리방침: https://keepmyproof.com/privacy",
       "swaps": [
         [
-          "사진과 서류를 이 기기의 비공개 보관함에 숨기세요.",
-          "사진과 서류의 비공개 사본을 이 기기의 보관함에 저장하세요. 원본은 사진 앱이나 갤러리에 그대로 남아 있어요. 없애려면 그 앱에서 삭제하세요."
+          "사진과 서류를 이 기기의 비공개 보관함에 숨기세요. 원본은 삭제하기 전까지 사진 앱에 남아 있습니다. 처음 설정할 때나 설정에서 이 옵션을 켜면, 사진을 가져온 뒤 원본을 삭제할지 묻습니다. 삭제한 원본은 '최근 삭제된 항목'에 최대 30일 동안 남습니다. 앱 아이콘과 이름은 기기에 그대로 보입니다.",
+          "사진과 서류의 비공개 사본을 이 기기의 보관함에 저장하세요. 원본은 사진 앱이나 갤러리에 그대로 남아 있어요. 없애려면 그 앱에서 삭제하세요. 앱 아이콘과 이름은 기기에 그대로 보입니다."
         ]
       ]
     }
