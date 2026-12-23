@@ -21,7 +21,6 @@ jobs:
       - name: Undo each fix and watch its test go red
         run: python3 proof/mutate-kmp-keep-photos.py | tee mutations.txt && ! grep -E '^(GREEN|BAD)' mutations.txt
   proof:
-    needs: mutations
     runs-on: macos-26
     timeout-minutes: 110
     env:

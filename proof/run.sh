@@ -15,7 +15,7 @@ m() {
 shot() { perl -e 'alarm 60; exec @ARGV or die' xcrun simctl io "$UDID" screenshot "../shots/$1.png" >/dev/null 2>&1 || true; }
 xcrun simctl uninstall "$UDID" com.keepmyproof.app >/dev/null 2>&1 || true
 xcrun simctl keychain "$UDID" reset >/dev/null 2>&1 || true
-xcrun simctl install "$UDID" build/Build/Products/Release-iphonesimulator/KeepMyProof.app
+xcrun simctl install "$UDID" ../build/Build/Products/Release-iphonesimulator/KeepMyProof.app || { echo "NAMED STOP [PROOF_NOT_INSTALLED]"; exit 1; }
 status=0
 m setup && m "$phase" || status=1
 shot "$phase-last-screen"
