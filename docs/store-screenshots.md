@@ -28,7 +28,7 @@ Shots 1–3 sell on their own: a full vault, the photo vault, the folders. No em
 | 5 | Snap it straight into the vault. | Take a photo, pick a file or write a note. | Add (App Store only) |
 | 6 | Find any paper in seconds. | Search every folder at once. | Home search: "receipt" |
 | 7 | One dated PDF, ready to share. | Choose what goes in. Send it to whoever needs it. | Folder PDF |
-| 8 | Locked with Face ID and your own passcode. | A 6-digit passcode only you know. | Lock screen (App Store only) |
+| 8 | Your passcode locks it. Face ID is optional. | A 6-digit passcode only you know. | Lock screen (App Store only) |
 | 9 | Back up with 12 words. | The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive. (BIP39, src/core/crypto.ts) | Backup |
 | 10 | Pay once. No subscription. | Free for your first 25 items · Plus is US$39.99, once · No account · No ads, no analytics · Works offline · 4 languages | Settings |
 
