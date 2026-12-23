@@ -31,6 +31,15 @@ test('Play frames differ only where Android differs; the App Store frames are un
   assert.deepEqual(SHOTS.map(s => frame(s, 'en', false).drop).filter(Boolean), []);
 });
 
+test('no iPad picture calls the iPad a phone, in any language', () => {
+  const said = SHOTS.flatMap(s => ['en', 'es', 'zh', 'ko'].flatMap(l => {
+    const f = frame(s, l, false, true);
+    return [f.head, f.sub, ...(s.why ? s.bullets![l as 'en'] : [])];
+  })).filter(Boolean) as string[];
+  assert.ok(said.length >= 70, `only ${said.length} iPad lines read`);
+  assert.deepEqual(said.filter(t => /phone|teléfono|手机|휴대폰/i.test(t)), []);
+});
+
 test('the Play listing fits Play limits and its description is the approved store listing, word for word', () => {
   const langs = Object.keys(play.listings);
   assert.deepEqual(langs.sort(), ['en', 'es', 'ko', 'zh']);
