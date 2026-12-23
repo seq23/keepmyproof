@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { renderAll, repeatsPhrase } from '../site/build.mjs';
-import { CREDITOR, DEPOSIT, EEOC, FEDERAL_TEEN, KEPT_KEYS, TEEN, hasTable, keptPage, periodText, recordOf, recordText, subtopicTable, workedExample } from '../site/lib/subtopic-facts.mjs';
+import { CREDITOR, DEPOSIT, EEOC, FEDERAL_TEEN, KEPT_KEYS, TEEN, hasTable, keptPage, periodText, recordLines, recordOf, recordText, subtopicTable, workedExample } from '../site/lib/subtopic-facts.mjs';
 import { officialSource } from '../site/lib/gate.mjs';
 import { extractHtmlText } from '../site/lib/html-text.mjs';
 import { STATES } from '../site/lib/states.mjs';
@@ -72,7 +72,10 @@ test('no condition of a record is dropped: the table row, the first line and the
     assert.ok(main(subPage(key)).includes(said), `${at}: the table row says it in full`);
     const answer = /<p class="definition answer">([\s\S]*?)<\/p>/.exec(html)![1];
     assert.ok(main(`<main>${answer}</main>`).includes(claims.whole), `${at}: the opening answer says it in full`);
-    assert.equal(page.split(claims.whole).length > 2, true, `${at}: the facts list says it too`);
+    // The facts list gives every rule and note its own line with its source, each complete without the others.
+    const list = main(`<main>${/<ul class="facts">([\s\S]*?)<\/ul>/.exec(html)![1]}</main>`), lines = recordLines(r);
+    assert.equal(lines.length, r.rules.length + (r.notes?.length ?? 0), at);
+    for (const x of lines) { assert.ok(list.includes(x), `${at}: the facts list says "${x}"`); assert.doesNotMatch(x, /that date|^It |^Neither period/, `${at}: a line that leans on another`); }
     // A title or a neighbour's note carries a number only when the record is one rule with nothing else to say.
     const plain = r.rules.length === 1 && !r.notes && !r.rules[0].label && !r.rules[0].join && !r.rules[0].text;
     if (!plain) { assert.doesNotMatch(titleOf(html), /\d/, `${at}: no number in the title`); assert.equal(claims.near, null, at); }

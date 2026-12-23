@@ -692,7 +692,7 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
           const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), turn = rateTurn(facts, l, today, S);
           const claims = facts.map((f, i) => (turn?.ends.has(i) ? `${f.claim} ${turn.ends.get(i)}` : f.claim));
           // What the opening answer is built from: around a rate change, the two-date line comes first.
-          const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : claims;
+          const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : kept?.answer || claims;
           const tl = [...c.tails(S), ...(va ? [c.vaTail] : [])];
           const h1 = fill(s.titles[l], code, l), title = [...rateTitle(s.data, facts, code, l, today), ...(kept?.title || []), h1, ...((SHORT_TITLES[`${k}/${s.data.subtopic}`] || {})[l] || []).map((t) => fill(t, code, l))];
           const tailDesc = { en: ` From official ${S} sources.`, es: ` Fuentes oficiales de ${S}, Estados Unidos.`, zh: `（美国${S}官方来源）`, ko: ` (미국 ${S} 공식 출처)` }[l];

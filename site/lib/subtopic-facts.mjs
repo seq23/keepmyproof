@@ -44,6 +44,8 @@ function ruleText(r, i, all) {
 }
 /** Every rule and every note of a record, as sentences. Nothing in the record is left out. */
 export const recordText = (rec) => [...rec.rules.map((r, i, all) => sentence(cap(ruleText(r, i, all)))), ...(rec.notes || [])].join(' ');
+/** The same record one rule or note at a time, each complete on its own, for the facts list. */
+export const recordLines = (rec) => [...rec.rules.map((r) => sentence(cap(`${r.label ? `${r.label}: ` : ''}${periodText(r)}`))), ...(rec.notes || [])];
 /** The one period a title may carry: the only rule, with no label, joiner or note that a title would drop. */
 const soleRule = (rec) => (rec.rules.length === 1 && !rec.notes?.length && !rec.rules[0].label && !rec.rules[0].text && rec.rules[0].parts.length === 1 ? rec.rules[0] : null);
 
@@ -160,7 +162,8 @@ const titled = (n, ...wordings) => (n ? wordings.map((w) => `${w}: ${n}`) : []);
 /** A record as facts of the page: the lead line first, each with its official source and the day it was read. */
 const asFacts = (rec, ...claims) => claims.map(([claim, src = rec]) => ({ claim, source_name: src.source_name, source_url: src.source_url, quote: src.quote, verifiedOn: src.checked, stateSpecific: src === rec }));
 const deadlinePage = (what) => ({
-  facts: (rec, S) => asFacts(rec, [`${S} ${what}. ${recordText(rec)}`]),
+  whole: (rec, S) => `${S} ${what}. ${recordText(rec)}`,
+  facts: (rec, S) => asFacts(rec, ...recordLines(rec).map((x, i) => [i ? x : `${S} ${what}. ${x}`])),
   title: (S, rec) => { const r = soleRule(rec); return titled(r && periodText(r), `${S} ${what}`, `${S} ${what.replace(/ (?:return )?deadline$/, '')}`, `${S} ${what.replace(/^security | (?:return )?deadline$/g, '')}`); },
   near: (rec) => { const r = soleRule(rec); return r && periodText(r); },
   example: (rec, day, date) => workedExample(rec, day, date), quote: true,
@@ -198,9 +201,10 @@ export function keptPage(key, code, S, facts, { day, date }) {
   const L = KEPT_LEGAL[key], D = KEPT_DIRECTORY[key];
   if (L) {
     const rec = recordOf(key, code); if (!rec) return null;
-    const own = L.facts(rec, S);
+    const own = L.facts(rec, S), whole = L.whole?.(rec, S) ?? own[0].claim;
     // The record says in full what these older sentences said in part.
-    return { facts: [...own, ...facts.filter((f) => !rec.replaces.some((r) => f.claim.startsWith(r))), ...(L.after?.() || [])], whole: own[0].claim, title: L.title(S, rec), near: L.near(rec), example: L.example?.(rec, day, date) || null, quote: L.quote ? own[0] : null, tool: L.tool };
+    const rest = [...facts.filter((f) => !rec.replaces.some((r) => f.claim.startsWith(r))), ...(L.after?.() || [])];
+    return { facts: [...own, ...rest], whole, answer: [whole, ...rest.map((f) => f.claim)], title: L.title(S, rec), near: L.near(rec), example: L.example?.(rec, day, date) || null, quote: L.quote ? own[0] : null, tool: L.tool };
   }
   return D ? { facts: uniq([...(D.lead?.(facts) || []).filter(Boolean), ...facts]), whole: null, title: D.title(S, facts), near: D.near(facts), example: null, quote: null } : null;
 }
