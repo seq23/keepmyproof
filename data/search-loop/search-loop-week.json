@@ -3,18 +3,18 @@
   "week": "2026-W52",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-23T20:11:54.953Z",
+  "generated_at": "2026-12-24T19:55:49.757Z",
   "state": "off",
   "published": 0,
   "indexed": 1,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 5913,
+  "ai_bot_hits": 5905,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 60,
+  "held_by_cap": 50,
   "redirected": [],
   "cap": {
     "max_live_pages": 27,
@@ -26,8 +26,7 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off",
-    "REFRESH: /questions/how-to-prepare-for-divorce-in-florida/ the page was edited after its draft was saved, so a re-render would undo that edit; left as it is",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -120,7 +119,7 @@
       }
     ],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 0
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -129,7 +128,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 15,
+    "configured": 20,
     "built": [
       {
         "query": "app to document a hostile work environment for hr",
@@ -196,8 +195,28 @@
       {
         "query": "how to keep dated record of missed pickups and co parent texts for lawyer",
         "reason": "on this week's list for BUILD"
+      },
+      {
+        "query": "best move in inspection app for renters with timestamped photos of every room",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "app to keep custody evidence screenshots and dated notes locked on iphone",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "offline photo and document vault app with passcode no account no cloud",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "how to organize medical records and buddy statements for a va disability claim",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "iep binder app for parents to organize school papers and meeting notes",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/51424210973"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/51656815350"
 }
