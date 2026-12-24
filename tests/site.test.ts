@@ -246,6 +246,10 @@ test('each Kindle book companion is at the exact path printed in its book, and e
   const files = render();
   const printed = ['parallel-parenting', 'hostile-work-environment', 'va-disability-rating', '504-plan-iep-meeting', 'what-to-do-when-someone-dies'];
   assert.ok(files['amazon/index.html'], '/amazon/ index is built');
+  // site/ is the web root, so no published page may link "/site/..." (six such links answered 404, 24 Dec 2026).
+  const published = html(files);
+  assert.ok(published.some(([p]) => p.startsWith('questions/')), 'question pages are among the pages read');
+  assert.deepEqual(published.filter(([, s]) => /href="(?:https:\/\/keepmyproof\.com)?\/site\//.test(s)).map(([p]) => p), [], 'pages linking a /site/ address');
   for (const slug of printed) {
     const page = files[fileOf(`/amazon/${slug}/`)];
     assert.ok(page, `/amazon/${slug}/ is built`);
