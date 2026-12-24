@@ -226,9 +226,7 @@ const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
     offer(c, 'saved.kmp', text);
     c.ui.tap('kmp-backupCheck');
     until(() => !existsSync(join(c.sim.gateDir(), 'pick')), 30_000, 'the app to take the saved backup');
-    c.ui.waitFor(els => !byId(els, 'kmp-busy'), 60_000, 'the backup to be read');
-    c.ui.tap('kmp-backupCheck');
-    const r = c.ui.settled(els => !byId(els, 'kmp-busy') && (byId(els, 'kmp-notice')?.text ?? byId(els, 'kmp-error')?.text), 60_000, 'the check of the saved backup')!;
+    const r = c.ui.settled(els => !byId(els, 'kmp-busy') && (byId(els, 'kmp-notice')?.text ?? byId(els, 'kmp-error')?.text), 60_000, 'the check of the saved backup', false);
     if (r !== t('backupDone')) miss(c, `Check the saved backup said "${r}", not "${t('backupDone')}"`);
     return `Back up now made a file the 12 words open holding all 4 items with every file's sha256 as made; Check the saved backup on that file: "${r}"`;
   },

@@ -7,7 +7,7 @@ import { whenActive } from '../src/core/whenActive';
 import { b64, decode, equal, open, phrase, recoveryKey } from '../src/core/crypto';
 import { DEFAULT_ADD_FOLDER, LANGS, LANG_NAME, LOCALE, type Labels, allTags, appFolders, backupNudge, checked, folderLines, homeButtons, launchFolders, parseTags, phoneLang, searchItems, tickedBy, validate, type Item, type Lang } from '../src/core/model';
 import { backupName, dateBoundary, inputDate, inputTime, resolveHappened, showHappened, stampDate } from '../src/core/dates';
-import { backName, folderFoot, planBanner, plusButton, plusPage, upsell } from '../src/core/screens';
+import { backName, folderFoot, planBanner, plusButton, plusPage, savedBackupTap, upsell } from '../src/core/screens';
 import { LockError } from '../src/core/lock';
 import { afterPaint } from '../src/core/paint';
 import { FREE_LIMIT, Vault, mayAdd, newestFirst, type Draft, type Replacement } from '../src/core/vault';
@@ -27,7 +27,7 @@ import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
 import { stateRulesUrl } from '../src/core/stateRules';
-import { Button, Card, Field, LangContext, P, Theme, bodyFont, flushFields, styles, textProps, usePalette, useTyped } from '../src/ui';
+import { Button, Card, Field, LangContext, P, Theme, bodyFont, flushFields, styles, textProps, useLargeText, usePalette, useTyped } from '../src/ui';
 // The simulator/web preview's sample vault (docs/preview.md). Only a build with EXPO_PUBLIC_KMP_PREVIEW=1 bundles it:
 // in every other build this folds to null at build time and src/preview.ts is not in the bundle at all
 // (scripts/bundle-scan.mjs proves it on the exported iOS bundle; the release gate refuses a store build with it set).
@@ -45,6 +45,8 @@ const blankDraft = (folder: string): Draft => ({ folder, checklist:null, kind:'n
 const CONTINUE: Labels = { en: 'Continue in English ›', es: 'Continuar en español ›', zh: '继续使用简体中文 ›', ko: '한국어로 계속하기 ›' };
 export default function App() {
   const palette = usePalette(), insets = useSafeAreaInsets();
+  // Large text: two or three side by side become one above the other (src/core/screens.ts largeText).
+  const large = useLargeText(), row = [styles.row, large && styles.stack], cell = large ? undefined : styles.flex;
   const [lang, setLang] = useState<Lang>(phoneLang(getLocales()[0]));
   // The phone's own word for its biometric unlock fills {bio} in every line (finding 15).
   const [bio, setBio] = useState<BioKind>(bioKind(Platform.OS, []));
@@ -206,7 +208,7 @@ export default function App() {
       {d.link && <Pressable accessibilityRole="button" testID="kmp-store-details" onPress={() => setDetailOpen(true)} hitSlop={12}><P muted>{t('storeDetails')}</P></Pressable>}
       {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card>;
   const storeName = storeFor(Platform.OS);
-  function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
+  function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setCheckData(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 
   }
   function back() {
@@ -373,8 +375,8 @@ export default function App() {
   /** The plan banner (src/core/screens.ts planBanner); with `cta`, a free plan's banner carries the Plus button. */
   const planCard = (cta: boolean) => { if (!vault) return null; const n = vault.snapshot().items.length, b = planBanner(ent.plus, n, FREE_LIMIT);
     return <Card tone={b.tone} id="kmp-plan"><P section id="kmp-count">{t(b.count, { n })}</P><P>{t(b.line, { left: b.left })}</P>{cta && !ent.plus && plusLink()}</Card>; };
-  const legal = <View style={styles.row}><View style={styles.flex}><Button quiet title={t('terms')} onPress={() => void Linking.openURL('https://keepmyproof.com/terms')} /></View>
-    <View style={styles.flex}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
+  const legal = <View style={row}><View style={cell}><Button quiet title={t('terms')} onPress={() => void Linking.openURL('https://keepmyproof.com/terms')} /></View>
+    <View style={cell}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
   const removeSwitch = <Card><P>{t('removeSetting')}</P><P muted>{t('removeSettingHint')}</P><Switch accessibilityLabel={t('removeSetting')} value={removePref === 'ask'}
     onValueChange={v => void run(async () => { const next: RemovePref = v ? 'ask':'never'; await device.removePrefStore.write(next); setRemovePref(next); })} /></Card>;
   let body: React.ReactNode;
@@ -400,7 +402,7 @@ export default function App() {
     <P muted>{t('wrongGuesses')}</P></>;
   else if (screen === 'phrase') body = <>{wordsMode === 'setup' && <P muted>{t('step3')}</P>}<P heading>{t('recovery')}</P><P>{t('loss')}</P><P>{t('writeWords')}</P>
     {/* Numbered 1 to 12 in two columns, read down then across like a list on paper (finding 5). */}
-    <Card><View style={[styles.row,{ gap:16 }]}>{[0, 6].map(start => <View key={start} style={[styles.flex,{ gap:6 }]}>
+    <Card><View style={[row,{ gap:large ? 6 : 16 }]}>{[0, 6].map(start => <View key={start} style={[cell,{ gap:6 }]}>
       {words.split(' ').slice(start, start + 6).map((w, n) => <Text key={n} {...textProps(lang)} style={{ color:palette.fg, fontSize:17, lineHeight:24, fontFamily:bodyFont(lang, true) }}>
         <Text style={{ color:palette.muted, fontSize:13, fontFamily:bodyFont(lang) }}>{start + n + 1}.  </Text>{w}</Text>)}</View>)}</View></Card>
     <Button quiet title={t('copyWords')} onPress={() => void Share.share({ message: words.split(' ').map((w, n) => `${n + 1}. ${w}`).join('\n') }).catch(() => {})} />
@@ -458,7 +460,7 @@ export default function App() {
     {/* Each tile starts an add of that kind, asking which folder (finding 12). */}
     <View style={styles.tiles}>{([['page','keepLetters','file'],['phone','keepTexts','photo'],['receipt','keepBills','photo'],['camera','keepPhotos','photo'],['calendar','keepNotes','note'],['medical','keepSchool','file']] as [GlyphName, StringKey, Draft['kind']][])
       .map(([g,key,kind]) => <Pressable key={key} accessibilityRole="button" accessibilityLabel={t(key)} disabled={busy} onPress={() => addTo(DEFAULT_ADD_FOLDER, kind)}
-        style={({ pressed }) => [styles.tile,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Text {...textProps(lang)} style={{ color:palette.fg, fontSize:12, lineHeight:16, textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Text></Pressable>)}</View>
+        style={({ pressed }) => [styles.tile, large && styles.tileWide,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Text {...textProps(lang)} style={{ color:palette.fg, fontSize:12, lineHeight:16, textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Text></Pressable>)}</View>
     <P section>{t('home')}</P>
     {homeButtons(state).map(b => b.kind === 'folder'
       ? <BigButton key={b.id} id={`kmp-folder-${b.id}`} glyph={b.own ? 'folder' : folderGlyph[b.id] ?? 'folder'} title={folderName(b.id)} go={t('open')} disabled={busy}
@@ -505,7 +507,7 @@ export default function App() {
     {/* Which folder: asked on every add and change, starting from the neutral one (findings 1, 7). */}
     <P section>{t('whichFolder')}</P>
     {shownFolders.map(f => <Button quiet key={f.id} checked={draft.folder === f.id} title={`${draft.folder === f.id ? '✓':'○'} ${folderName(f.id)}`} onPress={() => { setFolder(f.id); setDraft(d => ({...d,folder:f.id,checklist:null})); }} />)}
-    {!editing && <View style={styles.row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={styles.flex}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { leavePicked(); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
+    {!editing && <View style={row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={cell}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { leavePicked(); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
     {draft.kind !== 'note' && <>{!editing && draft.kind === 'photo' && btn('takePhoto', doRun(snap, 'workingCamera'))}
       {!editing && btn(draft.kind === 'photo' ? 'pickPhoto':'pick', doRun(() => pick(false), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}
       {editing && btn('replaceFile', doRun(() => pick(true), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}{editing && replacement && <P muted>{t('replaceKept')}</P>}
@@ -567,9 +569,11 @@ export default function App() {
     {btn('backUp', doRun(async () => { const data = vault.backup(await device.backupKey());
       await share(() => files.shareBytes(data, backupName(new Date()), 'application/octet-stream')); setBackupShared(true); }), false, nudge !== 'check')}
     <P muted>{t('backupCheckHint')}</P>{btn('backupCheck', doRun(async () => {
-      try { if (checkData) { await vault.checkBackup(checkData,await device.backupKey());setCheckData(null);setBackupFailed(false);setBackupShared(false);setNotice(t('backupDone')); } else setCheckData(await files.pickBackup()); }
+      try { await savedBackupTap({ held:checkData, pick:files.pickBackup, unlocked:() => vaultRef.current === vault, hold:setCheckData,
+        check:async data => { await vault.checkBackup(data,await device.backupKey());setBackupFailed(false);setBackupShared(false);setNotice(t('backupDone')); } }); }
       catch(e) { setBackupFailed(true);throw e; }
     }), false, nudge === 'check')}
+    {checkData !== null && <Card tone="gold" id="kmp-backup-chosen"><P>{t('backupChosen')}</P></Card>}
     <Card><P>{t('recovery')}</P><P muted>{t('confirmed')}</P>{btn('renewWords', () => { setCurrentCode(''); navigate('renew'); })}</Card><P heading>{t('newPhone')}</P><P>{t('restoreHint')}</P><P muted>{t('loss')}</P>
     {btn('restore', () => {setRestoreData(null);setWordInput('');navigate('restore');})}<P muted>{t('restoreSafety')}</P></>;
   else if (screen === 'settings') body = <><P heading>{t('settings')}</P><P muted>{t('noAnalytics')}</P>
@@ -663,7 +667,7 @@ export default function App() {
     {/* "Working…" floats over the top of the screen instead of pushing it down as she taps (finding 16). */}
     {busy && <View pointerEvents="none" style={[styles.busy,{ top:insets.top + 8 }]}><View style={[styles.busyPill,{ backgroundColor:palette.card, borderColor:palette.line }]}><P muted id="kmp-busy">{t(busyLabel)}</P></View></View>}
     {vault && ['home','backup','settings'].includes(screen) && <View testID="kmp-tabs" style={[styles.tabs,{backgroundColor:palette.card}]}>
-      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
+      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet fixed id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
     </View>}
   </SafeAreaView></LangContext.Provider></Theme.Provider>;
 }
@@ -686,11 +690,11 @@ const isPicture = (i: Item) => !!i.bytes && (i.kind === 'photo' || !!i.mime?.sta
 function BigButton({ glyph, title, sub, go, tag, dashed, disabled, onPress, id }: {
   id?: string; glyph: GlyphName; title: string; sub: string; go: string; tag?: string; dashed?: boolean; disabled?: boolean; onPress: () => void;
 }) {
-  const c = React.useContext(Theme), lang = React.useContext(LangContext), tp = textProps(lang);
+  const c = React.useContext(Theme), lang = React.useContext(LangContext), tp = textProps(lang), large = useLargeText();
   return <Pressable testID={id} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.big, { backgroundColor:c.card, borderColor: dashed ? c.muted : c.ok, borderStyle: dashed ? 'dashed' : 'solid', opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
+    style={({ pressed }) => [styles.big, large && styles.bigStacked, { backgroundColor:c.card, borderColor: dashed ? c.muted : c.ok, borderStyle: dashed ? 'dashed' : 'solid', opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <Glyph name={glyph} size={44} />
-    <View style={styles.flex}><Text {...tp} style={{ color:c.fg, fontSize:16, lineHeight:22, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Text>
+    <View style={large ? undefined : styles.flex}><Text {...tp} style={{ color:c.fg, fontSize:16, lineHeight:22, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Text>
       <Text {...tp} style={{ color:c.muted, fontSize:13, lineHeight:18, fontFamily:bodyFont(lang) }}>{sub}</Text></View>
     <Text style={{ color:c.ok, fontSize:15, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{go}</Text>
   </Pressable>;

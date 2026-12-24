@@ -4,13 +4,23 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { stops, DEVICE_CHECKS, SIMULATOR_CHECKS, PURCHASE_CHECK, knownHere } from '../scripts/release-gate.mjs';
 import { record, recordPurchase, recordWaiver } from '../scripts/device-gate/record.mjs';
 
 const now = Date.parse('2026-11-28T12:00:00Z');
+// A copy of the repo for a real-path test. Each is about 145 MB and filled the Mac's disk (24 Dec 2026), so the test
+// that made it removes it when it ends, pass or fail.
+const copies: string[] = [];
+function repoCopy(t: { after: (fn: () => void) => void }, prefix: string) {
+  const dir = mkdtempSync(join(tmpdir(), prefix));
+  copies.push(dir);
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
+  return dir;
+}
 const result = (over: Record<string, string> = {}) => ({ device: 'iPhone 17 Simulator, iOS-26-5', commit: 'abc',
   checks: Object.fromEntries([...DEVICE_CHECKS, 'store-build-smoke'].map(c => [c, { result: over[c] ?? (c === PURCHASE_CHECK ? 'testflight' : 'pass'), evidence: 'e' }])) });
 const simRecord = (version = '1.0') => record(result(), { run: 'r', version });
@@ -81,9 +91,8 @@ test('the upload stage neither raises nor clears the purchase stop on Open Loops
 
 // The real commands, on a copy of the repo's files with a Simulator-only record: the EAS hook on the testflight
 // profile does not stop on the purchase, and `npm run submit-gate` does.
-test('real path: the EAS TestFlight hook passes the purchase by; submit-gate refuses it, then clears on the right build', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'kmp-gate-'));
-  for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
+test('real path: the EAS TestFlight hook passes the purchase by; submit-gate refuses it, then clears on the right build', (t) => {
+  const dir = repoCopy(t, 'kmp-gate-');
   writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(simRecord(shipping)));
   const env = { ...process.env, EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY: 'appl_x', EXPO_PUBLIC_KMP_REVENUECAT_ANDROID_KEY: 'goog_x', BOSS_OPEN_LOOPS_TOKEN: '' } as NodeJS.ProcessEnv;
   delete env.EXPO_PUBLIC_KMP_PREVIEW;
@@ -127,9 +136,8 @@ test('the recorder refuses a waiver without her words, a build or a date', () =>
   assert.throws(() => recordWaiver(null, { build: '14', by: 'yes', date: '2026-11-29', version: '1.0' }), /SIMULATOR_GATE_NOT_RECORDED/);
 });
 
-test('real path: submit-gate prints the waiver loudly for its build and still refuses any other build', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'kmp-waiver-'));
-  for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
+test('real path: submit-gate prints the waiver loudly for its build and still refuses any other build', (t) => {
+  const dir = repoCopy(t, 'kmp-waiver-');
   writeFileSync(join(dir, 'release/device-gate.json'), JSON.stringify(simRecord(shipping)));
   const env = { ...process.env, EXPO_PUBLIC_KMP_REVENUECAT_IOS_KEY: 'appl_x', EXPO_PUBLIC_KMP_REVENUECAT_ANDROID_KEY: 'goog_x', BOSS_OPEN_LOOPS_TOKEN: '' } as NodeJS.ProcessEnv;
   delete env.EXPO_PUBLIC_KMP_PREVIEW;
@@ -145,4 +153,9 @@ test('real path: submit-gate prints the waiver loudly for its build and still re
   assert.equal(other.code, 2, other.out);
   assert.match(other.out, /NAMED STOP \[TESTFLIGHT_PURCHASE_UNRECORDED\]/);
   assert.doesNotMatch(other.out, /owner waiver: "/);
+});
+
+test('the repo copies the tests above made are gone when they end', () => {
+  assert.equal(copies.length, 2);
+  assert.deepEqual(copies.filter(d => existsSync(d)), []);
 });

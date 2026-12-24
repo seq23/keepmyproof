@@ -975,6 +975,12 @@ export const strings = {
     "✓ 您的备份已恢复，每个文件都已检查。",
     "✓ 백업을 복원했고 모든 파일을 확인했어요."
   ],
+  "backupChosen": [
+    "Backup chosen. Tap “Check the saved backup” again to check it.",
+    "Copia elegida. Toque «Comprobar la copia guardada» otra vez para comprobarla.",
+    "备份已选好。再点一次“检查已保存的备份”即可检查。",
+    "백업을 골랐어요. ‘저장한 백업 확인’을 다시 눌러 확인하세요."
+  ],
   "backupDone": [
     "✓ Backup checked.",
     "✓ Copia comprobada.",
