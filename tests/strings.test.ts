@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { factKey } from '../site/lib/gate.mjs';
 import { strings, copy, type StringKey } from '../src/strings';
 import { LANGS, LOCALE, launchFolders, phoneLang, type Labels } from '../src/core/model';
 import topics from '../topics.json';
@@ -103,4 +105,19 @@ test('release gate: no string an iPad shows says phone (app strings and App Stor
   const found = await stops({ env: {}, version: '1.0.0', readJson: () => null, probe: async () => 200, supportEmail: 'help@keepmyproof.com', mx: async () => 1,
     readText: (f: string) => f === 'src/strings.ts' ? planted : read(f) });
   assert.ok(found.some((s: { code: string }) => s.code === 'PHONE_WORDING'));
+});
+
+test('the buy screen\'s law figures stay true: each has its state law on our own checked list', () => {
+  // plusLets says "up to 3 times" a deposit and "up to 3 years" for overtime. Take the line out if these go.
+  for (const l of LANGS) assert.equal((copy(l)('plusLets').match(/3/g) ?? []).length, 2, l);
+  const checked = (folder: string, topic: string, quote: string) => {
+    const fact = JSON.stringify(JSON.parse(readFileSync(`site/data/facts/${folder}/${topic}.json`, 'utf8'))).includes(quote);
+    assert.ok(fact, `${folder}: "${quote}" is still a listed fact`);
+    const keys = JSON.parse(readFileSync(`site/data/verified/${folder}.json`, 'utf8')).facts;
+    return (url: string, whole: string) => assert.ok(keys[factKey({ source_url: url, quote: whole })], `${folder}: read on ${url}`);
+  };
+  const deposit = 'the tenant has an action of up to threefold of the withheld amount, plus reasonable attorney\'s fees';
+  checked('tenant', 'security-deposit-return-deadline', deposit)('https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=grp&section=8-203&enactments=false', deposit);
+  const wages = 'If you have not been paid at least minimum wage or you have not been paid overtime, you may file a complaint up to 3 years from the date of the alleged violation.';
+  checked('workplace', 'unpaid-wages-and-final-paycheck', wages)('https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint', wages);
 });

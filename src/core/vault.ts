@@ -74,7 +74,8 @@ export class Vault {
       if (folder !== undefined) item.folder = folder;
       if (file) Object.assign(item, { filename: file.filename, mime: file.mime, bytes: file.bytes, sha256: hash(unb64(file.bytes)) });
       if (item.checklist) delete s.ticks[`${item.folder}/${item.checklist}`];
-    });
+      // A replacement file waits beside the vault until now (src/core/pending.ts): saved and no longer waiting, or neither.
+    }, !!change.file);
   }
   /** New recovery words make every earlier backup the old words' backup: the check is cleared so the
    *  app asks for a new backup. */

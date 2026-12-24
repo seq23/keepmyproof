@@ -206,3 +206,92 @@ test('a save that finishes after a lock does not leave the same photos ready to 
   assert.ok(save.indexOf('leavePicked()') > 0 && save.indexOf('leavePicked()') < save.indexOf('vaultRef.current !== vault'));
   assert.match(save, /resume\.current = 'folder'/);
 });
+
+const typed: pending.HeldForm = { item: null, folder: 'tenant-repairs-deposit', checklist: 'leak', kind: 'photo', title: 'Kitchen ceiling',
+  note: 'Landlord texted back 3 May', date: '05/03/2026', time: '9:15 AM', unknown: false, tags: 'leak, kitchen' };
+
+test('the name, date and note typed beside a photo survive the app being closed, sealed on the disk', async () => {
+  const first = phone(); await first.store();
+  await first.held.hold({ folder: typed.folder, photos: [photo(1)], unread: [] });
+  await first.held.holdForm(typed);
+  for (const r of first.rows()) assert.doesNotMatch(r.ciphertext, /Kitchen|Landlord|05\/03|tenant/);
+  const again = phone(first.disk, first.keychain); await again.store();
+  const found = plain(await again.held.find());
+  assert.deepEqual(found.form, typed);
+  assert.deepEqual(found.held.photos, [photo(1)]);
+  // Choosing other photos does not cost what was typed, and taking the form off leaves the photos.
+  await again.held.hold({ folder: typed.folder, photos: eight, unread: [] });
+  assert.deepEqual(plain(await again.held.find()).form, typed);
+  await again.held.holdForm(null);
+  const left = plain(await again.held.find());
+  assert.equal(left.form, undefined); assert.equal(left.held.photos.length, 8); assert.equal(left.lost, false);
+});
+
+test('a note typed with no photo comes back too, and Cancel lets it go', async () => {
+  const p = phone(); await p.store();
+  await p.held.holdForm({ ...typed, kind: 'note' });
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: false, form: { ...typed, kind: 'note' } });
+  await p.held.drop();
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: false });
+});
+
+test('a replacement file chosen while changing an item comes back with the item it is for', async () => {
+  const p = phone(); await p.store();
+  await p.held.holdForm({ ...typed, item: 'item-1' });
+  await p.held.hold({ folder: typed.folder, photos: [photo(2)], unread: [], item: 'item-1' });
+  const found = plain(await p.held.find());
+  assert.equal(found.held.item, 'item-1'); assert.equal(found.form.item, 'item-1'); assert.deepEqual(found.held.photos, [photo(2)]);
+});
+
+test('typing that cannot be opened again is said once, never read as nothing there', async () => {
+  const p = phone(); await p.store();
+  await p.held.holdForm(typed);
+  p.disk.prepare("UPDATE held SET ciphertext = 'broken' WHERE slot = -3").run();
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: true });
+  assert.deepEqual(plain(await p.held.find()), { held: null, lost: false });
+});
+
+test('a saved item takes what was typed and the replacement off the waiting list in the same step', async () => {
+  const p = phone(); const store = await p.store();
+  const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
+  await p.held.holdForm(typed);
+  const first = photo(1);
+  const id = await vault.add(draft({ folder: 'tenant-repairs-deposit', kind: 'photo', filename: first.filename, mime: first.mime, bytes: first.bytes }), false);
+  assert.equal(p.rows().length, 0, 'the typed form went with the save');
+  const edited = { title: 'New', note: '', happenedOn: null, checklist: null, tags: [], folder: 'tenant-repairs-deposit' };
+  await p.held.hold({ folder: edited.folder, photos: [photo(2)], unread: [], item: id });
+  await p.held.holdForm({ ...typed, item: id });
+  // A save the disk refuses keeps both.
+  p.state.failOn = /INTO vault|UPDATE vault/;
+  const { filename, mime, bytes } = photo(2);
+  await assert.rejects(vault.edit(id, { ...edited, file: { filename, mime, bytes } }, true, false), /disk/);
+  p.state.failOn = null;
+  assert.equal(p.rows().length, 3);
+  await vault.edit(id, { ...edited, file: { filename, mime, bytes } }, true, false);
+  assert.equal(p.rows().length, 0);
+  assert.equal(vault.snapshot().items[0].filename, filename);
+});
+
+test('Erase everything also erases what was typed', async () => {
+  const p = phone(); const store = await p.store();
+  await p.held.holdForm(typed); await store.erase();
+  assert.equal(p.rows().length, 0);
+});
+
+test('the Add screen keeps typing before the lock, brings it back after the unlock, and writes none while saving', () => {
+  assert.match(app, /if \(state === 'background' && vaultRef\.current\) \{ keepFormRef\.current\(\); lock\(\); \}/);
+  assert.match(between('function keepForm()', 'const keepFormRef'), /saving\.current\) return;/);
+  const save = between('async function saveDraft', 'async function pick(');
+  assert.ok(save.indexOf('saving.current = true') < save.indexOf('vault.edit(') && /finally \{ saving\.current = false; \}/.test(save));
+  const back = between('async function bringBack()', 'function leavePicked');
+  assert.match(back, /found\.form/); assert.match(back, /if \(form\.current \|\| !vaultRef\.current\) return;/);
+  // Tapping another kind lets the photos go, not the name and date.
+  assert.match(app, /onPress=\{\(\) => \{ leavePicked\(true\); setDraft\(d => \(\{\.\.\.d,kind,/);
+  assert.match(between('async function accept(', 'function show('), /unread: \[\], item: itemId \}\)/);
+});
+
+test('the recovery words typed on Restore wait out Android\'s file screen, off the box the lock screen shares', () => {
+  assert.match(between('btn(\'restoreChoose\'', '</>'), /wordsAside\.current = vault \? wordInputNow\(\) : ''[\s\S]*finally \{ if \(vaultRef\.current\) wordsAside\.current = ''; \}/);
+  assert.match(between('const acceptVault', 'function lock()'), /setWordInput\(resume\.current === 'restore' \? wordsAside\.current : ''\); wordsAside\.current = '';/);
+  assert.doesNotMatch(between('function lock() {', '\n  useEffect('), /wordsAside/);
+});
