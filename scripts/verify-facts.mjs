@@ -10,11 +10,15 @@
 // read by then is a fetch error like any other, and the run exits 3 = NAMED STOP [TIME_LIMIT].
 // Exit 0 = manifests written and at least one state page publishable; 2 = NAMED STOP [NO_FACTS] or
 // [NOTHING_VERIFIED]. --keep-on-fetch-error (the weekly refresh) keeps a fact's previous check date
-// when its source cannot be fetched at all, so one flaky government server does not unpublish pages;
-// a page that answers and no longer has the quote always drops the fact.
+// when its source cannot be read, so one flaky government server does not unpublish pages; a page that
+// answers and no longer has the quote always drops the fact.
+// Each source is asked once, plainly, as what we are. A page that refuses that is never asked again posing
+// as a browser (owner's side, 24 Dec 2026): it goes on the list "COULD NOT READ, OPEN BY HAND" with its
+// address, and is counted there and nowhere else, never as checked. After someone has opened it and seen
+// the quote, they put that day on the fact in site/data/verified/<folder>.json; the next run keeps it.
 // A run that reads no source at all writes nothing: NAMED STOP [NOTHING_READ], exit 2 (3 if the time
 // limit is why), so an outage never looks like a passed check and never drops or deletes a fact.
-import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
+import { appendFileSync, readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFile, execFileSync } from 'node:child_process';
@@ -26,16 +30,13 @@ const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 export const FOLDERS = ['divorce', 'workplace', 'va', 'executor', 'iep', 'tenant'];
 // KMP_FACTS_DIR / KMP_VERIFIED_DIR: preview a research branch's files without touching the repo's.
 const FACTS_DIR = process.env.KMP_FACTS_DIR || join(ROOT, 'site', 'data', 'facts'), OUT_DIR = process.env.KMP_VERIFIED_DIR || join(ROOT, 'site', 'data', 'verified');
-const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36 KeepMyProof-fact-check';
 
-/** Fetch a source as text. Some hosts (dol.gov) refuse a browser User-Agent and some states (CO, KY, ME,
- * MI, VT) refuse plain curl, so: plain `curl -sL` first, then a browser User-Agent on any 4xx or failure,
- * then Node fetch. PDFs go through pdftotext when installed. */
+/** Fetch a source as text: one plain `curl -sL`. PDFs go through pdftotext when installed. */
 // Never execFileSync here: it blocks the event loop, so "concurrent" reads ran one at a time and the
 // weekly run passed its 40-minute limit (run 50876397695, 21 Dec 2026).
 const execFileAsync = promisify(execFile);
-async function curl(url, ua, signal) {
-  const args = ['-sL', '--max-time', '30', '-o', '-', '-w', '\n%{http_code}', ...(ua ? ['-A', ua] : []), url];
+async function curl(url, signal) {
+  const args = ['-sL', '--max-time', '30', '-o', '-', '-w', '\n%{http_code}', url];
   const { stdout: out } = await execFileAsync('curl', args, { encoding: 'buffer', maxBuffer: 64 << 20, timeout: 40000, signal });
   const cut = out.lastIndexOf(0x0a), code = Number(out.subarray(cut + 1).toString());
   return { code, body: out.subarray(0, cut) };
@@ -56,19 +57,13 @@ export function notThePage(code, body) {
   return null;
 }
 export async function fetchSourceText(url, { signal } = {}) {
-  const tried = [];
-  for (const ua of [null, UA]) {
-    signal?.throwIfAborted();
-    try { const r = await curl(url, ua, signal), why = notThePage(r.code, r.body); tried.push(`curl${ua ? '+UA' : ''} ${r.code}${why && !why.startsWith('HTTP') ? ` ${why}` : ''}`); if (!why) return asText(r.body); }
-    catch (e) { tried.push(`curl${ua ? '+UA' : ''} ${String(e.message).slice(0, 40)}`); }
-  }
-  try {
-    const r = await fetch(url, { headers: { 'user-agent': UA, accept: 'text/html,application/xhtml+xml,application/pdf;q=0.9,*/*;q=0.8' }, redirect: 'follow', signal: AbortSignal.any([AbortSignal.timeout(30000), ...(signal ? [signal] : [])]) });
-    const body = Buffer.from(await r.arrayBuffer()), why = notThePage(r.status, body);
-    tried.push(`fetch ${r.status}${why && !why.startsWith('HTTP') ? ` ${why}` : ''}`);
-    if (!why) return asText(body);
-  } catch (e) { tried.push(`fetch ${e.message}`); }
-  throw Error(`FETCH_FAILED ${tried.join(', ')}`);
+  signal?.throwIfAborted();
+  let r;
+  try { r = await curl(url, signal); }
+  catch (e) { throw Error(`FETCH_FAILED no answer (curl ${e.code ?? String(e.message).slice(0, 40)})`); }
+  const why = notThePage(r.code, r.body);
+  if (why) throw Error(`FETCH_FAILED ${why.startsWith('HTTP') ? why : `HTTP ${r.code} ${why}`}`);
+  return asText(r.body);
 }
 function pdfText(buf) {
   try { return execFileSync('pdftotext', ['-q', '-', '-'], { input: buf, maxBuffer: 64 << 20, timeout: 30000 }).toString('utf8'); }
@@ -84,6 +79,8 @@ function limit(max) {
     try { return await job(); } finally { const next = waiting.shift(); if (next) next(); else free++; }
   };
 }
+/** True when a source could not be read for a reason of its own, not because the run ran out of time. */
+const byHand = (e) => !e.startsWith(TIME_LIMIT);
 const TIME_LIMIT = 'FETCH_FAILED TIME_LIMIT not read before the run\'s total time limit';
 /** `fetchText` held to `concurrency` reads at once, `perHost` of them on one server, and none once
  * `signal` (the run's total time limit) has fired. A host's queue never holds another host's slot. */
@@ -112,7 +109,8 @@ export function readFactsFiles(folders = FOLDERS) {
 
 /**
  * The verification itself, with the fetcher injected (tests pass a fake one).
- * Returns per folder { facts: { key: date }, stops: [line], pages: n }.
+ * Returns per folder { facts: { key: date }, stops: [line], pages: n, checked: n, byHand: { address: { why, facts: n, last } } }.
+ * checked counts only facts whose source was read in this run; last is the oldest date still shown from that address.
  */
 export async function verifyFacts(files, { fetchText = fetchSourceText, today = new Date().toISOString().slice(0, 10), previous = {}, keepOnFetchError = false, concurrency = 10, perHost = 2, signal } = {}) {
   const result = {}, pageCache = new Map(), fetcher = politeFetcher(fetchText, { concurrency, perHost, signal });
@@ -121,7 +119,7 @@ export async function verifyFacts(files, { fetchText = fetchSourceText, today = 
   const urls = [...new Set(files.flatMap(({ data }) => Object.values(data.states || {}).flatMap((s) => (s.facts || []).map((f) => f.source_url)).filter(Boolean)))];
   await Promise.all(urls.map(getText));
   for (const { folder, file, data } of files) {
-    const r = (result[folder] ||= { facts: {}, stops: [], pages: 0, checked: 0 });
+    const r = (result[folder] ||= { facts: {}, stops: [], pages: 0, checked: 0, byHand: {} });
     const prev = previous[folder]?.facts || {};
     if (data.folder !== folder) r.stops.push(`NAMED STOP [FILE_FOLDER_MISMATCH] ${file}: folder is "${data.folder}"`);
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.subtopic || '')) { r.stops.push(`NAMED STOP [FILE_SUBTOPIC] ${file}: subtopic "${data.subtopic}" is not kebab-case`); continue; }
@@ -132,15 +130,20 @@ export async function verifyFacts(files, { fetchText = fetchSourceText, today = 
       if (!STATES[code]) { r.stops.push(`NAMED STOP [UNKNOWN_STATE] ${where}`); continue; }
       let ok = 0;
       for (const [n, f] of (entry.facts || []).entries()) {
-        r.checked++;
         const problems = factProblems(f);
         if (problems.length) { for (const [c, d] of problems) r.stops.push(`NAMED STOP [${c}] ${where}#${n + 1}: ${d}`); continue; }
         const key = factKey(f), page = await getText(f.source_url);
         if (page.e) {
-          if (keepOnFetchError && prev[key]) { r.facts[key] = prev[key]; ok++; r.stops.push(`NAMED NOTE [FETCH_FAILED_KEPT] ${where}#${n + 1}: ${page.e} (kept from ${prev[key]})`); }
+          const kept = keepOnFetchError ? prev[key] : undefined;
+          if (byHand(page.e)) {
+            const h = (r.byHand[f.source_url] ||= { why: page.e.replace('FETCH_FAILED ', ''), facts: 0, last: null });
+            h.facts++; if (kept && (!h.last || kept < h.last)) h.last = kept;
+          }
+          if (kept) { r.facts[key] = kept; ok++; r.stops.push(`NAMED NOTE [FETCH_FAILED_KEPT] ${where}#${n + 1}: ${page.e}${byHand(page.e) ? `; open by hand: ${f.source_url}` : ''} (kept from ${kept})`); }
           else r.stops.push(`NAMED STOP [FETCH_FAILED] ${where}#${n + 1}: ${f.source_url} ${page.e}`);
           continue;
         }
+        r.checked++;
         if (!quoteOnPage(f.quote, page.t)) { r.stops.push(`NAMED STOP [QUOTE_NOT_ON_PAGE] ${where}#${n + 1}: ${f.source_url}`); continue; }
         r.facts[key] = today; ok++;
       }
@@ -152,6 +155,17 @@ export async function verifyFacts(files, { fetchText = fetchSourceText, today = 
   return result;
 }
 
+/** The addresses a person has to open, one line each; the same address under two folders is one address. */
+export function handList(results) {
+  const all = new Map();
+  for (const r of results) for (const [url, h] of Object.entries(r.byHand)) {
+    const x = all.get(url); if (!x) { all.set(url, { ...h }); continue; }
+    x.facts += h.facts; if (h.last && (!x.last || h.last < x.last)) x.last = h.last;
+  }
+  const lines = [...all].sort(([a], [b]) => a.localeCompare(b)).map(([url, h]) => `- ${url} (${h.why}; ${h.facts} fact${h.facts === 1 ? '' : 's'}, ${h.last ? `last read ${h.last}` : 'never read, not published'})`);
+  return [`COULD NOT READ, OPEN BY HAND: ${all.size} address${all.size === 1 ? '' : 'es'}, not checked in this run`, ...lines];
+}
+
 async function main() {
   const args = process.argv.slice(2), only = args.includes('--folder') ? [args[args.indexOf('--folder') + 1]] : FOLDERS;
   const files = readFactsFiles(only);
@@ -159,38 +173,53 @@ async function main() {
   const previous = Object.fromEntries(only.map((f) => [f, existsSync(join(OUT_DIR, `${f}.json`)) ? JSON.parse(readFileSync(join(OUT_DIR, `${f}.json`), 'utf8')) : {}]));
   let reads = 0, unread = 0;
   const reading = async (url, opts) => { const text = await fetchSourceText(url, opts); reads++; return text; };
-  const signal = AbortSignal.timeout(Number(process.env.KMP_FACTS_TIME_LIMIT_MS) || 25 * 60_000), get = politeFetcher(reading, { signal }), started = Date.now();
+  const signal = AbortSignal.timeout(Number(process.env.KMP_FACTS_TIME_LIMIT_MS) || 25 * 60_000), started = Date.now();
+  const keepOnFetchError = args.includes('--keep-on-fetch-error');
   // Nothing is written until every source has been tried: a run that read none writes nothing.
   const manifests = [];
   // Federal facts the free tools use (site/data/tool-facts.json): same checks, one manifest. Read first,
-  // so the run's time limit (which has no kept-from-last-week rule for these) does not fall on them.
-  const toolFile = join(ROOT, 'site', 'data', 'tool-facts.json');
+  // so the run's time limit does not fall on them.
+  const toolFile = join(ROOT, 'site', 'data', 'tool-facts.json'), hand = [];
   if (only === FOLDERS && existsSync(toolFile)) {
-    const facts = JSON.parse(readFileSync(toolFile, 'utf8')).facts || [], ok = {}, stops = [];
+    const facts = JSON.parse(readFileSync(toolFile, 'utf8')).facts || [], ok = {}, stops = [], byHandTools = {}, get = politeFetcher(reading, { signal });
+    const was = existsSync(join(OUT_DIR, 'tools.json')) ? JSON.parse(readFileSync(join(OUT_DIR, 'tools.json'), 'utf8')).facts : {};
+    let checked = 0;
     for (const f of facts) {
-      const p = factProblems(f);
+      const p = factProblems(f), key = factKey(f);
       if (p.length) { stops.push(`NAMED STOP [${p[0][0]}] tools/${f.id}: ${p[0][1]}`); continue; }
-      try { if (quoteOnPage(f.quote, await get(f.source_url))) ok[factKey(f)] = new Date().toISOString().slice(0, 10); else stops.push(`NAMED STOP [QUOTE_NOT_ON_PAGE] tools/${f.id}`); }
-      catch (e) { stops.push(`NAMED STOP [FETCH_FAILED] tools/${f.id}: ${e.message}`); }
+      try {
+        const text = await get(f.source_url); checked++;
+        if (quoteOnPage(f.quote, text)) ok[key] = new Date().toISOString().slice(0, 10); else stops.push(`NAMED STOP [QUOTE_NOT_ON_PAGE] tools/${f.id}`);
+      } catch (e) {
+        const kept = keepOnFetchError ? was[key] : undefined;
+        if (byHand(e.message)) { const h = (byHandTools[f.source_url] ||= { why: e.message.replace('FETCH_FAILED ', ''), facts: 0, last: kept || null }); h.facts++; }
+        if (kept) ok[key] = kept;
+        stops.push(kept ? `NAMED NOTE [FETCH_FAILED_KEPT] tools/${f.id}: ${e.message}; open by hand: ${f.source_url} (kept from ${kept})` : `NAMED STOP [FETCH_FAILED] tools/${f.id}: ${f.source_url} ${e.message}`);
+      }
     }
     manifests.push({ schema: 'kmp-verified-v1', folder: 'tools', facts: ok, stops });
+    hand.push({ byHand: byHandTools });
     unread += stops.filter((x) => x.includes('TIME_LIMIT')).length;
-    console.log(`tools: ${facts.length} facts checked, ${Object.keys(ok).length} verified${stops.length ? `; ${stops.join('; ')}` : ''}`);
+    console.log(`tools: ${checked} of ${facts.length} facts checked, ${Object.keys(ok).length} published${stops.length ? `; ${stops.join('; ')}` : ''}`);
   }
-  const res = await verifyFacts(files, { fetchText: reading, previous, signal, keepOnFetchError: args.includes('--keep-on-fetch-error') });
+  const res = await verifyFacts(files, { fetchText: reading, previous, signal, keepOnFetchError });
   let pages = 0;
   for (const folder of only) {
     const r = res[folder];
     if (!r) { console.log(`NAMED STOP [FOLDER_MISSING] ${folder}: no facts files`); continue; }
-    pages += r.pages;
+    pages += r.pages; hand.push(r);
+    const open = Object.values(r.byHand).reduce((n, h) => n + h.facts, 0);
     const facts = Object.fromEntries(Object.entries(r.facts).sort(([a], [b]) => a.localeCompare(b)));
     manifests.push({ schema: 'kmp-verified-v1', folder, facts, stops: r.stops });
     const byCode = {};
     unread += r.stops.filter((x) => x.includes('TIME_LIMIT')).length;
     for (const s of r.stops) { const c = /\[(\w+)\]/.exec(s)[1]; byCode[c] = (byCode[c] || 0) + 1; }
-    console.log(`${folder}: ${r.checked} facts checked, ${Object.keys(facts).length} verified, ${r.pages} state pages publishable; stops ${JSON.stringify(byCode)}`);
+    console.log(`${folder}: ${r.checked} facts checked, ${open} not read (open by hand), ${Object.keys(facts).length} published, ${r.pages} state pages publishable; stops ${JSON.stringify(byCode)}`);
   }
   console.log(`read in ${Math.round((Date.now() - started) / 1000)} s`);
+  const list = handList(hand).join('\n');
+  console.log(list);
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${list}\n`);
   const timeLimit = `NAMED STOP [TIME_LIMIT] ${unread} fact checks had no source read before the time limit`;
   if (!reads) {
     console.error('NAMED STOP [NOTHING_READ] no source could be read, so no manifest was written: nothing is changed or dropped');
