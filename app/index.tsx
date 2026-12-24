@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, Switch, Text, View, useWindowDimensions } from 'react-native';
+import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StatusBar, Switch, Text, View, useWindowDimensions } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLocales } from 'expo-localization';
 import { copy, strings, type StringKey } from '../src/strings';
@@ -656,7 +656,10 @@ export default function App() {
     {confirm === 'edit' ? <Card><P>{t('confirmEdit')}</P>{btn('yesSave', doRun(saveDraft, 'workingSave'))}{btn('keep', () => setConfirm(null),true)}</Card> :
       <Button primary id="kmp-save" title={editing ? t('saveChanges'):t('saveTo',{folder:title})} disabled={busy} onPress={editing ? () => setConfirm('edit'):doRun(saveDraft, 'workingSave')} />}</>;
   return <Theme.Provider value={palette}><LangContext.Provider value={lang}><SafeAreaView style={[styles.container,{backgroundColor:palette.bg}]}>
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    {/* Android draws edge to edge: the system neither keeps the status bar icons readable on the app's
+        background nor lifts the Save bar above the keyboard, so the app does both (24 Dec 2026). */}
+    {Platform.OS === 'android' && <StatusBar barStyle="auto" />}
+    <KeyboardAvoidingView style={styles.flex} behavior="padding">
     <ScrollView key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       {ready && !['first','home','lock','heard'].includes(screen) && <Button quiet id="kmp-back" title={['folder','backup','settings','custom'].includes(screen) || (screen === 'plus' && plusBack !== 'add')?t('backHome'):['add','detail','pdf'].includes(screen)&&backTitle?t('backTo',{folder:backTitle}):t('back')} onPress={back} disabled={busy} />}
       {!!error && screen !== 'add' && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{backupFailed && <Card tone="red"><P id="kmp-backup-failed">{t('backupFailed')}</P></Card>}
