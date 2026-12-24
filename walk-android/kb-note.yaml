@@ -1,10 +1,17 @@
 # Type the note itself, without ever closing the keyboard by hand.
 appId: com.keepmyproof.app
 ---
-- scrollUntilVisible:
-    element:
-      id: "Your note \\(optional\\)"
-    direction: DOWN
+# The swipe stays in the top half: at the largest text the keyboard and the Save bar fill the middle of the
+# screen, where the runner's own scroll starts. A person scrolls in the same top half.
+- repeat:
+    while:
+      notVisible:
+        id: "Your note \\(optional\\)"
+    times: 8
+    commands:
+      - swipe:
+          start: 50%, 40%
+          end: 50%, 15%
 - tapOn:
     id: "Your note \\(optional\\)"
 - inputText: "Ask about the house appraisal."

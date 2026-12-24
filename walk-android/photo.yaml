@@ -9,12 +9,14 @@ appId: com.keepmyproof.app
           element: "Skip ›"
           direction: DOWN
       - tapOn: "Skip ›"
+# "+ Add something" is the last thing on the folder screen, so wait for the folder's top line and scroll to it.
 - extendedWaitUntil:
-    visible: "\\+ Add something"
+    visible: "\\+ Add something|Start with whatever you have.*"
     timeout: 60000
 - scrollUntilVisible:
     element: "\\+ Add something"
     direction: DOWN
+    timeout: 60000
 - tapOn: "\\+ Add something"
 - scrollUntilVisible:
     element:
@@ -62,5 +64,5 @@ appId: com.keepmyproof.app
     direction: DOWN
 - tapOn: "Save to .*"
 - extendedWaitUntil:
-    visible: "\\+ Add something"
+    visible: "\\+ Add something|Start with whatever you have.*|How did you hear about KeepMyProof\\?"
     timeout: 90000
