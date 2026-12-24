@@ -219,3 +219,17 @@ test('the co-parent page answers the buyer: fee waiver, what it keeps, the free 
   for (const re of [/free or discounted subscriptions to parents in financial need/, /What KeepMyProof keeps/, /fingerprint/, /What KeepMyProof does not do/, /does not message, call or schedule with the other parent/, /If a court order or your lawyer names OurFamilyWizard, use OurFamilyWizard/]) assert.match(m, re);
   assert.doesNotMatch(m, /\b(best|proves?|admissible|court-ready|win your case)\b/i);
 });
+
+test('each promo page is linked from the English pages its readers are on, and from no page in another language', () => {
+  const linking = (path: string) => Object.keys(r.files).filter((f) => f.endsWith('.html') && (r.files[f] as string).includes(`href="${path}"`)).map((f) => f.replace(/\.html$/, ''));
+  const WANT: Record<string, string[]> = {
+    keepsafe: ['index', 'vault', 'alternatives', 'private-photo-vault-app', 'hide-photos-on-iphone'],
+    vaultaire: ['index', 'vault', 'alternatives', 'private-photo-vault-app', 'hide-photos-on-iphone'],
+    ourfamilywizard: ['index', 'vault', 'alternatives', 'custody-log'],
+  };
+  for (const [slug, p] of PROMO) {
+    const from = linking(p.path);
+    for (const page of WANT[slug]!) assert.ok(from.includes(page), `${p.path} is linked from /${page}; it is linked from ${from.join(', ')}`);
+    assert.deepEqual(from.filter((f) => /^(es|zh|ko)(\/|$)/.test(f)), [], `${p.path} is English only`);
+  }
+});
