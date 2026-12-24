@@ -1,0 +1,33 @@
+name: tmp own links mutation proof
+# One-off, never merged: the site link test with the fix, then with one /site/ link put back (must go red).
+on:
+  push:
+    branches: ['tmp/own-links-proof*']
+permissions:
+  contents: read
+jobs:
+  proof:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        mutant: [none, undone]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - name: with the fix
+        if: matrix.mutant == 'none'
+        run: npx --no-install tsx --test --test-reporter=tap --test-name-pattern="Kindle book companion" tests/site.test.ts
+      - name: one bad link back, test must go red
+        if: matrix.mutant == 'undone'
+        run: |
+          page=site/questions/how-to-prepare-for-divorce-in-massachusetts/index.html
+          sed -i 's#href="/questions/how-to-prepare-for-divorce-in-texas/"#href="/site/questions/how-to-prepare-for-divorce-in-texas/"#' "$page"
+          if git diff --quiet "$page"; then echo "mutation not applied"; exit 1; fi
+          if npx --no-install tsx --test --test-reporter=tap --test-name-pattern="Kindle book companion" tests/site.test.ts > /tmp/out.tap 2>&1; then echo SURVIVED; exit 1; fi
+          grep -E '^ *not ok|pages linking|how-to-prepare' /tmp/out.tap | head -12
+          grep -q 'pages linking a /site/ address' /tmp/out.tap || { echo "red, but not on the expected check"; exit 1; }
