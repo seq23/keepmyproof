@@ -77,7 +77,10 @@ test('finding 6: someone with Plus is never shown Buy, Subscribe, Restore or an 
   assert.equal(upsell(false), true);
   // Every Buy button and the Restore button are inside the page's own switches.
   const plus = screenOf('plus');
-  assert.ok(plus.indexOf("buyLifetime") > plus.indexOf('{page.plans && '), 'Buy is drawn only when page.plans');
+  assert.doesNotMatch(plus, /buyLifetime/, 'Buy is not down the page');
+  assert.match(app, /screen === 'plus' && plusPage\(ent\.plus\)\.plans && lifetime\) \{ const p = lifetime;\s+footer = <Button capped id="kmp-buy"/, 'Buy is pinned at the bottom, and only when page.plans');
+  assert.equal(app.match(/buyLifetime/g)?.length, 1, 'one Buy button');
+  assert.match(app, /<View key=\{noteTurn\.current\} onLayout=\{e => scroller\.current\?\.scrollTo\(/, "the store's answer comes into view");
   assert.ok(plus.includes("{page.restore && btn('restorePurchases'"));
   assert.ok(plus.includes("{page.notNow && btn('notNow'"));
   assert.equal((plus.match(/\{legal\}/g) ?? []).length, 1, 'Terms and Privacy once on the Plus page (finding 12)');

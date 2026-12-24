@@ -1012,10 +1012,10 @@ export const strings = {
     "보관한 모든 것은 계속 내 것이에요. 열기, PDF 만들기, 원본 저장, 백업과 복원은 언제나 무료예요."
   ],
   "plusLets": [
-    "Some states make a landlord pay up to 3 times a deposit wrongly kept, and take unpaid overtime complaints up to 3 years later. Keep every photo and pay stub with Plus:",
-    "Algunos estados hacen que el arrendador pague hasta 3 veces el depósito retenido sin derecho, y aceptan quejas por horas extra sin pagar hasta 3 años después. Con Plus, guarde cada foto y cada talón de pago:",
-    "有些州规定，房东不当扣留押金，最多要赔 3 倍；加班费没付，最长 3 年内仍可投诉。用 Plus 保存每张照片和工资单：",
-    "일부 주에서는 집주인이 보증금을 부당하게 돌려주지 않으면 최대 3배까지 물어내게 하고, 못 받은 초과근무 수당은 최대 3년까지 신고를 받아요. Plus로 모든 사진과 급여 명세서를 보관하세요:"
+    "In some states, a landlord who wrongly keeps your deposit can owe you up to 3 times the money, and you can still report unpaid overtime up to 3 years later. Keep every photo and pay stub with Plus:",
+    "En algunos estados, un arrendador que se queda con su depósito sin derecho puede deberle hasta 3 veces el dinero, y usted todavía puede denunciar horas extra sin pagar hasta 3 años después. Con Plus, guarde cada foto y cada talón de pago:",
+    "在有些州，房东无理扣下您的押金，最多可能要还您 3 倍的钱；加班费没付，最长 3 年内仍可投诉。用 Plus 保存每张照片和工资单：",
+    "일부 주에서는 집주인이 보증금을 부당하게 돌려주지 않으면 최대 3배를 물어줘야 할 수 있고, 못 받은 초과근무 수당은 최대 3년까지 신고할 수 있어요. Plus로 모든 사진과 급여 명세서를 보관하세요:"
   ],
   "unlimited": [
     "Unlimited items: every photo, receipt and pay stub",
