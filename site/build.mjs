@@ -290,10 +290,16 @@ function vaultSection(lang) {
 }
 
 const HOME_UPDATED = { en: '2026-12-23', es: '2026-12-22' };
-/** The promo pages alternativePages() builds, for the home page and /vault to link. */
-function promoLinks() {
+/** The English pages whose readers are choosing between the same apps, and the promo pages each one links to. */
+const VAULT_PROMO = ['keepsafe', 'vaultaire'], CUSTODY_PROMO = ['ourfamilywizard'];
+const RELATED_PROMO = {
+  'private-photo-vault-app': VAULT_PROMO, 'hide-photos-iphone': VAULT_PROMO, 'hide-photos-android': VAULT_PROMO, 'secret-photo-vault': VAULT_PROMO, 'hide-pictures-camera-roll': VAULT_PROMO,
+  'custody-screenshots-private': CUSTODY_PROMO, 'custody-log': CUSTODY_PROMO, 'prepare-for-divorce': CUSTODY_PROMO, 'screenshots-evidence': CUSTODY_PROMO,
+};
+/** The promo pages alternativePages() builds, for the home page, /vault and the related pages to link; `only` picks some. */
+function promoLinks(only) {
   const file = join(HERE, 'data', 'alternative-plans.json'), promo = existsSync(file) ? readJson(file).promo || {} : {};
-  return Object.entries(promo).filter(([slug, p]) => !slug.startsWith('_') && !p.section).map(([, p]) => [PROMO.en.codeLink(p.name), p.path]);
+  return Object.entries(promo).filter(([slug, p]) => !slug.startsWith('_') && !p.section && (!only || only.includes(slug))).map(([, p]) => [PROMO.en.codeLink(p.name), p.path]);
 }
 /** The home page's way to the pages that compare one payment with a monthly one (English only, as those pages are). */
 const moneySection = () => `<h2>${esc(PROMO.en.moneyH)}</h2>${linkList([...promoLinks(), [LANDINGS.find((x) => x.id === 'private-photo-vault-app').en.h1, '/private-photo-vault-app'], [PROMO.en.altLink('TalkingParents'), '/alternatives/talkingparents']])}`;
@@ -1131,7 +1137,7 @@ ${p.sections.map(guideSection).join('\n')}
 ${faqHtml(l, p.faq)}
 ${keep}
 <h2>${esc(G.sourcesH)}</h2><ul>${x.sources.map((s) => `<li><a href="${esc(s.url[l] ?? s.url.en)}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
-<h2>${esc(L.more)}</h2>${linkList(related)}
+<h2>${esc(L.more)}</h2>${linkList(l === 'en' && RELATED_PROMO[x.id] ? [...related, ...promoLinks(RELATED_PROMO[x.id])] : related)}
 <p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${x.published}">${fmtDate(l, x.published)}</time> · ${esc(G.updated)} <time datetime="${x.updated ?? x.checked}">${fmtDate(l, x.updated ?? x.checked)}</time></p>`;
       const crumbs = vault ? [{ name: VAULT_HUB[l].h1, path: VAULT_HUB.path[l] }, { name: p.h1, path }] : [{ name: hubFor(hubs, F.topic, l).h1, path: hubPath(hubs, F.topic, l) }, { name: p.h1, path }];
       add({ path, alt, group: vault ? 'vault' : x.kind, updated: x.updated ?? x.checked, html: shell({ lang: l, path, alt, updated: x.updated ?? x.checked, title: p.title, desc: p.desc, body, speakable: true, crumbs,
