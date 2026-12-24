@@ -1,0 +1,23 @@
+name: Gate lint and plan only (temporary branch)
+on:
+  push:
+    branches: [tmp/kmp-left-lint]
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - name: Lint the gate folder and plan the jobs
+        run: |
+          H=node_modules/@seq23/device-gate
+          npx tsx "$H/src/cli.ts" lint --dir "$PWD/scripts/device-gate"
+          for m in none all; do echo "== mutate $m"; npx tsx "$H/src/cli.ts" plan --dir "$PWD/scripts/device-gate" --mutate "$m" --group all | jq -r '.[] | "\(.kind) \(.name): \(.checks)"'; done
+      - run: npx tsx --test tests/gate-patches.test.ts tests/large-text.test.ts tests/video-watch.test.ts tests/device-gate-harness.test.ts
+      - run: npm run typecheck
