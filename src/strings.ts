@@ -142,10 +142,10 @@ export const strings = {
     "금고를 여는 중…"
   ],
   "firstTitle": [
-    "Keep your photos and papers private, in a vault on this device.",
-    "Guarde sus fotos y documentos en privado, en una bóveda en este dispositivo.",
-    "把您的照片和文件私密地保存在这台设备上的保险箱里。",
-    "사진과 서류를 이 기기의 금고에 비공개로 보관하세요."
+    "The deposit. The unpaid hours. Have your proof ready before anyone argues.",
+    "El depósito. Las horas sin pagar. Tenga su prueba lista antes de que alguien discuta.",
+    "押金。没付的工时。在有人争辩之前，先把证据准备好。",
+    "보증금. 못 받은 근무 시간. 누가 따지기 전에 증거를 준비해 두세요."
   ],
   "vaultTitle": [
     "Your private vault for photos and documents",
@@ -250,16 +250,16 @@ export const strings = {
     "처음 25개 항목은 무료"
   ],
   "five": [
-    "All {n} folders included.",
-    "Incluye las {n} carpetas.",
-    "包含全部 {n} 个文件夹。",
-    "{n}개 폴더가 모두 포함돼요."
+    "All {n} folders, PDFs and backup included.",
+    "Incluye las {n} carpetas, los PDF y la copia de seguridad.",
+    "包含全部 {n} 个文件夹、PDF 和备份。",
+    "{n}개 폴더, PDF, 백업이 모두 포함돼요."
   ],
   "lawFirm": [
-    "KeepMyProof keeps your papers in order. It is not a law firm and does not give legal advice.",
-    "KeepMyProof mantiene sus documentos en orden. No es un bufete ni da asesoría legal.",
-    "KeepMyProof 帮您整理文件。它不是律师事务所，也不提供法律建议。",
-    "KeepMyProof는 서류 정리를 돕습니다. 법률 사무소가 아니며 법률 자문을 제공하지 않습니다."
+    "Not a law firm. Not legal advice.",
+    "No es un bufete ni da asesoría legal.",
+    "不是律师事务所，不提供法律建议。",
+    "법률 사무소가 아니며 법률 자문을 제공하지 않습니다."
   ],
   "step1": [
     "Step 1 of 4",
@@ -850,10 +850,10 @@ export const strings = {
     "원본 파일도 저장 ›"
   ],
   "plusPdf": [
-    "With Plus you can also choose a date range and add a cover page.",
-    "Con Plus también puede elegir un rango de fechas y añadir una portada.",
-    "使用 Plus，您还可以选择日期范围并添加封面。",
-    "Plus를 쓰면 기간을 고르고 표지도 넣을 수 있어요."
+    "Sending it to someone? Plus makes a PDF of just the dates you pick, with a cover page.",
+    "¿Se lo va a enviar a alguien? Plus hace un PDF solo con las fechas que usted elija, con portada.",
+    "要发给别人？Plus 可只用您选的日期生成 PDF，并带封面。",
+    "누군가에게 보내시나요? Plus는 고른 기간만 담아 표지까지 있는 PDF를 만들어요."
   ],
   "contents": [
     "Contents",
@@ -994,16 +994,16 @@ export const strings = {
     "✓ 백업을 확인했어요."
   ],
   "limitTitle": [
-    "You've kept 25 items on the free plan",
-    "Ya guardó 25 documentos en el plan gratis",
-    "您在免费版中已保存 25 项",
-    "무료 플랜에서 25개 항목을 보관했어요"
+    "25 items kept. The next one could be the one you need.",
+    "25 documentos guardados. El próximo podría ser el que necesite.",
+    "已保存 25 项。下一项也许正是您需要的那一项。",
+    "25개 항목을 보관했어요. 다음 항목이 꼭 필요한 하나일 수 있어요."
   ],
   "plusTitle": [
-    "KeepMyProof Plus",
-    "KeepMyProof Plus",
-    "KeepMyProof Plus",
-    "KeepMyProof Plus"
+    "KeepMyProof Plus: keep every piece of proof",
+    "KeepMyProof Plus: guarde todas sus pruebas",
+    "KeepMyProof Plus：保存每一份证据",
+    "KeepMyProof Plus: 모든 증거를 빠짐없이 보관하세요"
   ],
   "keepsFree": [
     "Everything you've kept stays yours. Opening, PDFs, saving originals, backup and restore stay free, always.",
@@ -1012,28 +1012,28 @@ export const strings = {
     "보관한 모든 것은 계속 내 것이에요. 열기, PDF 만들기, 원본 저장, 백업과 복원은 언제나 무료예요."
   ],
   "plusLets": [
-    "Plus lets you keep adding:",
-    "Con Plus puede seguir añadiendo:",
-    "有了 Plus，您可以继续添加：",
-    "Plus로 계속 추가할 수 있어요:"
+    "Some states make a landlord pay up to 3 times a deposit wrongly kept, and take unpaid overtime complaints up to 3 years later. Keep every photo and pay stub with Plus:",
+    "Algunos estados hacen que el arrendador pague hasta 3 veces el depósito retenido sin derecho, y aceptan quejas por horas extra sin pagar hasta 3 años después. Con Plus, guarde cada foto y cada talón de pago:",
+    "有些州规定，房东不当扣留押金，最多要赔 3 倍；加班费没付，最长 3 年内仍可投诉。用 Plus 保存每张照片和工资单：",
+    "일부 주에서는 집주인이 보증금을 부당하게 돌려주지 않으면 최대 3배까지 물어내게 하고, 못 받은 초과근무 수당은 최대 3년까지 신고를 받아요. Plus로 모든 사진과 급여 명세서를 보관하세요:"
   ],
   "unlimited": [
-    "Unlimited items",
-    "Documentos sin límite",
-    "不限数量的项目",
-    "무제한 항목"
+    "Unlimited items: every photo, receipt and pay stub",
+    "Documentos sin límite: cada foto, recibo y talón de pago",
+    "不限数量：每张照片、收据和工资单",
+    "무제한 항목: 모든 사진, 영수증, 급여 명세서"
   ],
   "plusFolders": [
-    "Your own folders",
-    "Sus propias carpetas",
-    "您自己的文件夹",
-    "나만의 폴더"
+    "Your own folders: one for each home, job or case",
+    "Sus propias carpetas: una para cada vivienda, trabajo o caso",
+    "您自己的文件夹：每处住所、每份工作、每件事各一个",
+    "나만의 폴더: 집, 직장, 사건마다 하나씩"
   ],
   "selectedPdf": [
-    "PDF of a date range, with a cover page",
-    "PDF de un rango de fechas, con portada",
-    "按日期范围生成 PDF，带封面",
-    "기간을 골라 만드는 PDF, 표지 포함"
+    "A PDF of just the dates you pick, with a cover page, ready to send",
+    "Un PDF solo con las fechas que elija, con portada, listo para enviar",
+    "只含您所选日期的 PDF，带封面，随时可发送",
+    "고른 기간만 담은 PDF, 표지까지 있어 바로 보낼 수 있어요"
   ],
   "lifetimePrice": [
     "{price} once",
@@ -1042,16 +1042,16 @@ export const strings = {
     "{price} 한 번 결제"
   ],
   "lifetimeTerms": [
-    "Lifetime. One payment, no renewal. Plus stays yours for life.",
-    "De por vida. Un solo pago, sin renovación. Plus es suyo de por vida.",
-    "终身版。一次付款，不会续订。Plus 终身归您所有。",
-    "평생 이용. 한 번 결제하고 갱신되지 않아요. Plus를 평생 쓸 수 있어요."
+    "Pay once, keep Plus for life. No subscription, no renewal.",
+    "Pague una vez y Plus es suyo de por vida. Sin suscripción ni renovación.",
+    "一次付款，Plus 终身归您所有。没有订阅，不会续订。",
+    "한 번 결제하면 Plus를 평생 쓸 수 있어요. 구독도 갱신도 없어요."
   ],
   "buyLifetime": [
-    "Buy lifetime for {price} ›",
-    "Comprar de por vida por {price} ›",
-    "以 {price} 购买终身版 ›",
-    "{price}에 평생 이용권 구매 ›"
+    "Keep everything for {price}, once ›",
+    "Guardar todo por {price}, una sola vez ›",
+    "一次性 {price}，全部保存 ›",
+    "{price} 한 번 결제로 모두 보관하기 ›"
   ],
   "notNow": [
     "Not now",
@@ -1480,10 +1480,10 @@ export const strings = {
     "{n}번째 사진"
   ],
   "overFree": [
-    "Nothing here is saved yet. Free keeps {limit} items, you have {have}, and these {n} do not fit. Choose fewer, or get Plus. All {n} stay here until you save or cancel.",
-    "Todavía no se ha guardado nada de esto. La versión gratis guarda {limit} elementos, tiene {have} y estos {n} no caben. Elija menos u obtenga Plus. Los {n} siguen aquí hasta que guarde o cancele.",
-    "这里的内容尚未保存。免费版可保存 {limit} 项，您已有 {have} 项，这 {n} 项放不下。请少选一些，或购买 Plus。这 {n} 项会保留到您保存或取消为止。",
-    "아직 아무것도 저장되지 않았어요. 무료는 {limit}개까지인데 {have}개가 있어 {n}개가 들어가지 않아요. 더 적게 고르거나 Plus를 구매하세요. 저장하거나 취소할 때까지 {n}개는 여기 남아요."
+    "Keep all {n} with Plus. Free holds {limit} items and you have {have}, so these do not all fit. Not saved yet: all {n} wait here until you save or cancel. You can also choose fewer.",
+    "Guarde los {n} con Plus. La versión gratis guarda {limit} documentos y usted tiene {have}, así que no caben todos. Aún no se han guardado: los {n} esperan aquí hasta que guarde o cancele. También puede elegir menos.",
+    "用 Plus 可保存全部 {n} 项。免费版可存 {limit} 项，您已有 {have} 项，放不下全部。目前尚未保存：这 {n} 项会留在这里，直到您保存或取消。您也可以少选一些。",
+    "Plus로 {n}개를 모두 보관하세요. 무료는 {limit}개까지인데 {have}개가 있어 다 들어가지 않아요. 아직 저장되지 않았어요. 저장하거나 취소할 때까지 {n}개는 여기 남아요. 더 적게 골라도 돼요."
   ],
   "photoTaken": [
     "Photo {date}",
@@ -1852,28 +1852,28 @@ export const strings = {
     "날짜가 적혀 있고 정리되어 있어 필요할 때 바로 공유할 수 있어요."
   ],
   "planFree": [
-    "Free forever for 25 items. Plus adds unlimited items, your own folders, tags and date-range PDFs.",
-    "Gratis para siempre hasta 25 documentos. Plus añade documentos sin límite, sus propias carpetas, etiquetas y PDF por fechas.",
-    "25 项以内永久免费。Plus 可添加不限数量的项目、您自己的文件夹、标签和按日期范围的 PDF。",
-    "25개 항목까지 평생 무료예요. Plus는 무제한 항목, 나만의 폴더, 태그, 기간별 PDF를 더해 줘요."
+    "Free forever for 25 items. Plus keeps every photo, receipt and pay stub, for one payment.",
+    "Gratis para siempre hasta 25 documentos. Plus guarda cada foto, recibo y talón de pago, con un solo pago.",
+    "25 项以内永久免费。Plus 一次付款，保存每张照片、收据和工资单。",
+    "25개 항목까지 평생 무료예요. Plus는 한 번 결제로 모든 사진, 영수증, 급여 명세서를 보관해요."
   ],
   "planNear": [
-    "{left} free items left. Plus has no limit.",
-    "Le quedan {left} documentos gratis. Plus no tiene límite.",
-    "还剩 {left} 个免费项目。Plus 不限数量。",
-    "무료 항목이 {left}개 남았어요. Plus는 제한이 없어요."
+    "{left} free items left. Photos of one move-in can use them up. Plus has no limit.",
+    "Le quedan {left} documentos gratis. Las fotos de una sola mudanza pueden agotarlos. Plus no tiene límite.",
+    "还剩 {left} 个免费项目。一次入住拍的照片就可能用完。Plus 不限数量。",
+    "무료 항목이 {left}개 남았어요. 입주 사진만으로도 다 쓸 수 있어요. Plus는 제한이 없어요."
   ],
   "planNearOne": [
-    "1 free item left. Plus has no limit.",
-    "Le queda 1 documento gratis. Plus no tiene límite.",
-    "还剩 1 个免费项目。Plus 不限数量。",
-    "무료 항목이 1개 남았어요. Plus는 제한이 없어요."
+    "1 free item left. Keep the rest of your proof with Plus: no limit, one payment.",
+    "Le queda 1 documento gratis. Guarde el resto de sus pruebas con Plus: sin límite, un solo pago.",
+    "还剩 1 个免费项目。用 Plus 保存其余证据：不限数量，一次付款。",
+    "무료 항목이 1개 남았어요. 나머지 증거는 Plus로 보관하세요. 제한 없이, 한 번 결제로요."
   ],
   "planFull": [
-    "All 25 free items are used. Everything you kept stays open, and PDFs, backup and restore stay free. Plus lets you keep adding.",
-    "Ya usó los 25 documentos gratis. Todo lo que guardó sigue abierto, y los PDF, la copia y la restauración siguen gratis. Con Plus puede seguir añadiendo.",
-    "25 个免费项目已用完。您保存的一切仍可打开，PDF、备份和恢复依然免费。有了 Plus，您可以继续添加。",
-    "무료 항목 25개를 모두 썼어요. 보관한 것은 계속 열 수 있고 PDF, 백업, 복원도 계속 무료예요. Plus로 계속 추가할 수 있어요."
+    "All 25 free items are used. Plus keeps your next photo, receipt and pay stub. What you kept stays open, and PDFs, backup and restore stay free.",
+    "Ya usó los 25 documentos gratis. Plus guarda su próxima foto, recibo y talón de pago. Lo que guardó sigue abierto, y los PDF, la copia y la restauración siguen gratis.",
+    "25 个免费项目已用完。Plus 可保存您接下来的照片、收据和工资单。已保存的内容仍可打开，PDF、备份和恢复依然免费。",
+    "무료 항목 25개를 모두 썼어요. 다음 사진, 영수증, 급여 명세서는 Plus로 보관하세요. 보관한 것은 계속 열 수 있고 PDF, 백업, 복원도 계속 무료예요."
   ],
   "planPlus": [
     "Yours for life: unlimited items, your own folders, tags and date-range PDFs.",
