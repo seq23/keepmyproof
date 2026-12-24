@@ -178,6 +178,6 @@ test('finding 15: every screen and the font-loading moment paint the brand backg
 
 test('finding 4: the preview shortcut comes after the real start, and only a preview build has it', () => {
   const first = screenOf('first');
-  assert.ok(first.indexOf('preview.SKIP_LABEL') > first.indexOf('CONTINUE[l]'), 'Continue in English comes first');
+  assert.ok(first.indexOf('preview.SKIP_LABEL') > first.indexOf('{!large && starts}') && first.includes('{!large && starts}'), 'Continue in English comes first');
   assert.match(app, /process\.env\.EXPO_PUBLIC_KMP_PREVIEW === '1' \? require\('\.\.\/src\/preview'\) : null/);
 });

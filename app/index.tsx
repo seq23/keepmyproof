@@ -434,12 +434,14 @@ export default function App() {
     <View style={cell}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
   const removeSwitch = <Card><P>{t('removeSetting')}</P><P muted>{t('removeSettingHint')}</P><Switch accessibilityLabel={t('removeSetting')} value={removePref === 'ask'}
     onValueChange={v => void run(async () => { const next: RemovePref = v ? 'ask':'never'; await device.removePrefStore.write(next); setRemovePref(next); })} /></Card>;
+  // The first screen's way in, one button per language. At large text they sit in the bottom bar (below).
+  const starts = LANGS.map(l => <Button capped key={l} id={`kmp-start-${l}`} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />);
   let body: React.ReactNode;
   if (!ready) body = <P>{t('loading')}</P>;
   else if (screen === 'first') body = <><P muted>{t('step1')}</P><P muted>KeepMyProof</P><P heading>{t('vaultTitle')}</P><P muted>{t(vaultCopy.lock)}</P><P section>{t('firstTitle')}</P>
     <Card><P>{t('noAccount')}</P><P muted>{t('start')}</P></Card><Card><P>{t('stays')}</P><P muted>{t('local')}</P></Card>
     <Card><P>{t('firstFree')}</P><P muted>{t('five', { n: appFolders.length })}</P></Card>
-    {LANGS.map(l => <Button key={l} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />)}
+    {!large && starts}
     {/* After the real start, never above it (finding 4). */}
     {preview && <Button title={preview.SKIP_LABEL} onPress={doRun(async () => {
       // Appetize's free sessions last 3 minutes, too short to set up a vault by hand. Preview builds only:
@@ -707,7 +709,9 @@ export default function App() {
   // The screen's main button stays in view at the bottom (finding 7: "Save passcode" was below the fold;
   // finding 3: a refused date showed far above Save).
   let footer: React.ReactNode = null;
-  if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
+  // At the largest text these were six screens down, so a new person met a page with no way on.
+  if (ready && screen === 'first' && large) footer = starts;
+  else if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
     if (!/^\d{6}$/.test(codeNow()) || codeNow() !== codeAgainNow()) throw Error('PASSCODE_INVALID');
     if (biometric && !(await device.biometricCheck(t('useBio')))) throw Error('BIOMETRIC_FAILED');
     setWordsMode('setup'); setWords(phrase(device.random)); navigate('phrase');
