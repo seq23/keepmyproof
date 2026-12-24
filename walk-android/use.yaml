@@ -1,15 +1,7 @@
-# Keep a note, lock, open, restart the app, and find the note again.
+# After the save: lock, open, restart the app, find the note again, and type the 12 words. The keyboard is
+# left up at the end so the words box can be seen.
 appId: com.keepmyproof.app
 ---
-- scrollUntilVisible:
-    element: "Workplace evidence.*"
-    direction: DOWN
-    centerElement: true
-- tapOn: "Workplace evidence.*"
-- extendedWaitUntil:
-    visible: "← Back to .*"
-    timeout: 30000
-- runFlow: note.yaml
 - runFlow:
     when:
       visible: "How did you hear about KeepMyProof\\?"

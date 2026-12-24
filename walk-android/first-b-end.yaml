@@ -1,0 +1,12 @@
+# The words are typed; go on to Home.
+appId: com.keepmyproof.app
+---
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Go to Home ›"
+    direction: DOWN
+- tapOn: "Go to Home ›"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-tabs"
+    timeout: 120000

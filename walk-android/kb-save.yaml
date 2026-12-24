@@ -1,0 +1,8 @@
+# Tap Save with the keyboard up. A Save bar hidden under the keyboard means this tap lands on a key and the
+# folder never comes back: "+ Add something" is only on the folder screen.
+appId: com.keepmyproof.app
+---
+- tapOn: "Save to .*"
+- extendedWaitUntil:
+    visible: "\\+ Add something|How did you hear about KeepMyProof\\?"
+    timeout: 30000

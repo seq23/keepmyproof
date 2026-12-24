@@ -1,0 +1,11 @@
+# Close the full-screen photo and go back to the folder.
+appId: com.keepmyproof.app
+---
+- tapOn: "✕ Close"
+- scrollUntilVisible:
+    element: "← Back to .*"
+    direction: UP
+- tapOn: "← Back to .*"
+- extendedWaitUntil:
+    visible: "\\+ Add something|← Back to Home"
+    timeout: 30000

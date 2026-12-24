@@ -1,0 +1,10 @@
+# Type the note itself, without ever closing the keyboard by hand.
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element:
+      id: "Your note \\(optional\\)"
+    direction: DOWN
+- tapOn:
+    id: "Your note \\(optional\\)"
+- inputText: "Ask about the house appraisal."

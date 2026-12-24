@@ -71,12 +71,3 @@ appId: com.keepmyproof.app
 - tapOn:
     id: "12 words, separated by spaces"
 - inputText: ${[output.w1, output.w2, output.w3, output.w4, output.w5, output.w6, output.w7, output.w8, output.w9, output.w10, output.w11, output.w12].join(' ')}
-- hideKeyboard
-- scrollUntilVisible:
-    element: "Go to Home ›"
-    direction: DOWN
-- tapOn: "Go to Home ›"
-- extendedWaitUntil:
-    visible:
-      id: "kmp-tabs"
-    timeout: 120000

@@ -1,0 +1,23 @@
+# Open a folder, start one invented note, type its name. The keyboard stays up.
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "Workplace evidence.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Workplace evidence.*"
+- extendedWaitUntil:
+    visible: "← Back to .*"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "\\+ Add something"
+    direction: DOWN
+- tapOn: "\\+ Add something"
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "kmp-name"
+- inputText: "Notes from the first lawyer call"

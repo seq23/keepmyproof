@@ -1,0 +1,66 @@
+# Add one photo through the Android photo picker (the sample was pushed to the device by walk.sh).
+appId: com.keepmyproof.app
+---
+- runFlow:
+    when:
+      visible: "How did you hear about KeepMyProof\\?"
+    commands:
+      - scrollUntilVisible:
+          element: "Skip ›"
+          direction: DOWN
+      - tapOn: "Skip ›"
+- extendedWaitUntil:
+    visible: "\\+ Add something"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "\\+ Add something"
+    direction: DOWN
+- tapOn: "\\+ Add something"
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-photo"
+    direction: DOWN
+- tapOn:
+    id: "kmp-kind-photo"
+- scrollUntilVisible:
+    element:
+      id: "kmp-pickPhoto"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "kmp-pickPhoto"
+- extendedWaitUntil:
+    visible: "Photo taken on.*|proof-photo.*"
+    timeout: 60000
+- tapOn:
+    text: "Photo taken on.*|proof-photo.*"
+    index: 0
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Add \\(\\d+\\)|Add|Done"
+    commands:
+      - tapOn: "Add \\(\\d+\\)|Add|Done"
+- waitForAnimationToEnd
+# Android sends the app to the background while the phone's own picker is open, so it may be locked on return.
+- runFlow:
+    when:
+      visible: "Open my vault ›"
+    file: unlock.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "kmp-name"
+- eraseText: 80
+- inputText: "Receipt"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save to .*"
+    direction: DOWN
+- tapOn: "Save to .*"
+- extendedWaitUntil:
+    visible: "\\+ Add something"
+    timeout: 90000

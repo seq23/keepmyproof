@@ -6,15 +6,15 @@ set -uo pipefail
 APK="$1"; OUT="$2"
 mkdir -p "$OUT/shots" "$OUT/named"
 adb install -r "$APK" || exit 1
-adb push walk-android/proof-photo.png /sdcard/Pictures/proof-photo.png
-adb push walk-android/proof-file.txt /sdcard/Download/proof-file.txt
-for f in /sdcard/Pictures/proof-photo.png /sdcard/Download/proof-file.txt; do
-  adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d "file://$f" >/dev/null
-done
 adb logcat -c
-# The emulator's own launcher can stop answering after boot, and its system box then covers the app (run
-# 51598601143). Such boxes are hidden; a crash or a hang of our app is still caught from the log below.
+# The emulator's own launcher can stop answering after boot, and its system box then covers the app (runs
+# 51598601143, 51605851992). Hide new boxes, and stop the launcher so one already on screen goes away. A crash
+# or a hang of our app is still caught from the log below.
 adb shell settings put global hide_error_dialogs 1
+adb shell am force-stop com.google.android.apps.nexuslauncher
+# One invented picture in the shared pictures folder, for the photo picker.
+adb push walk-android/proof-photo.png /sdcard/Pictures/proof-photo.png
+adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/proof-photo.png >/dev/null
 FAILED=""
 
 grab() {
@@ -41,35 +41,40 @@ phase() {
   kill "$loop"; wait "$loop" 2>/dev/null
 }
 
-# pages <name> <count>: the screen as it stands, then each page below it, then back to the top.
-pages() {
-  local i
-  for i in $(seq 1 "$2"); do
-    sleep 2; grab "$OUT/named/$1-$i.png"
-    adb shell input swipe 540 1700 540 700 800
-  done
-  for i in $(seq 1 "$2"); do adb shell input swipe 540 700 540 1900 200; done
-  sleep 2
+# kb <name>: a picture that only counts if the keyboard is really up.
+kb() {
+  sleep 3; grab "$OUT/named/$1.png"
+  if adb shell dumpsys input_method | grep -q 'mInputShown=true'; then echo "keyboard up: $1"
+  else echo "keyboard NOT up: $1"; FAILED="$FAILED keyboard-$1"; fi
+  both "$1"
 }
 
-# hold <prefix> <flow>: something picked for something new, then a lock, then the app closed, all before Save.
-hold() {
-  phase "$1-picked" "$2"; pages "$1-1-picked" 3
-  phase "$1-lock" lock.yaml; pages "$1-2-after-lock" 3
-  phase "$1-close" close.yaml; pages "$1-3-after-close" 3
-  phase "$1-cancel" cancel.yaml
+# both <name>: the same screen again in dark, then back to light.
+both() {
+  adb shell cmd uimode night yes; sleep 4; grab "$OUT/named/$1-dark.png"; adb shell cmd uimode night no; sleep 3
+}
+
+# One whole pass at the current text size.
+pass() {
+  local p="$1"
+  phase "$p-first-a0" first-a0.yaml; kb "$p-kb-passcode"
+  phase "$p-first-a1" first-a1.yaml
+  phase "$p-first-b" first-b.yaml; kb "$p-kb-words"
+  phase "$p-first-b-end" first-b-end.yaml; grab "$OUT/named/$p-home.png"
+  phase "$p-kb-name" kb-name.yaml; kb "$p-kb-name"
+  phase "$p-kb-note" kb-note.yaml; kb "$p-kb-note"
+  phase "$p-save" kb-save.yaml; sleep 2; grab "$OUT/named/$p-saved.png"
+  phase "$p-photo" photo.yaml
+  phase "$p-zoom-open" zoom-open.yaml; grab "$OUT/named/$p-zoom.png"; both "$p-zoom"
+  phase "$p-zoom-close" zoom-close.yaml
+  phase "$p-use" use.yaml; grab "$OUT/named/$p-end.png"
 }
 
 adb shell settings put system font_scale 1.0
-phase a-first-a first-a.yaml
-phase a-first-b first-b.yaml
-phase b-use use.yaml; pages b-note-saved 1
-# Picked photos and files (hold) and the large-text screens passed in earlier runs and are not walked again.
-# The note is saved once more on a fresh vault at the largest text, starting from Home.
+pass a-normal
+both a-normal-end
 adb shell settings put system font_scale 2.0
-phase c-large-first-a first-a.yaml
-phase c-large-first-b first-b.yaml
-phase d-large-use use.yaml; pages d-large-note-saved 1
+pass c-large
 
 adb logcat -d > "$OUT/logcat.txt"
 echo "crash lines:"; grep -c "FATAL EXCEPTION" "$OUT/logcat.txt"

@@ -1,0 +1,20 @@
+# Open the saved photo full screen: the app's one pop-up window.
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "Receipt.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Receipt.*"
+- extendedWaitUntil:
+    visible: "← Back to .*"
+    timeout: 60000
+- scrollUntilVisible:
+    element: "Receipt\\. .*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Receipt\\. .*"
+- extendedWaitUntil:
+    visible: "✕ Close"
+    timeout: 30000
+- waitForAnimationToEnd

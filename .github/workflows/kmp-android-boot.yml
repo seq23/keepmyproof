@@ -17,8 +17,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: App source is the same as main 8704191e
-        run: git diff --exit-code 8704191e6c5fae9de3858b6c37c77be5ae1323af -- . ':!walk-android' ':!.github/workflows/kmp-android-boot.yml'
+      - name: App source is the same as f0e78748
+        run: git diff --exit-code f0e78748b962114e1eaf4b8207855478f985b883 -- . ':!walk-android' ':!.github/workflows/kmp-android-boot.yml'
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
