@@ -21,3 +21,5 @@ jobs:
           for m in none all; do echo "== mutate $m"; npx tsx "$H/src/cli.ts" plan --dir "$PWD/scripts/device-gate" --mutate "$m" --group all | jq -r '.[] | "\(.kind) \(.name): \(.checks)"'; done
       - run: npx tsx --test tests/gate-patches.test.ts tests/large-text.test.ts tests/video-watch.test.ts tests/device-gate-harness.test.ts
       - run: npm run typecheck
+      - if: always()
+        run: node kmp-left-proof.mjs
