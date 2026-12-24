@@ -5,7 +5,10 @@ appId: com.keepmyproof.app
     element: "Receipt.*"
     direction: DOWN
     centerElement: true
-- tapOn: "Receipt.*"
+# Only the card's "Open ›" button opens the item; the title above it is plain text.
+- tapOn:
+    text: "Open ›"
+    below: "Receipt.*"
 - extendedWaitUntil:
     visible: "← Back to .*"
     timeout: 60000

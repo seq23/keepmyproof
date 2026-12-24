@@ -57,6 +57,10 @@ appId: com.keepmyproof.app
 - tapOn:
     id: "kmp-name"
 - eraseText: 80
+# The first tap can land mid-name, leaving its tail; a second tap past the short tail puts the cursor at the end.
+- tapOn:
+    id: "kmp-name"
+- eraseText: 20
 - inputText: "Receipt"
 - hideKeyboard
 - scrollUntilVisible:
