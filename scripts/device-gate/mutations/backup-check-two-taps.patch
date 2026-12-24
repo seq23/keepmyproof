@@ -1,0 +1,17 @@
+# check: full-test-vault-backed-up
+# build: gate
+# breaks: Check the saved backup only chooses the file on the first tap and waits for a second tap.
+diff --git a/src/core/screens.ts b/src/core/screens.ts
+index bc35787..02e938a 100644
+--- a/src/core/screens.ts
++++ b/src/core/screens.ts
+@@ -23,7 +23,8 @@ export const upsell = (plus: boolean) => !plus;
+ export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
+   held: string | null; pick: () => Promise<string | null>; unlocked: () => boolean; hold: (data: string | null) => void; check: (data: string) => Promise<void>;
+ }) {
+-  const data = held ?? await pick();
++  if (held === null) return hold(await pick());
++  const data = held;
+   if (data === null) return;
+   if (!unlocked()) return hold(data);
+   hold(null);
