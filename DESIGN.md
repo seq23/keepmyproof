@@ -33,6 +33,8 @@ The app follows the device appearance via `usePalette()`. The site follows `pref
 
 For Chinese and Korean, the app uses system CJK fonts and the site uses its sans fallback stack for headings. Preserve Korean word wrapping. [App fonts](app/_layout.tsx#L6-L12) · [App text styles](src/ui.tsx#L13-L43) · [Item dates](app/index.tsx#L461-L463) · [Site typography](site/build.mjs#L74-L95)
 
+On Android, a phone with its text turned up gets no fixed line height (`useLine` in `src/ui.tsx`), because Android 14 grows a line height less than small text and then cuts the letters. Write every app `lineHeight` as `line(n)`, at least 1.2 times its size.
+
 ### Spacing and radius
 
 | | App (pt) | Site (px) |
