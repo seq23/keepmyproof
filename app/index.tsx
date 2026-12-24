@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, Switch, Text, View, useWindowDimensions } from 'react-native';
+import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StatusBar, Switch, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLocales } from 'expo-localization';
 import { copy, strings, type StringKey } from '../src/strings';
@@ -88,7 +88,9 @@ export default function App() {
   const [storeNote, setStoreNoteNow] = useState<{ tone: 'ok' | 'gold'; text: string; detail?: string } | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   // Every new store note starts with its Details closed.
-  const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); setStoreNoteNow(n); };
+  const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); noteTurn.current++; setStoreNoteNow(n); };
+  // Buy is pinned at the bottom, so the store's answer is scrolled into view, each time it answers.
+  const noteTurn = useRef(0), scroller = useRef<ScrollViewInstance>(null);
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
@@ -209,11 +211,11 @@ export default function App() {
     catch (e) { const r = buyResult({ error: e }); const detail = withStoreCheck(r.detail, await billing.storeCheck().catch(() => ''));
       setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail }); }
   }
-  const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
+  const note = storeNote && <View key={noteTurn.current} onLayout={e => scroller.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 24), animated: true })}><Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
     {/* The store's raw answer (codes, its message, the store check; no personal data) behind "Details ›", hidden by default. */}
     {(() => { const d = storeDetail(storeNote.detail, detailOpen); return <>
       {d.link && <Pressable accessibilityRole="button" testID="kmp-store-details" onPress={() => setDetailOpen(true)} hitSlop={12}><P muted>{t('storeDetails')}</P></Pressable>}
-      {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card>;
+      {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card></View>;
   const storeName = storeFor(Platform.OS);
   function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setCheckData(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 
@@ -432,12 +434,14 @@ export default function App() {
     <View style={cell}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
   const removeSwitch = <Card><P>{t('removeSetting')}</P><P muted>{t('removeSettingHint')}</P><Switch accessibilityLabel={t('removeSetting')} value={removePref === 'ask'}
     onValueChange={v => void run(async () => { const next: RemovePref = v ? 'ask':'never'; await device.removePrefStore.write(next); setRemovePref(next); })} /></Card>;
+  // The first screen's way in, one button per language. At large text they sit in the bottom bar (below).
+  const starts = LANGS.map(l => <Button capped key={l} id={`kmp-start-${l}`} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />);
   let body: React.ReactNode;
   if (!ready) body = <P>{t('loading')}</P>;
   else if (screen === 'first') body = <><P muted>{t('step1')}</P><P muted>KeepMyProof</P><P heading>{t('vaultTitle')}</P><P muted>{t(vaultCopy.lock)}</P><P section>{t('firstTitle')}</P>
     <Card><P>{t('noAccount')}</P><P muted>{t('start')}</P></Card><Card><P>{t('stays')}</P><P muted>{t('local')}</P></Card>
     <Card><P>{t('firstFree')}</P><P muted>{t('five', { n: appFolders.length })}</P></Card>
-    {LANGS.map(l => <Button key={l} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />)}
+    {!large && starts}
     {/* After the real start, never above it (finding 4). */}
     {preview && <Button title={preview.SKIP_LABEL} onPress={doRun(async () => {
       // Appetize's free sessions last 3 minutes, too short to set up a vault by hand. Preview builds only:
@@ -694,7 +698,7 @@ export default function App() {
     {productsState === 'missing' && <Card tone="gold"><P>{t('storeMissing', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
     {productsState === 'failed' && <Card tone="gold"><P>{t('storeFailed', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
     {products.map(p => <Card key={p.id}><P heading>{t('lifetimePrice',{price:p.price})}</P>
-        <P muted>{t('lifetimeTerms')}</P><Button id="kmp-buy" primary title={t('buyLifetime',{price:p.price})} disabled={busy||billing.mode==='mock'} onPress={doRun(() => buy(p))} /></Card>)}
+        <P muted>{t('lifetimeTerms')}</P></Card>)}
     <P muted>{t('storeConfirm')}</P></>}
     {page.restore && btn('restorePurchases',doRun(restorePlus))}{note}
     {/* Android only (Google Play's reviewer); on iOS and the web ReviewCode renders nothing and has no code in the bundle. */}
@@ -705,7 +709,9 @@ export default function App() {
   // The screen's main button stays in view at the bottom (finding 7: "Save passcode" was below the fold;
   // finding 3: a refused date showed far above Save).
   let footer: React.ReactNode = null;
-  if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
+  // At the largest text these were six screens down, so a new person met a page with no way on.
+  if (ready && screen === 'first' && large) footer = starts;
+  else if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
     if (!/^\d{6}$/.test(codeNow()) || codeNow() !== codeAgainNow()) throw Error('PASSCODE_INVALID');
     if (biometric && !(await device.biometricCheck(t('useBio')))) throw Error('BIOMETRIC_FAILED');
     setWordsMode('setup'); setWords(phrase(device.random)); navigate('phrase');
@@ -713,9 +719,16 @@ export default function App() {
   else if (ready && screen === 'add' && vault) footer = <>{!!error && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{dateErrorBySave}
     {confirm === 'edit' ? <Card><P>{t('confirmEdit')}</P>{btn('yesSave', doRun(saveDraft, 'workingSave'))}{btn('keep', () => setConfirm(null),true)}</Card> :
       <Button primary id="kmp-save" title={editing ? t('saveChanges'):t('saveTo',{folder:title})} disabled={busy} onPress={editing ? () => setConfirm('edit'):doRun(saveDraft, 'workingSave')} />}</>;
+  // Buy sits here too: at the largest text it was screens below the fold. Its words stop growing where a heading's do,
+  // so the bar never fills a small phone. A member never sees it (finding 6).
+  else if (ready && screen === 'plus' && plusPage(ent.plus).plans && lifetime) { const p = lifetime;
+    footer = <Button capped id="kmp-buy" primary title={t('buyLifetime',{price:p.price})} disabled={busy||billing.mode==='mock'} onPress={doRun(() => buy(p))} />; }
   return <Theme.Provider value={palette}><LangContext.Provider value={lang}><SafeAreaView style={[styles.container,{backgroundColor:palette.bg}]}>
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+    {/* Android draws edge to edge: the system neither keeps the status bar icons readable on the app's
+        background nor lifts the Save bar above the keyboard, so the app does both (24 Dec 2026). */}
+    {Platform.OS === 'android' && <StatusBar barStyle="auto" />}
+    <KeyboardAvoidingView style={styles.flex} behavior="padding">
+    <ScrollView ref={scroller} key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       {ready && !['first','home','lock','heard'].includes(screen) && <Button quiet id="kmp-back" title={['folder','backup','settings','custom'].includes(screen) || (screen === 'plus' && plusBack !== 'add')?t('backHome'):['add','detail','pdf'].includes(screen)&&backTitle?t('backTo',{folder:backTitle}):t('back')} onPress={back} disabled={busy} />}
       {!!error && screen !== 'add' && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{backupFailed && <Card tone="red"><P id="kmp-backup-failed">{t('backupFailed')}</P></Card>}
       {!!notice && <Card tone="ok"><P id="kmp-notice">{notice}</P></Card>}{body}

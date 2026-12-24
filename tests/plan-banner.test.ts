@@ -56,7 +56,7 @@ const YEARLY = /a year|yearly|renews|subscri|launch week|al año|anual|suscrip|s
 test('no app line promises a yearly plan, a renewal, a subscription or a launch price', () => {
   const said: string[] = [];
   for (const [key, langs] of Object.entries(strings as unknown as Record<string, readonly string[]>))
-    for (const line of langs) if (YEARLY.test(line) && !/no subscription|no renewal|sin suscripción|sin renovación|没有订阅|不会续订|구독이 아니|갱신되지 않아요/i.test(line)) said.push(`${key}: ${line}`);
+    for (const line of langs) if (YEARLY.test(line) && !/no subscription|no renewal|sin suscripción|sin renovación|没有订阅|不会续订|구독이 아니|갱신되지 않아요|구독도 갱신도 없어요/i.test(line)) said.push(`${key}: ${line}`);
   assert.deepEqual(said, []);
   // The screen sells only the lifetime product, and keeps every Buy and Restore outcome under the button.
   const app = readFileSync('app/index.tsx', 'utf8');

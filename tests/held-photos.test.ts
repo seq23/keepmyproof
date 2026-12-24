@@ -255,7 +255,8 @@ test('a saved item takes what was typed and the replacement off the waiting list
   const p = phone(); const store = await p.store();
   const vault = new vaultCore.Vault(store, random(32), random); await vault.load();
   await p.held.holdForm(typed);
-  const id = await vault.add(draft(), false);
+  const first = photo(1);
+  const id = await vault.add(draft({ folder: 'tenant-repairs-deposit', kind: 'photo', filename: first.filename, mime: first.mime, bytes: first.bytes }), false);
   assert.equal(p.rows().length, 0, 'the typed form went with the save');
   const edited = { title: 'New', note: '', happenedOn: null, checklist: null, tags: [], folder: 'tenant-repairs-deposit' };
   await p.held.hold({ folder: edited.folder, photos: [photo(2)], unread: [], item: id });
@@ -263,7 +264,7 @@ test('a saved item takes what was typed and the replacement off the waiting list
   // A save the disk refuses keeps both.
   p.state.failOn = /INTO vault|UPDATE vault/;
   const { filename, mime, bytes } = photo(2);
-  await assert.rejects(vault.edit(id, { ...edited, file: { filename, mime, bytes } }, true, false));
+  await assert.rejects(vault.edit(id, { ...edited, file: { filename, mime, bytes } }, true, false), /disk/);
   p.state.failOn = null;
   assert.equal(p.rows().length, 3);
   await vault.edit(id, { ...edited, file: { filename, mime, bytes } }, true, false);
