@@ -1284,33 +1284,33 @@
         {
           "claim_en": "In Virginia, joint legal custody means both parents share responsibility and authority to make decisions about the child.",
           "claim_es": "En Virginia, la custodia legal compartida significa que ambos padres comparten la responsabilidad y la autoridad para decidir sobre el hijo.",
-          "source_url": "https://www.vacourts.gov/courts/jdr/Lynchburg/custody",
-          "source_name": "Virginia Judicial System: Lynchburg JDR Court, Custody",
-          "quote": "Joint legal custody is when both parents retain joint responsibility for the care and control of the child and joint authority to make decisions concerning the child",
-          "checked": "2026-11-02"
+          "source_url": "https://law.lis.virginia.gov/vacode/title20/chapter6.1/section20-124.1/",
+          "source_name": "Code of Virginia, § 20-124.1",
+          "quote": "joint legal custody where both parents retain joint responsibility for the care and control of the child and joint authority to make decisions concerning the child",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "Joint physical custody is where both parents share physical care of the child.",
           "claim_es": "La custodia física compartida es cuando ambos padres comparten el cuidado físico del hijo.",
-          "source_url": "https://www.vacourts.gov/courts/jdr/Lynchburg/custody",
-          "source_name": "Virginia Judicial System: Lynchburg JDR Court, Custody",
-          "quote": "Joint physical custody is where both parents share physical and custodial care of the child.",
-          "checked": "2026-11-02"
+          "source_url": "https://law.lis.virginia.gov/vacode/title20/chapter6.1/section20-124.1/",
+          "source_name": "Code of Virginia, § 20-124.1",
+          "quote": "joint physical custody where both parents share physical and custodial care of the child",
+          "checked": "2026-12-24"
         },
         {
-          "claim_en": "Sole custody gives one parent primary responsibility for the child's care.",
-          "claim_es": "La custodia exclusiva da a un padre la responsabilidad principal del cuidado del hijo.",
-          "source_url": "https://www.vacourts.gov/courts/jdr/Lynchburg/custody",
-          "source_name": "Virginia Judicial System: Lynchburg JDR Court, Custody",
-          "quote": "Sole custody gives a parent the primary responsibility for the care of the child.",
-          "checked": "2026-11-02"
+          "claim_en": "Sole custody means one person is responsible for the care and control of the child and has primary authority to make decisions about the child.",
+          "claim_es": "La custodia exclusiva significa que una persona es responsable del cuidado y control del hijo y tiene la autoridad principal para tomar decisiones sobre él.",
+          "source_url": "https://law.lis.virginia.gov/vacode/title20/chapter6.1/section20-124.1/",
+          "source_name": "Code of Virginia, § 20-124.1",
+          "quote": "\"Sole custody\" means that one person retains responsibility for the care and control of a child and has primary authority to make decisions concerning the child.",
+          "checked": "2026-12-24"
         }
       ],
       "official_links": [
         {
-          "label_en": "Virginia Judicial System: Lynchburg JDR Court, Custody",
-          "label_es": "Virginia Judicial System: Lynchburg JDR Court, Custody",
-          "url": "https://www.vacourts.gov/courts/jdr/Lynchburg/custody"
+          "label_en": "Code of Virginia, § 20-124.1",
+          "label_es": "Code of Virginia, § 20-124.1",
+          "url": "https://law.lis.virginia.gov/vacode/title20/chapter6.1/section20-124.1/"
         }
       ]
     },

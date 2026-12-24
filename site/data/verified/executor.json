@@ -655,7 +655,11 @@
   "ff9fcc7df0f693109877": "2026-12-07",
   "ffc7fc3d4cd2fb252532": "2026-12-07",
   "ffcc84de940963e0706c": "2026-12-07",
-  "ffce9c0a18118af2de9a": "2026-12-07"
+  "ffce9c0a18118af2de9a": "2026-12-07",
+  "cf65e3ed5116019a378f": "2026-12-24",
+  "8ed839b21fb67611ed00": "2026-12-24",
+  "53f94af436cae453fe06": "2026-12-24",
+  "678df7ee6401f2bb390b": "2026-12-24"
  },
  "stops": [
   "NAMED SKIP [RESEARCH_SKIP] executor/creditor-claims-deadlines/AL: no official source found",
@@ -763,11 +767,6 @@
   "NAMED SKIP [RESEARCH_SKIP] executor/small-estate/DE: only 2 quote-verified facts from official sources (no current dollar limit found on an official page)",
   "NAMED SKIP [RESEARCH_SKIP] executor/small-estate/KY: official Kentucky pages did not yield 3 quotable current small-estate facts",
   "NAMED SKIP [RESEARCH_SKIP] executor/small-estate/NH: official New Hampshire pages did not yield 3 quotable small-estate facts",
-  "NAMED STOP [QUOTE_NOT_ON_PAGE] executor/small-estate/NV#1: https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
-  "NAMED STOP [QUOTE_NOT_ON_PAGE] executor/small-estate/NV#2: https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
-  "NAMED STOP [QUOTE_NOT_ON_PAGE] executor/small-estate/NV#3: https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
-  "NAMED STOP [QUOTE_NOT_ON_PAGE] executor/small-estate/NV#4: https://selfhelp.nvcourts.gov/pro/small-estates",
-  "NAMED STOP [UNDER_3_VERIFIED] executor/small-estate/NV: 0 verified fact(s), state page not published",
   "NAMED STOP [FETCH_FAILED] executor/small-estate/NJ#1: https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-the-surrogate/when-a-loved-one-dies FETCH_FAILED curl 403, curl+UA 403, fetch The operation was aborted due to timeout",
   "NAMED STOP [FETCH_FAILED] executor/small-estate/NJ#2: https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-the-surrogate/when-a-loved-one-dies FETCH_FAILED curl 403, curl+UA 403, fetch The operation was aborted due to timeout",
   "NAMED STOP [FETCH_FAILED] executor/small-estate/NJ#3: https://www.middlesexcountynj.gov/government/departments/department-of-community-services/office-of-the-surrogate/when-a-loved-one-dies FETCH_FAILED curl 403, curl+UA 403, fetch The operation was aborted due to timeout",

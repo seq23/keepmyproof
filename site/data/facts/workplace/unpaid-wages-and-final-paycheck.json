@@ -1146,12 +1146,20 @@
     "MI": {
       "facts": [
         {
-          "claim_en": "Michigan's Wage and Hour Division says that if you were not paid at least minimum wage or were not paid overtime, you may file a complaint up to 3 years from the date of the alleged violation.",
-          "claim_es": "La División de Horas y Salarios de Míchigan indica que, si no le pagaron al menos el salario mínimo o las horas extra, puede presentar una queja hasta 3 años después de la fecha de la violación alegada.",
+          "claim_en": "In Michigan, a complaint for unpaid wages or fringe benefits must be filed within 12 months of the alleged violation. Only minimum wage and overtime complaints have longer.",
+          "claim_es": "En Míchigan, una queja por salarios o beneficios adicionales sin pagar debe presentarse dentro de los 12 meses posteriores a la violación alegada. Solo las quejas por salario mínimo y horas extra tienen más tiempo.",
+          "source_url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint",
+          "source_name": "Michigan state labor agency",
+          "quote": "A complaint alleging non-payment of wages or fringe benefits must be filed within 12 months of the alleged violation. If you have not been paid at least minimum wage or you have not been paid overtime, you may file a complaint up to 3 years from the date of the alleged violation.",
+          "checked": "2026-12-24"
+        },
+        {
+          "claim_en": "In Michigan, a complaint for minimum wage or overtime you were not paid may be filed up to 3 years from the date of the alleged violation.",
+          "claim_es": "En Míchigan, una queja por salario mínimo u horas extra que no le pagaron puede presentarse hasta 3 años después de la fecha de la violación alegada.",
           "source_url": "https://www.michigan.gov/leo/bureaus-agencies/ber/wage-and-hour/complaint",
           "source_name": "Michigan state labor agency",
           "quote": "If you have not been paid at least minimum wage or you have not been paid overtime, you may file a complaint up to 3 years from the date of the alleged violation.",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "The U.S. Department of Labor's state payday table marks these pay frequencies for Michigan: weekly, every two weeks, twice a month, monthly.",
