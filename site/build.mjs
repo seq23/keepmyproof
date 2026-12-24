@@ -1072,8 +1072,8 @@ ${faqHtml(l, x.faq)}
 
 const VAULT_GUIDE_IDS = ['hide-screenshots-iphone', 'hide-documents-iphone', 'hide-screenshots-android', 'hide-documents-android', 'delete-after-saving', 'keep-texts-private'];
 const LP_COPY = {
-  en: { lbl: 'Private vault', keepH: 'Keep it in KeepMyProof', more: 'Related pages', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
-  es: { lbl: 'Bóveda privada', keepH: 'Guárdelo en KeepMyProof', more: 'Páginas relacionadas', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
+  en: { lbl: 'Private vault', keepH: 'How do I keep it in KeepMyProof?', more: 'Where can I read more?', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
+  es: { lbl: 'Bóveda privada', keepH: '¿Cómo lo guardo en KeepMyProof?', more: '¿Dónde puedo leer más?', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
 };
 const lpPath = (x, l) => x.path[l];
 /** The vault pages, in the order the hub lists them. */
@@ -1213,7 +1213,7 @@ function amazonPages(add, topics) {
 <h2>What does the KeepMyProof app do for this?</h2><p>${esc(b.appUse)}</p><p>${esc(priceLine)}</p>${storeBlock(l)}
 ${faqHtml(l, b.faq)}
 ${cta('end')}
-${b.sources.length ? `<h2>Sources</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
+${b.sources.length ? `<h2>Which sources does this page use?</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
 <p><a href="${idx.path}">All KeepMyProof book companions</a> · <a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>`;
     add({ path, alt: null, group: 'core', html: shell({ lang: l, path, title: [b.title], desc: b.desc, body, speakable: true, crumbs: [crumb0, { name: b.book, path }],
       schema: [{ '@type': 'Book', name: b.book, bookFormat: 'https://schema.org/EBook', publisher: { '@type': 'Organization', name: SITE.parentOrg.name } }, faqSchema(l, b.faq), appSchema(l)] }) });
