@@ -169,3 +169,17 @@ test('a facts refresh started on a branch can never push to main', () => {
   assert.equal(pushing.length, 1);
   assert.match(pushing[0], /\n        if: github\.ref == 'refs\/heads\/main'\n/);
 });
+
+test('a page that is still loading was not read; a finished page without the words drops the fact', async () => {
+  const urls = pages('a.gov', 3), prev = { divorce: { facts: Object.fromEntries(urls.map((u) => [factKey(fact(u)), '2026-12-14'])) } };
+  const run = async (text: string) => (await verifyFacts(files(urls), { fetchText: async () => text, previous: prev, keepOnFetchError: true, today: '2026-12-24' } as any)).divorce;
+  const loading = await run('Court forms Menu Loading... Before you head to court');
+  assert.equal(loading.checked, 0);
+  assert.deepEqual(Object.values(loading.facts), ['2026-12-14', '2026-12-14', '2026-12-14']);
+  assert.equal(handList([loading]).length, 4, 'all three addresses are listed to open by hand');
+  const gone = await run('Court forms Menu Before you head to court');
+  assert.equal(gone.checked, 3);
+  assert.deepEqual(gone.facts, {});
+  const there = await run(`Menu Loading... ${QUOTE}`);
+  assert.deepEqual(Object.values(there.facts), ['2026-12-24', '2026-12-24', '2026-12-24']);
+});

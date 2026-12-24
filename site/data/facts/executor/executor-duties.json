@@ -380,12 +380,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Virginia, beneficiaries who ask in writing must be mailed copies of the inventory and accounts, including a copy of the will.",
-          "claim_es": "En Virginia, a los beneficiarios que lo pidan por escrito se les deben enviar copias del inventario y las cuentas, incluida una copia del testamento.",
+          "claim_en": "In Virginia, beneficiaries who ask in writing must generally be mailed copies of the inventory and accounts, including a copy of the will. This does not apply, for example, once a gift has been paid in full.",
+          "claim_es": "En Virginia, a los beneficiarios que lo pidan por escrito generalmente se les deben enviar copias del inventario y las cuentas, incluida una copia del testamento. Esto no se aplica, por ejemplo, cuando ya se ha entregado por completo lo que se les dejó.",
           "source_url": "https://law.lis.virginia.gov/vacode/title64.2/chapter5/section64.2-508/",
           "source_name": "Code of Virginia § 64.2-508",
           "quote": "they must mail copies of these documents (not including any supporting vouchers, but including a copy of the decedent's will) to you",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         }
       ],
       "official_links": []
@@ -509,12 +509,12 @@
     "NV": {
       "facts": [
         {
-          "claim_en": "In Nevada, every personal representative must file an inventory and appraisement of the estate's assets with the clerk.",
-          "claim_es": "En Nevada, todo representante personal debe presentar ante el secretario un inventario y avalúo de los bienes de la herencia.",
+          "claim_en": "In Nevada, a personal representative must generally file an inventory and appraisement or record of value of the estate's assets with the clerk within 120 days after letters are issued, unless the court extends the time. All interested persons can agree in writing to waive it.",
+          "claim_es": "En Nevada, el representante personal generalmente debe presentar ante el secretario un inventario y avalúo o registro de valor de los bienes de la herencia dentro de 120 días después de emitidas las cartas, a menos que el tribunal amplíe el plazo. Todas las personas interesadas pueden acordar por escrito que no se exija.",
           "source_url": "https://www.leg.state.nv.us/NRS/NRS-144.html",
           "source_name": "Nevada Revised Statutes, Chapter 144",
-          "quote": "every personal representative shall prepare and file with the clerk a true inventory and appraisement or record of value of all the assets of the decedent",
-          "checked": "2026-11-02"
+          "quote": "every personal representative shall prepare and file with the clerk a true inventory and appraisement or record of value of all the assets of the decedent that have come to the possession or knowledge of the personal representative, within 120 days after the issuance of letters, unless the court extends the time for good cause shown",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "In Nevada, the personal representative mails a copy of the inventory to interested heirs within 10 days after filing it, unless they already got a list of assets.",
@@ -567,12 +567,12 @@
     "WA": {
       "facts": [
         {
-          "claim_en": "In Washington, the personal representative must make a sworn inventory and appraisement within three months after appointment.",
-          "claim_es": "En Washington, el representante personal debe hacer un inventario y avalúo bajo juramento dentro de tres meses después del nombramiento.",
+          "claim_en": "In Washington, the personal representative must make a sworn inventory and appraisement within three months after appointment, unless the court gives more time.",
+          "claim_es": "En Washington, el representante personal debe hacer un inventario y avalúo bajo juramento dentro de tres meses después del nombramiento, a menos que el tribunal conceda más tiempo.",
           "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=11.44.015",
           "source_name": "Revised Code of Washington § 11.44.015",
           "quote": "Within three months after appointment, unless a longer time shall be granted by the court, every personal representative shall make and verify by affidavit a true inventory and appraisement",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "In Washington, the inventory states each item's fair net value as of the date of death, after debts secured by the item.",
