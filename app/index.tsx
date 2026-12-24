@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StatusBar, Switch, Text, View, useWindowDimensions } from 'react-native';
+import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StatusBar, Switch, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLocales } from 'expo-localization';
 import { copy, strings, type StringKey } from '../src/strings';
@@ -90,7 +90,7 @@ export default function App() {
   // Every new store note starts with its Details closed.
   const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); noteTurn.current++; setStoreNoteNow(n); };
   // Buy is pinned at the bottom, so the store's answer is scrolled into view, each time it answers.
-  const noteTurn = useRef(0), scroller = useRef<ScrollView>(null);
+  const noteTurn = useRef(0), scroller = useRef<ScrollViewInstance>(null);
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
