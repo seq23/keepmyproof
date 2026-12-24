@@ -46,7 +46,7 @@ const CONTINUE: Labels = { en: 'Continue in English ›', es: 'Continuar en espa
 export default function App() {
   const palette = usePalette(), insets = useSafeAreaInsets();
   // Large text: two or three side by side become one above the other (src/core/screens.ts largeText).
-  const large = useLargeText(), row = [styles.row, large && styles.stack], cell = large ? undefined : styles.flex;
+  const large = useLargeText(), row = [styles.row], cell = large ? undefined : styles.flex;
   const [lang, setLang] = useState<Lang>(phoneLang(getLocales()[0]));
   // The phone's own word for its biometric unlock fills {bio} in every line (finding 15).
   const [bio, setBio] = useState<BioKind>(bioKind(Platform.OS, []));
@@ -658,7 +658,7 @@ export default function App() {
   return <Theme.Provider value={palette}><LangContext.Provider value={lang}><SafeAreaView style={[styles.container,{backgroundColor:palette.bg}]}>
     <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
     <ScrollView key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
-      {ready && !['first','home','lock','heard'].includes(screen) && <Button quiet id="kmp-back" title={['folder','backup','settings','custom'].includes(screen) || (screen === 'plus' && plusBack !== 'add')?t('backHome'):['add','detail','pdf'].includes(screen)&&backTitle?t('backTo',{folder:backTitle}):t('back')} onPress={back} disabled={busy} />}
+      {ready && !['first','home','lock','heard'].includes(screen) && <Button quiet fixed id="kmp-back" title={['folder','backup','settings','custom'].includes(screen) || (screen === 'plus' && plusBack !== 'add')?t('backHome'):['add','detail','pdf'].includes(screen)&&backTitle?t('backTo',{folder:backTitle}):t('back')} onPress={back} disabled={busy} />}
       {!!error && screen !== 'add' && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{backupFailed && <Card tone="red"><P id="kmp-backup-failed">{t('backupFailed')}</P></Card>}
       {!!notice && <Card tone="ok"><P id="kmp-notice">{notice}</P></Card>}{body}
     </ScrollView>
@@ -667,7 +667,7 @@ export default function App() {
     {/* "Working…" floats over the top of the screen instead of pushing it down as she taps (finding 16). */}
     {busy && <View pointerEvents="none" style={[styles.busy,{ top:insets.top + 8 }]}><View style={[styles.busyPill,{ backgroundColor:palette.card, borderColor:palette.line }]}><P muted id="kmp-busy">{t(busyLabel)}</P></View></View>}
     {vault && ['home','backup','settings'].includes(screen) && <View testID="kmp-tabs" style={[styles.tabs,{backgroundColor:palette.card}]}>
-      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet fixed id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
+      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
     </View>}
   </SafeAreaView></LangContext.Provider></Theme.Provider>;
 }

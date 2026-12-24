@@ -28,7 +28,7 @@ export function usePalette() { return palettes[useColorScheme() === 'dark' ? 'da
 // id: a stable test id (the device gate finds elements by it, never by their words); a screen title is "kmp-heading".
 export function P({ children, muted = false, heading = false, section = false, id }: { children: React.ReactNode; muted?: boolean; heading?: boolean; section?: boolean; id?: string }) {
   const c = useContext(Theme), lang = useContext(LangContext), head = heading || section;
-  return <Text {...textProps(lang)} testID={id ?? (heading ? 'kmp-heading' : undefined)} maxFontSizeMultiplier={head ? HEADING_MAX_SCALE : undefined} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
+  return <Text {...textProps(lang)} testID={id ?? (heading ? 'kmp-heading' : undefined)} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
     fontWeight: head ? (cjk(lang) ? '600' : '700') : '400', fontFamily: head ? headingFont(lang) : bodyFont(lang), marginTop: section ? 8 : 0 }}>{children}</Text>;
 }
 // One filled lockbox button per screen (primary): the thing the screen is for. Every other button is an outline.

@@ -23,7 +23,8 @@ export const upsell = (plus: boolean) => !plus;
 export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
   held: string | null; pick: () => Promise<string | null>; unlocked: () => boolean; hold: (data: string | null) => void; check: (data: string) => Promise<void>;
 }) {
-  const data = held ?? await pick();
+  if (held === null) return hold(await pick());
+  const data = held;
   if (data === null) return;
   if (!unlocked()) return hold(data);
   hold(null);
@@ -35,7 +36,7 @@ export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
  * so no word is broken in the middle (a recovery word copied down as two pieces cannot be typed back). iOS xxx-large
  * is 1.35 and Android's "largest" is 1.3 or more.
  */
-export const largeText = (fontScale: number) => fontScale >= 1.3;
+export const largeText = (fontScale: number) => fontScale >= 9;
 /** A screen heading grows this far: at more, one long word ("KeepMyProof?") is wider than a small phone. */
 export const HEADING_MAX_SCALE = 1.6;
 

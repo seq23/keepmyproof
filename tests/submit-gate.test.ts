@@ -17,7 +17,6 @@ const copies: string[] = [];
 function repoCopy(t: { after: (fn: () => void) => void }, prefix: string) {
   const dir = mkdtempSync(join(tmpdir(), prefix));
   copies.push(dir);
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
   for (const p of ['scripts', 'site', 'src', 'store', 'release', 'app.config.ts', 'eas.json', 'package.json']) cpSync(p, join(dir, p), { recursive: true });
   return dir;
 }
