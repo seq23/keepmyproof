@@ -2,7 +2,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from 'r
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, useColorScheme, useWindowDimensions, type HostInstance, type TextProps, type TextStyle } from 'react-native';
 import type { Lang } from './core/model';
 import { typingDate } from './core/dates';
-import { HEADING_MAX_SCALE, keepWords, largeText, lineHeightAt } from './core/screens';
+import { HEADING_MAX_SCALE, keepArrow, keepWords, largeText, lineHeightAt } from './core/screens';
 import { setPressedAnchor } from './anchor';
 // The approved brand (design-keepmyproof, 6 Nov 2026): archive ground, graphite text, lockbox green for what
 // you act on, brass-soft for nudges, deadline red only for a real failure. Light and dark follow the phone.
@@ -47,13 +47,14 @@ export function P({ children, muted = false, heading = false, section = false, i
 // aria-selected, never accessibilityState: react-native-web 0.21 drops accessibilityState, so the chosen
 // language and the current tab were silent to a screen reader on the web build (tap-through, 22 Nov 2026).
 // `disabled` already sets aria-disabled on both builds.
+// The label is the plain title, so a screen reader and the phone walks never meet the no-break space keepArrow draws.
 export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id, fixed, capped }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string; fixed?: boolean; capped?: boolean }) {
   const c = useContext(Theme), lang = useContext(LangContext), ref = useRef<HostInstance>(null), line = useLine();
-  return <Pressable ref={ref} testID={id} accessibilityRole="button" aria-selected={checked} disabled={disabled} onPress={onPress}
+  return <Pressable ref={ref} testID={id} accessibilityRole="button" accessibilityLabel={title} aria-selected={checked} disabled={disabled} onPress={onPress}
     onPressIn={() => ref.current?.measureInWindow((x, y, width, height) => setPressedAnchor({ x, y, width, height }))}
     style={({ pressed }) => ({ minHeight:48, borderRadius:12, borderWidth:1.5, borderColor: danger ? c.red : quiet ? c.line : c.ok, backgroundColor: primary ? c.ok : checked ? c.okbg : c.card,
       padding:12, justifyContent:'center', opacity: disabled ? .5 : pressed ? .7 : 1 })}>
-    <Words maxFontSizeMultiplier={fixed ? 1 : capped ? HEADING_MAX_SCALE : undefined} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:line(20), fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Words>
+    <Words maxFontSizeMultiplier={fixed ? 1 : capped ? HEADING_MAX_SCALE : undefined} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:line(20), fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{keepArrow(title)}</Words>
   </Pressable>;
 }
 export function Card({ children, tone, id }: { children: React.ReactNode; tone?: 'gold' | 'amber' | 'red' | 'ok'; id?: string }) {

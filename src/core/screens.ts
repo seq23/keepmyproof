@@ -65,6 +65,8 @@ export function planBanner(plus: boolean, n: number, limit: number): { tone: 'ok
 }
 /** Korean only: an invisible word joiner (U+2060) wherever Android would break a line inside a word. Spaces still break. */
 export const keepWords = (text: string) => text.replace(/[0-9A-Za-z가-힣)%"'”’」』](?=[가-힣])|[가-힣](?=[0-9A-Za-z])/g, m => m + '\u2060');
+/** A button's closing arrow stays on the line of its last word: at large text " ›" used to drop to a line of its own. */
+export const keepArrow = (title: string) => title.replace(/ ›$/, '\u00a0›');
 /** The Plus button names what you get and what it costs, once the store has said the price ("See Plus" said neither). */
 export const plusButton = (price: string | null): { key: StringKey; price: string } => price ? { key: 'getPlus', price } : { key: 'getPlusNoPrice', price: '' };
 
