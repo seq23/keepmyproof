@@ -8,6 +8,7 @@ import { b64, unb64, recoveryKey, setPbkdf2, type Random } from '../core/crypto'
 import { phonePbkdf2 } from './kdf';
 import { clearTemporary } from '../core/cleanup';
 import { Vault, startInstall, type InstallStore } from '../core/vault';
+import { HeldBatch, type HeldRows } from '../core/pending';
 import { isLang, type Lang } from '../core/model';
 import type { PrefStore } from '../core/original';
 import type { HeardStore } from '../core/heard';
@@ -54,20 +55,22 @@ export async function database(): Promise<InstallStore & { erase(): Promise<void
     // papers over a backup flag would be worse than the encrypted file sitting in a backup.
     if (await keepOutOfBackup(Platform.OS, directory.uri, excludeFromBackup) === 'failed') console.warn('NAMED STOP [BACKUP_EXCLUDE_FAILED] vault folder not flagged; retrying at next launch');
     db = await SQLite.openDatabaseAsync('vault.sqlite', {}, directory.uri);
-    await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; CREATE TABLE IF NOT EXISTS vault (id INTEGER PRIMARY KEY CHECK(id=1), ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS orphaned (archivedOn TEXT NOT NULL, ciphertext TEXT NOT NULL)');
+    await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; CREATE TABLE IF NOT EXISTS vault (id INTEGER PRIMARY KEY CHECK(id=1), ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS orphaned (archivedOn TEXT NOT NULL, ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS held (slot INTEGER PRIMARY KEY, ciphertext TEXT NOT NULL)');
   }
   const connection = db;
   return {
     read: async () => (await connection.getFirstAsync<{ ciphertext: string }>('SELECT ciphertext FROM vault WHERE id=1'))?.ciphertext ?? null,
-    write: async ciphertext => { await connection.withExclusiveTransactionAsync(async tx => {
+    write: async (ciphertext, dropHeld) => { await connection.withExclusiveTransactionAsync(async tx => {
       await tx.runAsync('INSERT INTO vault(id,ciphertext) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET ciphertext=excluded.ciphertext', ciphertext);
+      // Saved and no longer waiting, or neither: the app closing here can never save the same photos twice.
+      if (dropHeld) await tx.runAsync('DELETE FROM held');
       // Gate build only: the place an interrupted save or restore is cut, written but not committed.
       if (gate) await gate.at('vault-write');
     }); },
     // Erase everything (Settings): the vault and any set-aside copy, then the file is rewritten so the
     // deleted pages are not left in it.
     erase: async () => {
-      await connection.execAsync('DELETE FROM vault; DELETE FROM orphaned;');
+      await connection.execAsync('DELETE FROM vault; DELETE FROM orphaned; DELETE FROM held;');
       await connection.execAsync('VACUUM; PRAGMA wal_checkpoint(TRUNCATE);');
     },
     archive: async () => { await connection.withExclusiveTransactionAsync(async tx => {
@@ -76,6 +79,30 @@ export async function database(): Promise<InstallStore & { erase(): Promise<void
     }); },
   };
 }
+// Photos waiting to be saved (src/core/pending.ts). The mark is slot -1: no photo, no name, no count.
+async function heldRows(): Promise<HeldRows> {
+  await database(); const connection = db!;
+  return {
+    replace: async (count, row) => { await connection.withExclusiveTransactionAsync(async tx => {
+      await tx.runAsync('DELETE FROM held');
+      for (let slot = 0; slot < count; slot++) await tx.runAsync('INSERT INTO held(slot,ciphertext) VALUES(?,?)', slot, row(slot));
+    }); },
+    read: async () => (await connection.getAllAsync<{ ciphertext: string }>('SELECT ciphertext FROM held WHERE slot >= 0 ORDER BY slot')).map(r => r.ciphertext),
+    clear: async () => { await connection.runAsync('DELETE FROM held'); },
+    mark: async on => { await connection.runAsync(on ? "INSERT OR REPLACE INTO held(slot,ciphertext) VALUES(-1,'')" : 'DELETE FROM held WHERE slot = -1'); },
+    marked: async () => !!(await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -1')),
+    tellOnce: async () => {
+      if (await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -2')) return false;
+      await connection.runAsync("INSERT INTO held(slot,ciphertext) VALUES(-2,'')"); return true;
+    },
+  };
+}
+/** The vault's device key, for sealing what waits to be saved. It works while the app is locked, which is
+ *  when Android hands the picked photos back; nothing is opened to the screen without an unlock. */
+export const held = new HeldBatch(heldRows, async () => {
+  const encoded = await SecureStore.getItemAsync(KEY, options); if (!encoded) throw Error('DEVICE_KEY_MISSING');
+  return unb64(encoded);
+}, random);
 export const locks: LockStore = {
   read: async () => { const raw = await SecureStore.getItemAsync(AUTH, options); if (!raw) throw Error('LOCK_MISSING'); return JSON.parse(raw) as LockRecord; },
   write: async value => { await SecureStore.setItemAsync(AUTH, JSON.stringify(value), options); },
@@ -146,10 +173,10 @@ export async function renewRecovery(code: string, words: string) { await appLock
 /** Settings → Erase everything on this phone: after the passcode, the vault, its keys and this app's
  *  settings are deleted. Nothing is kept anywhere by us; a backup the person saved is theirs and stays. */
 export async function eraseAll(code: string) {
-  await appLock.erase(code, async () => {
+  await appLock.erase(code, () => held.inTurn(async () => {
     const store = await database(); await store.erase();
     await forgetKeychain(); await cleanTemps();
-  });
+  }));
 }
 export const tempDirectory = () => new Directory(Paths.cache, 'outgoing');
 export async function cleanTemps() {

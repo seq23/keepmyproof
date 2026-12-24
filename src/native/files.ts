@@ -7,7 +7,7 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
 import { PDF_MARGINS, assemblePdf, exportHtml, originalArchive, type ExportOptions } from '../core/export';
 import type { Item } from '../core/model';
 import { tempFile } from './storage';
-import { fromAsset, takePhoto as take, type Picked } from '../core/camera';
+import { fromAsset, readAssets, takePhoto as take, type Picked, type Unread } from '../core/camera';
 import { pressedAnchor } from '../anchor';
 export type { Picked } from '../core/camera';
 // The device gate's seam (src/gate.ts): only the gate build bundles it; in every other build this folds to null.
@@ -21,20 +21,20 @@ async function read(uri: string, filename: string, mime: string, size?: number):
     return { filename, mime, bytes: await file.base64() };
   } finally { if (file.exists) file.delete(); }
 }
-/** Photos: several at once when `multiple` (finding 5). Files: one. null = cancelled. */
-export async function pickAttachment(photo: boolean, multiple = false): Promise<Picked[] | null> {
+/** Photos: several at once when `multiple` (finding 5); any that could not be read come back in `unread`.
+ *  Files: one. null = cancelled. */
+export async function pickAttachment(photo: boolean, multiple = false): Promise<{ picked: Picked[]; unread: Unread[] } | null> {
   if (photo) {
     const r = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], allowsEditing: false, quality: 1, exif: multiple,
-      allowsMultipleSelection: multiple, selectionLimit: multiple ? 0 : 1,
+      allowsMultipleSelection: multiple, selectionLimit: multiple ? 0 : 1, orderedSelection: multiple,
       preferredAssetRepresentationMode: ImagePicker.UIImagePickerPreferredAssetRepresentationMode.Current });
     if (r.canceled || !r.assets.length) return null;
-    const out: Picked[] = [];
     // assetId: the library id, used only if the person later asks to remove the original from Photos.
-    for (const a of r.assets) out.push(await fromAsset(a, read));
-    return out;
+    if (multiple) return readAssets(r.assets, read);
+    return { picked: [await fromAsset(r.assets[0], read)], unread: [] };
   }
   const r = await DocumentPicker.getDocumentAsync({ copyToCacheDirectory: true }); if (r.canceled) return null;
-  const a = r.assets[0]; return [await read(a.uri, a.name, a.mimeType ?? 'application/octet-stream', a.size)];
+  const a = r.assets[0]; return { picked: [await read(a.uri, a.name, a.mimeType ?? 'application/octet-stream', a.size)], unread: [] };
 }
 /** The camera, straight into the vault: asked for only on the tap, never saved to Photos (see core/camera.ts). */
 export const takePhoto = () => take({
