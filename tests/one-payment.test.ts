@@ -33,7 +33,7 @@ test('a counted rival page puts our one payment in the title, and theirs against
 });
 
 test('one title each: no two pages compete for the same one', () => {
-  const titles = pages.filter((p) => !p.noindex).map((p) => title(files[p.file]));
+  const titles = pages.filter((p) => p.index !== false).map((p) => title(files[p.file]));
   assert.deepEqual(titles.filter((t, i) => titles.indexOf(t) !== i), []);
 });
 
