@@ -7,7 +7,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fetchSourceText, verifyFacts } from '../scripts/verify-facts.mjs';
+import { fetchSourceText, handList, verifyFacts } from '../scripts/verify-facts.mjs';
 import { factKey } from '../site/lib/gate.mjs';
 
 const QUOTE = 'You may file for divorce after six months of residence in this county.';
@@ -64,6 +64,29 @@ test('a hung host ends at the total time limit: its facts keep their old date or
   assert.ok(r.stops.some((s) => /FETCH_FAILED_KEPT.*#1: FETCH_FAILED TIME_LIMIT/.test(s)), r.stops[0]);
   assert.ok(r.stops.some((s) => /NAMED STOP \[FETCH_FAILED\].*#2: .*TIME_LIMIT/.test(s)));
   for (const u of pages('good.gov', 4)) assert.equal(r.facts[factKey(fact(u))], '2026-12-22', u);
+});
+
+test('a page that refuses the plain read is asked once, and goes on the open-by-hand list, never counted as checked', { timeout: 30000 }, async (t) => {
+  // Refuses everything and counts who asked, and as what.
+  const child = spawn(process.execPath, ['-e', `
+    const http = require('node:http'), asked = [];
+    const s = http.createServer((q, r) => { if (q.url === '/asked') return r.end(JSON.stringify(asked)); asked.push(q.headers['user-agent']); r.writeHead(403); r.end('no'); });
+    s.listen(0, '127.0.0.1', () => console.log(s.address().port));`]);
+  t.after(() => child.kill('SIGKILL'));
+  const base = `http://127.0.0.1:${await new Promise<string>((ok) => child.stdout!.once('data', (d) => ok(String(d).trim())))}`;
+  const good = await server(0); t.after(() => good.stop());
+  const refused = 'https://refuses.gov/p0', read = 'https://good.gov/p0';
+  const r = (await verifyFacts(files([refused, read]), {
+    fetchText: via({ 'refuses.gov': base, 'good.gov': good.base }), today: '2026-12-22',
+    previous: { divorce: { facts: { [factKey(fact(refused))]: '2026-12-14' } } }, keepOnFetchError: true,
+  })).divorce;
+  const asked = await (await fetch(`${base}/asked`)).json() as string[];
+  assert.equal(asked.length, 1, `asked ${asked.length} times`);
+  assert.match(asked[0], /^curl\//, 'as what it is, not a browser');
+  assert.equal(r.checked, 1, 'only the page that was read counts as checked');
+  assert.deepEqual(r.byHand, { [refused]: { why: 'HTTP 403', facts: 1, last: '2026-12-14' } });
+  assert.equal(r.facts[factKey(fact(refused))], '2026-12-14', 'its page stays up at its old date');
+  assert.deepEqual(handList([r, r]), ['COULD NOT READ, OPEN BY HAND: 1 address, not checked in this run', `- ${refused} (HTTP 403; 2 facts, last read 2026-12-14)`]);
 });
 
 test('reading concurrently gives the same facts and the same stop lines, in the same order, as one at a time', async () => {
@@ -145,4 +168,18 @@ test('a facts refresh started on a branch can never push to main', () => {
   const pushing = yml.split(/\n      - /).filter((step) => step.includes('git push'));
   assert.equal(pushing.length, 1);
   assert.match(pushing[0], /\n        if: github\.ref == 'refs\/heads\/main'\n/);
+});
+
+test('a page that is still loading was not read; a finished page without the words drops the fact', async () => {
+  const urls = pages('a.gov', 3), prev = { divorce: { facts: Object.fromEntries(urls.map((u) => [factKey(fact(u)), '2026-12-14'])) } };
+  const run = async (text: string) => (await verifyFacts(files(urls), { fetchText: async () => text, previous: prev, keepOnFetchError: true, today: '2026-12-24' } as any)).divorce;
+  const loading = await run('Court forms Menu Loading... Before you head to court');
+  assert.equal(loading.checked, 0);
+  assert.deepEqual(Object.values(loading.facts), ['2026-12-14', '2026-12-14', '2026-12-14']);
+  assert.equal(handList([loading]).length, 4, 'all three addresses are listed to open by hand');
+  const gone = await run('Court forms Menu Before you head to court');
+  assert.equal(gone.checked, 3);
+  assert.deepEqual(gone.facts, {});
+  const there = await run(`Menu Loading... ${QUOTE}`);
+  assert.deepEqual(Object.values(there.facts), ['2026-12-24', '2026-12-24', '2026-12-24']);
 });

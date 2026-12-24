@@ -970,12 +970,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "Missouri support can end when the child turns 18 and does not continue education.",
-          "claim_es": "En Missouri la manutención puede terminar cuando el hijo cumple 18 años y no continúa sus estudios.",
+          "claim_en": "Missouri support can end when the child turns 18 and does not continue education, unless the child is mentally or physically impaired.",
+          "claim_es": "En Missouri la manutención puede terminar cuando el hijo cumple 18 años y no continúa sus estudios, a menos que tenga una discapacidad mental o física.",
           "source_url": "https://dss.mo.gov/child-support/noncustodial-parent",
           "source_name": "Missouri Family Support Division: Child Support",
-          "quote": "The child turns 18 if they do not continue their education",
-          "checked": "2026-11-02"
+          "quote": "The child turns 18 if they do not continue their education (unless the child is mentally or physically impaired)",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "If the child continues education past high school, support can last until 21.",

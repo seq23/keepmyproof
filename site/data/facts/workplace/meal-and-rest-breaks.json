@@ -483,12 +483,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "The same table says Nebraska's meal-period rule applies to assembly plants, workshops and mechanical establishments.",
-          "claim_es": "La misma tabla indica que la regla de Nebraska sobre períodos de comida se aplica a plantas de ensamblaje, talleres y establecimientos mecánicos.",
+          "claim_en": "The same table says Nebraska's meal-period rule applies to assembly plants, workshops and mechanical establishments, unless the employee is covered by a valid union contract or another written agreement with the employer.",
+          "claim_es": "La misma tabla indica que la regla de Nebraska sobre períodos de comida se aplica a plantas de ensamblaje, talleres y establecimientos mecánicos, a menos que el empleado esté cubierto por un contrato sindical válido u otro acuerdo escrito con el empleador.",
           "source_url": "https://www.dol.gov/agencies/whd/state/meal-breaks",
           "source_name": "U.S. Department of Labor, Minimum Length of Meal Period Required Under State Law",
-          "quote": "Applicable to assembly plant, workshop, or mechanical establishment",
-          "checked": "2026-11-02"
+          "quote": "Applicable to assembly plant, workshop, or mechanical establishment, unless employee is covered by a valid collective bargaining agreement or other written agreement between an employer and employee",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "The U.S. Department of Labor lists the Nebraska Department of Labor as the state labor office for Nebraska; its listed phone number is 402-471-9000.",
@@ -700,12 +700,12 @@
     "OR": {
       "facts": [
         {
-          "claim_en": "The U.S. Department of Labor's table of state meal-period laws lists, for Oregon, a half-hour meal period, relieved of all duty, for each work period of 6 to 8 hours.",
-          "claim_es": "La tabla de leyes estatales sobre períodos de comida del Departamento de Trabajo de EE. UU. indica, para Oregón, un período de comida de media hora, libre de todo deber, por cada período de trabajo de 6 a 8 horas.",
+          "claim_en": "The U.S. Department of Labor's table of state meal-period laws lists, for Oregon, a half-hour meal period, relieved of all duty, for each work period of 6 to 8 hours. The table also lists limited exceptions, such as a shorter paid meal period that is industry custom.",
+          "claim_es": "La tabla de leyes estatales sobre períodos de comida del Departamento de Trabajo de EE. UU. indica, para Oregón, un período de comida de media hora, libre de todo deber, por cada período de trabajo de 6 a 8 horas. La tabla también indica excepciones limitadas, como un período de comida pagado más corto que sea costumbre en la industria.",
           "source_url": "https://www.dol.gov/agencies/whd/state/meal-breaks",
           "source_name": "U.S. Department of Labor, Minimum Length of Meal Period Required Under State Law",
           "quote": "½ hour, with relief from all duty, for each work period of 6 to 8 hours",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "The U.S. Department of Labor's table of state rest-period laws lists, for Oregon, a paid 10-minute rest period for every 4 hours worked or major portion.",

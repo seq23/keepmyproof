@@ -778,7 +778,7 @@ function TickRow({ title, sub, done, add, tag, first, disabled, onPress, id }: {
   return <Pressable testID={id} accessibilityRole={add ? 'button' : 'checkbox'} accessibilityState={{ checked: add ? undefined : !!done, disabled }} accessibilityLabel={title}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.tickRow, { borderTopColor:c.line, borderTopWidth: first ? 0 : 1, opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <View style={[styles.box, { borderColor: add || done ? c.ok : c.muted, borderStyle: add ? 'dashed' : 'solid', backgroundColor: done ? c.ok : 'transparent' }]}>
-      <Text style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:line(18) }}>{done ? '✓' : add ? '+' : ''}</Text></View>
+      <Text allowFontScaling={false} style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:line(18) }}>{done ? '✓' : add ? '+' : ''}</Text></View>
     <View style={styles.flex}><Words style={{ color: add ? c.ok : c.fg, fontSize:15, lineHeight:line(20), fontWeight: add ? '600' : '400', fontFamily:bodyFont(lang, !!add) }}>{add ? title.replace(/^\+\s*/, '') : title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11, fontWeight:'600' }}>{tag}</Text>}</Words>
       {sub && <Words style={{ color:c.muted, fontSize:12, lineHeight:line(16), fontFamily:bodyFont(lang) }}>{sub}</Words>}</View>
   </Pressable>;

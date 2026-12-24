@@ -247,7 +247,7 @@ ${index ? '' : '<meta name="robots" content="noindex,follow">'}
 ${c.vaultBar ? `<nav class="mainnav" aria-label="${esc(c.vaultBar.nav)}"><a href="${VAULT_HREF[lang]}">${esc(c.vaultBar.nav)}</a></nav>` : ''}<nav aria-label="Language">${langLinks}</nav></header>
 <main>${crumbHtml}${body}</main>
 <footer><nav aria-label="${esc(c.nav.home)}">${foot}${vaultFoot}${langLinks}</nav>
-<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
+<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}" rel="nofollow">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
 </body></html>
 `;
 }
@@ -290,10 +290,16 @@ function vaultSection(lang) {
 }
 
 const HOME_UPDATED = { en: '2026-12-23', es: '2026-12-22' };
-/** The promo pages alternativePages() builds, for the home page and /vault to link. */
-function promoLinks() {
+/** The English pages whose readers are choosing between the same apps, and the promo pages each one links to. */
+const VAULT_PROMO = ['keepsafe', 'vaultaire'], CUSTODY_PROMO = ['ourfamilywizard'];
+const RELATED_PROMO = {
+  'private-photo-vault-app': VAULT_PROMO, 'hide-photos-iphone': VAULT_PROMO, 'hide-photos-android': VAULT_PROMO, 'secret-photo-vault': VAULT_PROMO, 'hide-pictures-camera-roll': VAULT_PROMO,
+  'custody-screenshots-private': CUSTODY_PROMO, 'custody-log': CUSTODY_PROMO, 'prepare-for-divorce': CUSTODY_PROMO, 'screenshots-evidence': CUSTODY_PROMO,
+};
+/** The promo pages alternativePages() builds, for the home page, /vault and the related pages to link; `only` picks some. */
+function promoLinks(only) {
   const file = join(HERE, 'data', 'alternative-plans.json'), promo = existsSync(file) ? readJson(file).promo || {} : {};
-  return Object.entries(promo).filter(([slug, p]) => !slug.startsWith('_') && !p.section).map(([, p]) => [PROMO.en.codeLink(p.name), p.path]);
+  return Object.entries(promo).filter(([slug, p]) => !slug.startsWith('_') && !p.section && (!only || only.includes(slug))).map(([, p]) => [PROMO.en.codeLink(p.name), p.path]);
 }
 /** The home page's way to the pages that compare one payment with a monthly one (English only, as those pages are). */
 const moneySection = () => `<h2>${esc(PROMO.en.moneyH)}</h2>${linkList([...promoLinks(), [LANDINGS.find((x) => x.id === 'private-photo-vault-app').en.h1, '/private-photo-vault-app'], [PROMO.en.altLink('TalkingParents'), '/alternatives/talkingparents']])}`;
@@ -357,7 +363,7 @@ function about(lang) {
   const c = COPY[lang], a = c.about;
   const body = `<h1>${esc(a.h1)}</h1><p class="definition answer">${esc(a.answer)}</p>
 ${a.sections.map(([h, t, xs]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>${xs ? list(xs) : ''}`).join('\n')}
-<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
+<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}" rel="nofollow">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
 ${operatorLine(c)}
 ${faqHtml(lang, a.faq)}`;
   return page({ lang, id: 'about', title: a.title, desc: a.desc, body, schema: [{ '@type': 'AboutPage', name: a.h1, about: { '@id': `${SITE.origin}/#organization` } }, faqSchema(lang, a.faq)] });
@@ -441,8 +447,8 @@ export function loadFacts() {
 }
 
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
-// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The weekly facts refresh
-// rebuilds the site, so a rate that takes effect is shown as in force within a week of its start day.
+// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The daily
+// rate-day job (scripts/rate-day.mjs) rebuilds the site on the day a rate starts or ends.
 // Pacific time: the last US mainland zone to reach a new day, so a 1 January rate never shows as
 // today's while it is still 31 December anywhere from California east.
 export const buildDay = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
@@ -554,8 +560,8 @@ const TURN = {
   },
 };
 // Around a change-over (90 days ahead) a page says which figures stop and when. Two sources give an end: a
-// coming rate of the same kind with a different amount, or the row's own `until` (Arizona: the law raises the
-// wage each 1 January and no official page with the new figure could be read, so there is no coming rate).
+// coming rate of the same kind with a different amount, or the row's own `until` (a state whose law raises the
+// wage each 1 January while no official page with the new figure has been read yet: there is no coming rate).
 export function rateTurn(facts, l, today, state) {
   const words = TURN[l], kinds = (f) => [].concat(f.rate?.kind || []);
   const soon = new Date(Date.parse(today) + 90 * 864e5).toISOString().slice(0, 10);
@@ -1072,8 +1078,8 @@ ${faqHtml(l, x.faq)}
 
 const VAULT_GUIDE_IDS = ['hide-screenshots-iphone', 'hide-documents-iphone', 'hide-screenshots-android', 'hide-documents-android', 'delete-after-saving', 'keep-texts-private'];
 const LP_COPY = {
-  en: { lbl: 'Private vault', keepH: 'Keep it in KeepMyProof', more: 'Related pages', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
-  es: { lbl: 'Bóveda privada', keepH: 'Guárdelo en KeepMyProof', more: 'Páginas relacionadas', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
+  en: { lbl: 'Private vault', keepH: 'How do I keep it in KeepMyProof?', more: 'Where can I read more?', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
+  es: { lbl: 'Bóveda privada', keepH: '¿Cómo lo guardo en KeepMyProof?', more: '¿Dónde puedo leer más?', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
 };
 const lpPath = (x, l) => x.path[l];
 /** The vault pages, in the order the hub lists them. */
@@ -1131,7 +1137,7 @@ ${p.sections.map(guideSection).join('\n')}
 ${faqHtml(l, p.faq)}
 ${keep}
 <h2>${esc(G.sourcesH)}</h2><ul>${x.sources.map((s) => `<li><a href="${esc(s.url[l] ?? s.url.en)}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
-<h2>${esc(L.more)}</h2>${linkList(related)}
+<h2>${esc(L.more)}</h2>${linkList(l === 'en' && RELATED_PROMO[x.id] ? [...related, ...promoLinks(RELATED_PROMO[x.id])] : related)}
 <p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${x.published}">${fmtDate(l, x.published)}</time> · ${esc(G.updated)} <time datetime="${x.updated ?? x.checked}">${fmtDate(l, x.updated ?? x.checked)}</time></p>`;
       const crumbs = vault ? [{ name: VAULT_HUB[l].h1, path: VAULT_HUB.path[l] }, { name: p.h1, path }] : [{ name: hubFor(hubs, F.topic, l).h1, path: hubPath(hubs, F.topic, l) }, { name: p.h1, path }];
       add({ path, alt, group: vault ? 'vault' : x.kind, updated: x.updated ?? x.checked, html: shell({ lang: l, path, alt, updated: x.updated ?? x.checked, title: p.title, desc: p.desc, body, speakable: true, crumbs,
@@ -1213,7 +1219,7 @@ function amazonPages(add, topics) {
 <h2>What does the KeepMyProof app do for this?</h2><p>${esc(b.appUse)}</p><p>${esc(priceLine)}</p>${storeBlock(l)}
 ${faqHtml(l, b.faq)}
 ${cta('end')}
-${b.sources.length ? `<h2>Sources</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
+${b.sources.length ? `<h2>Which sources does this page use?</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
 <p><a href="${idx.path}">All KeepMyProof book companions</a> · <a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>`;
     add({ path, alt: null, group: 'core', html: shell({ lang: l, path, title: [b.title], desc: b.desc, body, speakable: true, crumbs: [crumb0, { name: b.book, path }],
       schema: [{ '@type': 'Book', name: b.book, bookFormat: 'https://schema.org/EBook', publisher: { '@type': 'Organization', name: SITE.parentOrg.name } }, faqSchema(l, b.faq), appSchema(l)] }) });
@@ -1285,6 +1291,7 @@ export function renderAll(input = loadFacts()) {
   if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== SITE.indexNowKey) throw Error(`NAMED STOP [INDEXNOW_KEY_FILE] assets/site/${SITE.indexNowKey}.txt is missing or does not hold the key`);
   files[`${SITE.indexNowKey}.txt`] = SITE.indexNowKey;
   files['build.txt'] = process.env.CF_PAGES_COMMIT_SHA || 'local';
+  files['build-day.txt'] = today; // read by scripts/rate-day.mjs
   // KMP_PREVIEW=1 (a branch preview, never production): every response says noindex, and robots.txt asks crawlers to stay out.
   const preview = process.env.KMP_PREVIEW === '1';
   if (preview) files['robots.txt'] = 'User-agent: *\nDisallow: /\n';
