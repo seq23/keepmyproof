@@ -47,6 +47,16 @@ const IPHONE = {
   en: 'On iPhone, if you turn on the offer at setup or in Settings, then after you add a photo from your library KeepMyProof asks "Remove the original from Photos?". Keep it in Photos is the first choice; if you tap Remove, your iPhone asks you to confirm, and the photo stays in Recently Deleted for 30 days. On Android, delete the original in Google Photos yourself.',
   es: 'En iPhone, si activa esa opción al configurar la app o en Ajustes, después de agregar una foto de su fototeca KeepMyProof pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción; si toca Quitar, su iPhone le pide confirmar, y la foto queda en el álbum Eliminado durante 30 días. En Android, borre usted el original en Google Fotos.',
 };
+/** True until Apple approves the app (SITE.stores.appStore is set): the vault app page says Face ID and the iPhone steps are still to come. */
+const soon = !SITE.stores.appStore;
+const APP_SOON = {
+  en: 'KeepMyProof keeps photos, screenshots, files and notes in folders, encrypted on your phone and opened with a six-digit passcode, plus a fingerprint on Android if you turn it on. It locks when you leave it. Coming to iPhone: Face ID, and a hidden preview in the app switcher. It is a normal app on your home screen, not a disguised one.',
+  es: 'KeepMyProof guarda fotos, capturas, archivos y notas en carpetas, cifrados en su teléfono y abiertos con un código de seis dígitos, y con huella en Android si la activa. Se bloquea cuando sale de la app. Próximamente en iPhone: Face ID y la vista previa oculta al cambiar de app. Es una app normal en su pantalla de inicio, no una app disfrazada.',
+};
+const IPHONE_SOON = {
+  en: 'Coming to iPhone: if you turn on the offer at setup or in Settings, then after you add a photo from your library KeepMyProof asks "Remove the original from Photos?". Keep it in Photos is the first choice; if you tap Remove, your iPhone asks you to confirm, and the photo stays in Recently Deleted for 30 days. On Android, delete the original in Google Photos yourself.',
+  es: 'Próximamente en iPhone: si activa esa opción al configurar la app o en Ajustes, después de agregar una foto de su fototeca KeepMyProof pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción; si toca Quitar, su iPhone le pide confirmar, y la foto queda en el álbum Eliminado durante 30 días. En Android, borre usted el original en Google Fotos.',
+};
 export const LIMITS = {
   en: ['Anyone who knows your passcode can open the app, so use one only you know.', 'The app shows on your home screen like any app; it is not hidden from the phone.', 'Deleting a photo is not a guarantee that no copy is left anywhere: backups, shared albums and other devices can keep copies.'],
   es: ['Quien sepa su código puede abrir la app, así que use uno que solo usted conozca.', 'La app se ve en su pantalla de inicio como cualquier app; no está oculta del teléfono.', 'Borrar una foto no garantiza que no quede ninguna copia: las copias de seguridad, los álbumes compartidos y otros dispositivos pueden guardarlas.'],
@@ -54,7 +64,7 @@ export const LIMITS = {
 
 /** The /vault hub: the page every vault page links up to. */
 export const VAULT_HUB = {
-  published: '2026-11-06', checked: '2026-11-24', updated: '2026-12-22',
+  published: '2026-11-06', checked: '2026-11-24', updated: '2026-12-23',
   path: { en: '/vault', es: '/es/boveda', zh: '/zh/vault', ko: '/ko/vault' },
   en: {
     title: 'Private vault for photos and documents | KeepMyProof', h1: 'A private vault for photos and documents',
@@ -125,40 +135,42 @@ export const VAULT_HUB = {
 export const LANDINGS_BASE = [
   // ---------- photo-vault landing pages (section 7) ----------
   {
-    id: 'private-photo-vault-app', published: '2026-11-06', checked: '2026-11-06', kind: 'vault', path: { en: '/private-photo-vault-app', es: '/es/app-boveda-privada-de-fotos' },
+    id: 'private-photo-vault-app', published: '2026-11-06', checked: '2026-11-06', updated: '2026-12-23', kind: 'vault', path: { en: '/private-photo-vault-app', es: '/es/app-boveda-privada-de-fotos' },
     sources: [S.appleHide, S.gLocked, S.appleDeleted],
     en: {
-      title: 'Private photo vault app for photos and documents | KeepMyProof',
-      desc: 'A private photo vault app that keeps photos, screenshots and documents locked on your phone, in dated folders, with no account and no ads.',
-      h1: 'A private photo vault app for photos and documents',
-      answer: 'A private photo vault app locks copies of pictures behind a passcode or Face ID, apart from your camera roll. KeepMyProof is a private vault for photos, screenshots, letters, scans and notes, encrypted on your phone in dated folders with checklists, with no account and no ads. Delete any original you do not want seen.',
+      title: `Photo vault, one-time purchase: ${PRICE} once | KeepMyProof`,
+      desc: `Pay ${PRICE} once, no monthly fee. A private photo vault app for photos, screenshots and documents, locked on your phone, with no account and no ads.`,
+      h1: 'A private photo vault you pay for once',
+      lead: `${soon ? 'On Android today. ' : ''}${PRICE} once, no monthly fee, no account, no ads.`,
+      answer: `A private photo vault app locks copies of pictures behind a passcode${soon ? '' : ' or Face ID'}, apart from your camera roll. KeepMyProof is a private vault for photos, screenshots, letters, scans and notes, encrypted on your phone in dated folders with checklists, with no account and no ads. Delete any original you do not want seen.`,
       bestFor: 'someone looking for a photo vault who also has screenshots, letters or scans to keep in order.',
       sections: [
-        { h: 'What does a private photo vault app do?', a: 'It locks a copy of each picture. The original stays in Photos until you delete it.', list: ['Locks with a passcode, Face ID or a fingerprint.', 'Keeps its own copy of each picture inside the app.', 'Often offers a way to remove the original from the camera roll.'] },
-        { h: 'What does KeepMyProof add?', a: 'Folders, dates and one PDF, for the photos and papers that matter later.', list: [APP.en, `${folderCount('en', true)} folders with suggested checklists: ${folderNames('en')}.`, 'The date something happened next to the date you saved it.'] },
-        { h: 'Can it take photos out of my camera roll?', a: 'On iPhone it offers to; on Android you delete the original yourself.', list: [IPHONE.en] },
+        { h: 'What does a private photo vault app do?', a: 'It locks a copy of each picture. The original stays in Photos until you delete it.', list: [soon ? 'Locks with a passcode or a fingerprint. In KeepMyProof, Face ID is coming to iPhone.' : 'Locks with a passcode, Face ID or a fingerprint.', 'Keeps its own copy of each picture inside the app.', 'Often offers a way to remove the original from the camera roll.'] },
+        { h: 'What does KeepMyProof add?', a: 'Folders, dates and one PDF, for the photos and papers that matter later.', list: [(soon ? APP_SOON : APP).en, `${folderCount('en', true)} folders with suggested checklists: ${folderNames('en')}.`, 'The date something happened next to the date you saved it.'] },
+        { h: 'Can it take photos out of my camera roll?', a: soon ? 'On Android you delete the original yourself. Offering to do it is coming to iPhone.' : 'On iPhone it offers to; on Android you delete the original yourself.', list: [(soon ? IPHONE_SOON : IPHONE).en] },
         { h: 'What does it not do?', a: 'It is a locked app, not an invisible one.', list: LIMITS.en },
       ],
       faq: [
-        ['Is KeepMyProof a photo vault app?', 'Yes. It locks photos and screenshots behind a passcode, Face ID or fingerprint, like a photo vault. It also keeps letters, scans, files and notes, sorted into folders with checklists and two dates on every item, and turns a folder into one PDF. ' + storeLine('en') + ''],
+        ['Is KeepMyProof a photo vault app?', 'Yes. It locks photos and screenshots behind ' + (soon ? 'a passcode or fingerprint, like a photo vault; Face ID is coming to iPhone' : 'a passcode, Face ID or fingerprint, like a photo vault') + '. It also keeps letters, scans, files and notes, sorted into folders with checklists and two dates on every item, and turns a folder into one PDF. ' + storeLine('en') + ''],
         ['Does a photo vault app keep my photos off the cloud?', 'KeepMyProof keeps what you add encrypted on your phone and never uploads it. Its backup is an encrypted file you save to your own cloud drive. The original photo in your library is a separate copy: if iCloud Photos or Google Photos backs it up, delete it there too.'],
         ['Is a photo vault app free?', 'KeepMyProof is free for your first 25 items, and viewing, PDFs, export, backup and restore never lock. KeepMyProof Plus adds unlimited items, your own folders and tags, and PDFs of a date range with a cover page, for ' + PRICE + ' once, with no yearly fee. There are no ads and no account.'],
       ],
     },
     es: {
-      title: 'App de bóveda privada de fotos y documentos | KeepMyProof',
-      desc: 'Una app de bóveda privada de fotos que guarda fotos, capturas y documentos bloqueados en su teléfono, en carpetas con fecha, sin cuenta ni anuncios.',
-      h1: 'Una app de bóveda privada para fotos y documentos',
-      answer: 'Una app de bóveda privada de fotos bloquea copias con un código o Face ID, aparte de su carrete. KeepMyProof es una bóveda privada para fotos, capturas, cartas, escaneos y notas, cifrados en su teléfono en carpetas con fecha y listas, sin cuenta ni anuncios. Borre allí cualquier original que no quiera que se vea.',
+      title: `Bóveda de fotos, pago único: ${PRICE} una vez | KeepMyProof`,
+      desc: `Pague ${PRICE} una sola vez, sin cuota mensual. Una bóveda privada de fotos, capturas y documentos, bloqueados en su teléfono, sin cuenta ni anuncios.`,
+      h1: 'Una bóveda privada de fotos que se paga una sola vez',
+      lead: `${soon ? 'Hoy en Android. ' : ''}${PRICE} una sola vez, sin cuota mensual, sin cuenta y sin anuncios.`,
+      answer: `Una app de bóveda privada de fotos bloquea copias con un código${soon ? '' : ' o Face ID'}, aparte de su carrete. KeepMyProof es una bóveda privada para fotos, capturas, cartas, escaneos y notas, cifrados en su teléfono en carpetas con fecha y listas, sin cuenta ni anuncios. Borre allí cualquier original que no quiera que se vea.`,
       bestFor: 'quien busca una bóveda de fotos y además tiene capturas, cartas o escaneos que necesita tener en orden.',
       sections: [
-        { h: '¿Qué hace una app de bóveda privada de fotos?', a: 'Bloquea una copia de cada foto. El original sigue en Fotos hasta que usted lo borre.', list: ['Se bloquea con un código, Face ID o huella.', 'Guarda su propia copia de cada foto dentro de la app.', 'A menudo ofrece quitar el original del carrete.'] },
-        { h: '¿Qué agrega KeepMyProof?', a: 'Carpetas, fechas y un PDF, para las fotos y los papeles que importan después.', list: [APP.es, `${folderCount('es', true)} carpetas con listas sugeridas: ${folderNames('es')}.`, 'La fecha en que algo pasó junto a la fecha en que lo guardó.'] },
-        { h: '¿Puede sacar las fotos de mi carrete?', a: 'En iPhone se lo ofrece; en Android usted borra el original.', list: [IPHONE.es] },
+        { h: '¿Qué hace una app de bóveda privada de fotos?', a: 'Bloquea una copia de cada foto. El original sigue en Fotos hasta que usted lo borre.', list: [soon ? 'Se bloquea con un código o huella. En KeepMyProof, Face ID llegará próximamente al iPhone.' : 'Se bloquea con un código, Face ID o huella.', 'Guarda su propia copia de cada foto dentro de la app.', 'A menudo ofrece quitar el original del carrete.'] },
+        { h: '¿Qué agrega KeepMyProof?', a: 'Carpetas, fechas y un PDF, para las fotos y los papeles que importan después.', list: [(soon ? APP_SOON : APP).es, `${folderCount('es', true)} carpetas con listas sugeridas: ${folderNames('es')}.`, 'La fecha en que algo pasó junto a la fecha en que lo guardó.'] },
+        { h: '¿Puede sacar las fotos de mi carrete?', a: soon ? 'En Android usted borra el original. Que la app se lo ofrezca llegará próximamente al iPhone.' : 'En iPhone se lo ofrece; en Android usted borra el original.', list: [(soon ? IPHONE_SOON : IPHONE).es] },
         { h: '¿Qué no hace?', a: 'Es una app bloqueada, no una app invisible.', list: LIMITS.es },
       ],
       faq: [
-        ['¿KeepMyProof es una app de bóveda de fotos?', 'Sí. Bloquea fotos y capturas con un código, Face ID o huella, como una bóveda de fotos. Además guarda cartas, escaneos, archivos y notas en carpetas con listas y dos fechas en cada documento, y convierte una carpeta en un PDF. ' + storeLine('es') + ''],
+        ['¿KeepMyProof es una app de bóveda de fotos?', 'Sí. Bloquea fotos y capturas ' + (soon ? 'con un código o huella, como una bóveda de fotos; Face ID llegará próximamente al iPhone' : 'con un código, Face ID o huella, como una bóveda de fotos') + '. Además guarda cartas, escaneos, archivos y notas en carpetas con listas y dos fechas en cada documento, y convierte una carpeta en un PDF. ' + storeLine('es') + ''],
         ['¿Una bóveda de fotos mantiene mis fotos fuera de la nube?', 'KeepMyProof guarda lo que agrega cifrado en su teléfono y nunca lo sube. Su respaldo es un archivo cifrado que usted guarda en su propia nube. La foto original de su fototeca es otra copia: si Fotos de iCloud o Google Fotos la respaldan, bórrela también ahí.'],
         ['¿Una app de bóveda de fotos es gratis?', 'KeepMyProof es gratis para sus primeros 25 documentos, y ver, hacer PDF, exportar, respaldar y restaurar nunca se bloquean. KeepMyProof Plus agrega documentos ilimitados, carpetas y etiquetas propias, y PDF de un rango de fechas con portada, por un solo pago de ' + PRICE + ', sin cuota anual. No hay anuncios ni cuenta.'],
       ],

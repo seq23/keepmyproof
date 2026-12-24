@@ -16,7 +16,9 @@ const withStores = <T>(appStore: string | null, googlePlay: string | null, fn: (
   const saved = { ...SITE.stores };
   try { (SITE.stores as any).appStore = appStore; (SITE.stores as any).googlePlay = googlePlay; return fn(); } finally { Object.assign(SITE.stores, saved); }
 };
-const r = withStores(null, PLAY, () => renderAll(fixture()));
+// Built on the day the prices were read, so the headlines under test name them however late this runs.
+const input = () => ({ ...fixture(), today: '2026-12-23' });
+const r = withStores(null, PLAY, () => renderAll(input()));
 const file = (path: string) => r.files[`${path.slice(1)}.html`] as string;
 const text = (h: string) => h.replace(/<style>.*?<\/style>/gs, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 const main = (h: string) => text(h.slice(h.indexOf('<h1'), h.indexOf('</main>'))).trim();
@@ -75,7 +77,7 @@ test('the price table and verdict say plainly which is cheaper, including when t
   const saved = { ...SITE.prices };
   try {
     Object.assign(SITE.prices, { lifetimeUSD: '200' });
-    assert.throws(() => withStores(null, PLAY, () => renderAll(fixture())), /PROMO_NOT_CHEAPER/, 'a page never claims a saving that is gone');
+    assert.throws(() => withStores(null, PLAY, () => renderAll(input())), /PROMO_NOT_CHEAPER/, 'a page never claims a saving that is gone');
   } finally { Object.assign(SITE.prices, saved); }
 });
 
@@ -104,7 +106,11 @@ test('pages about the same app link to the promo page, with a true lastmod, and 
     assert.equal(lastmod(p.path), p.checked, `${p.path} lastmod`);
     for (const path of from[slug]) {
       assert.ok(read(path).includes(`<p data-promo-link><a href="${p.path}">${p.name} discount code? Compare the price</a></p>`), `${path} links ${p.path}`);
-      assert.equal(lastmod(path), p.checked, `${path} changed that day`);
+      // A rival's own page also moves when its plan price is read again.
+      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? '' : '';
+      // The index headline changed on 23 Dec 2026.
+      const moved = path === '/alternatives' ? '2026-12-23' : read2;
+      assert.equal(lastmod(path), moved > p.checked ? moved : p.checked, `${path} changed that day`);
     }
   }
   for (const [k, v] of Object.entries(r.files)) if (k.startsWith('es/') && k.endsWith('.html')) assert.ok(!(v as string).includes('data-promo-link'), `${k} has no English-only link`);
@@ -146,7 +152,7 @@ test('KeepMyProof prices and the free limit on the promo pages come from site/co
   const saved = { prices: { ...SITE.prices }, free: SITE.freeItems };
   try {
     Object.assign(SITE.prices, { lifetimeUSD: '22.22' }); (SITE as any).freeItems = 7;
-    const x = withStores(null, PLAY, () => renderAll(fixture()));
+    const x = withStores(null, PLAY, () => renderAll(input()));
     for (const [, p] of PROMO) {
       const m = text(x.files[`${p.path.slice(1)}.html`]);
       assert.match(m, /Free up to 7 items\. No code needed\./, `${p.path} limit from config`);
@@ -185,7 +191,7 @@ test('the Vaultaire page never implies KeepMyProof is on iPhone today', () => {
   assert.ok(!h.includes('apps.apple.com/us/app/keepmyproof') && !/class="btn" href="https:\/\/apps\.apple/.test(h), 'no App Store button for us');
   assert.ok(m.includes(storeLine('en')), 'the honest store line is on the page');
   assert.match(m, /Looking on an iPhone\? Vaultaire is on the App Store today\. KeepMyProof is coming soon to the App Store/);
-  const both = withStores(IPHONE, PLAY, () => renderAll(fixture()));
+  const both = withStores(IPHONE, PLAY, () => renderAll(input()));
   const mb = text(both.files[`${p.path.slice(1)}.html`]);
   assert.doesNotMatch(mb, /coming soon|Looking on an iPhone/i, 'once the App Store is live the soon lines go');
 });
