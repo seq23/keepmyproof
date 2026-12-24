@@ -79,6 +79,9 @@ function limit(max) {
     try { return await job(); } finally { const next = waiting.shift(); if (next) next(); else free++; }
   };
 }
+/** A page that fills itself in later (selfhelp.nvcourts.gov, 24 Dec 2026) answers 200 with its menu and
+ * "Loading...". If our words are not in it, the page was not read; it is not proof the words are gone. */
+const stillLoading = (text) => /\bLoading(?:\.{3}|…)/.test(text);
 /** True when a source could not be read for a reason of its own, not because the run ran out of time. */
 const byHand = (e) => !e.startsWith(TIME_LIMIT);
 const TIME_LIMIT = 'FETCH_FAILED TIME_LIMIT not read before the run\'s total time limit';
@@ -132,7 +135,8 @@ export async function verifyFacts(files, { fetchText = fetchSourceText, today = 
       for (const [n, f] of (entry.facts || []).entries()) {
         const problems = factProblems(f);
         if (problems.length) { for (const [c, d] of problems) r.stops.push(`NAMED STOP [${c}] ${where}#${n + 1}: ${d}`); continue; }
-        const key = factKey(f), page = await getText(f.source_url);
+        const key = factKey(f), got = await getText(f.source_url);
+        const page = !got.e && !quoteOnPage(f.quote, got.t) && stillLoading(got.t) ? { e: 'FETCH_FAILED HTTP 200 page still loading' } : got;
         if (page.e) {
           const kept = keepOnFetchError ? prev[key] : undefined;
           if (byHand(page.e)) {
