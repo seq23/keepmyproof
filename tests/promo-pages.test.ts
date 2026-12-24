@@ -8,6 +8,7 @@ import { storeLine } from '../site/lib/stores.mjs';
 import { fixture } from './site-fixture';
 
 const DATA = JSON.parse(readFileSync(new URL('../site/data/alternative-plans.json', import.meta.url), 'utf8'));
+const COMPARED = JSON.parse(readFileSync(new URL('../site/data/compare.json', import.meta.url), 'utf8')).apps as any[];
 const PROMO = Object.entries(DATA.promo).filter(([k, v]: any) => !k.startsWith('_') && !v.section) as [string, any][];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.keepmyproof.app';
@@ -107,7 +108,10 @@ test('pages about the same app link to the promo page, with a true lastmod, and 
     for (const path of from[slug]) {
       assert.ok(read(path).includes(`<p data-promo-link><a href="${p.path}">${p.name} discount code? Compare the price</a></p>`), `${path} links ${p.path}`);
       // A rival's own page also moves when its plan price is read again.
-      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? '' : '';
+      // A comparison page moves when the rival's store listing or one of its claims is read again.
+      const app = path === `/compare/keepmyproof-vs-${slug}/` ? COMPARED.find((a) => a.slug === slug) : null;
+      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? ''
+        : app ? [app.listing.read, ...app.claims.map((c: any) => c.read)].sort().at(-1) : '';
       // The index headline changed on 23 Dec 2026.
       const moved = path === '/alternatives' ? '2026-12-23' : read2;
       assert.equal(lastmod(path), moved > p.checked ? moved : p.checked, `${path} changed that day`);
