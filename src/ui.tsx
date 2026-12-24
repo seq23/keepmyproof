@@ -1,8 +1,8 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, useColorScheme, useWindowDimensions, type HostInstance, type TextProps } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, TextInput, View, useColorScheme, useWindowDimensions, type HostInstance, type TextProps, type TextStyle } from 'react-native';
 import type { Lang } from './core/model';
 import { typingDate } from './core/dates';
-import { HEADING_MAX_SCALE, largeText } from './core/screens';
+import { HEADING_MAX_SCALE, keepWords, largeText } from './core/screens';
 import { setPressedAnchor } from './anchor';
 // The approved brand (design-keepmyproof, 6 Nov 2026): archive ground, graphite text, lockbox green for what
 // you act on, brass-soft for nudges, deadline red only for a real failure. Light and dark follow the phone.
@@ -16,8 +16,14 @@ export const LangContext = createContext<Lang>('en');
 /** Chinese and Korean use the system font (PingFang / Apple SD Gothic Neo; Noto CJK on Android): Georgia
  *  and Android's serif have no CJK glyphs, so a serif heading would fall back glyph by glyph. */
 export const cjk = (lang: Lang) => lang === 'zh' || lang === 'ko';
-/** Korean wraps between words, not inside a word (iOS; Android already breaks Hangul at spaces). */
-export function textProps(lang: Lang): Pick<TextProps, 'lineBreakStrategyIOS'> { return lang === 'ko' ? { lineBreakStrategyIOS: 'hangul-word' } : {}; }
+/** Text that wraps Korean between words, never inside one. The iPhone and the browser each have a setting for it.
+ *  Android has none React Native can reach and breaks after any syllable, so there the words are joined (keepWords). */
+const KEEP_ALL = { wordBreak: 'keep-all' } as TextStyle;
+export function Words({ children, style, ...props }: TextProps) {
+  if (useContext(LangContext) !== 'ko') return <Text {...props} style={style}>{children}</Text>;
+  return <Text {...props} lineBreakStrategyIOS="hangul-word" style={Platform.OS === 'web' ? [style, KEEP_ALL] : style}>
+    {Platform.OS === 'android' ? React.Children.map(children, c => typeof c === 'string' ? keepWords(c) : c) : children}</Text>;
+}
 // Noto Serif 700 for headings and Noto Sans for everything read or tapped (brand type, loaded in app/_layout.tsx).
 // Chinese and Korean keep the system CJK font, which these Latin Noto files do not cover.
 export const headingFont = (lang: Lang) => cjk(lang) ? undefined : 'NotoSerif_700Bold';
@@ -28,21 +34,21 @@ export function usePalette() { return palettes[useColorScheme() === 'dark' ? 'da
 // id: a stable test id (the device gate finds elements by it, never by their words); a screen title is "kmp-heading".
 export function P({ children, muted = false, heading = false, section = false, id }: { children: React.ReactNode; muted?: boolean; heading?: boolean; section?: boolean; id?: string }) {
   const c = useContext(Theme), lang = useContext(LangContext), head = heading || section;
-  return <Text {...textProps(lang)} testID={id ?? (heading ? 'kmp-heading' : undefined)} maxFontSizeMultiplier={head ? HEADING_MAX_SCALE : undefined} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
-    fontWeight: head ? (cjk(lang) ? '600' : '700') : '400', fontFamily: head ? headingFont(lang) : bodyFont(lang), marginTop: section ? 8 : 0 }}>{children}</Text>;
+  return <Words testID={id ?? (heading ? 'kmp-heading' : undefined)} maxFontSizeMultiplier={head ? HEADING_MAX_SCALE : undefined} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
+    fontWeight: head ? (cjk(lang) ? '600' : '700') : '400', fontFamily: head ? headingFont(lang) : bodyFont(lang), marginTop: section ? 8 : 0 }}>{children}</Words>;
 }
 // One filled lockbox button per screen (primary): the thing the screen is for. Every other button is an outline.
 // danger: anything that destroys papers (Erase everything) is drawn in the warning red, never the go-ahead green.
 // aria-selected, never accessibilityState: react-native-web 0.21 drops accessibilityState, so the chosen
 // language and the current tab were silent to a screen reader on the web build (tap-through, 22 Nov 2026).
 // `disabled` already sets aria-disabled on both builds.
-export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id, fixed }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string; fixed?: boolean }) {
+export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id, fixed, capped }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string; fixed?: boolean; capped?: boolean }) {
   const c = useContext(Theme), lang = useContext(LangContext), ref = useRef<HostInstance>(null);
   return <Pressable ref={ref} testID={id} accessibilityRole="button" aria-selected={checked} disabled={disabled} onPress={onPress}
     onPressIn={() => ref.current?.measureInWindow((x, y, width, height) => setPressedAnchor({ x, y, width, height }))}
     style={({ pressed }) => ({ minHeight:48, borderRadius:12, borderWidth:1.5, borderColor: danger ? c.red : quiet ? c.line : c.ok, backgroundColor: primary ? c.ok : checked ? c.okbg : c.card,
       padding:12, justifyContent:'center', opacity: disabled ? .5 : pressed ? .7 : 1 })}>
-    <Text {...textProps(lang)} maxFontSizeMultiplier={fixed ? 1 : undefined} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:20, fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Text>
+    <Words maxFontSizeMultiplier={fixed ? 1 : capped ? HEADING_MAX_SCALE : undefined} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:20, fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Words>
   </Pressable>;
 }
 export function Card({ children, tone, id }: { children: React.ReactNode; tone?: 'gold' | 'amber' | 'red' | 'ok'; id?: string }) {

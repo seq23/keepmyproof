@@ -48,7 +48,7 @@ function until<T>(pick: () => T | undefined | false | null, ms: number, what: st
 // ── the app's screens, by test id ──────────────────────────────────────────────────────────────────────────────────
 /** The count Home shows, read from its own line (src/strings.ts homeIntro / plusCount). */
 export function parseCount(text: string): number | null {
-  for (const key of ['homeIntro', 'plusCount'] as const) {
+  for (const key of ['homeIntro', 'homeOver', 'plusCount'] as const) {
     const [a, b] = t(key, { n: '\u0000' }).split('\u0000') as [string, string];
     if (text.startsWith(a) && text.endsWith(b)) { const n = text.slice(a.length, text.length - b.length); if (/^\d+$/.test(n)) return Number(n); }
   }
