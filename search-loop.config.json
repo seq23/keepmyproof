@@ -377,6 +377,51 @@
         "texts",
         "export"
       ]
+    },
+    {
+      "query": "best move in inspection app for renters with timestamped photos of every room",
+      "wants": [
+        "dated photos",
+        "room by room",
+        "pdf report",
+        "no landlord account"
+      ]
+    },
+    {
+      "query": "app to keep custody evidence, screenshots and dated notes locked on iphone",
+      "wants": [
+        "passcode lock",
+        "dated notes",
+        "screenshots",
+        "private"
+      ]
+    },
+    {
+      "query": "offline photo and document vault app with passcode no account no cloud",
+      "wants": [
+        "no account",
+        "no cloud",
+        "passcode lock",
+        "offline"
+      ]
+    },
+    {
+      "query": "how to organize medical records and buddy statements for a va disability claim",
+      "wants": [
+        "medical records",
+        "buddy statements",
+        "photos",
+        "on phone"
+      ]
+    },
+    {
+      "query": "iep binder app for parents to organize school papers and meeting notes",
+      "wants": [
+        "scan papers",
+        "meeting notes",
+        "school emails",
+        "easy to use"
+      ]
     }
   ],
   "product": {
