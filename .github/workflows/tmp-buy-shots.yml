@@ -12,8 +12,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - tag: before
-            ref: f2c0bd08be2cd09c3a67d1f0f23502fde9e859f9
           - tag: after
             ref: ''
     env:
