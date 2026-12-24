@@ -1,0 +1,48 @@
+name: Buy screen pictures (temporary)
+on:
+  push:
+    branches: [tmp/kmp-left-buy]
+permissions:
+  contents: read
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: before
+            ref: f2c0bd08be2cd09c3a67d1f0f23502fde9e859f9
+          - tag: after
+            ref: ''
+    env:
+      CI: '1'
+      EXPO_NO_TELEMETRY: '1'
+      EXPO_PUBLIC_KMP_PREVIEW: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: tools
+      - uses: actions/checkout@v4
+        with:
+          path: src
+          ref: ${{ matrix.ref || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --no-audit --no-fund
+        working-directory: src
+      - run: node ../tools/tmp-shots/web-copy.mjs .
+        working-directory: src
+      - run: npm run preview:web
+        working-directory: src
+      - run: npm init -y && npm i playwright@1.56.1 && npx playwright install --with-deps chromium
+        working-directory: tools/tmp-shots
+      - run: node buy-shots.mjs ${{ matrix.tag }} ../../src/dist
+        working-directory: tools/tmp-shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: buy-${{ matrix.tag }}
+          path: tools/tmp-shots/buy-${{ matrix.tag }}
