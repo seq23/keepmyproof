@@ -1039,12 +1039,20 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "North Carolina only allows no-fault divorce, which requires at least one year of separation.",
-          "claim_es": "Carolina del Norte solo permite el divorcio sin culpa, que requiere al menos un año de separación.",
+          "claim_en": "North Carolina allows no-fault divorce after at least one year of separation. Divorce for incurable insanity is a separate ground with its own rules.",
+          "claim_es": "Carolina del Norte permite el divorcio sin culpa después de al menos un año de separación. El divorcio por demencia incurable es una causal aparte, con sus propias reglas.",
           "source_url": "https://www.nccourts.gov/help-topics/divorce-and-marriage/separation-and-divorce",
           "source_name": "North Carolina Judicial Branch",
-          "quote": "North Carolina only allows for no-fault divorce, which requires at least one year of separation.",
-          "checked": "2026-11-02"
+          "quote": "North Carolina only allows for no-fault divorce, which requires at least one year of separation. What is required for a divorce based on incurable insanity?",
+          "checked": "2026-12-24"
+        },
+        {
+          "claim_en": "In North Carolina, a divorce based on incurable insanity requires living apart for at least three years because of your spouse's mental health condition. Your spouse must also have been institutionalized during that time, or found insane by a judge at least three years ago.",
+          "claim_es": "En Carolina del Norte, el divorcio por demencia incurable exige haber vivido separados al menos tres años debido a la condición de salud mental de su cónyuge. Además, su cónyuge debe haber estado internado durante ese tiempo o haber sido declarado demente por un juez hace al menos tres años.",
+          "source_url": "https://www.nccourts.gov/help-topics/divorce-and-marriage/separation-and-divorce",
+          "source_name": "North Carolina Judicial Branch",
+          "quote": "This divorce requires that you and your spouse have been living apart for at least three years because of your spouse's mental health condition, and that your spouse either has been institutionalized during that time or was found \"insane\" by a judge at least three years ago.",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "You can get a simple absolute divorce in North Carolina wherever your spouse lives, if you lived in the state for the six months before filing.",
