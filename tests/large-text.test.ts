@@ -17,9 +17,16 @@ test('at large text the recovery words, the kind chooser, the legal links, the t
   assert.match(app, /styles\.tile, large && styles\.tileWide/);
   assert.match(app, /styles\.big, large && styles\.bigStacked/);
 });
+test('the first screen has its language buttons in view at large text, once, and in their old place below it', () => {
+  assert.match(app, /if \(ready && screen === 'first' && large\) footer = starts;/);
+  assert.equal(app.match(/\{!large && starts\}/g)?.length, 1);
+  assert.equal(app.match(/CONTINUE\[l\]/g)?.length, 1);
+});
 test('tabs fixed, Back grows, headings stop growing before one word is wider than the phone', () => {
   assert.match(app, /<Button quiet fixed id=\{`kmp-tab-/);
   assert.match(app, /<Button quiet id="kmp-back"/);
-  assert.match(ui, /maxFontSizeMultiplier=\{fixed \? 1 : undefined\}/);
+  assert.match(ui, /maxFontSizeMultiplier=\{fixed \? 1 : capped \? HEADING_MAX_SCALE : undefined\}/);
+  // Only Buy and the four language buttons, held at the bottom of the screen, stop growing, so they never cover the text above.
+  assert.deepEqual(app.match(/<Button capped [^>]*?id=(?:"[^"]+"|\{[^}]+\})/g)?.map(b => b.replace(/.*id=/, '')), ['{`kmp-start-${l}', '"kmp-buy"']);
   assert.match(ui, /maxFontSizeMultiplier=\{head \? HEADING_MAX_SCALE : undefined\}/);
 });
