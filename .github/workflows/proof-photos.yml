@@ -45,8 +45,20 @@ jobs:
           key: pods-${{ runner.os }}-${{ hashFiles('package-lock.json', 'app.config.ts') }}
       - name: Install pods
         run: cd ios && pod install --repo-update > ../pods.log 2>&1 || { tail -60 ../pods.log; exit 1; }
+      - uses: actions/cache/restore@v4
+        id: after-app
+        if: always()
+        with:
+          path: build/Build/Products
+          key: app-after-${{ hashFiles('app/**', 'src/**', 'assets/**', 'modules/**', 'package-lock.json', 'app.config.ts') }}
       - name: Build the fixed app
+        if: steps.after-app.outputs.cache-hit != 'true'
         run: bash proof/build.sh
+      - uses: actions/cache/save@v4
+        if: always() && steps.after-app.outputs.cache-hit != 'true' && hashFiles('build/Build/Products/Release-iphonesimulator/KeepMyProof.app/Info.plist') != ''
+        with:
+          path: build/Build/Products
+          key: app-after-${{ hashFiles('app/**', 'src/**', 'assets/**', 'modules/**', 'package-lock.json', 'app.config.ts') }}
       - name: Install Maestro
         run: |
           curl -fsSL https://get.maestro.mobile.dev | bash > maestro-install.log 2>&1 || { tail -20 maestro-install.log; exit 1; }
@@ -79,11 +91,23 @@ jobs:
             run/maestro-*.log
             ~/.maestro/tests/
           retention-days: 7
-      - name: Build the app as main has it
+      - name: Take the app as main has it
         if: always() && env.UDID != ''
-        run: |
-          git checkout origin/main -- app src
-          bash proof/build.sh
+        run: git checkout origin/main -- app src
+      - uses: actions/cache/restore@v4
+        id: before-app
+        if: always()
+        with:
+          path: build/Build/Products
+          key: app-before-${{ hashFiles('app/**', 'src/**', 'assets/**', 'modules/**', 'package-lock.json', 'app.config.ts') }}
+      - name: Build the app as main has it
+        if: always() && env.UDID != '' && steps.before-app.outputs.cache-hit != 'true'
+        run: bash proof/build.sh
+      - uses: actions/cache/save@v4
+        if: always() && steps.before-app.outputs.cache-hit != 'true' && hashFiles('build/Build/Products/Release-iphonesimulator/KeepMyProof.app/Info.plist') != ''
+        with:
+          path: build/Build/Products
+          key: app-before-${{ hashFiles('app/**', 'src/**', 'assets/**', 'modules/**', 'package-lock.json', 'app.config.ts') }}
       - name: Before (main)
         timeout-minutes: 25
         if: always() && env.UDID != ''

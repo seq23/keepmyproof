@@ -1,7 +1,12 @@
 appId: com.keepmyproof.app
 ---
-- tapOn: "Add photos to your vault"
+- tapOn:
+    id: "kmp-add"
 - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Choose photos ›"
+    direction: DOWN
+    centerElement: true
 - tapOn: "Choose photos ›"
 - extendedWaitUntil:
     visible: "(Photo|Screenshot|Image), .*"
@@ -63,8 +68,10 @@ appId: com.keepmyproof.app
 - takeScreenshot: ${PHASE}-4-after-unlock
 - runFlow:
     when:
-      visible: "Add photos to your vault"
+      visible:
+        id: "kmp-add"
     commands:
-      - tapOn: "Add photos to your vault"
+      - tapOn:
+          id: "kmp-add"
       - waitForAnimationToEnd
       - takeScreenshot: ${PHASE}-5-add-again

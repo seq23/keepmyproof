@@ -1,7 +1,12 @@
 appId: com.keepmyproof.app
 ---
-- tapOn: "Add photos to your vault"
+- tapOn:
+    id: "kmp-add"
 - waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Choose photos ›"
+    direction: DOWN
+    centerElement: true
 - tapOn: "Choose photos ›"
 - extendedWaitUntil:
     visible: "(Photo|Screenshot|Image), .*"
