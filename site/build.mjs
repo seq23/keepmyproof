@@ -247,7 +247,7 @@ ${index ? '' : '<meta name="robots" content="noindex,follow">'}
 ${c.vaultBar ? `<nav class="mainnav" aria-label="${esc(c.vaultBar.nav)}"><a href="${VAULT_HREF[lang]}">${esc(c.vaultBar.nav)}</a></nav>` : ''}<nav aria-label="Language">${langLinks}</nav></header>
 <main>${crumbHtml}${body}</main>
 <footer><nav aria-label="${esc(c.nav.home)}">${foot}${vaultFoot}${langLinks}</nav>
-<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
+<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}" rel="nofollow">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
 </body></html>
 `;
 }
@@ -357,7 +357,7 @@ function about(lang) {
   const c = COPY[lang], a = c.about;
   const body = `<h1>${esc(a.h1)}</h1><p class="definition answer">${esc(a.answer)}</p>
 ${a.sections.map(([h, t, xs]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>${xs ? list(xs) : ''}`).join('\n')}
-<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
+<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}" rel="nofollow">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
 ${operatorLine(c)}
 ${faqHtml(lang, a.faq)}`;
   return page({ lang, id: 'about', title: a.title, desc: a.desc, body, schema: [{ '@type': 'AboutPage', name: a.h1, about: { '@id': `${SITE.origin}/#organization` } }, faqSchema(lang, a.faq)] });
