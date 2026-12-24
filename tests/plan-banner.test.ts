@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NEAR_LIMIT, planBanner, plusButton } from '../src/core/screens';
+import { NEAR_LIMIT, keepWords, planBanner, plusButton } from '../src/core/screens';
 import { FREE_LIMIT } from '../src/core/vault';
 import { copy, strings } from '../src/strings';
 import { LANGS } from '../src/core/model';
@@ -14,7 +14,7 @@ test('the plan banner: free is light yellow with the count and the limit, amber 
   for (let n = 0; n <= FREE_LIMIT + 3; n++) {
     const b = planBanner(false, n, FREE_LIMIT);
     assert.notEqual(b.tone as string, 'red', `${n} items`);
-    assert.equal(b.count, 'homeIntro', `${n}: the free banner says "Free plan: n of 25"`);
+    assert.equal(b.count, n > FREE_LIMIT ? 'homeOver' : 'homeIntro', `${n}: "n of 25" up to 25, and never "34 of 25" after it`);
     if (n < NEAR_LIMIT) assert.deepEqual([b.tone, b.line], ['gold', 'planFree'], `${n} items`);
     else if (n < FREE_LIMIT) {
       assert.equal(b.tone, 'amber', `${n} items`);
@@ -27,6 +27,7 @@ test('the plan banner: free is light yellow with the count and the limit, amber 
   for (const lang of LANGS) {
     const t = copy(lang);
     assert.ok(t('homeIntro', { n: 3 }).includes('3') && t('homeIntro', { n: 3 }).includes('25'), `${lang}: free count names 3 and 25`);
+    assert.ok(t('homeOver', { n: 34 }).includes('34') && !t('homeOver', { n: 34 }).includes('25'), `${lang}: over the limit, the count only`);
     assert.ok(t('planFree').includes('25'), `${lang}: the free line says the 25 limit`);
     assert.ok(t('planNear', { left: 4 }).includes('4'), `${lang}: the countdown says how many are left`);
     for (const k of ['planFree', 'planNear', 'planNearOne', 'planFull', 'planPlus', 'plusCount'] as const)
@@ -34,6 +35,7 @@ test('the plan banner: free is light yellow with the count and the limit, amber 
   }
   // The device gate still reads both count lines (scripts/device-gate/checks.ts parseCount).
   assert.equal(parseCount(copy('en')('homeIntro', { n: 25 })), 25);
+  assert.equal(parseCount(copy('en')('homeOver', { n: 34 })), 34);
   assert.equal(parseCount(copy('en')('plusCount', { n: 26 })), 26);
 });
 
@@ -61,4 +63,16 @@ test('no app line promises a yearly plan, a renewal, a subscription or a launch 
   assert.doesNotMatch(app, /annual|renewalDue|activeLaunch|managementURL/);
   assert.match(app, /onPress=\{doRun\(\(\) => buy\(p\)\)\}/);
   assert.match(app, /\{page\.restore && btn\('restorePurchases',doRun\(restorePlus\)\)\}\{note\}/);
+});
+
+test('Korean words are joined so Android cannot break inside one; spaces still break and nothing else changes', () => {
+  assert.equal(keepWords('사진 25개를 저장'), '사\u2060진 25\u2060개\u2060를 저\u2060장');
+  assert.equal(keepWords('KeepMyProof에서 (앱)을'), 'KeepMyProof\u2060에\u2060서 (앱)\u2060을');
+  for (const same of ['Free plan: 3 of 25', '免费版', '', '12:30']) assert.equal(keepWords(same), same);
+  const ko = copy('ko')('planFull');
+  assert.equal(keepWords(ko).replaceAll('\u2060', ''), ko);
+  assert.deepEqual(keepWords(ko).split(' ').length, ko.split(' ').length);
+  // Every text that can wrap goes through the one component that does it.
+  assert.doesNotMatch(readFileSync('app/index.tsx', 'utf8'), /lineBreakStrategyIOS|textProps/);
+  assert.match(readFileSync('src/ui.tsx', 'utf8'), /Platform\.OS === 'android' \? React\.Children\.map\(children, c => typeof c === 'string' \? keepWords\(c\) : c\)/);
 });

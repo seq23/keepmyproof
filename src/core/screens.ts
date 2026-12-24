@@ -51,10 +51,13 @@ export const NEAR_LIMIT = 20;
 export function planBanner(plus: boolean, n: number, limit: number): { tone: 'ok' | 'gold' | 'amber'; count: StringKey; line: StringKey; left: number } {
   if (plus) return { tone: 'ok', count: 'plusCount', line: 'planPlus', left: 0 };
   const left = Math.max(0, limit - n);
-  if (left === 0) return { tone: 'amber', count: 'homeIntro', line: 'planFull', left };
+  // A restored vault, or one from before Plus ended, can hold more than the limit: "34 of 25 used" reads as a fault.
+  if (left === 0) return { tone: 'amber', count: n > limit ? 'homeOver' : 'homeIntro', line: 'planFull', left };
   if (n >= NEAR_LIMIT) return { tone: 'amber', count: 'homeIntro', line: left === 1 ? 'planNearOne' : 'planNear', left };
   return { tone: 'gold', count: 'homeIntro', line: 'planFree', left };
 }
+/** Korean only: an invisible word joiner (U+2060) wherever Android would break a line inside a word. Spaces still break. */
+export const keepWords = (text: string) => text.replace(/[0-9A-Za-z가-힣)%"'”’」』](?=[가-힣])|[가-힣](?=[0-9A-Za-z])/g, m => m + '\u2060');
 /** The Plus button names what you get and what it costs, once the store has said the price ("See Plus" said neither). */
 export const plusButton = (price: string | null): { key: StringKey; price: string } => price ? { key: 'getPlus', price } : { key: 'getPlusNoPrice', price: '' };
 

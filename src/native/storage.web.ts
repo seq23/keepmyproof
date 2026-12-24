@@ -12,11 +12,12 @@ import type { RatingStore } from '../core/ratingPrompt';
 export const random: Random = n => globalThis.crypto.getRandomValues(new Uint8Array(n));
 const kept = new Map<string, string>();
 let ciphertext: string | null = null;
-let waiting: string[] = [], mark = false, told = false;
-const store: AtomicStore = { read: async () => ciphertext, write: async (c, dropHeld) => { ciphertext = c; if (dropHeld) waiting = []; } };
+let waiting: string[] = [], mark = false, told = false, typed: string | null = null;
+const store: AtomicStore = { read: async () => ciphertext, write: async (c, dropHeld) => { ciphertext = c; typed = null; if (dropHeld) waiting = []; } };
 const heldRows: HeldRows = {
   replace: async (count, row) => { waiting = Array.from({ length: count }, (_, i) => row(i)); mark = false; told = false; },
-  read: async () => waiting, clear: async () => { waiting = []; mark = false; told = false; },
+  read: async () => waiting, clear: async () => { waiting = []; mark = false; told = false; typed = null; },
+  form: async row => { typed = row; }, readForm: async () => typed,
   mark: async on => { mark = on; }, marked: async () => mark,
   tellOnce: async () => { const first = !told; told = true; return first; },
 };

@@ -63,7 +63,8 @@ export async function database(): Promise<InstallStore & { erase(): Promise<void
     write: async (ciphertext, dropHeld) => { await connection.withExclusiveTransactionAsync(async tx => {
       await tx.runAsync('INSERT INTO vault(id,ciphertext) VALUES(1,?) ON CONFLICT(id) DO UPDATE SET ciphertext=excluded.ciphertext', ciphertext);
       // Saved and no longer waiting, or neither: the app closing here can never save the same photos twice.
-      if (dropHeld) await tx.runAsync('DELETE FROM held');
+      // What was typed (slot -3) is in the vault too now, or was left behind: it never comes back as unsaved.
+      await tx.runAsync(dropHeld ? 'DELETE FROM held' : 'DELETE FROM held WHERE slot = -3');
       // Gate build only: the place an interrupted save or restore is cut, written but not committed.
       if (gate) await gate.at('vault-write');
     }); },
@@ -79,17 +80,20 @@ export async function database(): Promise<InstallStore & { erase(): Promise<void
     }); },
   };
 }
-// Photos waiting to be saved (src/core/pending.ts). The mark is slot -1: no photo, no name, no count.
+// What waits to be saved (src/core/pending.ts). Photos are slots 0 and up. The mark is slot -1: no photo, no name,
+// no count. "Said once" is -2. What was typed is -3, sealed like the photos.
 async function heldRows(): Promise<HeldRows> {
   await database(); const connection = db!;
   return {
     replace: async (count, row) => { await connection.withExclusiveTransactionAsync(async tx => {
-      await tx.runAsync('DELETE FROM held');
+      await tx.runAsync('DELETE FROM held WHERE slot >= -2');
       for (let slot = 0; slot < count; slot++) await tx.runAsync('INSERT INTO held(slot,ciphertext) VALUES(?,?)', slot, row(slot));
     }); },
     read: async () => (await connection.getAllAsync<{ ciphertext: string }>('SELECT ciphertext FROM held WHERE slot >= 0 ORDER BY slot')).map(r => r.ciphertext),
     clear: async () => { await connection.runAsync('DELETE FROM held'); },
     mark: async on => { await connection.runAsync(on ? "INSERT OR REPLACE INTO held(slot,ciphertext) VALUES(-1,'')" : 'DELETE FROM held WHERE slot = -1'); },
+    form: async row => { await (row === null ? connection.runAsync('DELETE FROM held WHERE slot = -3') : connection.runAsync('INSERT OR REPLACE INTO held(slot,ciphertext) VALUES(-3,?)', row)); },
+    readForm: async () => (await connection.getFirstAsync<{ ciphertext: string }>('SELECT ciphertext FROM held WHERE slot = -3'))?.ciphertext ?? null,
     marked: async () => !!(await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -1')),
     tellOnce: async () => {
       if (await connection.getFirstAsync('SELECT slot FROM held WHERE slot = -2')) return false;

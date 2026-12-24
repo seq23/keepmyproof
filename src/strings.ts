@@ -495,6 +495,12 @@ export const strings = {
     "免费版：已使用 {n}/25 项。",
     "무료 플랜: 25개 중 {n}개 사용."
   ],
+  "homeOver": [
+    "Free plan: {n} items saved.",
+    "Plan gratis: {n} documentos guardados.",
+    "免费版：已保存 {n} 项。",
+    "무료 플랜: {n}개 저장됨."
+  ],
   "plusCount": [
     "Plus is on · {n} items",
     "Plus activo · {n} documentos",
@@ -1436,6 +1442,12 @@ export const strings = {
     "Su foto o archivo sigue aquí, sin guardar todavía. Pulse Guardar para conservarlo.",
     "您的照片或文件还在这里，尚未保存。请按保存。",
     "사진이나 파일이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "formBack": [
+    "What you entered is still here, not saved yet. Press Save to keep it.",
+    "Lo que escribió sigue aquí, sin guardar todavía. Pulse Guardar para conservarlo.",
+    "您填写的内容还在这里，尚未保存。请按保存。",
+    "입력하신 내용이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
   ],
   "notStoredYet": [
     "Not stored on this device yet: if the app closes before you save, choose them again.",
