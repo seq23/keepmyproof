@@ -26,6 +26,7 @@ import { VAULT_HUB, LANDINGS, LIMITS } from './landings.mjs';
 import { CJK_COPY } from './landings-cjk.mjs';
 import { AMAZON_BOOKS, AMAZON_INDEX } from './amazon.mjs';
 import { DISCLAIMER } from './disclaimer.mjs';
+import { staleRead } from './lib/rival-prices.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -830,7 +831,7 @@ ${rows.map(([h, xs]) => `<h2>${esc(h)}</h2>${list(xs)}`).join('')}${storeBlock(l
   }
 }
 
-function alternativePages(add) {
+function alternativePages(add, today) {
   const file = join(HERE, 'data', 'alternatives.json');
   if (!existsSync(file)) return ['NAMED STOP [ALTERNATIVES_UNMEASURED] run scripts/measure-complaints.mjs'];
   const data = readJson(file), apps = data.apps || [];
@@ -842,8 +843,10 @@ function alternativePages(add) {
       // A rival whose price we read gets the counted title, H1 and description: one payment against theirs.
       const plan = plans[app.slug], x = plan?.counted, section = l === 'en' && promo[app.slug]?.section ? promo[app.slug] : null, price = SITE.prices.lifetimeUSD;
       if (x && !(x.usd * (x.per === 'month' ? 36 : 3) > Number(price))) throw Error(`NAMED STOP [PROMO_NOT_CHEAPER] ${app.slug}: their $${x.usd} a ${x.per} is not above $${price} over three years`);
-      const h1 = x ? a.counted.h1(app, x, price) : a.h1(app), desc = x ? a.counted.desc(app, price) : a.desc(app);
-      const titles = x ? a.counted.title(app, x, price, Boolean(section))
+      // Past 60 days their figure leaves the headline by itself: the uncounted H1, and the last title, which carries our price only.
+      const old = x && staleRead(plan.checked, today);
+      const h1 = x && !old ? a.counted.h1(app, x, price) : a.h1(app), desc = x ? a.counted.desc(app, price) : a.desc(app);
+      const titles = x ? a.counted.title(app, x, price, Boolean(section)).slice(old ? -1 : 0)
         : [a.title(app), l === 'en' ? `${app.name} alternative for papers and dated notes` : `Alternativa a ${app.name} para papeles con fecha`, l === 'en' ? `${app.name} alternative for papers` : `Alternativa a ${app.name} para papeles`];
       const answer = x && app.kind === 'co-parenting app' ? a.counted.coparent(app, SITE.freeItems, price) : a.answer(app, a.kind[app.kind], SITE.freeItems);
       const deal = l === 'en' ? promoFor(promo, app.slug) : null, updated = [deal?.checked, plan?.checked, section?.checked].reduce(newest, app.measured);
@@ -862,7 +865,7 @@ ${section ? promoSection(section) : ''}${deal ? promoLink(deal) : ''}<h2>${esc(a
     const idxUpdated = l === 'en' ? Object.keys(promo).reduce((d, slug) => newest(d, promoFor(promo, slug)?.checked), ALTERNATIVES_UPDATED) : newest(SITE.updated, ALTERNATIVES_UPDATED);
     add({ path: idx, alt: { en: pathOf('alternatives', 'en'), es: pathOf('alternatives', 'es') }, group: 'core', updated: idxUpdated, html: page({ lang: l, id: 'alternatives', title: c.altIndexTitle, desc: c.altIndexDesc, body }) });
   }
-  promoPages(add, promo, apps);
+  promoPages(add, promo, apps, today);
   return [];
 }
 
@@ -880,7 +883,7 @@ const ALTERNATIVES_UPDATED = '2026-12-23';
 const promoSection = (p) => `<h2>${esc(PROMO.en.sectionH(p.name))}</h2><p>${esc(PROMO.en.sectionCode(p.name))}</p>${promoOfficial(p)}<p class="sub">${esc(PROMO.en.officialNote(p.name, fmtDate('en', p.checked)))}</p>`;
 const PROMO_KMP = { price: () => COMPARE.en.rows.price.kmp(SITE.freeItems, SITE.prices), privacy: () => COMPARE.en.rows.privacy.kmp(), platform: () => storeLine('en') };
 
-function promoPages(add, promo, altApps) {
+function promoPages(add, promo, altApps, today) {
   const t = PROMO.en, l = 'en', free = SITE.freeItems, price = SITE.prices.lifetimeUSD, cmpApps = existsSync(join(HERE, 'data', 'compare.json')) && comparePublished() ? readJson(join(HERE, 'data', 'compare.json')).apps : [];
   for (const [slug, p] of Object.entries(promo)) {
     if (slug.startsWith('_') || p.section) continue;
@@ -888,7 +891,9 @@ function promoPages(add, promo, altApps) {
     const main = p.versus.plans[0];
     // The pages say ours costs less (once, or within three years); a rival price that stops being so is a human's call, not a silent page.
     if (!(main.usd * (main.per === 'once' ? 1 : 3) > price)) throw Error(`NAMED STOP [PROMO_NOT_CHEAPER] ${slug}: ${main.plan} $${main.usd} is not above $${price}`);
-    const h1 = t.h1(n, price, main), title = t.title(n, price, main), desc = t.desc(n, price, main);
+    // An old read keeps their figure out of the title, H1 and description; the dated lines below still show it.
+    const old = staleRead(p.versus.read, today), shown = old ? null : main;
+    const h1 = t.h1(n, price, shown), title = t.title(n, price, shown), desc = t.desc(n, price, shown);
     const cost = (x, years) => t.usd(Math.round(x.usd * (x.per === 'once' ? 1 : years) * 100) / 100);
     const costRows = [{ plan: t.kmpPlan, usd: price, per: 'once' }, ...p.versus.plans.map((x) => ({ ...x, plan: t.themPlan(x) }))];
     const qa = [[t.codeQ(n), t.codeA(n, free, price)], [t.priceQ(n), t.verdict(n, price, p.versus.plans)], [t.costQ, t.costA(free, price)]];
@@ -897,7 +902,7 @@ function promoPages(add, promo, altApps) {
     const more = [altApps.some((a) => a.slug === slug) && [`/alternatives/${slug}`, t.more.alt(n)], cmpApps.some((a) => a.slug === slug) && [`${COMPARE_PRE}${compareSlug({ slug })}/`, t.more.cmp(n)]].filter(Boolean);
     const body = `${CMP_CSS}<p class="lbl">${esc(t.lbl)}</p><h1>${esc(h1)}</h1><p class="definition answer" data-promo-lead><strong>${esc(t.offer(free))}</strong> ${esc(t.lead(n, p.kind, free, price))}</p>
 ${storeBlock(l)}<p class="sub fine" data-affil>${esc(t.affil(n))}</p>
-${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(qa[1][0])}</h2><p data-verdict>${esc(qa[1][1])}</p>
+${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(qa[1][0])}</h2><p data-verdict>${esc(old ? `${qa[1][1]} ${t.asOf(fmtDate(l, p.versus.read))}` : qa[1][1])}</p>
 ${table}
 <h2>${esc(qa[0][0])}</h2><p data-code-answer>${esc(qa[0][1])}</p>
 <h2>${esc(qa[2][0])}</h2><p>${esc(qa[2][1])}</p>
@@ -1243,7 +1248,7 @@ export function renderAll(input = loadFacts()) {
   factsPage(add);
   guidePages(add);
   landingPages(add, topics, hubs);
-  stops.push(...alternativePages(add));
+  stops.push(...alternativePages(add, today));
   comparePages(add);
   questionPages(add, files, stops);
   amazonPages(add, topics);

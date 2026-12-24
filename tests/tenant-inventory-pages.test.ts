@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { renderAll } from '../site/build.mjs';
 import { htmlText } from '../site/lib/gate.mjs';
 import { STATES } from '../site/lib/states.mjs';
-import { TENANT_LANDINGS, CHECKED } from '../site/landings-tenant.mjs';
+import { TENANT_LANDINGS } from '../site/landings-tenant.mjs';
 
 const { files } = renderAll();
 const PLANS = JSON.parse(readFileSync('site/data/alternative-plans.json', 'utf8')).plans;
@@ -55,8 +55,11 @@ test('every state deposit deadline page quotes an official source with the date 
 
 test('facts about other apps say when they were read, and the app is never claimed as already in the store', () => {
   const app = htmlText(page('/home-inventory/app'));
-  assert.equal(CHECKED, '2026-11-21');
-  assert.match(app, /21 November 2026/);
+  // The words on the page name the same day as the stored read, in both guides that quote other apps.
+  for (const [id, path] of [['home-inventory-app', '/home-inventory/app'], ['free-co-parenting-log', '/co-parenting/free-co-parenting-log']]) {
+    const read = new Date(`${TENANT_LANDINGS.find((x) => x.id === id)!.rivalsRead}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    assert.match(htmlText(page(path)), new RegExp(read), id);
+  }
   assert.match(app, /coming soon/i);
   assert.doesNotMatch(app, /download (it )?now|available now on the app store/i);
   for (const slug of ['talkingparents', 'ourfamilywizard']) {

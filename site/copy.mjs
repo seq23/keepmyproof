@@ -266,17 +266,21 @@ export const PROMO = {
     lbl: 'Promo and discount codes',
     usd,
     // Title keeps the words people type (promo code, discount code); H1 leads with the two prices.
+    // x = their plan; null when our read of it is too old to stand in a headline.
     title: (n, price, x) => {
+      if (!x) return [`${n} discount code? $${price} once`];
       const them = x.per === 'once' ? usd(x.usd) : `${usd(x.usd)}/yr`;
       return [`${n} promo or discount code? $${price} vs ${them}`, `${n} discount code? $${price} once vs ${them}`, `${n} discount code? $${price} vs ${them}`, `${n} discount code? $${price} once`];
     },
     crumb: (n) => `${n} discount code?`,
     h1: (n, price, x) => {
+      if (!x) return `KeepMyProof: $${price} once, with no ${n} code to look for`;
       if (x.per === 'once') return `KeepMyProof: $${price} once vs ${usd(x.usd)} for ${x.plan}`;
       // `from` = their lowest listed plan, so the figure is a floor and the H1 says so.
       return x.from ? `KeepMyProof: $${price} once vs ${usd(x.usd)} or more every year for ${n}` : `KeepMyProof: $${price} once vs ${usd(x.usd)} every year for ${x.plan}`;
     },
-    desc: (n, price, x) => `We have no ${n} discount code. KeepMyProof needs none: $${price} once, vs ${per(x)} for ${x.per === 'once' ? x.plan : n}. Not affiliated with ${n}.`,
+    desc: (n, price, x) => `We have no ${n} discount code. KeepMyProof needs none: $${price} once${x ? `, vs ${per(x)} for ${x.per === 'once' ? x.plan : n}` : ''}. Not affiliated with ${n}.`,
+    asOf: (d) => `Their price as we read it on ${d}.`,
     offer: (free) => `Free up to ${free} items. No code needed.`,
     lead: (n, kind, free, price) => kind === 'coparent'
       ? `If you outgrow that, Plus is $${price} once, for life: no yearly bill. Your own photos, screenshots and papers stay private on your phone, each with a fingerprint and two dates.`

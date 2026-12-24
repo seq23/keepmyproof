@@ -3,12 +3,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { renderAll } from '../site/build.mjs';
+import { loadFacts, renderAll } from '../site/build.mjs';
 import { SITE } from '../site/config.mjs';
 
 const PRICE = `$${SITE.prices.lifetimeUSD}`;
 const { plans, promo } = JSON.parse(readFileSync('site/data/alternative-plans.json', 'utf8'));
-const { files, pages } = renderAll();
+// The day the prices were read: an old read leaves the headlines (tests/rival-prices.test.ts), which is not what this file checks.
+const { files, pages } = renderAll({ ...loadFacts(), today: '2026-12-23' });
 const html = (path: string): string => {
   const page = pages.find((p) => p.path === path);
   assert.ok(page, `${path} is built and in the page list`);
