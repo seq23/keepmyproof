@@ -54,7 +54,7 @@ test('the vault app page says the price first, and does not sell Face ID on an i
     const first = page.split('</h1>')[1];
     assert.match(first, /^<p class="offer">/, `${path}: the price line is the first line`);
     assert.ok(first.slice(0, first.indexOf('</p>')).includes(PRICE), `${path}: with the price`);
-    const lines = page.replace(/<script[\s\S]*?<\/script>/g, '').match(/<(p|li)\b[^>]*>[\s\S]*?<\/\1>/g) ?? [];
+    const lines = page.match(/<(p|li)\b[^>]*>[\s\S]*?<\/\1>/g) ?? [];
     const faceId = lines.filter((x) => x.includes('Face ID'));
     assert.ok(faceId.length, `${path}: Face ID is still mentioned`);
     for (const line of faceId) assert.match(line, /coming to iPhone|Próximamente en iPhone|llegará próximamente al iPhone/i, `${path}: ${line}`);
