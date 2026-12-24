@@ -1,0 +1,10 @@
+appId: com.keepmyproof.app
+---
+- stopApp
+- launchApp:
+    stopApp: true
+- extendedWaitUntil:
+    visible:
+      id: "kmp-passcode"
+    timeout: 120000
+- waitForAnimationToEnd

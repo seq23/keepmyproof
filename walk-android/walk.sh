@@ -52,19 +52,21 @@ pages() {
   sleep 2
 }
 
+adb shell settings put system font_scale 2.0
+phase a-first-large first-large.yaml; pages a-first-large 6
+phase b-setup-korean setup-korean.yaml; pages b-setup-korean 4
 adb shell settings put system font_scale 1.0
-phase a-first-a first-a.yaml
-phase a-first-b first-b.yaml
-phase b-type type.yaml; pages b-typed 2
-phase c-lock form-lock.yaml; pages c-after-lock 2
-phase d-close form-close.yaml; pages d-after-close 2
-phase e-save form-save.yaml; pages e-saved 1
-phase f-words words.yaml; pages f-words 2
-phase g-korean korean.yaml; pages g-korean-settings 3
-phase h-korean-home korean-home.yaml; pages h-korean-home 3
-phase i-korean-add korean-add.yaml; pages i-korean-add 3
-adb shell settings put system font_scale 1.3
-phase j-korean-large korean-large.yaml; pages j-korean-large 4
+phase c-first-a first-a.yaml
+phase c-first-b first-b.yaml
+phase d-korean korean.yaml
+adb shell settings put system font_scale 2.0
+phase e-lock korean-lock.yaml; pages e-lock 2
+phase f-home korean-unlock.yaml; pages f-home 6
+phase g-add l-add.yaml; pages g-add 5
+phase h-backup l-backup.yaml; pages h-backup 5
+phase i-settings l-settings.yaml; pages i-settings 7
+phase j-plus l-plus.yaml; pages j-plus 7
+phase k-folder l-folder.yaml; pages k-folder 4
 
 adb logcat -d > "$OUT/logcat.txt"
 echo "crash lines:"; grep -c "FATAL EXCEPTION" "$OUT/logcat.txt"
