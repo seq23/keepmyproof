@@ -1,0 +1,13 @@
+appId: com.keepmyproof.app
+---
+- stopApp
+- launchApp:
+    stopApp: true
+- runFlow: unlock.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-still-here"
+    direction: UP
+    timeout: 60000
+- assertNotVisible:
+    id: "kmp-not-stored"

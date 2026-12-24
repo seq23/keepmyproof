@@ -1,0 +1,12 @@
+appId: com.keepmyproof.app
+---
+- runFlow: open.yaml
+- scrollUntilVisible:
+    element: "\\+ Add something"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "\\+ Add something"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-save"
+    timeout: 60000

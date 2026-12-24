@@ -1,0 +1,35 @@
+appId: com.keepmyproof.app
+---
+- runFlow: add.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-file"
+    direction: DOWN
+- tapOn:
+    id: "kmp-kind-file"
+- scrollUntilVisible:
+    element:
+      id: "kmp-pick"
+    direction: DOWN
+- tapOn:
+    id: "kmp-pick"
+- extendedWaitUntil:
+    visible: "Show roots|proof-file.txt|Recent"
+    timeout: 60000
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      notVisible: "proof-file.txt"
+    commands:
+      - tapOn: "Show roots"
+      - tapOn: "Downloads"
+- tapOn: "proof-file.txt"
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible: "Open my vault ›"
+    file: unlock.yaml
+- scrollUntilVisible:
+    element: "proof-file.txt"
+    direction: DOWN
+    timeout: 60000

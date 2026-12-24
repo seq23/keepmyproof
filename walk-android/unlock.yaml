@@ -1,0 +1,19 @@
+appId: com.keepmyproof.app
+---
+- extendedWaitUntil:
+    visible: "Open my vault ›"
+    timeout: 90000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "kmp-passcode"
+    direction: DOWN
+- tapOn:
+    id: "kmp-passcode"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Open my vault ›"
+    direction: DOWN
+- tapOn: "Open my vault ›"
+- waitForAnimationToEnd

@@ -1,0 +1,9 @@
+appId: com.keepmyproof.app
+---
+- launchApp:
+    stopApp: true
+- runFlow: unlock.yaml
+- extendedWaitUntil:
+    visible:
+      id: "kmp-tabs"
+    timeout: 90000
