@@ -13,4 +13,5 @@ git show 8410f48e9d7c76894d771f5db25bb049c98fb975:src/ui.tsx > src/ui.tsx; expec
 git show 8410f48e9d7c76894d771f5db25bb049c98fb975:app/index.tsx > app/index.tsx; expect_red "app/index.tsx as it was"
 sed -i 's/lineHeight:line(20)/lineHeight:line(18)/' src/ui.tsx; expect_red "a 16 button on 18, under 1.2"
 sed -i "s/ && fontScale > 1 ? undefined : height/ \&\& fontScale > 9 ? undefined : height/" src/core/screens.ts; expect_red "Android keeps its fixed height"
+sed -i 's/<Text allowFontScaling={false} style={{ color: done/<Text style={{ color: done/' app/index.tsx; expect_red "the tick and the plus grow out of their box"
 exit $BAD
