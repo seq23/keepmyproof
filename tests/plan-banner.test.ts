@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { NEAR_LIMIT, keepWords, planBanner, plusButton } from '../src/core/screens';
+import { NEAR_LIMIT, keepArrow, keepWords, planBanner, plusButton } from '../src/core/screens';
 import { FREE_LIMIT } from '../src/core/vault';
 import { copy, strings } from '../src/strings';
 import { LANGS } from '../src/core/model';
@@ -75,4 +75,18 @@ test('Korean words are joined so Android cannot break inside one; spaces still b
   // Every text that can wrap goes through the one component that does it.
   assert.doesNotMatch(readFileSync('app/index.tsx', 'utf8'), /lineBreakStrategyIOS|textProps/);
   assert.match(readFileSync('src/ui.tsx', 'utf8'), /Platform\.OS === 'android' \? React\.Children\.map\(children, c => typeof c === 'string' \? keepWords\(c\) : c\)/);
+});
+
+test('a button\'s closing arrow never sits alone on a line, in any language', () => {
+  for (const lang of LANGS) {
+    const title = copy(lang)('restore'), drawn = keepWords(keepArrow(title));
+    assert.match(title, / ›$/, lang);
+    assert.match(drawn, /\S\u00a0›$/, lang);
+    assert.equal(drawn.replaceAll('\u2060', '').replace('\u00a0', ' '), title, lang);
+  }
+  for (const same of ['Cancel', 'Settings › Lock', '']) assert.equal(keepArrow(same), same);
+  // Every button is drawn through it, and is still named by its plain title.
+  const button = readFileSync('src/ui.tsx', 'utf8').split('export function Button(')[1].split('export function Card(')[0];
+  assert.match(button, /\{keepArrow\(title\)\}/);
+  assert.match(button, /accessibilityLabel=\{title\}/);
 });
