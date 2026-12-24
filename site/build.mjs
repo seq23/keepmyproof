@@ -441,8 +441,8 @@ export function loadFacts() {
 }
 
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
-// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The weekly facts refresh
-// rebuilds the site, so a rate that takes effect is shown as in force within a week of its start day.
+// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The daily
+// rate-day job (scripts/rate-day.mjs) rebuilds the site on the day a rate starts or ends.
 // Pacific time: the last US mainland zone to reach a new day, so a 1 January rate never shows as
 // today's while it is still 31 December anywhere from California east.
 export const buildDay = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
@@ -554,8 +554,8 @@ const TURN = {
   },
 };
 // Around a change-over (90 days ahead) a page says which figures stop and when. Two sources give an end: a
-// coming rate of the same kind with a different amount, or the row's own `until` (Arizona: the law raises the
-// wage each 1 January and no official page with the new figure could be read, so there is no coming rate).
+// coming rate of the same kind with a different amount, or the row's own `until` (a state whose law raises the
+// wage each 1 January while no official page with the new figure has been read yet: there is no coming rate).
 export function rateTurn(facts, l, today, state) {
   const words = TURN[l], kinds = (f) => [].concat(f.rate?.kind || []);
   const soon = new Date(Date.parse(today) + 90 * 864e5).toISOString().slice(0, 10);
@@ -1285,6 +1285,7 @@ export function renderAll(input = loadFacts()) {
   if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== SITE.indexNowKey) throw Error(`NAMED STOP [INDEXNOW_KEY_FILE] assets/site/${SITE.indexNowKey}.txt is missing or does not hold the key`);
   files[`${SITE.indexNowKey}.txt`] = SITE.indexNowKey;
   files['build.txt'] = process.env.CF_PAGES_COMMIT_SHA || 'local';
+  files['build-day.txt'] = today; // read by scripts/rate-day.mjs
   // KMP_PREVIEW=1 (a branch preview, never production): every response says noindex, and robots.txt asks crawlers to stay out.
   const preview = process.env.KMP_PREVIEW === '1';
   if (preview) files['robots.txt'] = 'User-agent: *\nDisallow: /\n';
