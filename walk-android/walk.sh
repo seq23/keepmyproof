@@ -65,21 +65,29 @@ pages() {
   sleep 2
 }
 
+# large <language>: every main screen at the largest text, page by page.
+large() {
+  adb shell settings put system font_scale 2.0
+  phase "$1-lock" korean-lock.yaml; pages "$1-lock" 2
+  phase "$1-home" korean-unlock.yaml; pages "$1-home" 6
+  phase "$1-add" l-add.yaml; pages "$1-add" 5
+  phase "$1-backup" l-backup.yaml; pages "$1-backup" 5
+  phase "$1-settings" l-settings.yaml; pages "$1-settings" 7
+  phase "$1-plus" l-plus.yaml; pages "$1-plus" 7
+  phase "$1-folder" l-folder.yaml; pages "$1-folder" 4
+  adb shell settings put system font_scale 1.0
+}
+
 adb shell settings put system font_scale 2.0
-phase a-first-large first-large.yaml; pages a-first-large 6
-phase b-setup-korean setup-korean.yaml; pages b-setup-korean 4
+phase a-first first-large.yaml; pages a-first 5
 adb shell settings put system font_scale 1.0
-phase c-first-a first-a.yaml
-phase c-first-b first-b.yaml
-phase d-korean korean.yaml
+phase b-setup first-a.yaml
+phase b-words first-b.yaml; pages b-normal-home 3
+large en
+phase c-korean korean.yaml
+large ko
 adb shell settings put system font_scale 2.0
-phase e-lock korean-lock.yaml; pages e-lock 2
-phase f-home korean-unlock.yaml; pages f-home 6
-phase g-add l-add.yaml; pages g-add 5
-phase h-backup l-backup.yaml; pages h-backup 5
-phase i-settings l-settings.yaml; pages i-settings 7
-phase j-plus l-plus.yaml; pages j-plus 7
-phase k-folder l-folder.yaml; pages k-folder 4
+phase z-words words-large.yaml; pages z-words 4
 
 adb logcat -d > "$OUT/logcat.txt"
 echo "crash lines:"; grep -c "FATAL EXCEPTION" "$OUT/logcat.txt"
