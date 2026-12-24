@@ -15,6 +15,19 @@ adb logcat -c
 # The emulator's own launcher can stop answering after boot, and its system box then covers the app (run
 # 51598601143). Such boxes are hidden; a crash or a hang of our app is still caught from the log below.
 adb shell settings put global hide_error_dialogs 1
+# A box that opened before that setting stays up and covers the app for the whole walk (run 51626375907).
+# Closing the launcher closes its box; if a system box is still there, stop now rather than walk behind it.
+BOX=1
+for try in 1 2 3 4 5 6; do
+  adb shell am force-stop com.google.android.apps.nexuslauncher
+  sleep 5
+  adb shell rm -f /sdcard/box.xml
+  adb shell uiautomator dump /sdcard/box.xml >/dev/null 2>&1
+  SEEN="$(adb shell cat /sdcard/box.xml 2>/dev/null)"
+  echo "system box check $try: read ${#SEEN} characters, box $(printf '%s' "$SEEN" | grep -c 'aerr_')"
+  if [ -n "$SEEN" ] && ! printf '%s' "$SEEN" | grep -q 'aerr_'; then BOX=0; break; fi
+done
+[ "$BOX" = 0 ] || { echo "NAMED STOP [SYSTEM_BOX_IN_THE_WAY]"; exit 1; }
 FAILED=""
 
 grab() {
