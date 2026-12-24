@@ -7,6 +7,20 @@ appId: com.keepmyproof.app
     timeout: 60000
 - tapOn:
     id: "kmp-back"
+- waitForAnimationToEnd
+# Add was opened from a folder, so the first Back lands on that folder, which has no tabs.
+- runFlow:
+    when:
+      notVisible:
+        id: "kmp-tabs"
+    commands:
+      - scrollUntilVisible:
+          element:
+            id: "kmp-back"
+          direction: UP
+          timeout: 60000
+      - tapOn:
+          id: "kmp-back"
 - extendedWaitUntil:
     visible:
       id: "kmp-tabs"
