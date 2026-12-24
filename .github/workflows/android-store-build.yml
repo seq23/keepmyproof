@@ -21,7 +21,22 @@ env:
   UPLOAD_KEY_SHA1: 62:30:67:9B:D7:9B:18:FD:44:A5:78:E5:11:2C:EE:29:2B:3A:4C:5F
 
 jobs:
+  # Android has no phone test of its own; its app is built from the same files, so it needs the same green iPhone test.
+  tested:
+    name: iPhone test covers this build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refuse when the app changed since main's last green iPhone test
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/store-gate.sh
   build:
+    needs: tested
     if: github.ref == 'refs/heads/main'
     environment: reviewed-main
     runs-on: ubuntu-latest
