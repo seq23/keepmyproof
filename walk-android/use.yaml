@@ -7,13 +7,9 @@ appId: com.keepmyproof.app
     centerElement: true
 - tapOn: "Workplace evidence.*"
 - extendedWaitUntil:
-    visible: "Checklist"
+    visible: "← Back to .*"
     timeout: 30000
-- runFlow:
-    file: ../.maestro/add-note.yaml
-    env:
-      TITLE: "Notes from the first lawyer call"
-      NOTE: "Ask about the house appraisal."
+- runFlow: note.yaml
 - runFlow:
     when:
       visible: "How did you hear about KeepMyProof\\?"
@@ -23,7 +19,7 @@ appId: com.keepmyproof.app
           direction: DOWN
       - tapOn: "Skip ›"
 - extendedWaitUntil:
-    visible: "Checklist"
+    visible: "← Back to .*"
     timeout: 30000
 - scrollUntilVisible:
     element: "← Back to Home"
@@ -49,7 +45,8 @@ appId: com.keepmyproof.app
     direction: DOWN
 - tapOn: "Open my vault ›"
 - extendedWaitUntil:
-    visible: "What you can keep here"
+    visible:
+      id: "kmp-tabs"
     timeout: 120000
 - stopApp
 - launchApp:
@@ -67,7 +64,8 @@ appId: com.keepmyproof.app
     direction: DOWN
 - tapOn: "Open my vault ›"
 - extendedWaitUntil:
-    visible: "What you can keep here"
+    visible:
+      id: "kmp-tabs"
     timeout: 120000
 - scrollUntilVisible:
     element: "Workplace evidence.*"

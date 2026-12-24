@@ -1,0 +1,31 @@
+# One invented note in the open folder. Android: the keyboard is closed before Save is looked for, because it
+# covers the Save bar while it is up.
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "\\+ Add something"
+    direction: DOWN
+- tapOn: "\\+ Add something"
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: "kmp-name"
+- inputText: "Notes from the first lawyer call"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "The app also notes when you saved this\\..*"
+    direction: DOWN
+- tapOn:
+    id: "Your note \\(optional\\)"
+- inputText: "Ask about the house appraisal."
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save to .*"
+    direction: DOWN
+- tapOn: "Save to .*"
+- extendedWaitUntil:
+    visible: "← Back to .*|How did you hear about KeepMyProof\\?"
+    timeout: 30000

@@ -77,5 +77,6 @@ appId: com.keepmyproof.app
     direction: DOWN
 - tapOn: "Go to Home ›"
 - extendedWaitUntil:
-    visible: "What you can keep here"
-    timeout: 60000
+    visible:
+      id: "kmp-tabs"
+    timeout: 120000

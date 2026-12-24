@@ -3,8 +3,12 @@ appId: com.keepmyproof.app
 - launchApp:
     clearState: true
 - extendedWaitUntil:
-    visible: "Continue in English ›"
+    visible: "Step 1 of 4|Continue in English ›"
     timeout: 120000
+- scrollUntilVisible:
+    element: "Continue in English ›"
+    direction: DOWN
+    timeout: 60000
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element: "Restore a backup ›"
