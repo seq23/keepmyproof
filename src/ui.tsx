@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, TextInput, View, useColorScheme, type HostInstance, type TextProps } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View, useColorScheme, useWindowDimensions, type HostInstance, type TextProps } from 'react-native';
 import type { Lang } from './core/model';
 import { typingDate } from './core/dates';
+import { HEADING_MAX_SCALE, largeText } from './core/screens';
 import { setPressedAnchor } from './anchor';
 // The approved brand (design-keepmyproof, 6 Nov 2026): archive ground, graphite text, lockbox green for what
 // you act on, brass-soft for nudges, deadline red only for a real failure. Light and dark follow the phone.
@@ -21,12 +22,13 @@ export function textProps(lang: Lang): Pick<TextProps, 'lineBreakStrategyIOS'> {
 // Chinese and Korean keep the system CJK font, which these Latin Noto files do not cover.
 export const headingFont = (lang: Lang) => cjk(lang) ? undefined : 'NotoSerif_700Bold';
 export const bodyFont = (lang: Lang, bold = false) => cjk(lang) ? undefined : bold ? 'NotoSans_600SemiBold' : 'NotoSans_400Regular';
+export const useLargeText = () => largeText(useWindowDimensions().fontScale);
 export function usePalette() { return palettes[useColorScheme() === 'dark' ? 'dark' : 'light']; }
 // heading = the screen's own title (21); section = a heading inside the screen (18).
 // id: a stable test id (the device gate finds elements by it, never by their words); a screen title is "kmp-heading".
 export function P({ children, muted = false, heading = false, section = false, id }: { children: React.ReactNode; muted?: boolean; heading?: boolean; section?: boolean; id?: string }) {
   const c = useContext(Theme), lang = useContext(LangContext), head = heading || section;
-  return <Text {...textProps(lang)} testID={id ?? (heading ? 'kmp-heading' : undefined)} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
+  return <Text {...textProps(lang)} testID={id ?? (heading ? 'kmp-heading' : undefined)} maxFontSizeMultiplier={head ? HEADING_MAX_SCALE : undefined} style={{ color: muted ? c.muted : c.fg, fontSize: heading ? 21 : section ? 18 : muted ? 13 : 15, lineHeight: heading ? 28 : section ? 24 : 22,
     fontWeight: head ? (cjk(lang) ? '600' : '700') : '400', fontFamily: head ? headingFont(lang) : bodyFont(lang), marginTop: section ? 8 : 0 }}>{children}</Text>;
 }
 // One filled lockbox button per screen (primary): the thing the screen is for. Every other button is an outline.
@@ -34,13 +36,13 @@ export function P({ children, muted = false, heading = false, section = false, i
 // aria-selected, never accessibilityState: react-native-web 0.21 drops accessibilityState, so the chosen
 // language and the current tab were silent to a screen reader on the web build (tap-through, 22 Nov 2026).
 // `disabled` already sets aria-disabled on both builds.
-export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string }) {
+export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id, fixed }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string; fixed?: boolean }) {
   const c = useContext(Theme), lang = useContext(LangContext), ref = useRef<HostInstance>(null);
   return <Pressable ref={ref} testID={id} accessibilityRole="button" aria-selected={checked} disabled={disabled} onPress={onPress}
     onPressIn={() => ref.current?.measureInWindow((x, y, width, height) => setPressedAnchor({ x, y, width, height }))}
     style={({ pressed }) => ({ minHeight:48, borderRadius:12, borderWidth:1.5, borderColor: danger ? c.red : quiet ? c.line : c.ok, backgroundColor: primary ? c.ok : checked ? c.okbg : c.card,
       padding:12, justifyContent:'center', opacity: disabled ? .5 : pressed ? .7 : 1 })}>
-    <Text {...textProps(lang)} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:20, fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Text>
+    <Text {...textProps(lang)} maxFontSizeMultiplier={fixed ? 1 : undefined} style={{ color: danger ? c.red : primary ? c.onOk : quiet ? c.muted : c.ok, fontSize:16, lineHeight:20, fontWeight:quiet ? '400':'600', fontFamily: bodyFont(lang, !quiet), textAlign:'center' }}>{title}</Text>
   </Pressable>;
 }
 export function Card({ children, tone, id }: { children: React.ReactNode; tone?: 'gold' | 'amber' | 'red' | 'ok'; id?: string }) {
@@ -134,6 +136,7 @@ export const styles = StyleSheet.create({ container:{ flex:1 }, scroll:{ padding
   footer:{ paddingHorizontal:16, paddingTop:10, paddingBottom:12, gap:8, borderTopWidth:1, width:'100%', maxWidth:560, alignSelf:'center' }, flex:{ flex:1 },
   tiles:{ flexDirection:'row', flexWrap:'wrap', gap:8 }, tile:{ width:'31%', flexGrow:1, borderRadius:12, paddingVertical:10, paddingHorizontal:6, alignItems:'center', gap:4 },
   big:{ flexDirection:'row', alignItems:'center', gap:12, borderWidth:1.5, borderRadius:16, paddingVertical:12, paddingHorizontal:14, minHeight:76 },
+  stack:{ flexDirection:'column' }, tileWide:{ width:'100%' }, bigStacked:{ flexDirection:'column', alignItems:'flex-start' },
   list:{ borderWidth:1, borderRadius:14, overflow:'hidden' },
   tickRow:{ flexDirection:'row', alignItems:'center', gap:12, minHeight:46, paddingVertical:8, paddingHorizontal:12 },
   box:{ width:24, height:24, borderWidth:2, borderRadius:7, alignItems:'center', justifyContent:'center' } });

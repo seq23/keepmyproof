@@ -13,6 +13,32 @@ export function plusPage(plus: boolean) {
 /** Home's way in to Plus, and the PDF screen's "With Plus you can also…" (findings 1, 6). */
 export const upsell = (plus: boolean) => !plus;
 
+/**
+ * "Check the saved backup" is one tap: choose the file, then every file in it is checked (walk, 24 Dec 2026: the
+ * first tap only chose the file and the screen did not change). Android opens the file chooser as its own screen,
+ * which locks the vault; then the chosen file is held, the screen says to tap again after the unlock, and that tap
+ * checks it without choosing twice. A file that goes to the check is dropped, so after a failure the next tap can
+ * choose another.
+ */
+export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
+  held: string | null; pick: () => Promise<string | null>; unlocked: () => boolean; hold: (data: string | null) => void; check: (data: string) => Promise<void>;
+}) {
+  const data = held ?? await pick();
+  if (data === null) return;
+  if (!unlocked()) return hold(data);
+  hold(null);
+  await check(data);
+}
+
+/**
+ * Large text (walk, 24 Dec 2026): from the largest ordinary text sizes up, things that sit side by side are stacked,
+ * so no word is broken in the middle (a recovery word copied down as two pieces cannot be typed back). iOS xxx-large
+ * is 1.35 and Android's "largest" is 1.3 or more.
+ */
+export const largeText = (fontScale: number) => fontScale >= 1.3;
+/** A screen heading grows this far: at more, one long word ("KeepMyProof?") is wider than a small phone. */
+export const HEADING_MAX_SCALE = 1.6;
+
 /** From this many items the free banner turns amber and counts down (her words 29 Nov 2026: "is there a 1 of 25
  *  counter or something?"). */
 export const NEAR_LIMIT = 20;
