@@ -15,8 +15,8 @@ const base = `http://localhost:${server.address().port}/`;
 const browser = await chromium.launch();
 const grow = ([scale, capBuy]) => {
   const els = [...document.querySelectorAll('div[dir],span,input,textarea')].filter(e => e.innerText || e.value);
-  const was = els.map(e => { const c = getComputedStyle(e); return [e, parseFloat(c.fontSize), parseFloat(c.lineHeight)]; });
-  for (const [e, f, l] of was) { const k = f === 21 || (capBuy && e.closest('[data-testid="kmp-buy"]')) ? Math.min(scale, 1.6) : scale; e.style.fontSize = `${f * k}px`; if (l) e.style.lineHeight = `${l * k}px`; }
+  const was = els.map(e => { const c = getComputedStyle(e); let f = parseFloat(c.fontSize), l = parseFloat(c.lineHeight); if (e.grown && Math.abs(e.grown[2] - f) < 0.1) { [f, l] = e.grown; } return [e, f, l]; });
+  for (const [e, f, l] of was) { const k = f === 21 || (capBuy && e.closest('[data-testid="kmp-buy"]')) ? Math.min(scale, 1.6) : scale; e.style.fontSize = `${f * k}px`; e.grown = [f, l, f * k]; if (l) e.style.lineHeight = `${l * k}px`; }
 };
 const cases = [];
 for (const n of [5, 25]) for (const lang of ['en', 'es']) for (const dark of [false, true]) cases.push({ n, lang, dark, w: 390, h: 844, scale: 1 });
@@ -59,6 +59,7 @@ try {
     console.log('first', at, JSON.stringify({ tooWide: await p.evaluate(wide), buttons: await p.evaluate(() => [...document.querySelectorAll('[role=button]')].map(b => { const r = b.getBoundingClientRect(); return [b.innerText.slice(0, 30), Math.round(r.top), Math.round(r.bottom)]; })) }));
     const first = p.getByText(lang === 'es' ? 'El depósito' : 'The deposit.', { exact: false }).first(); await first.scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/first-${at}-line1.png` });
     await skip.click(); await p.getByTestId('kmp-tabs').waitFor();
+    if (lang === 'es') { await p.getByTestId('kmp-tab-settings').click(); await p.getByText('Español', { exact: false }).first().click(); await p.getByTestId('kmp-tab-home').click(); }
     await p.getByTestId('kmp-add').first().click(); await p.getByTestId('kmp-pickPhoto').click(); await p.getByTestId('kmp-over-free').waitFor(); await p.waitForTimeout(600);
     const box = id => p.evaluate(i => { const r = document.querySelector(`[data-testid="${i}"]`).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }, id);
     if (scale > 1) await p.evaluate(grow, [scale, true]);
