@@ -47,6 +47,7 @@ appId: com.keepmyproof.app
       id: "kmp-kind-photo"
     direction: UP
 - takeScreenshot: ${PHASE}-2-chosen
+- assertVisible: "8 photos chosen.*"
 - pressKey: home
 - launchApp:
     stopApp: false
@@ -66,12 +67,10 @@ appId: com.keepmyproof.app
     timeout: 90000
 - waitForAnimationToEnd
 - takeScreenshot: ${PHASE}-4-after-unlock
-- runFlow:
-    when:
-      visible:
-        id: "kmp-add"
-    commands:
-      - tapOn:
-          id: "kmp-add"
-      - waitForAnimationToEnd
-      - takeScreenshot: ${PHASE}-5-add-again
+- scrollUntilVisible:
+    element: "Choose photos ›"
+    direction: DOWN
+    centerElement: true
+- takeScreenshot: ${PHASE}-5-below-choose
+- assertVisible: "Keeps a private copy here.*"
+- assertNotVisible: "8 photos chosen.*"

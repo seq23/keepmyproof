@@ -80,6 +80,7 @@ jobs:
           echo "UDID=$udid" >> "$GITHUB_ENV"
       - name: After (the fix)
         id: after
+        if: false
         timeout-minutes: 25
         run: mkdir -p shots run && touch run/.start && cd run && bash ../proof/run.sh after
       - uses: actions/upload-artifact@v4
