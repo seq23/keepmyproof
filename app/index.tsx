@@ -27,7 +27,7 @@ import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
 import { stateRulesUrl } from '../src/core/stateRules';
-import { Button, Card, Field, LangContext, P, Theme, Words, bodyFont, flushFields, styles, useLargeText, usePalette, useTyped } from '../src/ui';
+import { Button, Card, Field, LangContext, P, Theme, Words, bodyFont, flushFields, styles, useLargeText, useLine, usePalette, useTyped } from '../src/ui';
 // The simulator/web preview's sample vault (docs/preview.md). Only a build with EXPO_PUBLIC_KMP_PREVIEW=1 bundles it:
 // in every other build this folds to null at build time and src/preview.ts is not in the bundle at all
 // (scripts/bundle-scan.mjs proves it on the exported iOS bundle; the release gate refuses a store build with it set).
@@ -46,7 +46,7 @@ const CONTINUE: Labels = { en: 'Continue in English ›', es: 'Continuar en espa
 export default function App() {
   const palette = usePalette(), insets = useSafeAreaInsets();
   // Large text: two or three side by side become one above the other (src/core/screens.ts largeText).
-  const large = useLargeText(), row = [styles.row, large && styles.stack], cell = large ? undefined : styles.flex;
+  const line = useLine(), large = useLargeText(), row = [styles.row, large && styles.stack], cell = large ? undefined : styles.flex;
   const [lang, setLang] = useState<Lang>(phoneLang(getLocales()[0]));
   // The phone's own word for its biometric unlock fills {bio} in every line (finding 15).
   const [bio, setBio] = useState<BioKind>(bioKind(Platform.OS, []));
@@ -460,7 +460,7 @@ export default function App() {
   else if (screen === 'phrase') body = <>{wordsMode === 'setup' && <P muted>{t('step3')}</P>}<P heading>{t('recovery')}</P><P>{t('loss')}</P><P>{t('writeWords')}</P>
     {/* Numbered 1 to 12 in two columns, read down then across like a list on paper (finding 5). */}
     <Card><View style={[row,{ gap:large ? 6 : 16 }]}>{[0, 6].map(start => <View key={start} style={[cell,{ gap:6 }]}>
-      {words.split(' ').slice(start, start + 6).map((w, n) => <Text key={n} style={{ color:palette.fg, fontSize:17, lineHeight:24, fontFamily:bodyFont(lang, true) }}>
+      {words.split(' ').slice(start, start + 6).map((w, n) => <Text key={n} style={{ color:palette.fg, fontSize:17, lineHeight:line(24), fontFamily:bodyFont(lang, true) }}>
         <Text style={{ color:palette.muted, fontSize:13, fontFamily:bodyFont(lang) }}>{start + n + 1}.  </Text>{w}</Text>)}</View>)}</View></Card>
     <Button quiet title={t('copyWords')} onPress={() => void Share.share({ message: words.split(' ').map((w, n) => `${n + 1}. ${w}`).join('\n') }).catch(() => {})} />
     <P muted>{t('copyWordsHint')}</P>
@@ -521,7 +521,7 @@ export default function App() {
     {/* Each tile starts an add of that kind, asking which folder (finding 12). */}
     <View style={styles.tiles}>{([['page','keepLetters','file'],['phone','keepTexts','photo'],['receipt','keepBills','photo'],['camera','keepPhotos','photo'],['calendar','keepNotes','note'],['medical','keepSchool','file']] as [GlyphName, StringKey, Draft['kind']][])
       .map(([g,key,kind]) => <Pressable key={key} accessibilityRole="button" accessibilityLabel={t(key)} disabled={busy} onPress={() => addTo(DEFAULT_ADD_FOLDER, kind)}
-        style={({ pressed }) => [styles.tile, large && styles.tileWide,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Words style={{ color:palette.fg, fontSize:12, lineHeight:16, textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Words></Pressable>)}</View>
+        style={({ pressed }) => [styles.tile, large && styles.tileWide,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Words style={{ color:palette.fg, fontSize:12, lineHeight:line(16), textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Words></Pressable>)}</View>
     <P section>{t('home')}</P>
     {homeButtons(state).map(b => b.kind === 'folder'
       ? <BigButton key={b.id} id={`kmp-folder-${b.id}`} glyph={b.own ? 'folder' : folderGlyph[b.id] ?? 'folder'} title={folderName(b.id)} go={t('open')} disabled={busy}
@@ -761,12 +761,12 @@ const isPicture = (i: Item) => !!i.bytes && (i.kind === 'photo' || !!i.mime?.sta
 function BigButton({ glyph, title, sub, go, tag, dashed, disabled, onPress, id }: {
   id?: string; glyph: GlyphName; title: string; sub: string; go: string; tag?: string; dashed?: boolean; disabled?: boolean; onPress: () => void;
 }) {
-  const c = React.useContext(Theme), lang = React.useContext(LangContext), large = useLargeText();
+  const c = React.useContext(Theme), lang = React.useContext(LangContext), large = useLargeText(), line = useLine();
   return <Pressable testID={id} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} disabled={disabled} onPress={onPress}
     style={({ pressed }) => [styles.big, large && styles.bigStacked, { backgroundColor:c.card, borderColor: dashed ? c.muted : c.ok, borderStyle: dashed ? 'dashed' : 'solid', opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <Glyph name={glyph} size={44} />
-    <View style={large ? undefined : styles.flex}><Words style={{ color:c.fg, fontSize:16, lineHeight:22, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Words>
-      <Words style={{ color:c.muted, fontSize:13, lineHeight:18, fontFamily:bodyFont(lang) }}>{sub}</Words></View>
+    <View style={large ? undefined : styles.flex}><Words style={{ color:c.fg, fontSize:16, lineHeight:line(22), fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Words>
+      <Words style={{ color:c.muted, fontSize:13, lineHeight:line(18), fontFamily:bodyFont(lang) }}>{sub}</Words></View>
     <Text style={{ color:c.ok, fontSize:15, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{go}</Text>
   </Pressable>;
 }
@@ -774,12 +774,12 @@ function BigButton({ glyph, title, sub, go, tag, dashed, disabled, onPress, id }
 function TickRow({ title, sub, done, add, tag, first, disabled, onPress, id }: {
   id?: string; title: string; first?: boolean; sub?: string; done?: boolean; add?: boolean; tag?: string; disabled?: boolean; onPress: () => void;
 }) {
-  const c = React.useContext(Theme), lang = React.useContext(LangContext);
+  const c = React.useContext(Theme), lang = React.useContext(LangContext), line = useLine();
   return <Pressable testID={id} accessibilityRole={add ? 'button' : 'checkbox'} accessibilityState={{ checked: add ? undefined : !!done, disabled }} accessibilityLabel={title}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.tickRow, { borderTopColor:c.line, borderTopWidth: first ? 0 : 1, opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <View style={[styles.box, { borderColor: add || done ? c.ok : c.muted, borderStyle: add ? 'dashed' : 'solid', backgroundColor: done ? c.ok : 'transparent' }]}>
-      <Text style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:18 }}>{done ? '✓' : add ? '+' : ''}</Text></View>
-    <View style={styles.flex}><Words style={{ color: add ? c.ok : c.fg, fontSize:15, lineHeight:20, fontWeight: add ? '600' : '400', fontFamily:bodyFont(lang, !!add) }}>{add ? title.replace(/^\+\s*/, '') : title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11, fontWeight:'600' }}>{tag}</Text>}</Words>
-      {sub && <Words style={{ color:c.muted, fontSize:12, lineHeight:16, fontFamily:bodyFont(lang) }}>{sub}</Words>}</View>
+      <Text style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:line(18) }}>{done ? '✓' : add ? '+' : ''}</Text></View>
+    <View style={styles.flex}><Words style={{ color: add ? c.ok : c.fg, fontSize:15, lineHeight:line(20), fontWeight: add ? '600' : '400', fontFamily:bodyFont(lang, !!add) }}>{add ? title.replace(/^\+\s*/, '') : title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11, fontWeight:'600' }}>{tag}</Text>}</Words>
+      {sub && <Words style={{ color:c.muted, fontSize:12, lineHeight:line(16), fontFamily:bodyFont(lang) }}>{sub}</Words>}</View>
   </Pressable>;
 }

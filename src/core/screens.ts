@@ -36,6 +36,13 @@ export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
  * is 1.35 and Android's "largest" is 1.3 or more.
  */
 export const largeText = (fontScale: number) => fontScale >= 1.3;
+/**
+ * Android 14 and later grow big sizes less than small ones, and React Native scales a text's size and its line height
+ * apart. A 16/20 button at the largest text is then too short for its letters, and Android slices the
+ * tails off (g, p, y). So once the phone's text is turned up, Android gets no fixed line height and uses the font's own.
+ * The iPhone grows both by the same amount, so it keeps the design's line height.
+ */
+export const lineHeightAt = (height: number, fontScale: number, os: string) => os === 'android' && fontScale > 1 ? undefined : height;
 /** A screen heading grows this far: at more, one long word ("KeepMyProof?") is wider than a small phone. */
 export const HEADING_MAX_SCALE = 1.6;
 
