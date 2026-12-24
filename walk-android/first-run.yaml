@@ -1,0 +1,124 @@
+appId: com.keepmyproof.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Continue in English ›"
+    timeout: 120000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Restore a backup ›"
+    direction: DOWN
+- tapOn: "Restore a backup ›"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "← Back"
+    direction: UP
+- tapOn: "← Back"
+- scrollUntilVisible:
+    element: "Continue in English ›"
+    direction: DOWN
+- tapOn: "Continue in English ›"
+- scrollUntilVisible:
+    element:
+      id: "Passcode"
+    direction: DOWN
+- tapOn:
+    id: "Passcode"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "Enter the same six numbers again"
+    direction: DOWN
+- tapOn:
+    id: "Enter the same six numbers again"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Save passcode ›"
+    direction: DOWN
+- tapOn: "Save passcode ›"
+- extendedWaitUntil:
+    visible: "Your 12-word recovery phrase"
+    timeout: 120000
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "1\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "1\\.\\s+[a-z]+"
+- evalScript: ${output.w1 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "2\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "2\\.\\s+[a-z]+"
+- evalScript: ${output.w2 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "3\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "3\\.\\s+[a-z]+"
+- evalScript: ${output.w3 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "4\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "4\\.\\s+[a-z]+"
+- evalScript: ${output.w4 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "5\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "5\\.\\s+[a-z]+"
+- evalScript: ${output.w5 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "6\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "6\\.\\s+[a-z]+"
+- evalScript: ${output.w6 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "7\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "7\\.\\s+[a-z]+"
+- evalScript: ${output.w7 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "8\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "8\\.\\s+[a-z]+"
+- evalScript: ${output.w8 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "9\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "9\\.\\s+[a-z]+"
+- evalScript: ${output.w9 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "10\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "10\\.\\s+[a-z]+"
+- evalScript: ${output.w10 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "11\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "11\\.\\s+[a-z]+"
+- evalScript: ${output.w11 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "12\\.\\s+[a-z]+"
+    direction: DOWN
+- copyTextFrom: "12\\.\\s+[a-z]+"
+- evalScript: ${output.w12 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
+- scrollUntilVisible:
+    element: "I.ve written them down ›"
+    direction: DOWN
+- tapOn: "I.ve written them down ›"
+- scrollUntilVisible:
+    element:
+      id: "12 words, separated by spaces"
+    direction: DOWN
+- tapOn:
+    id: "12 words, separated by spaces"
+- inputText: ${[output.w1, output.w2, output.w3, output.w4, output.w5, output.w6, output.w7, output.w8, output.w9, output.w10, output.w11, output.w12].join(' ')}
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Go to Home ›"
+    direction: DOWN
+- tapOn: "Go to Home ›"
+- extendedWaitUntil:
+    visible: "What you can keep here"
+    timeout: 60000

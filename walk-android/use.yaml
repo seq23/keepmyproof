@@ -1,0 +1,79 @@
+# Keep a note, lock, open, restart the app, and find the note again.
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "Workplace evidence.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Workplace evidence.*"
+- extendedWaitUntil:
+    visible: "Checklist"
+    timeout: 30000
+- runFlow:
+    file: ../.maestro/add-note.yaml
+    env:
+      TITLE: "Notes from the first lawyer call"
+      NOTE: "Ask about the house appraisal."
+- runFlow:
+    when:
+      visible: "How did you hear about KeepMyProof\\?"
+    commands:
+      - scrollUntilVisible:
+          element: "Skip ›"
+          direction: DOWN
+      - tapOn: "Skip ›"
+- extendedWaitUntil:
+    visible: "Checklist"
+    timeout: 30000
+- scrollUntilVisible:
+    element: "← Back to Home"
+    direction: UP
+- tapOn: "← Back to Home"
+- tapOn:
+    id: "kmp-tab-settings"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Lock my vault ›"
+    direction: DOWN
+- tapOn: "Lock my vault ›"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-passcode"
+    timeout: 30000
+- tapOn:
+    id: "kmp-passcode"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Open my vault ›"
+    direction: DOWN
+- tapOn: "Open my vault ›"
+- extendedWaitUntil:
+    visible: "What you can keep here"
+    timeout: 120000
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible:
+      id: "kmp-passcode"
+    timeout: 90000
+- tapOn:
+    id: "kmp-passcode"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Open my vault ›"
+    direction: DOWN
+- tapOn: "Open my vault ›"
+- extendedWaitUntil:
+    visible: "What you can keep here"
+    timeout: 120000
+- scrollUntilVisible:
+    element: "Workplace evidence.*"
+    direction: DOWN
+    centerElement: true
+- tapOn: "Workplace evidence.*"
+- scrollUntilVisible:
+    element: "Notes from the first lawyer call"
+    direction: DOWN
