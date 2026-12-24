@@ -222,7 +222,7 @@ export const TENANT_LANDINGS = [
     },
   },
   {
-    id: 'home-inventory-app', published: '2026-11-21', checked: CHECKED, kind: 'inventory', path: { en: '/home-inventory/app', es: '/es/inventario-del-hogar/app' },
+    id: 'home-inventory-app', published: '2026-11-21', checked: CHECKED, rivalsRead: CHECKED, kind: 'inventory', path: { en: '/home-inventory/app', es: '/es/inventario-del-hogar/app' },
     sources: [S.sortly, S.umr, S.nestegg, S.homecontents, S.encircle, S.naic],
     en: {
       title: 'Home inventory apps compared: price, limits, where data lives | KeepMyProof',
@@ -260,7 +260,7 @@ export const TENANT_LANDINGS = [
     },
   },
   {
-    id: 'free-co-parenting-log', published: '2026-11-21', checked: CHECKED, kind: 'divorce', path: { en: '/co-parenting/free-co-parenting-log', es: '/es/crianza/registro-de-crianza-gratis' }, printable: { en: '/tools/co-parenting-log-printable', es: '/es/herramientas/registro-de-crianza-para-imprimir' },
+    id: 'free-co-parenting-log', published: '2026-11-21', checked: CHECKED, rivalsRead: CHECKED, kind: 'divorce', path: { en: '/co-parenting/free-co-parenting-log', es: '/es/crianza/registro-de-crianza-gratis' }, printable: { en: '/tools/co-parenting-log-printable', es: '/es/herramientas/registro-de-crianza-para-imprimir' },
     sources: [S.css, S.tp, S.ofw],
     en: {
       title: 'Free co-parenting log: a printable and a private app | KeepMyProof',

@@ -65,7 +65,7 @@ export const CC = {
     factsH1: 'KeepMyProof facts',
     factsDesc: 'One page of plain facts about KeepMyProof: what the private papers app does and does not do, its folders, price, privacy, languages and who makes it.',
     altIndexTitle: 'Alternatives: photo vaults, co-parenting apps and evidence apps | KeepMyProof',
-    altIndexH1: 'KeepMyProof as an alternative',
+    altIndexH1: 'Pay once instead of every month: how KeepMyProof compares',
     altIndexDesc: 'How KeepMyProof compares with apps people use to keep papers, photos and logs, based on complaints we counted in their recent App Store reviews, dated and sourced.',
   },
   es: {
@@ -113,7 +113,7 @@ export const CC = {
     factsH1: 'Datos de KeepMyProof',
     factsDesc: 'Una página de datos claros sobre KeepMyProof en Estados Unidos: qué hace y qué no hace la app, sus carpetas, precio, privacidad, idiomas y quién la hace.',
     altIndexTitle: 'Alternativas: bóvedas de fotos, apps de crianza y de pruebas | KeepMyProof',
-    altIndexH1: 'KeepMyProof como alternativa',
+    altIndexH1: 'Pague una vez en vez de cada mes: cómo se compara KeepMyProof',
     altIndexDesc: 'Cómo se compara KeepMyProof con apps que se usan para guardar papeles, fotos y registros en Estados Unidos, según quejas contadas en sus reseñas recientes, con fecha y fuente.',
   },
 };
@@ -143,6 +143,8 @@ export const FACTS_PAGE = {
 };
 
 // "Alternative to" pages: counts come from site/data/alternatives.json (scripts/measure-complaints.mjs).
+// `counted`: the title, H1 and first lines of a rival whose price was read (data/alternative-plans.json), one payment against theirs.
+const usd = (n) => `$${Number.isInteger(n) ? n : n.toFixed(2)}`;
 export const ALT = {
   en: {
     title: (a) => `${a.name} alternative for keeping papers and dated notes | KeepMyProof`,
@@ -161,6 +163,17 @@ export const ALT = {
     tm: (a) => `${a.name} is a trademark of its owner. KeepMyProof is not affiliated with or endorsed by ${a.name}.`,
     source: 'App Store page',
     planH: (a) => `What ${a.name} costs`, planChecked: (a, d) => `From ${a.name}'s own pricing page, read on ${d}. Prices change; check the page.`, planSource: 'Pricing page',
+    storeChecked: (a, d) => `From ${a.name}'s App Store listing, read on ${d}. Prices change; check the listing.`, storeSource: 'App Store listing',
+    counted: {
+      // `code` = the page also answers the promo code question (promo.<slug>.section), so its title may ask it.
+      title: (a, x, price, code) => (code ? [`${a.name} promo code or alternative? $${price} once`]
+        : [...(x.per === 'year' ? [`${a.name} alternative: $${price} once vs ${usd(x.usd)} a year`] : [`${a.name} alternative: $${price} once vs ${usd(x.usd)} a month`]), `${a.name} alternative: $${price} once`]),
+      h1: (a, x, price) => (x.per === 'month'
+        ? `KeepMyProof: $${price} once vs ${usd(x.usd)} every month for ${a.name}${x.plan ? ` ${x.plan}` : ''}`
+        : `${/^[AEIOU]/.test(a.name) ? 'An' : 'A'} ${a.name} alternative: $${price} once, not ${usd(x.usd)}${x.from ? ' or more' : ''} every year${x.plan ? ` for ${x.plan}` : ''}`),
+      desc: (a, price) => `Looking for ${/^[AEIOU]/.test(a.name) ? 'an' : 'a'} ${a.name} alternative? KeepMyProof is $${price} once, with no monthly fee. What recent App Store reviews of it raise, counted and dated.`,
+      coparent: (a, n, price) => `KeepMyProof keeps your papers and dated notes. It does not carry messages between parents. If a court ordered you to use ${a.name}, keep using it. KeepMyProof is a private vault on your phone, encrypted, with no account and no ads: free for ${n} items, then $${price} once.`,
+    },
   },
   es: {
     title: (a) => `Alternativa a ${a.name} para guardar papeles y notas con fecha | KeepMyProof`,
@@ -179,5 +192,14 @@ export const ALT = {
     tm: (a) => `${a.name} es una marca de su dueño. KeepMyProof no está afiliada a ${a.name} ni tiene su respaldo.`,
     source: 'Página del App Store',
     planH: (a) => `Cuánto cuesta ${a.name}`, planChecked: (a, d) => `Según la página de precios de ${a.name}, leída el ${d}. Los precios cambian; revise la página.`, planSource: 'Página de precios',
+    storeChecked: (a, d) => `Según la ficha de ${a.name} en el App Store, leída el ${d}. Los precios cambian; revise la ficha.`, storeSource: 'Ficha del App Store',
+    counted: {
+      title: (a, x, price) => [`Alternativa a ${a.name}: $${price} una vez`],
+      h1: (a, x, price) => (x.per === 'month'
+        ? `KeepMyProof: $${price} una vez frente a ${usd(x.usd)} cada mes por ${a.name}${x.plan ? ` ${x.plan}` : ''}`
+        : `Alternativa a ${a.name}: $${price} una vez, no ${usd(x.usd)}${x.from ? ' o más' : ''} cada año${x.plan ? ` por ${x.plan}` : ''}`),
+      desc: (a, price) => `¿Busca una alternativa a ${a.name}? KeepMyProof cuesta $${price} una sola vez, sin mensualidad. Lo que dicen sus reseñas recientes, contado y con fecha.`,
+      coparent: (a, n, price) => `KeepMyProof guarda sus papeles y notas con fecha. No lleva mensajes entre padres. Si una orden de la corte le pide usar ${a.name}, siga usándolo. Es una bóveda privada en su teléfono, cifrada, sin cuenta y sin anuncios: gratis hasta ${n} documentos y después $${price} una sola vez.`,
+    },
   },
 };

@@ -319,8 +319,12 @@ export const PROMO = {
     more: { alt: (n) => `Alternatives to ${n}`, cmp: (n) => `KeepMyProof vs ${n}` },
     checked: (n, d) => `We read ${n}'s own pages on ${d}. Apps change their prices, so check ${n}'s page for today's version.`,
     tm: (n) => `${n} is a name that belongs to its owner. KeepMyProof is not affiliated with or endorsed by ${n}.`,
-    tpH: 'Paying less for TalkingParents',
+    sectionH: (n) => `Paying less for ${n}`,
+    sectionCode: (n) => `We have no ${n} promo code to give you: we don't sell them. Below is what ${n}'s own pages say about paying less or trying it first.`,
     link: (n) => `${n} discount code? Compare the price`,
+    moneyH: 'Paying every month somewhere else?',
+    codeLink: (n) => `${n} promo code`,
+    altLink: (n) => `${n} alternative: one payment`,
     llmsH: 'Promo and discount code pages (price next to price, linked and dated; KeepMyProof has no code to sell and is free up to the limit)',
   },
 };
