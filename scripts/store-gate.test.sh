@@ -68,6 +68,7 @@ new; echo 'on: {workflow_dispatch: {}}' > "$tmp/repo/.github/workflows/device-ga
 refuses "the app file list cannot be read" "Could not read the app file list"
 
 # the wiring: nothing in the store build runs unless the check passed
+for store in ios android; do
 if ruby -ryaml -e '
   y = YAML.load_file(ARGV[0]); jobs = y["jobs"]; t = jobs.fetch("tested")
   bad = []
@@ -76,8 +77,9 @@ if ruby -ryaml -e '
   bad << "tested may fail quietly" if t["continue-on-error"] || t["if"] || t["steps"].any? { |s| s["continue-on-error"] || s["if"] }
   bad << "tested needs a Mac or the store environment" if t["environment"] || t["runs-on"] !~ /ubuntu/
   jobs.each { |n, j| next if n == "tested"; bad << "#{n} does not wait for tested" unless Array(j["needs"]).include?("tested"); bad << "#{n} runs even when the check refused" if j["if"].to_s =~ /always|failure|cancelled/ }
-  abort bad.join("; ") unless bad.empty?' "$root/.github/workflows/ios-store-build.yml" > "$tmp/out" 2>&1
-then ok "the store build waits for the check"; else no "the store build waits for the check"; fi
+  abort bad.join("; ") unless bad.empty?' "$root/.github/workflows/$store-store-build.yml" > "$tmp/out" 2>&1
+then ok "the $store store build waits for the check"; else no "the $store store build waits for the check"; fi
+done
 
 echo "$pass passed, $fail failed"
 [ "$fail" -eq 0 ]

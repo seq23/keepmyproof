@@ -73,6 +73,7 @@ checks and `store-build-smoke` passed.
 
 ## Store builds
 
-`ios-store-build.yml` first runs `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
+`ios-store-build.yml` and `android-store-build.yml` first run `scripts/store-gate.sh` on Linux. It refuses, naming the files, when any file in the gate's
 `paths` differs from the last commit on main whose `gate / merge` was green, and when it cannot read that answer. To clear a
-refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. It covers iOS only.
+refusal: `gh workflow run device-gate.yml --ref main`, wait for green, start the store build again. The test runs on
+an iPhone Simulator: for Android it proves the shared app files, not Android's own behaviour.
