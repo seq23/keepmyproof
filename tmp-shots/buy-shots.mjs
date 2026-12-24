@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 const grow = ([scale, capBuy]) => {
   const els = [...document.querySelectorAll('div[dir],span,input,textarea')].filter(e => e.innerText || e.value);
   const was = els.map(e => { const c = getComputedStyle(e); let f = parseFloat(c.fontSize), l = parseFloat(c.lineHeight); if (e.grown && Math.abs(e.grown[2] - f) < 0.1) { [f, l] = e.grown; } return [e, f, l]; });
-  for (const [e, f, l] of was) { const k = f === 21 || (capBuy && e.closest('[data-testid="kmp-buy"]')) ? Math.min(scale, 1.6) : scale; e.style.fontSize = `${f * k}px`; e.grown = [f, l, f * k]; if (l) e.style.lineHeight = `${l * k}px`; }
+  for (const [e, f, l] of was) { const k = f === 21 || (capBuy && e.closest('[data-testid="kmp-buy"],[data-testid^="kmp-start-"]')) ? Math.min(scale, 1.6) : scale; e.style.fontSize = `${f * k}px`; e.grown = [f, l, f * k]; if (l) e.style.lineHeight = `${l * k}px`; }
 };
 const cases = [];
 for (const n of [5, 25]) for (const lang of ['en', 'es']) for (const dark of [false, true]) cases.push({ n, lang, dark, w: 390, h: 844, scale: 1 });
@@ -48,28 +48,24 @@ try {
     }
     await ctx.close();
   }
-  for (const lang of ['en', 'es']) for (const [w, h, scale, dark] of [[390, 844, 1, false], [390, 844, 1, true], [320, 568, 3.1, false]]) {
-    const at = `${lang}-${dark ? 'dark' : 'light'}-${w}-x${scale}`, wide = () => [...document.querySelectorAll('div[dir]')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText.slice(0, 40));
-    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light', locale: lang === 'es' ? 'es-MX' : 'en-US' });
+  for (const lang of ['en', 'es', 'zh', 'ko']) for (const [w, h, scale, dark] of [[390, 844, 1, false], [320, 568, 1, false], [320, 568, 1.35, false], [390, 844, 2, true], [390, 844, 3.1, false], [320, 568, 3.1, false]]) {
+    const at = `${lang}-${w}-x${scale}${dark ? '-dark' : ''}`;
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, colorScheme: dark ? 'dark' : 'light', locale: { en: 'en-US', es: 'es-MX', zh: 'zh-CN', ko: 'ko-KR' }[lang] });
     const p = await ctx.newPage(); p.setDefaultTimeout(60000);
-    await p.goto(`${base}?n=24`);
-    const skip = p.getByText('Preview only: skip to a sample vault'); await skip.waitFor(); await p.waitForTimeout(600);
+    await p.goto(`${base}?fs=${scale}`);
+    await p.getByTestId('kmp-start-en').waitFor(); await p.waitForTimeout(600);
     if (scale > 1) await p.evaluate(grow, [scale, true]);
+    await p.waitForTimeout(200);
+    const m = await p.evaluate(() => { const box = i => { const e = document.querySelector(`[data-testid="${i}"]`); if (!e) return null; const r = e.getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom)]; };
+      return { view: innerHeight, footer: box('kmp-footer'), en: box('kmp-start-en'), es: box('kmp-start-es'), zh: box('kmp-start-zh'), ko: box('kmp-start-ko'), tooWide: [...document.querySelectorAll('div[dir]')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText.slice(0, 40)) }; });
+    console.log('first', at, JSON.stringify(m));
     await p.screenshot({ path: `${out}/first-${at}.png` });
-    console.log('first', at, JSON.stringify({ tooWide: await p.evaluate(wide), buttons: await p.evaluate(() => [...document.querySelectorAll('[role=button]')].map(b => { const r = b.getBoundingClientRect(); return [b.innerText.slice(0, 30), Math.round(r.top), Math.round(r.bottom)]; })) }));
-    const first = p.getByText(lang === 'es' ? 'El depósito' : 'The deposit.', { exact: false }).first(); await first.scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/first-${at}-line1.png` });
-    await skip.click(); await p.getByTestId('kmp-tabs').waitFor();
-    if (lang === 'es') { await p.getByTestId('kmp-tab-settings').click(); await p.getByText('Español', { exact: false }).first().click(); await p.getByTestId('kmp-tab-home').click(); }
-    await p.getByTestId('kmp-add').first().click(); await p.getByTestId('kmp-pickPhoto').click(); await p.getByTestId('kmp-over-free').waitFor(); await p.waitForTimeout(600);
-    const box = id => p.evaluate(i => { const r = document.querySelector(`[data-testid="${i}"]`).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }, id);
-    if (scale > 1) await p.evaluate(grow, [scale, true]);
-    await p.getByTestId('kmp-over-free').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/too-many-add-${at}.png` });
-    console.log('too many, Add', at, 'save', JSON.stringify(await box('kmp-save')), JSON.stringify(await p.evaluate(wide)));
-    await p.getByTestId('kmp-save').click(); await p.getByTestId('kmp-buy').waitFor(); await p.waitForTimeout(600);
-    if (scale > 1) await p.evaluate(grow, [scale, true]);
-    console.log('too many, Plus', at, 'buy', JSON.stringify(await box('kmp-buy')), 'line 16', JSON.stringify(await box('kmp-over-free')), JSON.stringify(await p.evaluate(wide)));
-    await p.screenshot({ path: `${out}/too-many-plus-${at}.png` });
-    await p.getByTestId('kmp-over-free').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/too-many-plus-${at}-line16.png` });
+    // The last line of the page can still be read above the bar.
+    const last = p.locator('[role=button]').filter({ hasText: /Privacy|Privacidad|隐私|개인/ }).last(); await last.scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+    const box = await last.boundingBox(); console.log('end', at, JSON.stringify(box && [Math.round(box.y), Math.round(box.y + box.height)]));
+    await p.screenshot({ path: `${out}/first-${at}-end.png` });
+    await p.getByTestId(`kmp-start-${lang}`).click(); await p.getByTestId('kmp-saveCode').waitFor();
+    console.log('tap', at, 'opens the passcode page');
     await ctx.close();
   }
 } finally { await browser.close(); server.close(); }
