@@ -20,6 +20,8 @@ test('at large text the recovery words, the kind chooser, the legal links, the t
 test('tabs fixed, Back grows, headings stop growing before one word is wider than the phone', () => {
   assert.match(app, /<Button quiet fixed id=\{`kmp-tab-/);
   assert.match(app, /<Button quiet id="kmp-back"/);
-  assert.match(ui, /maxFontSizeMultiplier=\{fixed \? 1 : undefined\}/);
+  assert.match(ui, /maxFontSizeMultiplier=\{fixed \? 1 : capped \? HEADING_MAX_SCALE : undefined\}/);
+  // Only the Buy button, held at the bottom of the screen, stops growing, so it can never cover the text it sells.
+  assert.deepEqual(app.match(/<Button capped [^>]*?id="[^"]+"/g), ['<Button capped id="kmp-buy"']);
   assert.match(ui, /maxFontSizeMultiplier=\{head \? HEADING_MAX_SCALE : undefined\}/);
 });
