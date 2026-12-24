@@ -13,7 +13,7 @@ import { join, resolve } from 'node:path';
 import { deflateSync, crc32 } from 'node:zlib';
 
 // The app's schema and Keychain names (src/native/storage.ts; tests/device-gate-harness.test.ts keeps them equal).
-export const SCHEMA = 'PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; CREATE TABLE IF NOT EXISTS vault (id INTEGER PRIMARY KEY CHECK(id=1), ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS orphaned (archivedOn TEXT NOT NULL, ciphertext TEXT NOT NULL)';
+export const SCHEMA = 'PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; CREATE TABLE IF NOT EXISTS vault (id INTEGER PRIMARY KEY CHECK(id=1), ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS orphaned (archivedOn TEXT NOT NULL, ciphertext TEXT NOT NULL); CREATE TABLE IF NOT EXISTS held (slot INTEGER PRIMARY KEY, ciphertext TEXT NOT NULL)';
 export const KEYCHAIN = { lock: 'kmp-lock-v1', key: 'kmp-key-v1' };
 export const FOLDER = 'divorce-prep', LINE = 'financial-statements';
 
