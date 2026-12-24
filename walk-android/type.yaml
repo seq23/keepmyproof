@@ -1,0 +1,37 @@
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "\\+ Add something"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "\\+ Add something"
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-note"
+    direction: DOWN
+- tapOn:
+    id: "kmp-kind-note"
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "kmp-name"
+- inputText: "Missed pick-up at school"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "Your note.*"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "Your note.*"
+- inputText: "Waited until 4 and nobody came."
+- hideKeyboard
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-note"
+    direction: UP
+    timeout: 60000

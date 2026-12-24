@@ -1,0 +1,5 @@
+appId: com.keepmyproof.app
+---
+- tapOn:
+    id: "kmp-tab-home"
+- waitForAnimationToEnd
