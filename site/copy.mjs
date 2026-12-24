@@ -68,7 +68,7 @@ export const COPY = {
     offer: (n, p) => `Free for ${n} items, then $${p.lifetimeUSD} once`,
     iphoneNotOut: 'The KeepMyProof iPhone app is not on the App Store yet. The Android app is on Google Play now.',
     priceNotes: (n) => [`The ${n}-item limit only stops adding. Viewing, PDFs, export, backup and restore never lock, paid or not.`, 'No trial and no plan picked for you. Your store shows the price in your currency before you pay.'],
-    faqH: 'Questions',
+    faqH: 'What else do people ask?',
     faq: (n) => [
       ['Is KeepMyProof legal advice?', 'No. KeepMyProof keeps your papers in order. It is not a law firm, does not give legal, tax or medical advice, and does not calculate deadlines. For advice about your situation, talk to a lawyer, your school or a VA-accredited representative, and bring them the PDF.'],
       ['Can anyone at KeepMyProof see my papers?', 'No. Your papers, photos and notes are encrypted on your phone and are never sent to us, to an analytics service or to AI. They leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own cloud drive.'],
@@ -168,7 +168,7 @@ export const COPY = {
     offer: (n, p) => `Gratis hasta ${n} documentos, luego $${p.lifetimeUSD} una sola vez`,
     iphoneNotOut: 'La app KeepMyProof para iPhone todavía no está en el App Store. La app para Android ya está en Google Play.',
     priceNotes: (n) => [`El límite de ${n} documentos solo impide añadir. Ver, hacer PDF, exportar, copiar y restaurar nunca se bloquean, pague o no.`, 'No hay prueba gratis ni plan elegido por usted. Su tienda muestra el precio en su moneda antes de pagar.'],
-    faqH: 'Preguntas',
+    faqH: '¿Qué más pregunta la gente?',
     faq: (n) => [
       ['¿KeepMyProof da asesoría legal?', 'No. KeepMyProof mantiene sus documentos en orden. No es un bufete, no da asesoría legal, fiscal ni médica, y no calcula plazos. Para consejos sobre su caso, hable con un abogado, con la escuela o con un representante acreditado por el VA, y lleve el PDF.'],
       ['¿Alguien en KeepMyProof puede ver mis documentos?', 'No. Sus documentos, fotos y notas se guardan cifrados en su teléfono y nunca se nos envían, ni a un servicio de análisis ni a la IA. Solo salen del teléfono cuando usted envía un PDF o un archivo, o guarda su archivo de copia cifrada donde usted elija, como su propia nube.'],

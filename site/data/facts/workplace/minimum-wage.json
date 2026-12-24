@@ -169,6 +169,38 @@
      }
     },
     {
+     "claim_en": "From January 1, 2027, Arizona's minimum wage is $15.65 per hour, the state's official 2027 poster says.",
+     "claim_es": "A partir del 1 de enero de 2027, el salario mínimo de Arizona es de $15.65 por hora, según el cartel oficial del estado para 2027.",
+     "source_url": "https://www.azica.gov/sites/default/files/2026-09/2027%20THE%20FAIR%20WAGES%20AND%20HEALTHY%20FAMILIES%20ACT_1.pdf",
+     "source_name": "Industrial Commission of Arizona, 2027 minimum wage poster",
+     "quote": "Effective January 1, 2027, Arizona's Minimum Wage Is: $15.65 per hour",
+     "checked": "2026-12-24",
+     "hand_read": "2026-12-24",
+     "rate": {
+      "kind": "basic",
+      "usd": "15.65",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "claim_en": "Arizona's 2027 poster says an employer may pay tipped employees up to $3.00 per hour less than the minimum wage, if records show that tips and wages together reach the minimum wage for all hours worked each week and certain other conditions are met. By our subtraction, $15.65 less $3.00 is $12.65 per hour; the poster does not print that figure.",
+     "claim_es": "El cartel de Arizona para 2027 dice que un empleador puede pagar a los empleados con propinas hasta $3.00 por hora menos que el salario mínimo, si sus registros muestran que las propinas y el salario juntos llegan al salario mínimo por todas las horas trabajadas cada semana y se cumplen otras condiciones. Según nuestra resta, $15.65 menos $3.00 son $12.65 por hora; el cartel no imprime esa cifra.",
+     "source_url": "https://www.azica.gov/sites/default/files/2026-09/2027%20THE%20FAIR%20WAGES%20AND%20HEALTHY%20FAMILIES%20ACT_1.pdf",
+     "source_name": "Industrial Commission of Arizona, 2027 minimum wage poster",
+     "quote": "an employer may pay tipped employees a maximum of $3.00 per hour less than the minimum wage if the employer can establish by its records that for each week, when adding tips received to wages paid, the employee received not less than the minimum wage for all hours worked. Certain other conditions must be met.",
+     "checked": "2026-12-24",
+     "hand_read": "2026-12-24",
+     "rate": {
+      "kind": "tipped",
+      "usd": "12.65",
+      "from": "2027-01-01",
+      "less": {
+       "of": "15.65",
+       "by": "3.00"
+      }
+     }
+    },
+    {
      "claim_en": "Arizona law raises the state minimum wage on January 1 of each year by the increase in the cost of living.",
      "claim_es": "La ley de Arizona sube el salario mínimo estatal el 1 de enero de cada año según el aumento del costo de vida.",
      "source_url": "https://www.azleg.gov/ars/23/00363.htm",
@@ -203,6 +235,11 @@
      "label_en": "Industrial Commission of Arizona",
      "label_es": "Industrial Commission of Arizona",
      "url": "https://www.azica.gov"
+    },
+    {
+     "label_en": "Industrial Commission of Arizona: posters employers must display",
+     "label_es": "Industrial Commission of Arizona: carteles que los empleadores deben exhibir",
+     "url": "https://www.azica.gov/posters-employers-must-display"
     }
    ]
   },
@@ -1197,6 +1234,20 @@
      "rate": {
       "kind": "tipped",
       "usd": "7.85",
+      "from": "2027-01-01"
+     }
+    },
+    {
+     "claim_en": "From January 1, 2027, the minimum salary threshold for salaried workers exempt from overtime in Maine is $905.79 per week, or $47,101.08 per year, the state says. Pay is only one of the factors that decide whether a worker is exempt.",
+     "claim_es": "A partir del 1 de enero de 2027, el umbral de salario mínimo para los trabajadores asalariados exentos de horas extra en Maine es de $905.79 por semana, o $47,101.08 por año, según el estado. El salario es solo uno de los factores que deciden si un trabajador está exento.",
+     "source_url": "https://www.maine.gov/labor/news_events/article.shtml?id=13362373",
+     "source_name": "Maine Department of Labor, news release (September 18, 2026)",
+     "quote": "Starting January 1, 2027, the new minimum salary threshold for salaried workers exempt from overtime will be $905.79 per week, or $47,101.08 per year.",
+     "checked": "2026-12-24",
+     "hand_read": "2026-12-24",
+     "rate": {
+      "kind": "exempt-salary",
+      "usd": "47,101.08",
       "from": "2027-01-01"
      }
     },

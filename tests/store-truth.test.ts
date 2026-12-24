@@ -173,3 +173,19 @@ test("iPhone What's New is written for the version the build ships, in all four 
     assert.ok(text.length > 0 && text.length <= 4000, `${locale}: ${text.length} characters`);
   }
 });
+
+/** The listing text of one language as people read it: the top of store/<lang>.md, or the Google Play full text. */
+const priceProblems = (texts: Record<string, string>, usd = String(SITE.prices.lifetimeUSD)) =>
+  Object.entries(texts).filter(([, s]) => !new RegExp(`\\$${usd.replace('.', '\\.')}(?!\\d)`).test(s)).map(([f]) => f);
+
+test('the one-time price is in every store listing, in all four languages and on both stores', () => {
+  const texts: Record<string, string> = { 'store/es-MX.live.json': JSON.parse(read('store/es-MX.live.json')).description };
+  for (const lang of LANGS) {
+    texts[`store/${lang}.md`] = read(`store/${lang}.md`).split(/^## /m)[0]!;
+    texts[`google-play.json ${lang}`] = (play.listings as Record<string, { full: string }>)[lang]!.full;
+  }
+  assert.equal(Object.keys(texts).length, LANGS.length * 2 + 1);
+  assert.deepEqual(priceProblems(texts), [], 'these listings no longer state the price the site and the app charge');
+  // It can fail: a listing without the price, or with another one, is named.
+  assert.deepEqual(priceProblems({ ...texts, 'store/ko.md': texts['store/ko.md']!.replaceAll('$39.99', ''), 'store/zh.md': texts['store/zh.md']!.replaceAll('$39.99', '$49.99') }).sort(), ['store/ko.md', 'store/zh.md']);
+});

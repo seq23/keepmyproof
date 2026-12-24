@@ -1,0 +1,42 @@
+name: Rate day
+
+# Daily: when a dated figure starts or ends (state minimum wages turn over on 1 January), rebuild the site
+# that day and read the live pages back (scripts/rate-day.mjs). On every other day it changes nothing.
+# 08:30 UTC is after midnight in Los Angeles, the site's build day, all year. The second run covers a
+# first one that GitHub started late, skipped or that failed.
+on:
+  schedule:
+    - cron: "30 8 * * *"   # 02:30 Central (03:30 in summer)
+    - cron: "30 14 * * *"  # 08:30 Central (09:30 in summer)
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: facts-commit
+  cancel-in-progress: false
+jobs:
+  rate-day:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Which pages change today
+        id: plan
+        run: node scripts/rate-day.mjs plan
+      # Cloudflare Pages builds main when this lands. A run started on a branch only prints its plan.
+      - name: Commit the day, which rebuilds the site
+        if: github.ref == 'refs/heads/main' && steps.plan.outputs.pages != '0'
+        run: |
+          git config user.name "keepmyproof-bot"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data/rate-day.json
+          git commit -q -m "Rate day: rebuild for the figures in force on $(TZ=America/Los_Angeles date +%F)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep $((i * 7)); done
+          echo "NAMED STOP [PUSH_FAILED] rate day not pushed"; exit 9
+      - name: Read the live pages back
+        if: github.ref == 'refs/heads/main' && steps.plan.outputs.pages != '0'
+        run: node scripts/rate-day.mjs check

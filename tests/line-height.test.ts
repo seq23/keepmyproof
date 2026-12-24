@@ -14,10 +14,13 @@ test('Android gets no fixed line height once the phone text is turned up; everyt
   for (const scale of [1, 1.35, 3.1]) assert.equal(lineHeightAt(20, scale, 'ios'), 20, String(scale));
 });
 test('no style sets a line height of its own: each one goes through line()', () => {
-  const set = files.flatMap(file => [...readFileSync(file, 'utf8').matchAll(/lineHeight:\s*(?!line\()[^,}]*/g)].map(m => `${file}: ${m[0]}`));
+  const set = files.flatMap(file => [...readFileSync(file, 'utf8').matchAll(/lineHeight:(?!\s*line\()[^,}]*/g)].map(m => `${file}: ${m[0]}`));
   assert.deepEqual(set, [], 'a fixed lineHeight cuts letters at large Android text; write line(n) from useLine()');
   // Read nothing, prove nothing: the paragraph and the button must be among what was checked.
   assert.ok(styles.filter(s => s.file === 'src/ui.tsx').length >= 2 && styles.some(s => s.file === 'app/index.tsx'));
+});
+test('the tick and the plus stay the size of their box, which does not grow with the text', () => {
+  assert.match(readFileSync('app/index.tsx', 'utf8'), /<View style=\{\[styles\.box,[^\n]*\n\s*<Text allowFontScaling=\{false\}/);
 });
 test('every line height is at least 1.2 times its text size', () => {
   for (const { file, style } of styles) {

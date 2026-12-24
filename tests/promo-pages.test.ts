@@ -8,6 +8,7 @@ import { storeLine } from '../site/lib/stores.mjs';
 import { fixture } from './site-fixture';
 
 const DATA = JSON.parse(readFileSync(new URL('../site/data/alternative-plans.json', import.meta.url), 'utf8'));
+const COMPARED = JSON.parse(readFileSync(new URL('../site/data/compare.json', import.meta.url), 'utf8')).apps as any[];
 const PROMO = Object.entries(DATA.promo).filter(([k, v]: any) => !k.startsWith('_') && !v.section) as [string, any][];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const PLAY = 'https://play.google.com/store/apps/details?id=com.keepmyproof.app';
@@ -107,7 +108,10 @@ test('pages about the same app link to the promo page, with a true lastmod, and 
     for (const path of from[slug]) {
       assert.ok(read(path).includes(`<p data-promo-link><a href="${p.path}">${p.name} discount code? Compare the price</a></p>`), `${path} links ${p.path}`);
       // A rival's own page also moves when its plan price is read again.
-      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? '' : '';
+      // A comparison page moves when the rival's store listing or one of its claims is read again.
+      const app = path === `/compare/keepmyproof-vs-${slug}/` ? COMPARED.find((a) => a.slug === slug) : null;
+      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? ''
+        : app ? [app.listing.read, ...app.claims.map((c: any) => c.read)].sort().at(-1) : '';
       // The index headline changed on 23 Dec 2026.
       const moved = path === '/alternatives' ? '2026-12-23' : read2;
       assert.equal(lastmod(path), moved > p.checked ? moved : p.checked, `${path} changed that day`);
@@ -218,4 +222,18 @@ test('the co-parent page answers the buyer: fee waiver, what it keeps, the free 
   const m = main(file(DATA.promo.ourfamilywizard.path));
   for (const re of [/free or discounted subscriptions to parents in financial need/, /What KeepMyProof keeps/, /fingerprint/, /What KeepMyProof does not do/, /does not message, call or schedule with the other parent/, /If a court order or your lawyer names OurFamilyWizard, use OurFamilyWizard/]) assert.match(m, re);
   assert.doesNotMatch(m, /\b(best|proves?|admissible|court-ready|win your case)\b/i);
+});
+
+test('each promo page is linked from the English pages its readers are on, and from no page in another language', () => {
+  const linking = (path: string) => Object.keys(r.files).filter((f) => f.endsWith('.html') && (r.files[f] as string).includes(`href="${path}"`)).map((f) => f.replace(/\.html$/, ''));
+  const WANT: Record<string, string[]> = {
+    keepsafe: ['index', 'vault', 'alternatives', 'private-photo-vault-app', 'hide-photos-on-iphone'],
+    vaultaire: ['index', 'vault', 'alternatives', 'private-photo-vault-app', 'hide-photos-on-iphone'],
+    ourfamilywizard: ['index', 'vault', 'alternatives', 'custody-log'],
+  };
+  for (const [slug, p] of PROMO) {
+    const from = linking(p.path);
+    for (const page of WANT[slug]!) assert.ok(from.includes(page), `${p.path} is linked from /${page}; it is linked from ${from.join(', ')}`);
+    assert.deepEqual(from.filter((f) => /^(es|zh|ko)(\/|$)/.test(f)), [], `${p.path} is English only`);
+  }
 });
