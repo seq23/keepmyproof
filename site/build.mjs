@@ -847,7 +847,7 @@ function alternativePages(add) {
         : [a.title(app), l === 'en' ? `${app.name} alternative for papers and dated notes` : `Alternativa a ${app.name} para papeles con fecha`, l === 'en' ? `${app.name} alternative for papers` : `Alternativa a ${app.name} para papeles`];
       const answer = x && app.kind === 'co-parenting app' ? a.counted.coparent(app, SITE.freeItems, price) : a.answer(app, a.kind[app.kind], SITE.freeItems);
       const deal = l === 'en' ? promoFor(promo, app.slug) : null, updated = [deal?.checked, plan?.checked, section?.checked].reduce(newest, app.measured);
-      const body = `<p class="lbl">${esc(c.altIndexH1)}</p><h1>${esc(h1)}</h1><p class="definition answer">${esc(answer)}</p>
+      const body = `<p class="lbl">${esc(c.altIndexLbl)}</p><h1>${esc(h1)}</h1><p class="definition answer">${esc(answer)}</p>
 <h2>${esc(a.reviewsH)}</h2><p>${esc(a.reviews(app, d))} <a href="${esc(app.store_url)}" rel="noopener nofollow">${esc(a.source)}</a></p>
 <details><summary>${esc(a.method)}</summary><p>${esc(data.method)}</p></details>
 ${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p class="sub">${esc((plan.where === 'store' ? a.storeChecked : a.planChecked)(app, fmtDate(l, plan.checked)))} <a href="${esc(plan.url)}" rel="noopener nofollow">${esc(plan.where === 'store' ? a.storeSource : a.planSource)}</a></p>` : ''}
@@ -859,7 +859,7 @@ ${section ? promoSection(section) : ''}${deal ? promoLink(deal) : ''}<h2>${esc(a
         schema: [article(l, path, h1, desc, app.first_measured ?? app.measured, updated, [{ name: `${app.app} (App Store)`, url: app.store_url }]), appSchema(l)] }) });
     }
     const body = `<h1>${esc(c.altIndexH1)}</h1><p>${esc(c.altIndexDesc)}</p><ul>${apps.map((app) => `<li><a href="${pre}${app.slug}">${esc((a.link ?? a.h1)(app))}</a></li>`).join('')}</ul>${l === 'en' ? Object.keys(promo).map((slug) => promoFor(promo, slug)).filter(Boolean).map(promoLink).join('') : ''}`;
-    const idxUpdated = l === 'en' ? Object.keys(promo).reduce((d, slug) => newest(d, promoFor(promo, slug)?.checked), SITE.updated) : SITE.updated;
+    const idxUpdated = l === 'en' ? Object.keys(promo).reduce((d, slug) => newest(d, promoFor(promo, slug)?.checked), ALTERNATIVES_UPDATED) : newest(SITE.updated, ALTERNATIVES_UPDATED);
     add({ path: idx, alt: { en: pathOf('alternatives', 'en'), es: pathOf('alternatives', 'es') }, group: 'core', updated: idxUpdated, html: page({ lang: l, id: 'alternatives', title: c.altIndexTitle, desc: c.altIndexDesc, body }) });
   }
   promoPages(add, promo, apps);
@@ -874,6 +874,8 @@ const promoOfficial = (p) => `<ul>${p.official.map((x) => `<li>${esc(x.text)} <a
 const promoFor = (promo, slug) => (promo[slug] && !promo[slug].section && !slug.startsWith('_') ? promo[slug] : null);
 const promoLink = (p) => `<p data-promo-link><a href="${p.path}">${esc(PROMO.en.link(p.name))}</a></p>`;
 const newest = (a, b) => (b && b > a ? b : a);
+/** The day the /alternatives headline last changed. */
+const ALTERNATIVES_UPDATED = '2026-12-23';
 /** The promo block inside an existing /alternatives page (TalkingParents). */
 const promoSection = (p) => `<h2>${esc(PROMO.en.sectionH(p.name))}</h2><p>${esc(PROMO.en.sectionCode(p.name))}</p>${promoOfficial(p)}<p class="sub">${esc(PROMO.en.officialNote(p.name, fmtDate('en', p.checked)))}</p>`;
 const PROMO_KMP = { price: () => COMPARE.en.rows.price.kmp(SITE.freeItems, SITE.prices), privacy: () => COMPARE.en.rows.privacy.kmp(), platform: () => storeLine('en') };

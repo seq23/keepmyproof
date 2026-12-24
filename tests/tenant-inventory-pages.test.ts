@@ -9,6 +9,7 @@ import { STATES } from '../site/lib/states.mjs';
 import { TENANT_LANDINGS, CHECKED } from '../site/landings-tenant.mjs';
 
 const { files } = renderAll();
+const PLANS = JSON.parse(readFileSync('site/data/alternative-plans.json', 'utf8')).plans;
 const page = (p: string) => files[p.replace(/^\//, '') + '.html'] as string;
 
 test('each new page renders in all four languages and links its folder checklist and PDF', () => {
@@ -60,6 +61,7 @@ test('facts about other apps say when they were read, and the app is never claim
   assert.doesNotMatch(app, /download (it )?now|available now on the app store/i);
   for (const slug of ['talkingparents', 'ourfamilywizard']) {
     const alt = htmlText(files[`alternatives/${slug}.html`] as string);
-    assert.match(alt, /own pricing page, read on December 19, 2026/, slug);
+    const read = new Date(`${PLANS[slug].checked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+    assert.match(alt, new RegExp(`own pricing page, read on ${read}`), slug);
   }
 });

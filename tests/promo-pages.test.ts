@@ -104,7 +104,11 @@ test('pages about the same app link to the promo page, with a true lastmod, and 
     assert.equal(lastmod(p.path), p.checked, `${p.path} lastmod`);
     for (const path of from[slug]) {
       assert.ok(read(path).includes(`<p data-promo-link><a href="${p.path}">${p.name} discount code? Compare the price</a></p>`), `${path} links ${p.path}`);
-      assert.equal(lastmod(path), p.checked, `${path} changed that day`);
+      // A rival's own page also moves when its plan price is read again.
+      const read2 = path === `/alternatives/${slug}` ? DATA.plans[slug]?.checked ?? '' : '';
+      // The index headline changed on 23 Dec 2026.
+      const moved = path === '/alternatives' ? '2026-12-23' : read2;
+      assert.equal(lastmod(path), moved > p.checked ? moved : p.checked, `${path} changed that day`);
     }
   }
   for (const [k, v] of Object.entries(r.files)) if (k.startsWith('es/') && k.endsWith('.html')) assert.ok(!(v as string).includes('data-promo-link'), `${k} has no English-only link`);
