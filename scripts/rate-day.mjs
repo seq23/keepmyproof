@@ -71,5 +71,5 @@ async function check() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const run = { plan, check }[process.argv[2]];
   if (!run) { console.error('usage: node scripts/rate-day.mjs plan|check'); process.exit(64); }
-  await run().catch((e) => { console.error(e instanceof Stop ? e.message : e); process.exitCode = 2; });
+  run().catch((e) => { console.error(e instanceof Stop ? e.message : e); process.exitCode = 2; });
 }
