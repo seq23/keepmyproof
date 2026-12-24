@@ -59,7 +59,7 @@ try {
     console.log('first', at, JSON.stringify({ tooWide: await p.evaluate(wide), buttons: await p.evaluate(() => [...document.querySelectorAll('[role=button]')].map(b => { const r = b.getBoundingClientRect(); return [b.innerText.slice(0, 30), Math.round(r.top), Math.round(r.bottom)]; })) }));
     const first = p.getByText(lang === 'es' ? 'El depósito' : 'The deposit.', { exact: false }).first(); await first.scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/first-${at}-line1.png` });
     await skip.click(); await p.getByTestId('kmp-tabs').waitFor();
-    await p.getByTestId('kmp-add').last().click(); await p.getByTestId('kmp-pickPhoto').click(); await p.getByTestId('kmp-over-free').waitFor(); await p.waitForTimeout(600);
+    await p.getByTestId('kmp-add').first().click(); await p.getByTestId('kmp-pickPhoto').click(); await p.getByTestId('kmp-over-free').waitFor(); await p.waitForTimeout(600);
     const box = id => p.evaluate(i => { const r = document.querySelector(`[data-testid="${i}"]`).getBoundingClientRect(); return [Math.round(r.top), Math.round(r.bottom), innerHeight]; }, id);
     if (scale > 1) await p.evaluate(grow, [scale, true]);
     await p.getByTestId('kmp-over-free').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${out}/too-many-add-${at}.png` });
