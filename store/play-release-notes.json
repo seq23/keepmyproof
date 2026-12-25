@@ -1,7 +1,8 @@
 {
-  "_about": "What's new in the Google Play production release (scripts/store/play-release.mjs prepare). Play allows 500 characters per language. Only what changed for Android people since the live build, versionCode 10 (f58a077, 4 Dec 2026).",
-  "en": "Photos and files you pick for something new now wait for you if the app locks or closes before you press Save. With large text, recovery words, buttons and folder tiles stack so they are easier to read. The first screen now says plainly that the original photo stays in your Photos or Gallery app until you delete it there.",
-  "es": "Las fotos y los archivos que elija para algo nuevo ahora le esperan si la app se bloquea o se cierra antes de que pulse Guardar. Con letra grande, las palabras de recuperación, los botones y las carpetas se apilan para leerse mejor. La primera pantalla ahora dice claramente que la foto original sigue en su app Fotos o Galería hasta que usted la elimine allí.",
-  "zh": "添加新内容时选取的照片和文件，如果应用在您按保存前锁定或关闭，现在会保留下来等您处理。使用大字号时，恢复短语、按钮和文件夹卡片会上下排列，更易阅读。首屏现在清楚说明：原图会一直留在您的相册或图库应用中，直到您在那里删除它。",
-  "ko": "새로 추가하려고 고른 사진과 파일은 저장을 누르기 전에 앱이 잠기거나 닫혀도 이제 그대로 남아 있습니다. 큰 글씨에서는 복구 문구, 버튼, 폴더 칸이 아래로 쌓여 읽기 쉬워졌습니다. 첫 화면에서 원본 사진은 직접 삭제하기 전까지 사진 앱이나 갤러리에 남는다는 점을 분명히 알려 줍니다."
+  "_about": "What's new in the Google Play production release (scripts/store/play-release.mjs prepare). Play allows 500 characters per language. `version` is the app version this text was written for: prepare and send refuse any build of another version. Only what changed for Android people since the live build, versionCode 10 (f58a077, 4 Dec 2026).",
+  "version": "1.0.2",
+  "en": "What you type and the photos you pick now wait for you if the app locks or closes before you press Save. Checking a saved backup takes one tap. Save stays above the keyboard and Buy stays in sight. With large text, everything stacks to read easily. The first screen says plainly that the original photo stays in your Photos or Gallery app until you delete it there.",
+  "es": "Lo que escribe y las fotos que elige ahora le esperan si la app se bloquea o se cierra antes de que pulse Guardar. Comprobar una copia de seguridad lleva un solo toque. Guardar queda sobre el teclado y Comprar siempre a la vista. Con letra grande, todo se apila para leerse mejor. La primera pantalla dice claramente que la foto original sigue en su app Fotos o Galería hasta que usted la elimine allí.",
+  "zh": "输入的内容和选取的照片，如果应用在您按保存前锁定或关闭，现在会保留下来等您处理。检查备份只需点一下。保存按钮会留在键盘上方，购买按钮始终可见。大字号下内容上下排列，更易阅读。首屏清楚说明：原图会一直留在您的相册或图库应用中，直到您在那里删除它。",
+  "ko": "입력한 내용과 고른 사진은 저장을 누르기 전에 앱이 잠기거나 닫혀도 이제 그대로 남아 있습니다. 백업 확인은 한 번만 누르면 됩니다. 저장 버튼은 키보드 위에 있고 구매 버튼은 항상 보입니다. 큰 글씨에서는 아래로 쌓여 읽기 쉽습니다. 원본 사진은 직접 삭제하기 전까지 사진 앱이나 갤러리에 남습니다."
 }
