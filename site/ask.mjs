@@ -3,8 +3,7 @@
 import { SITE, PAGES } from './config.mjs';
 import { storeLine } from './lib/stores.mjs';
 
-/** A template writes one of these where the ask belongs when the default place (after the answer, end of page) is not it. */
-export const ASK_HERE = '<!--ask-->';
+/** A template writes this where the end ask belongs when the end of the page is not it. */
 export const ASK_END = '<!--ask-end-->';
 
 // No sales ask on these, by path. Legal, policy and contact pages; pages a person in danger reads.
@@ -134,7 +133,7 @@ function afterAnswer(body) {
 
 /** Puts the two asks into one page's body. `soon` is what stands at the end before any store is live. */
 export function placeAsks(body, { lang, path, c, esc, soon }) {
-  const clean = (s) => s.replace(ASK_HERE, '').replace(ASK_END, '');
+  const clean = (s) => s.replace(ASK_END, '');
   if (noAsk(path)) return clean(body);
   const end = (block) => (body.includes(ASK_END) ? body.replace(ASK_END, () => block) : `${body}\n${block}`);
   if (!SITE.stores.googlePlay && !SITE.stores.appStore) return clean(body.includes('class="soon"') ? body : end(soon));
@@ -143,8 +142,8 @@ export function placeAsks(body, { lang, path, c, esc, soon }) {
   body = end(askBlock({ lang, path, pos: 'end', c, esc }));
   if (!body.includes('data-ask="top"')) {
     const top = askBlock({ lang, path, pos: 'top', c, esc });
-    if (body.includes(ASK_HERE)) body = body.replace(ASK_HERE, () => top);
-    else { const at = afterAnswer(body); body = body.slice(0, at) + top + body.slice(at); }
+    const at = afterAnswer(body);
+    body = body.slice(0, at) + top + body.slice(at);
   }
   return clean(body);
 }

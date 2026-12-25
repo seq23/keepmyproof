@@ -22,20 +22,23 @@ test('the pages under test are really there, in every language, with both kinds 
 });
 
 test('every page asks right after its answer and again at the end, before any rival store link, with its own tags', () => {
+  const wrong: string[] = []; // every bad page is named at once, not just the first
+  const check = (ok: boolean, what: string) => { if (!ok) wrong.push(what); };
   for (const p of wanted.filter((x) => !noAsk(x.path))) {
     const html = files[p.file], main = html.slice(html.indexOf('</h1>'), html.indexOf('</main>'));
     // The book companion pages carry their own tagged download button first and last.
-    if (html.includes('data-book-cta="top"')) { assert.ok(html.includes('data-book-cta="end"'), `${p.path}: the book page ends with its button`); continue; }
-    assert.equal((html.match(/data-ask="top"/g) ?? []).length, 1, `${p.path}: one first ask`);
-    assert.equal((html.match(/data-ask="end"/g) ?? []).length, 1, `${p.path}: one end ask`);
+    if (html.includes('data-book-cta="top"')) { check(html.includes('data-book-cta="end"'), `${p.path}: the book page ends with its button`); continue; }
+    check((html.match(/data-ask="top"/g) ?? []).length === 1, `${p.path}: one first ask`);
+    check((html.match(/data-ask="end"/g) ?? []).length === 1, `${p.path}: one end ask`);
     const top = main.indexOf('data-ask="top"'), end = main.indexOf('data-ask="end"');
-    assert.ok(top > 0 && end > top, `${p.path}: first ask above the end ask`);
-    assert.doesNotMatch(main.slice(0, top), /<h2[ >]/, `${p.path}: the first ask comes before any section of the page`);
+    check(top > 0 && end > top, `${p.path}: first ask above the end ask`);
+    check(!/<h2[ >]/.test(main.slice(0, top)), `${p.path}: the first ask comes before any section of the page`);
     const links = [...main.matchAll(STORE)];
-    assert.ok(links.length >= 2 && links[0][0].includes('id=com.keepmyproof.app') && links[0].index! > top, `${p.path}: our button is the first store link, in the first ask`);
-    assert.equal(campaign(main, 'top').length, 1, `${p.path}: the first button is tagged`);
-    assert.equal(campaign(main, 'end').length, 1, `${p.path}: the end button is tagged apart`);
+    check(links.length >= 2 && links[0][0].includes('id=com.keepmyproof.app') && links[0].index! > top, `${p.path}: our button is the first store link, in the first ask`);
+    check(campaign(main, 'top').length === 1, `${p.path}: the first button is tagged`);
+    check(campaign(main, 'end').length === 1, `${p.path}: the end button is tagged apart`);
   }
+  assert.deepEqual(wrong.slice(0, 20), [], `${wrong.length} problems`);
 });
 
 test('the ask line is in the page’s language and about the page’s subject', () => {
@@ -53,7 +56,7 @@ test('the ask line is in the page’s language and about the page’s subject', 
 });
 
 test('no sales ask on legal, policy, contact or abuse help pages', () => {
-  const out = wanted.filter((p) => noAsk(p.path));
+  const out = pages.filter((p) => noAsk(p.path)); // every one, indexed or not
   assert.ok(out.some((p) => p.path.includes('privacy')) && out.some((p) => p.path.includes('protective-orders')), 'both are read');
   for (const p of out) {
     assert.doesNotMatch(files[p.file], /data-ask=|utm_campaign/, `${p.path}: no ask`);

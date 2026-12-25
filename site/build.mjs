@@ -27,7 +27,7 @@ import { CJK_COPY } from './landings-cjk.mjs';
 import { AMAZON_BOOKS, AMAZON_INDEX } from './amazon.mjs';
 import { DISCLAIMER } from './disclaimer.mjs';
 import { staleRead } from './lib/rival-prices.mjs';
-import { placeAsks, playLink, ASK_HERE, ASK_END } from './ask.mjs';
+import { placeAsks, playLink, ASK_END } from './ask.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -1026,7 +1026,7 @@ function toolPages(add, model, stops, toolFacts = []) {
 <div style="overflow-x:auto"><table class="pr" style="min-width:640px"><thead><tr>${tool.cols[l].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody id="pr-rows"></tbody></table></div><template id="pr-row"><tr>${tool.cols[l].map((c) => `<td><textarea aria-label="${esc(c)}"></textarea></td>`).join('')}</tr></template>
 <p class="no-print"><button class="btn" type="button" id="pr-add">${esc(u.add)}</button><button class="btn" type="button" id="pr-print">${esc(u.print)}</button></p>`;
       const body = `<p class="lbl">${esc(u.toolsH)}${l === 'es' ? ' · Estados Unidos' : ''}</p><h1>${esc(tool.h1[l])}</h1><p class="definition answer">${esc(tool.answer[l])}</p><p class="sub">${esc(CC[l].notAdvice)}</p>
-<div data-tool="${tool.kind}">${ui}</div><script type="application/json" id="tool-strings">${JSON.stringify(tool.kind === 'calc' ? { ...S, events: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, v[l]])) } : S).replace(/</g, '\\u003c')}</script>${ASK_HERE}
+<div data-tool="${tool.kind}">${ui}</div><script type="application/json" id="tool-strings">${JSON.stringify(tool.kind === 'calc' ? { ...S, events: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, v[l]])) } : S).replace(/</g, '\\u003c')}</script>
 <div class="no-print"><h2>${esc(CC[l].keepH)}</h2><p>${esc(CC[l].keepBody)}</p><p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p></div>
 <div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
       add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: tool.title[l], desc: tool.desc[l], body, speakable: true,
