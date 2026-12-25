@@ -113,7 +113,7 @@ test('before launch: "coming soon to Google Play", no store link, no install lin
     const after = renderAll(fixture());
     for (const p of [after.pages.find((x) => x.path === '/')!, after.pages.find((x) => x.state && x.state.lang === 'es')!]) {
       const s = after.files[p.file];
-      assert.ok(s.includes(`href="${SITE.stores.googlePlay}"`), `${p.path} store link`);
+      assert.ok(s.includes(`href="${SITE.stores.googlePlay}&amp;referrer=`), `${p.path} store link`);
       assert.ok(!visible(s).includes('Coming soon') && !visible(s).includes('Muy pronto'), `${p.path} no coming soon`);
     }
     for (const lang of ['en', 'es'] as const) {

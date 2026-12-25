@@ -40,7 +40,7 @@ test('home and vault: the free limit, the price and the Google Play button come 
     const after = files[f].split('</h1>')[1];
     // Nothing but the price line and the button block sits between the headline and the button, so it is on a phone's first screen.
     assert.ok(after.startsWith(`<p class="offer"><strong>${offer}</strong></p><p class="lbl">`), `${f}: price line under the headline`);
-    assert.ok(after.slice(0, 500).includes(`<a class="btn primary" href="${PLAY}">`), `${f}: the Play button next`);
+    assert.ok(after.slice(0, 500).includes(`<a class="btn primary" href="${PLAY}&amp;referrer=`), `${f}: the Play button next`);
     assert.equal((files[f].match(/class="btn primary"/g) ?? []).length, 1, `${f}: one main button`);
   }
   // A changed page tells search engines so.

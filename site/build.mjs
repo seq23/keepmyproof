@@ -27,6 +27,7 @@ import { CJK_COPY } from './landings-cjk.mjs';
 import { AMAZON_BOOKS, AMAZON_INDEX } from './amazon.mjs';
 import { DISCLAIMER } from './disclaimer.mjs';
 import { staleRead } from './lib/rival-prices.mjs';
+import { placeAsks, playLink, ASK_END } from './ask.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -121,7 +122,8 @@ label{display:inline-block;margin:0 8px 8px 0}
 .states{margin:0 0 12px}.states tbody th{font-weight:600}.states a{display:inline-block;padding:4px 0}.states .src{display:block;font-size:14px;overflow-wrap:anywhere}
 @media (max-width:560px){.long,.long thead,.long tbody{display:block}.long tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0}.long thead tr{border-top:1px solid var(--line)}.long th,.long td{border:0}.long tr>:last-child{grid-column:1/-1;padding-top:0}.long td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
 @media (max-width:560px){.stack thead{display:none}.stack th,.stack td{grid-column:1/-1}.stack td{padding-top:0}.stack tbody tr:first-child{border-top:1px solid var(--line)}}
-.mainnav{display:flex}.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}`;
+.mainnav{display:flex}.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}
+.ask{border:1px solid var(--line);border-radius:12px;background:var(--card);padding:12px 14px;margin:14px 0;overflow-wrap:anywhere}.ask p{margin:0}.ask-line{font-weight:600;margin:0 0 8px!important}.ask .sub{margin-top:4px}@media print{.ask{display:none}}`;
 const STYLE = CSS + CSS_EXTRA;
 /** The approved logo (light and dark files, byte-identical to the design system); its alt keeps the header link's text "KeepMyProof". */
 const LOGO = '<picture><source srcset="/logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="/logo.svg" alt="KeepMyProof" width="199" height="32"></picture>';
@@ -131,11 +133,11 @@ function fmtDate(lang, iso = SITE.updated) {
 }
 
 /** The one store switch: SITE.stores. Until a URL is set, "coming soon" and no link, badge or offer. */
-function storeBlock(lang, primary = false) {
+function storeBlock(lang, path) {
   const c = COPY[lang], s = SITE.stores;
-  const links = [s.googlePlay && `<a class="btn${primary ? ' primary' : ''}" href="${esc(s.googlePlay)}">${c.googlePlay}</a>`, s.appStore && `<a class="btn" href="${esc(s.appStore)}">${c.appStore}</a>`].filter(Boolean);
+  const links = [s.googlePlay && `<a class="btn primary" href="${esc(playLink(path, 'top'))}">${c.googlePlay}</a>`, s.appStore && `<a class="btn" href="${esc(s.appStore)}">${c.appStore}</a>`].filter(Boolean);
   // A store still to come is named under the button, so an iPhone visitor is not left with only the Play link.
-  return links.length ? `<p class="lbl">${c.getIt}</p><p>${links.join('')}</p>${storeStatus().soon.length ? `<p class="sub">${esc(storeLine(lang))}</p>` : ''}`
+  return links.length ? `<p class="lbl">${c.getIt}</p><p data-ask="top">${links.join('')}</p>${storeStatus().soon.length ? `<p class="sub">${esc(storeLine(lang))}</p>` : ''}`
     : `<div class="soon"><p style="margin:0">${esc(c.comingSoon)}</p>${c.vaultBar ? `<p class="stores">${c.vaultBar.stores.map((x) => `<span class="store">${esc(x)}<small>${esc(c.vaultBar.soonTag)}</small></span>`).join('')}</p>` : ''}</div>`;
 }
 
@@ -217,6 +219,7 @@ function shell(page) { const html = shellHtml(page); return page.lang === 'zh' ?
 // `alt`: the page's translations, linked for readers. `hreflang`: the ones search engines are told about (null: none).
 function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDesc, descMore = [], body, schema = [], crumbs = [], index = true, speakable = false, updated = SITE.updated }) {
   const c = COPY[lang];
+  body = placeAsks(body, { lang, path, c, esc, soon: live() ? '' : storeBlock(lang, path) });
   const title = fitTitle(titles, TITLE_PADS[lang]), desc = fitDesc(rawDesc, [...descMore, c.factSentence(SITE.freeItems)]);
   const altLinks = hreflang ? ALL_LANGS.filter((l) => hreflang[l]).map((l) => `<link rel="alternate" hreflang="${HREFLANG[l]}" href="${url(hreflang[l])}">`).join('') + (hreflang.en ? `<link rel="alternate" hreflang="x-default" href="${url(hreflang.en)}">` : '') : '';
   // Language links: the page's own translations; every language's home is always reachable (zh/ko home = /zh/, /ko/).
@@ -275,7 +278,7 @@ function vaultHero(lang, primary) {
 const vaultBadge = (lang) => { const v = COPY[lang].vaultBar; return v ? `<a class="pill" href="${VAULT_HREF[lang]}"><img src="/icon-192.png" alt="" role="presentation" width="20" height="20">${esc(v.badge)}</a>` : ''; };
 
 // The price and the button on the first screen (walk of 22 Dec 2026: the button sat at 1,177 px on a 390 px phone).
-const firstScreen = (lang) => `<p class="offer"><strong>${esc(COPY[lang].offer(SITE.freeItems, SITE.prices))}</strong></p>${storeBlock(lang, true)}`;
+const firstScreen = (lang, path) => `<p class="offer"><strong>${esc(COPY[lang].offer(SITE.freeItems, SITE.prices))}</strong></p>${storeBlock(lang, path)}`;
 // Pages about doing something on an iPhone say plainly that our iPhone app is not out. Gone the day SITE.stores.appStore is set.
 const iphoneNotice = (lang) => (SITE.stores.appStore || !SITE.stores.googlePlay ? '' : `<p class="box" data-iphone-app>${esc(COPY[lang].iphoneNotOut)}</p>`);
 
@@ -309,7 +312,7 @@ function home(lang, folders, hubs) {
   const folderHtml = folders.map((f) => `<div class="box"><h3>${hubs[f.id] ? `<a href="${hubPath(hubs, f.id, lang)}">${esc(f.display_name[lang])}</a>` : esc(f.display_name[lang])}</h3><ul>${f.checklist_items.map((i) => `<li>${esc(i.name[lang])}</li>`).join('')}</ul>${
     f.id === 'va-disability-papers' ? `<p class="sub">${esc(c.vaNote)} <a href="${SITE.vaHelp}" rel="noopener">${esc(c.vaLink)}</a></p>` : ''}${
     c.folderMore?.[f.id] ? `<ul class="more">${c.folderMore[f.id].map(([t, href]) => `<li><a href="${href}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div>`).join('');
-  const body = `${vaultBadge(lang)}<h1>${esc(c.h1)}</h1>${firstScreen(lang)}<p class="definition">${esc(c.definition)}</p>${c.useAs ? `<p>${esc(c.useAs)}</p>` : ''}${vaultHero(lang, [`${c.nav.checklists} ›`, pathOf('checklists', lang)])}
+  const body = `${vaultBadge(lang)}<h1>${esc(c.h1)}</h1>${firstScreen(lang, pathOf('home', lang))}<p class="definition">${esc(c.definition)}</p>${c.useAs ? `<p>${esc(c.useAs)}</p>` : ''}${vaultHero(lang, [`${c.nav.checklists} ›`, pathOf('checklists', lang)])}
 <h2>${esc(c.foldersH)}</h2><p class="sub">${esc(c.foldersSub)} <a href="${pathOf('checklists', lang)}">${esc(c.nav.checklists)}</a></p><div class="grid">${folderHtml}</div>
 <h2>${esc(c.privateH)}</h2>${list(c.privateList)}
 ${vaultSection(lang)}
@@ -645,7 +648,7 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
     // links to them (`brief`) instead of repeating them: 51 copies of the same block in each subtopic made
     // its state pages more than half identical to each other (q1 template filler).
     const keep = (l, s, brief = false) => { const c = CC[l], own = s?.data?.[`keep_${l}`]; return `<h2>${esc(c.keepH)}</h2>${own ? `<p>${esc(own)}</p>` : ''}${brief ? '' : `<p>${esc(c.keepBody)}</p>${list(checklistItems(topic, l))}`}
-<p><a class="btn primary" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>${storeBlock(l)}${vaBlock(l)}`; };
+<p><a class="btn" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>${vaBlock(l)}`; };
 
     // Hub in all four languages. Published: the folder's own first day; updated: the newest official-source check behind it.
     if (!F.published) throw Error(`NAMED STOP [NO_PUBLISHED_DATE] folder ${k}`);
@@ -656,10 +659,10 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
       if (n < lo || n > hi) throw Error(`NAMED STOP [ANSWER_LENGTH] hub ${k} ${l}: ${n} (allowed ${lo}-${hi})`);
       const own = subs.filter((s) => subLangs(s).includes(l));
       const body = `<p class="lbl">${esc(folderName(topic, l))}${esc(usTag(l))}</p><h1>${esc(h.h1)}</h1><p class="definition answer">${esc(h.answer)}</p><p class="sub">${esc(c.notAdvice)}</p>
-<p><a class="btn primary" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>
+<p><a class="btn" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>
 ${list(checklistItems(topic, l))}
 ${hubGuide(k, l)}${own.length ? `<h2>${esc(h.statesH)}</h2><ul>${own.map((s) => `<li><a href="${P.sub(s, l)}">${esc(s.label[l])}</a></li>`).join('')}</ul><p><a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>` : ''}
-<h2>${esc(c.keepH)}</h2><p>${esc(c.keepBody)}</p>${storeBlock(l)}${vaBlock(l)}
+<h2>${esc(c.keepH)}</h2><p>${esc(c.keepBody)}</p>${vaBlock(l)}
 ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
       add({ path, alt: hubAlt, group: k, updated: hubUpdated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: hubUpdated,
         crumbs: [{ name: h.h1, path }], schema: [article(l, path, h.title, h.desc, F.published, hubUpdated, h.faq.filter((f) => f[2]).map((f) => ({ name: f[2].label, url: f[2].url }))), faqSchema(l, h.faq), appSchema(l)] }) });
@@ -819,7 +822,7 @@ function checklistFiles(topics, hubs, add, files) {
     const path = p[l];
     const cjk = l === 'zh' || l === 'ko';
     const body = `${cjk ? vaultBadge(l) : ''}<h1>${esc(c.checklistsH1)}</h1><p class="definition answer">${esc(c.checklistsAnswer)}</p>${cjk ? vaultHero(l, null) : ''}<p class="sub">${esc(c.notAdvice)}</p>
-<div class="grid two">${Object.values(FOLDERS).map((F) => { const t = folders.find((x) => x.id === F.topic); return `<div class="box"><h3>${esc(folderName(t, l))}</h3>${list(checklistItems(t, l))}<p><a class="btn" href="${F.pdf[l]}">${esc(c.pdfLink)}</a></p><p><a href="${hubPath(hubs, F.topic, l)}">${esc(c.hubLink(hubFor(hubs, F.topic, l).h1))}</a></p></div>`; }).join('')}</div>${storeBlock(l)}
+<div class="grid two">${Object.values(FOLDERS).map((F) => { const t = folders.find((x) => x.id === F.topic); return `<div class="box"><h3>${esc(folderName(t, l))}</h3>${list(checklistItems(t, l))}<p><a class="btn" href="${F.pdf[l]}">${esc(c.pdfLink)}</a></p><p><a href="${hubPath(hubs, F.topic, l)}">${esc(c.hubLink(hubFor(hubs, F.topic, l).h1))}</a></p></div>`; }).join('')}</div>
 ${l === 'zh' || l === 'ko' ? `<p class="fact">${esc(cp.factSentence(SITE.freeItems))}</p>` : ''}`;
     add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: c.checklistsTitle, desc: c.checklistsDesc, body, speakable: l === 'zh' || l === 'ko',
       crumbs: l === 'zh' || l === 'ko' ? [] : [{ name: cp.nav.checklists, path }],
@@ -832,7 +835,7 @@ function factsPage(add) {
     const c = CC[l], cp = COPY[l], path = pathOf('facts', l), rows = FACTS_PAGE[l](SITE.freeItems, SITE.prices, live());
     const faq = rows.map(([h, xs]) => [l === 'en' ? `${h}?`.replace(/^What it is\?$/, 'What is KeepMyProof?') : `${h}`, xs.join(' ')]);
     const body = `<h1>${esc(c.factsH1)}</h1><p class="definition answer">${esc(cp.factSentence(SITE.freeItems))}</p><p class="sub">${esc(c.notAdvice)}</p>
-${rows.map(([h, xs]) => `<h2>${esc(h)}</h2>${list(xs)}`).join('')}${storeBlock(l)}
+${rows.map(([h, xs]) => `<h2>${esc(h)}</h2>${list(xs)}`).join('')}
 <p>${esc(cp.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>.</p>`;
     add({ path, alt: { en: pathOf('facts', 'en'), es: pathOf('facts', 'es') }, group: 'core', html: page({ lang: l, id: 'facts', title: c.factsTitle, desc: c.factsDesc, body, schema: [appSchema(l), faqSchema(l, faq).mainEntity && { '@type': 'AboutPage', name: c.factsH1, about: { '@id': `${SITE.origin}/#app` } }] }) });
   }
@@ -862,7 +865,7 @@ function alternativePages(add, today) {
 <details><summary>${esc(a.method)}</summary><p>${esc(data.method)}</p></details>
 ${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p class="sub">${esc((plan.where === 'store' ? a.storeChecked : a.planChecked)(app, fmtDate(l, plan.checked)))} <a href="${esc(plan.url)}" rel="noopener nofollow">${esc(plan.where === 'store' ? a.storeSource : a.planSource)}</a></p>` : ''}
 ${section ? promoSection(section) : ''}${deal ? promoLink(deal) : ''}<h2>${esc(a.handlesH)}</h2>${list(a.handles(SITE.freeItems, SITE.prices))}
-<h2>${esc(a.suitsH(app))}</h2><p>${esc(a.suits[app.kind])}</p>${storeBlock(l)}
+<h2>${esc(a.suitsH(app))}</h2><p>${esc(a.suits[app.kind])}</p>
 <p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('facts', l)}">${esc(COPY[l].nav.facts)}</a> · <a href="${guidePath(VAULT_GUIDE, l)}">${esc(VAULT_GUIDE[l].h1)}</a></p>
 <p class="sub">${esc(a.tm(app))}</p>`;
       add({ path, alt, group: 'core', updated, html: shell({ lang: l, path, alt, updated, title: titles, desc, body, crumbs: [{ name: COPY[l].nav.alternatives, path: idx }, { name: app.name, path }],
@@ -908,7 +911,7 @@ function promoPages(add, promo, altApps, today) {
     const row = (x) => `<div class="cmp" data-row="${esc(x.kmp)}"><h3>${esc(x.h)}</h3><p><span class="who">KeepMyProof:</span> ${esc(PROMO_KMP[x.kmp]())}</p><p><span class="who">${esc(n)}:</span> ${esc(capFirst(x.them.text))}${/[.!?”]$/.test(x.them.text) ? '' : '.'}</p><p class="sub"><a href="${esc(x.them.url)}" rel="noopener nofollow">${esc(t.source(fmtDate(l, x.them.read)))}</a></p></div>`;
     const more = [altApps.some((a) => a.slug === slug) && [`/alternatives/${slug}`, t.more.alt(n)], cmpApps.some((a) => a.slug === slug) && [`${COMPARE_PRE}${compareSlug({ slug })}/`, t.more.cmp(n)]].filter(Boolean);
     const body = `${CMP_CSS}<p class="lbl">${esc(t.lbl)}</p><h1>${esc(h1)}</h1><p class="definition answer" data-promo-lead><strong>${esc(t.offer(free))}</strong> ${esc(t.lead(n, p.kind, free, price))}</p>
-${storeBlock(l)}<p class="sub fine" data-affil>${esc(t.affil(n))}</p>
+<p class="sub fine" data-affil>${esc(t.affil(n))}</p>
 ${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(qa[1][0])}</h2><p data-verdict>${esc(old ? `${qa[1][1]} ${t.asOf(fmtDate(l, p.versus.read))}` : qa[1][1])}</p>
 ${table}
 <h2>${esc(qa[0][0])}</h2><p data-code-answer>${esc(qa[0][1])}</p>
@@ -965,12 +968,11 @@ function comparePages(add) {
     const cell = (x) => `<p><span class="who">${esc(t.them(app))}:</span> ${esc(cap(x.text))}${/[.!?”]$/.test(x.text) ? '' : '.'}</p><p class="sub"><a href="${esc(x.url)}" rel="noopener nofollow">${esc(t.source(fmtDate(l, x.read)))}</a></p>`;
     const verdict = t.verdict(app);
     const body = `${CMP_CSS}<p class="lbl">${esc(t.nav)}</p><h1>${esc(t.h1(app))}</h1><p class="definition answer">${esc(verdict)}</p>
-<p><a class="btn" href="#get">${esc(t.ctaH)}</a></p>
 <h2>${esc(t.tableH(app))}</h2>
 ${rows.map((x) => `<div class="cmp" data-row="${x.key}"><h3>${esc(x.h)}</h3><p><span class="who">KeepMyProof:</span> ${esc(x.kmp)}</p>${cell(x.them)}</div>`).join('\n')}
 <h2>${esc(t.whyH)}</h2>${list(t.why(SITE.freeItems))}
 <h2>${esc(t.priceH)}</h2><p data-price>${esc(t.rows.price.kmp(SITE.freeItems, SITE.prices))}</p>
-<h2 id="get">${esc(t.ctaH)}</h2>${storeBlock(l)}${deal ? promoLink(deal) : ''}
+<h2 id="get">${esc(t.ctaH)}</h2>${ASK_END}${deal ? promoLink(deal) : ''}
 <h2>${esc(t.checkedH)}</h2><p>${esc(t.checked(app, t.sourceName[app.listing.label], fmtDate(l, app.listing.read)))}</p>
 <p class="sub">${esc(CC[l].notAdvice)}</p>
 <p class="sub">${esc(t.tm(app, app.listing.owner))}</p>
@@ -978,7 +980,7 @@ ${rows.map((x) => `<div class="cmp" data-row="${x.key}"><h3>${esc(x.h)}</h3><p><
     add({ path, alt: { en: path }, group: 'compare', updated: last, compare: app.slug, html: shell({ lang: l, path, alt: { en: path }, updated: last, title: t.title(app), desc: t.desc(app), body, crumbs: [crumb, { name: t.link(app), path }],
       schema: [article(l, path, t.h1(app), t.desc(app), reads[0], last, [...new Set([app.listing.url, ...app.claims.map((c) => c.url)])].map((u) => ({ name: app.name, url: u }))), appSchema(l)] }) });
   }
-  const body = `<h1>${esc(t.indexH1)}</h1><p class="definition answer">${esc(t.indexLead)}</p><ul>${apps.map((a) => `<li><a href="${COMPARE_PRE}${compareSlug(a)}/">${esc(t.link(a))}</a></li>`).join('')}</ul>${storeBlock(l)}<p class="sub">${esc(t.tmAll)}</p>`;
+  const body = `<h1>${esc(t.indexH1)}</h1><p class="definition answer">${esc(t.indexLead)}</p><ul>${apps.map((a) => `<li><a href="${COMPARE_PRE}${compareSlug(a)}/">${esc(t.link(a))}</a></li>`).join('')}</ul><p class="sub">${esc(t.tmAll)}</p>`;
   add({ path: COMPARE_PRE, alt: { en: COMPARE_PRE }, group: 'compare', html: shell({ lang: l, path: COMPARE_PRE, alt: { en: COMPARE_PRE }, title: [t.indexTitle, t.indexH1], desc: t.indexDesc(apps.length), body, crumbs: [crumb] }) });
 }
 
@@ -1025,7 +1027,7 @@ function toolPages(add, model, stops, toolFacts = []) {
 <p class="no-print"><button class="btn" type="button" id="pr-add">${esc(u.add)}</button><button class="btn" type="button" id="pr-print">${esc(u.print)}</button></p>`;
       const body = `<p class="lbl">${esc(u.toolsH)}${l === 'es' ? ' · Estados Unidos' : ''}</p><h1>${esc(tool.h1[l])}</h1><p class="definition answer">${esc(tool.answer[l])}</p><p class="sub">${esc(CC[l].notAdvice)}</p>
 <div data-tool="${tool.kind}">${ui}</div><script type="application/json" id="tool-strings">${JSON.stringify(tool.kind === 'calc' ? { ...S, events: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, v[l]])) } : S).replace(/</g, '\\u003c')}</script>
-<div class="no-print"><h2>${esc(CC[l].keepH)}</h2><p>${esc(CC[l].keepBody)}</p>${storeBlock(l)}<p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p></div>
+<div class="no-print"><h2>${esc(CC[l].keepH)}</h2><p>${esc(CC[l].keepBody)}</p><p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p></div>
 <div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
       add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: tool.title[l], desc: tool.desc[l], body, speakable: true,
         crumbs: [{ name: COPY[l].nav.tools, path: pathOf('tools', l) }, { name: tool.h1[l], path }],
@@ -1036,7 +1038,7 @@ function toolPages(add, model, stops, toolFacts = []) {
     const path = pathOf('tools', l), u = TOOL_STR[l].ui;
     const answer = l === 'en' ? 'These free tools run entirely in your browser, with no upload and no account: remove location data from photos, black out names on screenshots, put photos into one dated PDF, look up time limits stated by official sources, and fill in printable logs. Nothing you add is sent anywhere or saved after you close the page.'
       : 'Estas herramientas gratis funcionan por completo en su navegador, sin subir nada y sin cuenta: quitar la ubicación de fotos, tapar nombres en capturas, juntar fotos en un PDF con fecha, ver plazos que dan fuentes oficiales y llenar registros para imprimir. Nada de lo que agrega se envía ni se guarda al cerrar la página.';
-    const body = `<h1>${esc(u.toolsH)}</h1><p class="definition answer">${esc(answer)}</p><p class="sub">${esc(CC[l].notAdvice)}</p><ul>${built.map((t) => `<li><a href="${l === 'en' ? '/tools/' : '/es/herramientas/'}${t.slug[l]}">${esc(t.h1[l])}</a></li>`).join('')}</ul>${storeBlock(l)}`;
+    const body = `<h1>${esc(u.toolsH)}</h1><p class="definition answer">${esc(answer)}</p><p class="sub">${esc(CC[l].notAdvice)}</p><ul>${built.map((t) => `<li><a href="${l === 'en' ? '/tools/' : '/es/herramientas/'}${t.slug[l]}">${esc(t.h1[l])}</a></li>`).join('')}</ul>`;
     add({ path, alt: { en: pathOf('tools', 'en'), es: pathOf('tools', 'es') }, group: 'core', html: page({ lang: l, id: 'tools', title: `${u.toolsH}: ${l === 'en' ? 'photo privacy, dated PDFs, deadlines, printable logs' : 'privacidad de fotos, PDF con fecha, plazos, registros'} | KeepMyProof`, desc: answer.slice(0, 157).replace(/\s+\S*$/, '') + '…', body }) });
   }
 }
@@ -1068,7 +1070,7 @@ function guidePages(add) {
       const body = `<p class="lbl">${esc(G.nav)}</p><h1>${esc(x.h1)}</h1>${g.iphone ? iphoneNotice(l) : ''}<p class="definition answer">${esc(x.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(x.bestFor)}</p>
 ${x.sections.map(guideSection).join('\n')}
 ${faqHtml(l, x.faq)}
-<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${storeBlock(l)}<p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>
+<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p><p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>
 <h2>${esc(G.sourcesH)}</h2><ul>${g.sources.map((s) => `<li><a href="${esc(s.url[l])}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul><p class="sub">${esc(G.checked(fmtDate(l, g.checked)))}</p>
 <h2>${esc(G.related)}</h2><ul>${others.map((o) => `<li><a href="${guidePath(o, l)}">${esc(o[l].h1)}</a></li>`).join('')}</ul>
 <p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${g.published}">${fmtDate(l, g.published)}</time> · ${esc(G.updated)} <time datetime="${g.updated ?? g.checked}">${fmtDate(l, g.updated ?? g.checked)}</time></p>`;
@@ -1076,7 +1078,7 @@ ${faqHtml(l, x.faq)}
         crumbs: [{ name: G.nav, path: hub }, { name: x.h1, path }],
         schema: [article(l, path, x.h1, x.desc, g.published, g.updated ?? g.checked, g.sources.map((s) => ({ name: s.name, url: s.url[l] }))), faqSchema(l, x.faq), appSchema(l)] }) });
     }
-    const body = `<h1>${esc(G.hubH1)}</h1><p class="definition answer">${esc(G.hubAnswer)}</p><p class="sub">${esc(G.notAdvice)}</p><ul>${GUIDES.map((g) => `<li><a href="${guidePath(g, l)}">${esc(g[l].h1)}</a></li>`).join('')}</ul>${storeBlock(l)}`;
+    const body = `<h1>${esc(G.hubH1)}</h1><p class="definition answer">${esc(G.hubAnswer)}</p><p class="sub">${esc(G.notAdvice)}</p><ul>${GUIDES.map((g) => `<li><a href="${guidePath(g, l)}">${esc(g[l].h1)}</a></li>`).join('')}</ul>`;
     add({ path: hub, alt: hubAlt, group: 'core', html: page({ lang: l, id: 'guides', title: G.hubTitle, desc: G.hubDesc, body }) });
   }
 }
@@ -1120,12 +1122,12 @@ function landingPages(add, topics, hubs) {
     if (measure(l, h.answer) < lo || measure(l, h.answer) > hi) throw Error(`NAMED STOP [ANSWER_LENGTH] vault hub ${l}: ${measure(l, h.answer)} (allowed ${lo}-${hi})`);
     const limits = h.limits || LIMITS[l];
     const pages = vaultLinks(l);
-    const body = `${vaultBadge(l)}<h1>${esc(h.h1)}</h1>${firstScreen(l)}<p class="definition answer">${esc(h.answer)}</p><p>${esc(h.iphone)}</p>
+    const body = `${vaultBadge(l)}<h1>${esc(h.h1)}</h1>${firstScreen(l, path)}<p class="definition answer">${esc(h.answer)}</p><p>${esc(h.iphone)}</p>
 <h2>${esc(h.howH)}</h2><ol>${h.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 ${guideSection({ h: h.diffH, a: h.diff, table: h.table })}
 <h2>${esc(h.limitsH)}</h2>${list(limits)}
 <h2>${esc(h.pagesH)}</h2>${linkList(pages)}${printLinks(l)}${l === 'en' ? `<h2>${esc(PROMO.en.moneyH)}</h2>${linkList(promoLinks())}` : ''}
-${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
+${faqHtml(l, h.faq)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
     add({ path, alt: hubAlt, group: 'vault', updated: VAULT_HUB.updated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: VAULT_HUB.updated, crumbs: [{ name: h.h1, path }],
       schema: [article(l, path, h.h1, h.desc, VAULT_HUB.published, VAULT_HUB.updated), faqSchema(l, h.faq), appSchema(l)] }) });
   }
@@ -1143,8 +1145,8 @@ ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p
       if (!vault && !topic) throw Error(`NAMED STOP [FOLDER_UNMAPPED] landing ${x.id}: no folder ${x.kind}`);
       const lbl = vault ? L.lbl : folderName(topic, l);
       const keep = vault
-        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${printLinks(l)}${storeBlock(l)}`
-        : `<h2>${esc(cjk ? L.folderKeepH : L.keepH)}</h2><p>${esc(CC[l].keepBody)}</p>${list(checklistItems(topic, l))}<p><a class="btn primary" href="${F.pdf[l]}">${esc(L.pdf)}</a>${x.printable ? `<a class="btn" href="${x.printable[l] ?? x.printable.en}">${esc(L.printable)}</a>` : ''}</p>${storeBlock(l)}`;
+        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${printLinks(l)}`
+        : `<h2>${esc(cjk ? L.folderKeepH : L.keepH)}</h2><p>${esc(CC[l].keepBody)}</p>${list(checklistItems(topic, l))}<p><a class="btn" href="${F.pdf[l]}">${esc(L.pdf)}</a>${x.printable ? `<a class="btn" href="${x.printable[l] ?? x.printable.en}">${esc(L.printable)}</a>` : ''}</p>`;
       const related = vault
         ? [[L.hub, VAULT_HUB.path[l]], ...vaultLinks(l).filter(([, href]) => href !== path)]
         : [[hubFor(hubs, F.topic, l).h1, hubPath(hubs, F.topic, l)], ...LANDINGS.filter((o) => o.kind === x.kind && o !== x).map((o) => [o[l].h1, o.path[l]]), ...(x.printable ? [[L.printable, x.printable[l] ?? x.printable.en]] : []), [VAULT_HUB[l].h1, VAULT_HUB.path[l]]];
@@ -1194,7 +1196,10 @@ function questionPages(add, files, stops) {
     if (own) { stops.push(`NAMED SKIP [QUESTION_DUPLICATE] ${rel}: ${own} is a landing page (site/landings.mjs); the engine's copy is not published`); continue; }
     // The engine's footer carries no links; every page links the disclaimer, terms and privacy.
     const legalLinks = `<p><a href="${pathOf('disclaimer', 'en')}">${COPY.en.nav.disclaimer}</a> · <a href="${pathOf('terms', 'en')}">${COPY.en.nav.terms}</a> · <a href="${pathOf('privacy', 'en')}">${COPY.en.nav.privacy}</a></p></footer>`;
-    add({ path, alt: null, group: 'questions', html: html.includes(`href="${pathOf('disclaimer', 'en')}"`) ? html : html.replace('</footer>', legalLinks), external: true });
+    const end = /(<\/article>\s*)?<\/main>/;
+    if (!end.test(html)) { stops.push(`NAMED STOP [QUESTION_NO_MAIN] ${rel}: no </main>, so the page has no place for the ask; not published`); continue; }
+    const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: 'en', path, c: COPY.en, esc, soon: live() ? '' : storeBlock('en', path) });
+    add({ path, alt: null, group: 'questions', html: asked.includes(`href="${pathOf('disclaimer', 'en')}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
   }
 }
 
@@ -1232,7 +1237,7 @@ function amazonPages(add, topics) {
 <p class="definition answer">${esc(b.answer)}</p>${cta('top')}<p class="sub">${esc(CC[l].notAdvice)} Thank you for reading.</p>
 <h2>What is the free next step?</h2>${free}
 <h2>How do the book, the free tools and the app fit together?</h2>${table}
-<h2>What does the KeepMyProof app do for this?</h2><p>${esc(b.appUse)}</p><p>${esc(priceLine)}</p>${storeBlock(l)}
+<h2>What does the KeepMyProof app do for this?</h2><p>${esc(b.appUse)}</p><p>${esc(priceLine)}</p>
 ${faqHtml(l, b.faq)}
 ${cta('end')}
 ${b.sources.length ? `<h2>Which sources does this page use?</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
@@ -1241,7 +1246,7 @@ ${b.sources.length ? `<h2>Which sources does this page use?</h2><ul>${b.sources.
       schema: [{ '@type': 'Book', name: b.book, bookFormat: 'https://schema.org/EBook', publisher: { '@type': 'Organization', name: SITE.parentOrg.name } }, faqSchema(l, b.faq), appSchema(l)] }) });
   }
   const body = `<p class="lbl">Kindle book companions</p><h1>${esc(idx.h1)}</h1><p class="definition answer">${esc(idx.answer)}</p>
-${linkList(AMAZON_BOOKS.map((b) => [`${b.book}: ${b.free.label.replace(/^Open the /, 'the ')}`, `/amazon/${b.slug}/`]))}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
+${linkList(AMAZON_BOOKS.map((b) => [`${b.book}: ${b.free.label.replace(/^Open the /, 'the ')}`, `/amazon/${b.slug}/`]))}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
   add({ path: idx.path, alt: null, group: 'core', html: shell({ lang: l, path: idx.path, title: [idx.title], desc: idx.desc, body, crumbs: [crumb0] }) });
 }
 

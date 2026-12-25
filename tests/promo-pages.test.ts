@@ -132,7 +132,7 @@ test('one small-print line carries "not their code" and "not affiliated", in the
     assert.ok(offer >= 0 && offer < btn && btn < affil, `${p.path} order: offer, Play button, small line`);
     assert.ok(affil < 900, `${p.path} small line is in the first screen (${affil} chars in)`);
     assert.match(h, /\.fine\{font-size:12px/, `${p.path} the fine class is styled small`);
-    assert.ok(file(p.path).includes(`href="${PLAY}"`), `${p.path} reaches Google Play in one tap`);
+    assert.ok(file(p.path).includes(`href="${PLAY}&amp;referrer=`), `${p.path} reaches Google Play in one tap`);
   }
 });
 
