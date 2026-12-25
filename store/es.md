@@ -9,7 +9,7 @@ Haga un PDF, guarde los originales y copie sus documentos cifrados a su nube.
 
 Sin cuenta. Sin anuncios. Sin análisis de uso. Gratis para sus primeros 25
 documentos. Abrir, hacer PDF de carpetas completas, guardar originales, copiar
-y restaurar siguen gratis. Plus añade documentos sin límite, carpetas y
+y restaurar siguen gratis. Plus agrega documentos sin límite, carpetas y
 etiquetas propias y PDF de un rango de fechas con portada.
 Plus cuesta $39.99 una sola vez, para siempre: un pago, sin suscripción ni renovación.
 
@@ -85,7 +85,7 @@ consecuentes ni de la pérdida de registros, y su responsabilidad total se
 limita a lo que pagó por la app. Algunos lugares no permiten estos límites,
 así que se aplican solo en la medida que su ley local lo permita.
 
-El plan gratis permite 25 documentos. El límite solo impide añadir; sus documentos,
+El plan gratis permite 25 documentos. El límite solo impide agregar; sus documentos,
 PDF de carpetas completas, originales, copias y restauración siguen disponibles.
 Plus cuesta $39.99 una sola vez, de por vida: un solo pago, sin suscripción
 ni renovación. La tienda muestra el precio en su moneda antes del pago. No hay

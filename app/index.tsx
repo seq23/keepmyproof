@@ -34,7 +34,7 @@ import { Button, Card, Field, LangContext, P, Theme, Words, bodyFont, flushField
 const preview: typeof import('../src/preview') | null = process.env.EXPO_PUBLIC_KMP_PREVIEW === '1' ? require('../src/preview') : null;
 import { Glyph, folderGlyph, type GlyphName } from '../src/icons';
 import { HEARD, readHeard, saveHeard, sendHeard, type Heard, type HeardAnswer } from '../src/core/heard';
-import { noPurchaseKey, storeName as storeFor } from '../src/core/store';
+import { backupDestinationKey, noPurchaseKey, storeName as storeFor } from '../src/core/store';
 const HEARD_KEY: Record<Heard, StringKey> = { google:'heardGoogle', ai:'heardAi', store:'heardStore', advocate:'heardAdvocate', friend:'heardFriend', social:'heardSocial', other:'heardOther' };
 
 // Folder-specific help above the checklist, and the folder's own footer line (default: folderFoot).
@@ -626,7 +626,7 @@ export default function App() {
     {upsell(ent.plus) && <><P muted>{t('plusPdf')}</P>{plusLink(true)}</>}</>;
   else if (screen === 'backup') body = <><P heading>{t('backup')}</P>
     <Card tone={state.backup ? 'ok':undefined}><P>{state.backup ? t('lastBackup',{date:displayDate(state.backup.checkedOn)}):t('noBackup')}</P></Card>
-    {nudge !== 'none' && <Card tone="gold"><P>{t(nudge === 'check' ? 'checkNow' : 'newBackup',{n:state.items.length})}</P></Card>}<P>{t('backupDestination')}</P>
+    {nudge !== 'none' && <Card tone="gold"><P>{t(nudge === 'check' ? 'checkNow' : 'newBackup',{n:state.items.length})}</P></Card>}<P>{t(backupDestinationKey(Platform.OS))}</P>
     {btn('backUp', doRun(async () => { const data = vault.backup(await device.backupKey());
       await share(() => files.shareBytes(data, backupName(new Date()), 'application/octet-stream')); setBackupShared(true); }), false, nudge !== 'check')}
     <P muted>{t('backupCheckHint')}</P>{btn('backupCheck', doRun(async () => {

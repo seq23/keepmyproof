@@ -95,7 +95,7 @@ export const strings = {
   ],
   "byPaper": [
     "Ticked when you added a paper",
-    "Marcada al añadir un documento",
+    "Marcada al agregar un documento",
     "添加文件时已自动勾选",
     "서류를 추가할 때 체크됨"
   ],
@@ -107,7 +107,7 @@ export const strings = {
   ],
   "addLine": [
     "+ Add a line",
-    "+ Añadir una línea",
+    "+ Agregar una línea",
     "+ 添加一行",
     "+ 줄 추가"
   ],
@@ -119,7 +119,7 @@ export const strings = {
   ],
   "saveLine": [
     "Add this line ›",
-    "Añadir esta línea ›",
+    "Agregar esta línea ›",
     "添加这一行 ›",
     "이 줄 추가 ›"
   ],
@@ -515,7 +515,7 @@ export const strings = {
   ],
   "add": [
     "+ Add something",
-    "+ Añadir algo",
+    "+ Agregar algo",
     "+ 添加内容",
     "+ 추가하기"
   ],
@@ -545,7 +545,7 @@ export const strings = {
   ],
   "autoTick": [
     "A line ticks itself when you add something to it.",
-    "Una línea se marca cuando le añade un documento.",
+    "Una línea se marca cuando le agrega un documento.",
     "给某一行添加内容后，它会自动勾选。",
     "줄에 항목을 추가하면 자동으로 체크돼요."
   ],
@@ -563,7 +563,7 @@ export const strings = {
   ],
   "empty": [
     "Add what you have, when you have it.",
-    "Añada lo que tenga, cuando lo tenga.",
+    "Agregue lo que tenga, cuando lo tenga.",
     "有什么就加什么，随时都可以。",
     "가진 것을, 생길 때마다 추가하세요."
   ],
@@ -611,7 +611,7 @@ export const strings = {
   ],
   "addTo": [
     "Add to {folder}",
-    "Añadir a {folder}",
+    "Agregar a {folder}",
     "添加到{folder}",
     "{folder}에 추가"
   ],
@@ -933,6 +933,12 @@ export const strings = {
     "选择您保存的备份，检查其中的每个文件。只是分享出去，并不能确认已经保存成功。",
     "저장한 백업을 골라 모든 파일을 확인하세요. 공유만으로는 저장됐는지 확인되지 않아요."
   ],
+  "backupDestinationAndroid": [
+    "Save the encrypted file to your own Google Drive using your device’s share sheet.",
+    "Guarde el archivo cifrado en su Google Drive con la hoja para compartir del dispositivo.",
+    "用设备的分享菜单，把加密文件保存到您自己的 Google 云端硬盘。",
+    "기기의 공유 메뉴로 암호화된 파일을 내 Google Drive에 저장하세요."
+  ],
   "backupDestination": [
     "Save the encrypted file to your own iCloud Drive or Google Drive using your device’s share sheet.",
     "Guarde el archivo cifrado en su iCloud Drive o Google Drive con la hoja para compartir del dispositivo.",
@@ -965,7 +971,7 @@ export const strings = {
   ],
   "restoreSafety": [
     "Every file is checked before anything is added. If something goes wrong, what's on this device stays exactly as it is. Backup is free, always.",
-    "Cada archivo se comprueba antes de añadir nada. Si algo sale mal, lo que hay en este dispositivo queda exactamente igual. Las copias son gratis, siempre.",
+    "Cada archivo se comprueba antes de agregar nada. Si algo sale mal, lo que hay en este dispositivo queda exactamente igual. Las copias son gratis, siempre.",
     "在添加任何内容之前，每个文件都会先经过检查。如果出了问题，这台设备上的内容会保持原样。备份永远免费。",
     "무엇이든 추가하기 전에 모든 파일을 확인해요. 문제가 생기면 이 기기의 내용은 그대로 유지돼요. 백업은 언제나 무료예요."
   ],
@@ -1397,7 +1403,7 @@ export const strings = {
   ],
   "timeNoDate": [
     "Add the day for that time, or clear the time.",
-    "Añada el día de esa hora, o borre la hora.",
+    "Agregue el día de esa hora, o borre la hora.",
     "请补上这个时间对应的日期，或清空时间。",
     "그 시간의 날짜를 넣거나 시간을 지우세요."
   ],
@@ -1469,7 +1475,7 @@ export const strings = {
   ],
   "photosUnread": [
     "Not added: {list}. Choose again; a file over 25 MB has to be made smaller first.",
-    "No se añadieron: {list}. Elíjalas otra vez; un archivo de más de 25 MB debe reducirse primero.",
+    "No se agregaron: {list}. Elíjalas otra vez; un archivo de más de 25 MB debe reducirse primero.",
     "未添加：{list}。请重新选择；超过 25 MB 的文件需先缩小。",
     "추가되지 않음: {list}. 다시 골라 주세요. 25MB가 넘는 파일은 먼저 줄여야 해요."
   ],
@@ -1823,7 +1829,7 @@ export const strings = {
   ],
   "plusLines": [
     "Your own lines on any checklist (+ Add a line in a folder)",
-    "Sus propias líneas en cualquier lista (+ Añadir una línea en una carpeta)",
+    "Sus propias líneas en cualquier lista (+ Agregar una línea en una carpeta)",
     "在任何清单上添加您自己的项目（在文件夹里点“+ 添加一行”）",
     "어느 체크리스트에나 나만의 줄 추가 (폴더에서 + 줄 추가)"
   ],
