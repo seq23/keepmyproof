@@ -174,6 +174,13 @@ test("iPhone What's New is written for the version the build ships, in all four 
   }
 });
 
+test("Google Play What's New is written for the version the build ships", () => {
+  const version = /version:\s*'([0-9.]+)'/.exec(read('app.config.ts'))?.[1];
+  const notes = JSON.parse(read('store/play-release-notes.json'));
+  assert.ok(version, 'app.config.ts names a version');
+  assert.equal(notes.version, version, `store/play-release-notes.json is written for ${notes.version}, the build ships ${version}`);
+});
+
 /** The listing text of one language as people read it: the top of store/<lang>.md, or the Google Play full text. */
 const priceProblems = (texts: Record<string, string>, usd = String(SITE.prices.lifetimeUSD)) =>
   Object.entries(texts).filter(([, s]) => !new RegExp(`\\$${usd.replace('.', '\\.')}(?!\\d)`).test(s)).map(([f]) => f);

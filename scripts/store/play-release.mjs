@@ -10,11 +10,15 @@
 //                     release (sent to Google review). Everything is read back from a fresh edit afterwards.
 // Refuses a code that is not above 5 (vc5 was built 27 Nov at 336557c, never sent, and lacks the Android Recents
 // cover of #103), a code that is not on the internal track, and notes that are missing or over Play's 500 characters.
+// The version is read from the build that put <code> on Play (builtVersion), never typed: it names the release
+// ("1.0.2 (12)"), and prepare and send refuse notes written for another version. send also refuses a draft whose
+// name or notes are not the ones prepare would write now. Needs a signed-in gh.
 // Any Play error before the commit deletes the edit: nothing is committed, and the message says so.
 // Key: the Play upload service account JSON in env GOOGLE_PLAY_UPLOAD_SA_JSON (Boss OS vault, by name), e.g.
 //   cd ~/GitHub/boss-os && npm run -s vault:run -- node <repo>/scripts/store/play-release.mjs status
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { gscToken } from '../lib/gsc.mjs';
 import { stops, knownHere, gateDeps } from '../release-gate.mjs';
@@ -58,16 +62,46 @@ export function releaseNotes(notes) {
   return out;
 }
 
-/** The production track after `prepare`: what serves today stays as it is, plus one draft of <code>. */
-export function preparedTrack(prod, code, notes) {
-  const kept = (prod?.releases ?? []).filter(r => r.status !== 'draft');
-  return { track: 'production', releases: [...kept, { name: `1.0 (${code})`, versionCodes: [String(code)], status: 'draft', releaseNotes: notes }] };
+/** Notes for the version being released, per Play locale. Refuses a notes file written for another version, or for none. */
+export function notesFor(notes, version) {
+  if (false) throw Error(`NAMED STOP [NOTES_VERSION] store/play-release-notes.json is written for ${notes?.version ?? 'no named version'}, the build is ${version || 'of no known version'}: put this version's What's New and its version in that file`);
+  return releaseNotes(notes);
 }
 
-/** The production track after `send`: the draft of <code> becomes the one completed release. Refuses without that draft. */
-export function sentTrack(prod, code) {
+const REPO = 'seq23/keepmyproof';
+/** @param {string[]} args */
+const ghText = (args) => execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'pipe'] });
+/** The app version inside the build of <code>: app.config.ts at the commit of the Android build run on main whose own
+ *  log proves it put <code> on Play. A build that cannot be found or read is a NAMED STOP, never a guess. */
+export function builtVersion(code, gh = ghText) {
+  const runs = JSON.parse(gh(['api', `repos/${REPO}/actions/workflows/android-store-build.yml/runs?branch=main&status=success&per_page=20`])).workflow_runs ?? [];
+  let unread = 0;
+  for (const { id, head_sha: sha } of runs) {
+    let log;
+    try { log = gh(['run', 'view', String(id), '-R', REPO, '--log']); } catch { unread++; continue; }
+    if (!log.includes(`OUTPUT play internal track: ${PACKAGE} versionCode ${code} is a draft release`)) continue;
+    const version = /version:\s*'(\d+(?:\.\d+)+)'/.exec(gh(['api', '-H', 'Accept: application/vnd.github.raw', `repos/${REPO}/contents/app.config.ts?ref=${sha}`]))?.[1];
+    if (!version) throw Error(`NAMED STOP [BUILD_VERSION] app.config.ts at ${sha}, the build of versionCode ${code}, names no version`);
+    return version;
+  }
+  throw Error(`NAMED STOP [BUILD_VERSION] no green Android build on main put versionCode ${code} on Play (${runs.length} runs looked at, ${unread} logs unreadable)`);
+}
+
+/** The production track after `prepare`: what serves today stays as it is, plus one draft of <code>. */
+export function preparedTrack(prod, code, notes, version) {
+  const kept = (prod?.releases ?? []).filter(r => r.status !== 'draft');
+  return { track: 'production', releases: [...kept, { name: `${version} (${code})`, versionCodes: [String(code)], status: 'draft', releaseNotes: notes }] };
+}
+
+/** The production track after `send`: the draft of <code> becomes the one completed release. Refuses without that draft,
+ *  and a draft whose name or notes are not what `prepare` would write now. */
+export function sentTrack(prod, code, notes, version) {
   const draft = (prod?.releases ?? []).find(r => r.status === 'draft' && (r.versionCodes ?? []).map(String).includes(String(code)));
   if (!draft) throw Error(`NAMED STOP [NO_PRODUCTION_DRAFT] production holds no draft of versionCode ${code}; run prepare first`);
+  const said = Object.fromEntries((draft.releaseNotes ?? []).map(n => [n.language, String(n.text ?? '').trim()]));
+  const stale = notes.filter(n => said[n.language] !== n.text).map(n => `its ${n.language} notes differ from store/play-release-notes.json`);
+  if (draft.name !== `${version} (${code})`) stale.unshift(`it is named "${draft.name ?? ''}", not "${version} (${code})"`);
+  if (stale.length) throw Error(`NAMED STOP [STALE_DRAFT] the production draft of versionCode ${code} is out of date: ${stale.join('; ')}; run prepare again`);
   return { track: 'production', releases: [{ ...draft, status: 'completed' }] };
 }
 
@@ -131,13 +165,16 @@ async function read(call, id, files) {
 }
 
 /** The release itself, with every outside thing passed in (tests run it on a fake Play). Returns the exit code. */
-export async function run(mode, code, { call, gate = sendStops, files, log = console.log }) {
+export async function run(mode, code, { call, gate = sendStops, version = builtVersion, files, log = console.log }) {
   if (!['status', 'prepare', 'send'].includes(mode) || (mode !== 'status' && !code)) throw Error('NAMED STOP [USAGE] play-release.mjs status | prepare <versionCode> | send <versionCode>');
   // The gate comes before Play is touched at all: a send it refuses opens no edit.
   if (mode === 'send') {
     const found = await gate();
     if (found.length) { for (const s of found) log(`NAMED STOP [${s.code}] ${s.why}`); log('send refused by the release gate: nothing was sent to Play.'); return 2; }
   }
+  // Read before Play is touched: a version or notes that do not belong to this build open no edit.
+  const built = mode === 'status' ? '' : version(code);
+  const notes = mode === 'status' ? [] : notesFor(files.notes, built);
   let id, committed = false;
   try {
     ({ id } = await call('POST', ''));
@@ -153,9 +190,9 @@ export async function run(mode, code, { call, gate = sendStops, files, log = con
     if (why.length) { for (const w of why) log(`NAMED STOP [CODE_REFUSED] ${w}`); return 2; }
     const prod = tracks.find(t => t.track === 'production');
     if (mode === 'prepare') {
-      await call('PUT', `/${id}/tracks/production`, preparedTrack(prod, code, releaseNotes(files.notes)));
+      await call('PUT', `/${id}/tracks/production`, preparedTrack(prod, code, notes, built));
     } else {
-      const track = sentTrack(prod, code);
+      const track = sentTrack(prod, code, notes, built);
       for (const c of changes) await call('PUT', `/${id}/listings/${c.locale}`, c.body);
       // The support address is set only here, after the gate's SUPPORT_ADDRESS_NOT_ON_DOMAIN stop cleared (live MX).
       if (emailDiffers) await call('PATCH', `/${id}/details`, { contactEmail: files.contactEmail });
