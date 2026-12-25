@@ -1,0 +1,15 @@
+appId: com.keepmyproof.app
+---
+- runFlow: w-open.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-getPlus"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "kmp-getPlus"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-buy"
+    timeout: 120000
+- waitForAnimationToEnd

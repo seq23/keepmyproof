@@ -1,0 +1,11 @@
+appId: com.keepmyproof.app
+---
+- stopApp
+- launchApp:
+    stopApp: true
+- runFlow: w-code.yaml
+- extendedWaitUntil:
+    visible:
+      id: "kmp-tabs"
+    timeout: 120000
+- waitForAnimationToEnd

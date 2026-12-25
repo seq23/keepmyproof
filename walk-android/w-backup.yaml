@@ -1,0 +1,6 @@
+appId: com.keepmyproof.app
+---
+- runFlow: w-open.yaml
+- tapOn:
+    id: "kmp-tab-backup"
+- waitForAnimationToEnd

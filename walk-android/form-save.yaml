@@ -1,0 +1,20 @@
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element: "Save to .*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Save to .*"
+- extendedWaitUntil:
+    visible: "← Back to .*|How did you hear about KeepMyProof\\?"
+    timeout: 30000
+- stopApp
+- launchApp:
+    stopApp: true
+- runFlow: unlock.yaml
+- extendedWaitUntil:
+    visible:
+      id: "kmp-tabs"
+    timeout: 90000
+- assertNotVisible:
+    id: "kmp-form-back"

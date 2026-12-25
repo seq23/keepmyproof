@@ -1,0 +1,9 @@
+appId: com.keepmyproof.app
+---
+- tapOn:
+    id: "kmp-start-ko"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-saveCode"
+    timeout: 120000
+- waitForAnimationToEnd

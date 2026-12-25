@@ -1,0 +1,12 @@
+appId: com.keepmyproof.app
+---
+- tapOn:
+    id: "kmp-tab-settings"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "${LANG_RE}"
+    direction: DOWN
+    timeout: 60000
+    centerElement: true
+- tapOn: "${LANG_RE}"
+- waitForAnimationToEnd

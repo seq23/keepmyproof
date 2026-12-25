@@ -1,0 +1,39 @@
+appId: com.keepmyproof.app
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "kmp-start-en"
+    timeout: 120000
+- tapOn:
+    id: "kmp-start-en"
+- scrollUntilVisible:
+    element:
+      id: "Passcode"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "Passcode"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "Enter the same six numbers again"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "Enter the same six numbers again"
+- inputText: "123456"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "kmp-saveCode"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "kmp-saveCode"
+- extendedWaitUntil:
+    visible: "Your 12-word recovery phrase"
+    timeout: 120000
+- waitForAnimationToEnd

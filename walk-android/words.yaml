@@ -1,0 +1,38 @@
+appId: com.keepmyproof.app
+---
+- tapOn:
+    id: "kmp-tab-backup"
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: "Restore a backup ›"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Restore a backup ›"
+- scrollUntilVisible:
+    element:
+      id: "kmp-words"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    id: "kmp-words"
+- inputText: "one two three four five six"
+- hideKeyboard
+- scrollUntilVisible:
+    element: "Choose .*backup.*"
+    direction: DOWN
+    timeout: 60000
+- tapOn: "Choose .*backup.*"
+- waitForAnimationToEnd
+- back
+- waitForAnimationToEnd
+- runFlow:
+    when:
+      visible:
+        id: "kmp-passcode"
+    file: unlock.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-words"
+      text: "one two three four five six"
+    direction: DOWN
+    timeout: 60000

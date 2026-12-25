@@ -1,0 +1,13 @@
+appId: com.keepmyproof.app
+---
+# Looks only. Neither button is tapped.
+- scrollUntilVisible:
+    element:
+      id: "kmp-restorePurchases"
+    direction: DOWN
+    timeout: 90000
+- assertVisible:
+    id: "kmp-buy"
+- assertVisible:
+    id: "kmp-restorePurchases"
+- waitForAnimationToEnd

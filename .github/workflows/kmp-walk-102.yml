@@ -1,0 +1,64 @@
+name: Android walk of 1.0.2, every main screen (temporary branch)
+
+# Temporary proof only: builds a release APK of this commit's app source and walks it on an emulator.
+# No secrets, no store access, no purchase, no APK uploaded. Pictures hold invented sample data.
+on:
+  push:
+    branches: [tmp/kmp-walk-102]
+
+permissions:
+  contents: read
+
+jobs:
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [en, es, zh, ko, en-dark, en-large]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: The app source is the shipped build's source
+        run: git diff --exit-code 7d2f9de4 HEAD -- . ':(exclude)walk-android' ':(exclude).github/workflows/kmp-walk-102.yml'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx expo prebuild --platform android --no-install
+      - name: Release APK
+        run: cd android && ./gradlew assembleRelease -PreactNativeArchitectures=x86_64 --quiet
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Install Maestro and the picture tools
+        run: |
+          curl -fsSL "https://get.maestro.mobile.dev" | bash
+          echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
+          sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick fonts-dejavu-core
+          command -v compare montage convert
+      - name: Walk the release build on the emulator
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: bash walk-android/walk-102.sh android/app/build/outputs/apk/release/app-release.apk "${{ runner.temp }}/walk" "${{ matrix.side }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: walk-${{ matrix.side }}
+          path: |
+            ${{ runner.temp }}/walk/jpg
+            ${{ runner.temp }}/walk/sheets
+          retention-days: 7

@@ -1,0 +1,45 @@
+appId: com.keepmyproof.app
+---
+- runFlow: w-open.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-add"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "kmp-add"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-save"
+    timeout: 120000
+- scrollUntilVisible:
+    element:
+      id: "kmp-kind-note"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "kmp-kind-note"
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "kmp-name"
+- inputText: "Missed pick-up at school"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "Your note.*|Su nota.*|您的笔记.*|내 메모.*"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "Your note.*|Su nota.*|您的笔记.*|내 메모.*"
+- inputText: "Waited until 4 and nobody came."
+- hideKeyboard
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "kmp-form-back"
+    direction: UP
+    timeout: 90000

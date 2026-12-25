@@ -1,0 +1,23 @@
+appId: com.keepmyproof.app
+---
+- pressKey: Home
+- waitForAnimationToEnd
+- launchApp:
+    stopApp: false
+- runFlow: w-code.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-name"
+      text: "Missed pick-up at school"
+    direction: DOWN
+    timeout: 90000
+- scrollUntilVisible:
+    element: "Waited until 4 and nobody came\\."
+    direction: DOWN
+    timeout: 90000
+- scrollUntilVisible:
+    element:
+      id: "kmp-form-back"
+    direction: UP
+    timeout: 90000
+- waitForAnimationToEnd

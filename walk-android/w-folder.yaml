@@ -1,0 +1,30 @@
+appId: com.keepmyproof.app
+---
+- runFlow: w-open.yaml
+- scrollUntilVisible:
+    element:
+      id: "kmp-folder-workplace-evidence"
+    direction: DOWN
+    timeout: 90000
+- tapOn:
+    id: "kmp-folder-workplace-evidence"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-back"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      id: "kmp-tick-.*"
+    direction: DOWN
+    timeout: 90000
+    centerElement: true
+- tapOn:
+    id: "kmp-tick-.*"
+    index: 0
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element:
+      id: "kmp-back"
+    direction: UP
+    timeout: 90000
+- waitForAnimationToEnd
