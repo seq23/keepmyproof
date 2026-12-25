@@ -95,7 +95,7 @@
         },
         {
           "tap": "/^Get unlimited items/",
-          "then": "KeepMyProof Plus",
+          "then": "KeepMyProof Plus: keep every piece of proof",
           "id": "plans"
         },
         {
