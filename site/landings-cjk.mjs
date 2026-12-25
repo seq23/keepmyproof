@@ -24,17 +24,18 @@ const LIMITS = {
 
 /** Shared words for the zh/ko landing pages (the EN/ES ones are GUIDE_COPY and LP_COPY). */
 export const CJK_COPY = {
-  zh: { bestFor: '适合谁：', sourcesH: '资料来源（英文）', notAdvice: '仅供参考，不构成法律建议。', by: '作者：KeepMyProof，由 Spry Labs 制作', published: '发布于', updated: '更新于',
-    keepH: '把照片和文件放进私密文件夹', keepBody: '隐藏相簿仍然把孩子交接的短信截图或人事部门的邮件和您的照片混在一起。KeepMyProof 是保存照片和文件的私密手机应用：带清单的文件夹，每项都并列记录事情发生的日期和保存的日期，需要时把整个文件夹做成一个 PDF。',
-    lbl: '私密保险箱', more: '相关页面', hub: '全部保险箱页面', compare: 'KeepMyProof 与 Private Photo Vault 对比（英文）', printable: '免费打印模板（英文）', pdf: '免费清单（PDF）', folderKeepH: '用 KeepMyProof 保存' },
-  ko: { bestFor: '이런 분께:', sourcesH: '출처(영어)', notAdvice: '교육용 정보일 뿐이며 법률 자문이 아닙니다.', by: '작성: KeepMyProof, Spry Labs 제작', published: '게시', updated: '업데이트',
-    keepH: '사진과 서류를 비공개 폴더에', keepBody: '숨긴 앨범은 아이 인계 문자나 인사팀 이메일 스크린샷을 여전히 다른 사진과 섞어 둡니다. KeepMyProof는 사진과 서류를 위한 비공개 휴대폰 앱입니다. 체크리스트가 있는 폴더에 항목마다 일이 일어난 날과 저장한 날을 나란히 기록하고, 필요하면 폴더 전체를 PDF 하나로 만듭니다.',
-    lbl: '비공개 보관함', more: '관련 페이지', hub: '보관함 페이지 전체', compare: 'KeepMyProof와 Private Photo Vault 비교(영어)', printable: '무료 인쇄 양식(영어)', pdf: '무료 체크리스트(PDF)', folderKeepH: 'KeepMyProof에 보관하기' },
+  zh: { bestFor: '适合谁：', sourcesH: '资料来自哪里？（英文）', notAdvice: '仅供参考，不构成法律建议。', by: '作者：KeepMyProof，由 Spry Labs 制作', published: '发布于', updated: '更新于',
+    keepH: '怎样把照片和文件放进私密文件夹？', keepBody: '隐藏相簿仍然把孩子交接的短信截图或人事部门的邮件和您的照片混在一起。KeepMyProof 是保存照片和文件的私密手机应用：带清单的文件夹，每项都并列记录事情发生的日期和保存的日期，需要时把整个文件夹做成一个 PDF。',
+    lbl: '私密保险箱', more: '还可以看哪些页面？', hub: '全部保险箱页面', compare: 'KeepMyProof 与 Private Photo Vault 对比（英文）', printable: '免费打印模板（英文）', pdf: '免费清单（PDF）', folderKeepH: '怎样用 KeepMyProof 保存？' },
+  ko: { bestFor: '이런 분께:', sourcesH: '출처는 어디인가요? (영어)', notAdvice: '교육용 정보일 뿐이며 법률 자문이 아닙니다.', by: '작성: KeepMyProof, Spry Labs 제작', published: '게시', updated: '업데이트',
+    keepH: '사진과 서류를 비공개 폴더에 어떻게 넣나요?', keepBody: '숨긴 앨범은 아이 인계 문자나 인사팀 이메일 스크린샷을 여전히 다른 사진과 섞어 둡니다. KeepMyProof는 사진과 서류를 위한 비공개 휴대폰 앱입니다. 체크리스트가 있는 폴더에 항목마다 일이 일어난 날과 저장한 날을 나란히 기록하고, 필요하면 폴더 전체를 PDF 하나로 만듭니다.',
+    lbl: '비공개 보관함', more: '어떤 페이지를 더 볼 수 있나요?', hub: '보관함 페이지 전체', compare: 'KeepMyProof와 Private Photo Vault 비교(영어)', printable: '무료 인쇄 양식(영어)', pdf: '무료 체크리스트(PDF)', folderKeepH: 'KeepMyProof에 어떻게 보관하나요?' },
 };
 
 export const LANDINGS_CJK = {
   'private-photo-vault-app': {
     zh: {
+      iphone: true,
       title: '照片和文件的私密保险箱应用', desc: '一款私密照片保险箱应用，把照片、截图和文件锁在手机上，按日期放进文件夹，无需账户，没有广告。',
       h1: '照片和文件的私密保险箱应用',
       answer: '私密照片保险箱应用用密码或 Face ID 锁住照片的副本，与相册分开保存。想让原件消失，需要在相册里删除它。KeepMyProof 是照片和文件的私密保险箱：它同样锁住照片和截图，还把信件、扫描件和笔记按日期放进带清单的文件夹，加密保存在手机上，无需账户，没有广告。',
@@ -52,6 +53,7 @@ export const LANDINGS_CJK = {
       ],
     },
     ko: {
+      iphone: true,
       title: '사진과 문서를 위한 비공개 사진 보관함 앱', desc: '사진, 스크린샷, 문서를 휴대폰에 잠가 날짜별 폴더에 보관하는 비공개 사진 보관함 앱. 계정도 광고도 없습니다.',
       h1: '사진과 문서를 위한 비공개 사진 보관함 앱',
       answer: '비공개 사진 보관함 앱은 사진의 사본을 암호나 Face ID로 잠가 카메라 롤과 따로 보관합니다. 원본이 보이지 않게 하려면 카메라 롤에서 삭제하세요. KeepMyProof는 사진과 문서를 위한 비공개 보관함입니다. 사진과 스크린샷을 잠그고, 편지, 스캔본, 메모도 날짜별 체크리스트 폴더에 암호화해 보관합니다. 계정도 광고도 없습니다.',

@@ -136,8 +136,9 @@ What it publishes, and from where:
   `site/pdf.mjs` (no email gate). Free checklists page: `/checklists`.
 - State pages, one per state and subtopic: `site/data/facts/<folder>/*.json`
   (research files) + `site/data/verified/<folder>.json`. A fact is published only if
-  `scripts/verify-facts.mjs` found its quote on the official source (plain curl,
-  then a browser User-Agent; tags stripped, whitespace normalised; 10 sources at
+  `scripts/verify-facts.mjs` found its quote on the official source (one plain
+  curl, never posing as a browser; a page that refuses it is listed in the weekly run's
+  summary to open by hand and keeps its last date; tags stripped, whitespace normalised; 10 sources at
   once, at most 2 per host, 30 s a request, 25 minutes in all). A state page
   publishes only with ≥3 verified facts, ≥2 of them state-specific (a claim no other
   state's page repeats; a state office's name and contact details count once),
@@ -187,7 +188,7 @@ run by EAS through `eas-build-pre-install` on every build a store can review:
 - **DEVICE_RELEASE_GATE_PENDING**: `release/device-gate.json` must record every
   Simulator check in `scripts/release-gate.mjs` (`SIMULATOR_CHECKS`) as passed for the
   current version, and the device it ran on. The Simulator run
-  (`.github/workflows/device-gate.yml`, `docs/device-gate.md`; runs when the app changes (a pull request or a merge to main that touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)) writes `result.json`;
+  (`.github/workflows/device-gate.yml`, `docs/device-gate.md`; runs when the app changes (once on a finished pull request, started by `land`, which will not merge without a green result on that exact commit (by hand: `gh workflow run device-gate.yml --ref <branch>`), and on a merge to main, when the change touches the workflow's `paths`: the build paths, the gate's own folder and the workflow file; a push to a pull request starts no test and only cancels the older commit's unfinished one), by hand before each store build, or a push to a `device-gate/mutate*` branch; never on a timer (her ruling 10 Dec 2026: no daily rerun of unchanged code)) writes `result.json`;
   `node scripts/device-gate/record.mjs <result.json> <run url>`
   turns a run whose Simulator checks and store-build smoke check all passed into the record. That is enough for an
   EAS store build (the TestFlight upload); the store purchase check stays pending.

@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, Switch, Text, View, useWindowDimensions } from 'react-native';
+import { AppState, BackHandler, Image, KeyboardAvoidingView, Linking, Modal, Platform, Pressable, ScrollView, Share, StatusBar, Switch, Text, View, useWindowDimensions, type ScrollViewInstance } from 'react-native';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { getLocales } from 'expo-localization';
 import { copy, strings, type StringKey } from '../src/strings';
@@ -7,7 +7,7 @@ import { whenActive } from '../src/core/whenActive';
 import { b64, decode, equal, open, phrase, recoveryKey } from '../src/core/crypto';
 import { DEFAULT_ADD_FOLDER, LANGS, LANG_NAME, LOCALE, type Labels, allTags, appFolders, backupNudge, checked, folderLines, homeButtons, launchFolders, parseTags, phoneLang, searchItems, tickedBy, validate, type Item, type Lang } from '../src/core/model';
 import { backupName, dateBoundary, inputDate, inputTime, resolveHappened, showHappened, stampDate } from '../src/core/dates';
-import { backName, folderFoot, planBanner, plusButton, plusPage, upsell } from '../src/core/screens';
+import { backName, folderFoot, planBanner, plusButton, plusPage, savedBackupTap, upsell } from '../src/core/screens';
 import { LockError } from '../src/core/lock';
 import { afterPaint } from '../src/core/paint';
 import { FREE_LIMIT, Vault, mayAdd, newestFirst, type Draft, type Replacement } from '../src/core/vault';
@@ -18,7 +18,8 @@ import { purchases } from '../src/billing/revenuecat';
 import { ReviewCode } from '../src/billing/ReviewCode';
 import * as device from '../src/native/storage';
 import * as files from '../src/native/files';
-import { cameraStep, photoTitle } from '../src/core/camera';
+import { cameraStep, photoTitle, type Unread } from '../src/core/camera';
+import type { Found, Held, HeldForm } from '../src/core/pending';
 import type { Picked } from '../src/native/files';
 import * as photos from '../src/native/photos';
 import * as review from '../src/native/review';
@@ -26,7 +27,7 @@ import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
 import { stateRulesUrl } from '../src/core/stateRules';
-import { Button, Card, Field, LangContext, P, Theme, bodyFont, flushFields, styles, textProps, usePalette, useTyped } from '../src/ui';
+import { Button, Card, Field, LangContext, P, Theme, Words, bodyFont, flushFields, styles, useLargeText, useLine, usePalette, useTyped } from '../src/ui';
 // The simulator/web preview's sample vault (docs/preview.md). Only a build with EXPO_PUBLIC_KMP_PREVIEW=1 bundles it:
 // in every other build this folds to null at build time and src/preview.ts is not in the bundle at all
 // (scripts/bundle-scan.mjs proves it on the exported iOS bundle; the release gate refuses a store build with it set).
@@ -44,6 +45,8 @@ const blankDraft = (folder: string): Draft => ({ folder, checklist:null, kind:'n
 const CONTINUE: Labels = { en: 'Continue in English ›', es: 'Continuar en español ›', zh: '继续使用简体中文 ›', ko: '한국어로 계속하기 ›' };
 export default function App() {
   const palette = usePalette(), insets = useSafeAreaInsets();
+  // Large text: two or three side by side become one above the other (src/core/screens.ts largeText).
+  const line = useLine(), large = useLargeText(), row = [styles.row, large && styles.stack], cell = large ? undefined : styles.flex;
   const [lang, setLang] = useState<Lang>(phoneLang(getLocales()[0]));
   // The phone's own word for its biometric unlock fills {bio} in every line (finding 15).
   const [bio, setBio] = useState<BioKind>(bioKind(Platform.OS, []));
@@ -62,6 +65,17 @@ export default function App() {
   const [dateError, setDateError] = useState(''), [tagInput, setTagInput, tagInputNow] = useTyped('');
   // Several photos picked at once (finding 5); a replacement file while changing an item (finding 7).
   const [picked, setPicked] = useState<Picked[]>([]), [replacement, setReplacement] = useState<Replacement|null>(null);
+  // Chosen and not saved yet (src/core/pending.ts): which could not be read, whether they came back after a lock,
+  // and whether this phone holds a sealed copy.
+  const [unread, setUnread] = useState<Unread[]>([]), [still, setStill] = useState(false), [unstored, setUnstored] = useState(false);
+  const waiting = useRef({ picked, unread, replacement }); waiting.current = { picked, unread, replacement };
+  // What is typed on the Add screen, kept sealed beside the photos (src/core/pending.ts) from the first change until
+  // Save, Cancel or Back. start: how the screen opened; kept: what this phone holds now.
+  const form = useRef<{ start: string | null; kept: string } | null>(null), saving = useRef(false), formTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [formStill, setFormStill] = useState(false);
+  // The recovery phrase typed on Restore, while the phone's file screen is open over an unlocked vault. Kept off the
+  // field, which the lock screen's "Forgot passcode" shares, and put back only on Restore after an unlock.
+  const wordsAside = useRef('');
   const [query, setQuery] = useState(''), [tagPick, setTagPick] = useState<string|null>(null);
   const [withHistory, setWithHistory] = useState(false), [backupShared, setBackupShared] = useState(false);
   const [wordsMode, setWordsMode] = useState<'setup'|'renew'>('setup'), [currentCode, setCurrentCode, currentCodeNow] = useTyped('');
@@ -74,7 +88,9 @@ export default function App() {
   const [storeNote, setStoreNoteNow] = useState<{ tone: 'ok' | 'gold'; text: string; detail?: string } | null>(null);
   const [detailOpen, setDetailOpen] = useState(false);
   // Every new store note starts with its Details closed.
-  const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); setStoreNoteNow(n); };
+  const setStoreNote = (n: typeof storeNote) => { setDetailOpen(false); noteTurn.current++; setStoreNoteNow(n); };
+  // Buy is pinned at the bottom, so the store's answer is scrolled into view, each time it answers.
+  const noteTurn = useRef(0), scroller = useRef<ScrollViewInstance>(null);
   const autoBio = useRef(false), biometricRef = useRef(false); biometricRef.current = biometric;
   const [confirm, setConfirm] = useState<'edit'|'remove'|null>(null), [newFolder, setNewFolder, newFolderNow] = useTyped('');
   const [lineOpen, setLineOpen] = useState(false), [newLine, setNewLine, newLineNow] = useTyped('');
@@ -96,13 +112,15 @@ export default function App() {
   const busyRef = useRef(false), sharing = useRef(false), mounted = useRef(true);
   const billing = purchases();
   const acceptVault = (v: Vault) => whenActive(AppState, () => mounted.current, () => {
-    vaultRef.current = v; setVault(v); setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); autoBio.current = false; setScreen(resume.current);
+    vaultRef.current = v; setVault(v); setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(resume.current === 'restore' ? wordsAside.current : ''); wordsAside.current = ''; setWords(''); autoBio.current = false; setScreen(resume.current);
+    void bringBack();
   }, () => v.lock());
   function lock() {
     resume.current = ['home','folder','add','detail','pdf','backup','restore','settings','plus','custom','heard'].includes(screenRef.current) ? screenRef.current : 'home';
     setViewUri(null);
     vaultRef.current?.lock(); vaultRef.current = undefined; setVault(undefined); setScreen('lock');
-    setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); setError(''); setNotice(''); setConfirm(null); setOffer(null); setPicked([]); setReplacement(null);
+    setCode(''); setCodeAgain(''); setCurrentCode(''); setWordInput(''); setWords(''); setError(''); setNotice(''); setConfirm(null); setOffer(null);
+    // What was chosen and not saved (picked, replacement) stays: it is the person's, and no screen shows it until the unlock.
     if (!sharing.current) void device.cleanTemps().catch(() => {});
   }
   useEffect(() => {
@@ -126,10 +144,10 @@ export default function App() {
     const listener = AppState.addEventListener('change', state => {
       // Lock when the app leaves the screen. iOS 'inactive' is the Face ID prompt, a file picker or the
       // app switcher (whose preview is hidden); locking there would throw people out mid-task.
-      if (state === 'background' && vaultRef.current) lock();
+      if (state === 'background' && vaultRef.current) { keepFormRef.current(); lock(); }
       if (state === 'active') tryBioRef.current();
     });
-    return () => { mounted.current = false; listener.remove(); vaultRef.current?.lock(); };
+    return () => { mounted.current = false; listener.remove(); clearTimeout(formTimer.current); vaultRef.current?.lock(); };
   }, []);
   // Face ID / Touch ID / fingerprint starts by itself when the lock screen shows (finding 20), once per
   // lock; cancelling it leaves the passcode and the button.
@@ -159,7 +177,8 @@ export default function App() {
     try { await afterPaint(); await flushFields(); await job(); refresh(n => n+1); }
     catch (e) {
       const key = (e as Error).message;
-      if (key === 'ITEM_LIMIT' || key === 'PLUS_REQUIRED') navigate('plus');
+      // From the Add screen, Back returns to it: what was chosen is still waiting there.
+      if (key === 'ITEM_LIMIT' || key === 'PLUS_REQUIRED') { if (screenRef.current === 'add') setPlusBack('add'); navigate('plus'); }
       // A refused passcode or recovery phrase says how long to wait, in seconds or minutes (finding 10).
       else if (e instanceof LockError && e.seconds > 0) setError(`${e.seconds > 120 ? t('waitMinutes', { n: Math.ceil(e.seconds / 60) }) : t('waitSeconds', { n: e.seconds })}`);
       else if (!(e as { userCancelled?: boolean }).userCancelled) setError(t(key in strings ? key as StringKey : key === 'REVENUECAT_KEY_MISSING' ? 'mock' : 'error'));
@@ -192,13 +211,13 @@ export default function App() {
     catch (e) { const r = buyResult({ error: e }); const detail = withStoreCheck(r.detail, await billing.storeCheck().catch(() => ''));
       setStoreNote({ tone:'gold', text:t('restoreFailed', { store: storeName, code: r.code }), detail }); }
   }
-  const note = storeNote && <Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
+  const note = storeNote && <View key={noteTurn.current} onLayout={e => scroller.current?.scrollTo({ y: Math.max(0, e.nativeEvent.layout.y - 24), animated: true })}><Card tone={storeNote.tone} id="kmp-store-note"><P id="kmp-store-result">{storeNote.text}</P>
     {/* The store's raw answer (codes, its message, the store check; no personal data) behind "Details ›", hidden by default. */}
     {(() => { const d = storeDetail(storeNote.detail, detailOpen); return <>
       {d.link && <Pressable accessibilityRole="button" testID="kmp-store-details" onPress={() => setDetailOpen(true)} hitSlop={12}><P muted>{t('storeDetails')}</P></Pressable>}
-      {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card>;
+      {!!d.text && <P muted id="kmp-store-raw">{d.text}</P>}</>; })()}</Card></View>;
   const storeName = storeFor(Platform.OS);
-  function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
+  function navigate(next: Screen) { setError(''); setNotice(''); setStoreNote(null); setCheckData(null); setConfirm(null); setOffer(null); setLineOpen(false); setNewLine(''); setScreen(next);
 
   }
   function back() {
@@ -206,7 +225,7 @@ export default function App() {
     else if (screen === 'changeCode' || screen === 'renew' || screen === 'erase') navigate('settings');
     else if (screen === 'setup') navigate('first');
     else if (screen === 'reset') navigate('lock');
-    else if (screen === 'add' || screen === 'detail' || screen === 'pdf') navigate('folder');
+    else if (screen === 'add' || screen === 'detail' || screen === 'pdf') { if (screen === 'add') leavePicked(); navigate('folder'); }
     else if (screen === 'restore') navigate(vault ? 'backup' : 'first');
     else if (screen === 'heard') navigate(heardFrom);
     else if (screen === 'plus' && plusBack === 'add') { setPlusBack('home'); navigate('add'); }
@@ -221,6 +240,14 @@ export default function App() {
     return f ? f.display_name[lang] : state?.folders.find(x => x.id === id)?.title ?? '';
   };
   const title = folderName(folder);
+  const overFree = !ent.plus && !editing && !!state && picked.length > 1 && state.items.length + picked.length > FREE_LIMIT;
+  const overCard = overFree && <Card tone="gold"><P id="kmp-over-free">{t('overFree', { limit: FREE_LIMIT, have: state.items.length, n: picked.length })}</P></Card>;
+  const waitingCards = <>
+    {still && picked.length > 0 && <Card tone="ok"><P id="kmp-still-here">{picked.length > 1 ? t('stillHere', { n: picked.length }) : t('stillHereOne')}</P></Card>}
+    {formStill && <Card tone="ok"><P id="kmp-form-back">{t('formBack')}</P></Card>}
+    {unstored && <Card tone="gold"><P id="kmp-not-stored">{t('notStoredYet')}</P></Card>}
+    {unread.length > 0 && <Card tone="red"><P id="kmp-unread">{t('photosUnread', { list: unread.map(u => `${t('unreadPhoto', { n: u.n })}${u.name ? ` (${u.name})` : ''}`).join(', ') })}</P></Card>}
+    {overCard}</>;
   const backTitle = backName((launchFolders.find(f => f.id === folder)?.short_name as Labels | undefined)?.[lang] ?? title);
   const lines = state ? folderLines(state, folder, lang) : [];
   const folderItems = state?.items.filter(i => i.folder === folder).sort(newestFirst) ?? [];
@@ -243,15 +270,16 @@ export default function App() {
   const shownFolders = state ? [...appFolders.map(f => ({ id:f.id })), ...state.folders].filter(f => !state.hidden.includes(f.id) || f.id === draft.folder) : [];
   function addTo(id: string, kind: Draft['kind'] = 'note') {
     if (!state || !mayAdd(state.items.length, ent.plus)) { navigate('plus'); return; }
-    setFolder(id); setDraft({ ...blankDraft(id), kind }); setPicked([]); setReplacement(null); setDateInput(''); setTimeInput(''); setDateError(''); setTagInput('');
-    setUnknown(false); setEditing(false); navigate('add');
+    setFolder(id); setDraft({ ...blankDraft(id), kind }); leavePicked(); setReplacement(null); setDateInput(''); setTimeInput(''); setDateError(''); setTagInput('');
+    setUnknown(false); setEditing(false); form.current = { start: null, kept: '' }; navigate('add');
   }
-  function startEdit(i: Item) {
+  function startEdit(i: Item, fresh = true) {
     setDraft({ folder:i.folder, checklist:i.checklist, kind:i.kind, title:i.title, note:i.note, happenedOn:i.happenedOn,
       filename:i.filename, mime:i.mime, bytes:i.bytes, tags:i.tags });
     setDateInput(i.happenedOn ? inputDate(i.happenedOn) : ''); setTimeInput(i.happenedOn ? inputTime(i.happenedOn) : ''); setDateError('');
-    setTagInput(i.tags.join(', ')); setPicked([]); setReplacement(null);
-    setUnknown(false); setEditing(true); navigate('add');
+    setTagInput(i.tags.join(', ')); setUnknown(false); setEditing(true);
+    if (!fresh) return;
+    leavePicked(); setReplacement(null); form.current = { start: null, kept: '' }; navigate('add');
   }
   async function saveDraft() {
     if (!vault) return;
@@ -264,18 +292,26 @@ export default function App() {
     catch (e) { setDateError(t((e as Error).message as StringKey)); return; }
     const tags = parseTags(tagInput), first = vault.snapshot().items.length === 0;
     let savedIds: string[] = [];
+    // From here the form is the vault's: a copy still being written lands first, and none is written after.
+    saving.current = true;
+    try {
+    await device.held.inTurn(async () => {});
     if (editing) await vault.edit(itemId, { title:draft.title.trim(), note:draft.note, happenedOn, checklist:draft.checklist, tags,
       folder:draft.folder, file:replacement ?? undefined }, true, ent.plus);
     else {
       const base = { ...draft, title:draft.title.trim(), happenedOn, tags, takenOn: picked[0]?.takenOn ?? null };
       const drafts = several ? picked.map((p, n) => ({ ...base, filename:p.filename, mime:p.mime, bytes:p.bytes, takenOn:p.takenOn ?? null,
         title: base.title ? `${base.title} (${n+1})` : photoTitle(p, date => t('photoTaken', { date }), LOCALE[lang]) })) : [base];
-      savedIds = await vault.addMany(drafts, ent.plus);
+      savedIds = await vault.addMany(drafts, ent.plus, picked.length > 0);
     }
-    const assetIds = picked.map(p => p.assetId).filter((a): a is string => !!a); setPicked([]); setReplacement(null);
+    form.current = null;
+    } finally { saving.current = false; }
+    const assetIds = picked.map(p => p.assetId).filter((a): a is string => !!a); leavePicked(); setReplacement(null);
     const ask = savedIds.length > 0 && assetIds.length === savedIds.length && assetIds.every(assetId => shouldOffer({ pref:removePref, kind:draft.kind, assetId, editing, systemConfirm:photos.systemConfirm }));
-    if (vaultRef.current !== vault) return;
-    setFolder(draft.folder); setDraft(blankDraft(draft.folder)); navigate('folder');
+    setFolder(draft.folder); setDraft(blankDraft(draft.folder));
+    // Locked while saving: it is saved, so the unlock lands on the folder, never on a filled Add screen that would save it twice.
+    if (vaultRef.current !== vault) { resume.current = 'folder'; return; }
+    navigate('folder');
     if (ask) setOffer({ assetIds, itemIds:savedIds });
     // "How did you hear about KeepMyProof?" comes after the first save, not before it (finding 18).
     else if (first && heard === null) { setHeardFrom('folder'); navigate('heard'); }
@@ -283,22 +319,104 @@ export default function App() {
     else if (!editing) void review.askForRatingAfterWin({ kind: 'save', itemCount: vault.snapshot().items.length });
   }
   async function pick(replace: boolean) {
-    const got = await files.pickAttachment(draft.kind === 'photo', draft.kind === 'photo' && !replace); if (!got?.length) return;
-    accept(got, replace);
+    const photo = draft.kind === 'photo';
+    await choosing(async () => {
+      const got = await files.pickAttachment(photo, photo && !replace);
+      if (got) await accept(got.picked, got.unread, replace);
+    });
+  }
+  // Marked while the phone's own screen is open, so an app closed underneath it says "choose it again", not nothing.
+  async function choosing(job: () => Promise<void>) {
+    await device.held.choosing(true).catch(() => {});
+    try { await job(); } finally { await device.held.choosing(false).catch(() => {}); }
   }
   /** A picked or taken file becomes the draft's file; one photo nobody named is titled by photoTitle. */
-  function accept(got: files.Picked[], replace: boolean) {
-    if (replace) { const { filename, mime, bytes } = got[0]; setReplacement({ filename, mime, bytes }); setDraft(d => ({ ...d, filename, mime, bytes })); return; }
+  async function accept(got: files.Picked[], missed: Unread[], replace: boolean) {
+    setUnread(missed);
+    if (!got.length) return;
+    if (replace) { const { filename, mime, bytes } = got[0]; setReplacement({ filename, mime, bytes }); setDraft(d => ({ ...d, filename, mime, bytes }));
+      await keep({ folder: draftNow().folder, photos: got.slice(0, 1), unread: [], item: itemId }); return; }
+    setStill(false); show(got);
+    await keep({ folder: draftNow().folder, photos: got, unread: missed });
+  }
+  function show(got: files.Picked[]) {
     setPicked(got); const { filename, mime, bytes } = got[0];
     setDraft(d => ({ ...d, filename, mime, bytes, title: got.length > 1 ? d.title : d.title || photoTitle(got[0], date => t('photoTaken', { date }), LOCALE[lang]) }));
+  }
+  async function keep(held: Held) {
+    try { await device.held.hold(held); setUnstored(false); } catch { setUnstored(true); }
+  }
+  const formNow = (): HeldForm => { const d = draftNow();
+    return { item: editing ? itemId : null, folder: d.folder, checklist: d.checklist, kind: d.kind, title: d.title, note: d.note,
+      date: dateInputNow(), time: timeInputNow(), unknown, tags: tagInputNow() }; };
+  /** Seals what is typed now, if it is not what this phone already holds. A failed write is tried again on the next change. */
+  function keepForm() {
+    const f = form.current; if (!f || f.start === null || saving.current) return;
+    const now = formNow(), text = JSON.stringify(now); if (text === f.kept) return;
+    f.kept = text;
+    void device.held.holdForm(text === f.start ? null : now).catch(() => { f.kept = ''; });
+  }
+  const keepFormRef = useRef(keepForm); keepFormRef.current = keepForm;
+  // Twice a second at most while typing, and at once when the app leaves the screen (lock, above).
+  useEffect(() => {
+    const f = form.current; if (!f) return;
+    const text = JSON.stringify(formNow());
+    if (f.start === null) { f.start = f.kept = text; return; }
+    if (text !== f.kept && !formTimer.current) formTimer.current = setTimeout(() => { formTimer.current = undefined; keepFormRef.current(); }, 500);
+  });
+  // What was chosen or typed before a lock, or before the app closed, comes back after the unlock and never before it.
+  async function bringBack() {
+    const now = waiting.current;
+    if (now.picked.length) {
+      if (resume.current !== 'plus') setScreen('add');
+      setStill(true); await keep({ folder: draftNow().folder, photos: now.picked, unread: now.unread }); return;
+    }
+    let found: Found;
+    try { found = await device.held.find(); } catch { setNotice(t('heldCheckFailed')); return; }
+    if (found.lost) setNotice(t('pickLost'));
+    // Still on the screen from before the lock, or locked again meanwhile (the next unlock looks again).
+    if (form.current || !vaultRef.current) return;
+    const typed = found.form, kept = found.held?.photos.length ? found.held : null, id = typed?.item ?? kept?.item;
+    if (id) {
+      // Changing an item: over the item as it is saved, with the replacement file if one was chosen.
+      const i = vaultRef.current.snapshot().items.find(x => x.id === id);
+      if (!i) { void device.held.drop().catch(() => {}); return; }
+      setItemId(id); startEdit(i, false);
+      if (kept?.item === id) { const { filename, mime, bytes } = kept.photos[0]; setReplacement({ filename, mime, bytes }); setDraft(d => ({ ...d, filename, mime, bytes })); }
+    } else {
+      if (!typed && !kept) return;
+      const into = typed?.folder ?? kept!.folder;
+      setFolder(into); setDraft({ ...blankDraft(into), kind: kept?.photos[0].mime.startsWith('image/') === false ? 'file' : 'photo' });
+      setDateInput(''); setTimeInput(''); setDateError(''); setTagInput(''); setUnknown(false); setEditing(false);
+    }
+    if (typed) {
+      const { folder: into, checklist, kind, title, note, date, time, unknown: unsure, tags } = typed;
+      setFolder(into); setDraft(d => ({ ...d, folder: into, checklist, kind, title, note })); setDateInput(date); setTimeInput(time); setUnknown(unsure); setTagInput(tags);
+    }
+    if (kept && !id) { show(kept.photos); setUnread(kept.unread); setStill(true); }
+    // start '' is never what a form reads: whatever came back counts as typed until it is saved or left.
+    form.current = { start: '', kept: typed ? JSON.stringify(typed) : '' }; setFormStill(!kept || !!id); setScreen('add');
+  }
+  // Leaving the Add screen by Save, Cancel or Back is the only way chosen photos, and what was typed, are let go.
+  // Rows that could not be read were never shown, so they are not dropped here. stay: another kind was tapped, so
+  // the photos go and what was typed does not.
+  function leavePicked(stay = false) {
+    const f = form.current, had = waiting.current.picked.length || waiting.current.unread.length || waiting.current.replacement || (!stay && f && f.kept !== f.start);
+    if (stay && f) f.kept = ''; else form.current = null;
+    setPicked([]); setUnread([]); setStill(false); setUnstored(false); setFormStill(false);
+    if (had) void device.held.drop().catch(() => setError(t('error')));
   }
   // Camera straight into the vault (permission asked on this tap only). Turned off or no camera: the person
   // is told why and the photo library opens instead, so the add carries on.
   async function snap() {
-    const step = cameraStep(await files.takePhoto());
-    if (!step) return;
-    if ('fallback' in step) { setNotice(t(step.fallback)); return pick(false); }
-    accept(step.picked, false);
+    let fallback: 'cameraOff' | 'cameraNone' | undefined;
+    await choosing(async () => {
+      const step = cameraStep(await files.takePhoto());
+      if (!step) return;
+      if ('fallback' in step) { fallback = step.fallback; return; }
+      await accept(step.picked, [], false);
+    });
+    if (fallback) { setNotice(t(fallback)); await pick(false); }
   }
   async function share(job: () => Promise<void>) { sharing.current = true; try { await job(); } finally { sharing.current = false; await device.cleanTemps(); } }
   // Every button made here carries the test id kmp-<its string key> (the device gate finds it by that, never by its words).
@@ -312,16 +430,18 @@ export default function App() {
   /** The plan banner (src/core/screens.ts planBanner); with `cta`, a free plan's banner carries the Plus button. */
   const planCard = (cta: boolean) => { if (!vault) return null; const n = vault.snapshot().items.length, b = planBanner(ent.plus, n, FREE_LIMIT);
     return <Card tone={b.tone} id="kmp-plan"><P section id="kmp-count">{t(b.count, { n })}</P><P>{t(b.line, { left: b.left })}</P>{cta && !ent.plus && plusLink()}</Card>; };
-  const legal = <View style={styles.row}><View style={styles.flex}><Button quiet title={t('terms')} onPress={() => void Linking.openURL('https://keepmyproof.com/terms')} /></View>
-    <View style={styles.flex}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
+  const legal = <View style={row}><View style={cell}><Button quiet title={t('terms')} onPress={() => void Linking.openURL('https://keepmyproof.com/terms')} /></View>
+    <View style={cell}><Button quiet title={t('privacy')} onPress={() => void Linking.openURL('https://keepmyproof.com/privacy')} /></View></View>;
   const removeSwitch = <Card><P>{t('removeSetting')}</P><P muted>{t('removeSettingHint')}</P><Switch accessibilityLabel={t('removeSetting')} value={removePref === 'ask'}
     onValueChange={v => void run(async () => { const next: RemovePref = v ? 'ask':'never'; await device.removePrefStore.write(next); setRemovePref(next); })} /></Card>;
+  // The first screen's way in, one button per language. At large text they sit in the bottom bar (below).
+  const starts = LANGS.map(l => <Button capped key={l} id={`kmp-start-${l}`} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />);
   let body: React.ReactNode;
   if (!ready) body = <P>{t('loading')}</P>;
   else if (screen === 'first') body = <><P muted>{t('step1')}</P><P muted>KeepMyProof</P><P heading>{t('vaultTitle')}</P><P muted>{t(vaultCopy.lock)}</P><P section>{t('firstTitle')}</P>
     <Card><P>{t('noAccount')}</P><P muted>{t('start')}</P></Card><Card><P>{t('stays')}</P><P muted>{t('local')}</P></Card>
     <Card><P>{t('firstFree')}</P><P muted>{t('five', { n: appFolders.length })}</P></Card>
-    {LANGS.map(l => <Button key={l} title={CONTINUE[l]} onPress={() => { chooseLang(l); navigate('setup'); }} />)}
+    {!large && starts}
     {/* After the real start, never above it (finding 4). */}
     {preview && <Button title={preview.SKIP_LABEL} onPress={doRun(async () => {
       // Appetize's free sessions last 3 minutes, too short to set up a vault by hand. Preview builds only:
@@ -339,8 +459,8 @@ export default function App() {
     <P muted>{t('wrongGuesses')}</P></>;
   else if (screen === 'phrase') body = <>{wordsMode === 'setup' && <P muted>{t('step3')}</P>}<P heading>{t('recovery')}</P><P>{t('loss')}</P><P>{t('writeWords')}</P>
     {/* Numbered 1 to 12 in two columns, read down then across like a list on paper (finding 5). */}
-    <Card><View style={[styles.row,{ gap:16 }]}>{[0, 6].map(start => <View key={start} style={[styles.flex,{ gap:6 }]}>
-      {words.split(' ').slice(start, start + 6).map((w, n) => <Text key={n} {...textProps(lang)} style={{ color:palette.fg, fontSize:17, lineHeight:24, fontFamily:bodyFont(lang, true) }}>
+    <Card><View style={[row,{ gap:large ? 6 : 16 }]}>{[0, 6].map(start => <View key={start} style={[cell,{ gap:6 }]}>
+      {words.split(' ').slice(start, start + 6).map((w, n) => <Text key={n} style={{ color:palette.fg, fontSize:17, lineHeight:line(24), fontFamily:bodyFont(lang, true) }}>
         <Text style={{ color:palette.muted, fontSize:13, fontFamily:bodyFont(lang) }}>{start + n + 1}.  </Text>{w}</Text>)}</View>)}</View></Card>
     <Button quiet title={t('copyWords')} onPress={() => void Share.share({ message: words.split(' ').map((w, n) => `${n + 1}. ${w}`).join('\n') }).catch(() => {})} />
     <P muted>{t('copyWordsHint')}</P>
@@ -371,7 +491,11 @@ export default function App() {
   else if (screen === 'restore') body = <><P heading>{t('restore').replace(/\s*›$/, '')}</P><P>{t('restoreSafety')}</P>
     <Field id="kmp-words" label={t('words')} value={wordInput} onChange={setWordInput} multiline />
     {!vault && <><Field id="kmp-new-code" label={t('newCode')} value={code} onChange={setCode} numeric secret /><Field id="kmp-confirm-code" label={t('confirmCode')} value={codeAgain} onChange={setCodeAgain} numeric secret /></>}
-    {btn('restoreChoose', doRun(async () => { setRestoreData(await files.pickBackup()); }))}
+    {btn('restoreChoose', doRun(async () => {
+      // Android opens its file screen over the app, which locks it and clears what was typed here.
+      wordsAside.current = vault ? wordInputNow() : '';
+      try { setRestoreData(await files.pickBackup()); } finally { if (vaultRef.current) wordsAside.current = ''; }
+    }))}
     {restoreData && btn('restore', doRun(async () => {
       const wordInput = wordInputNow(), code = codeNow(), codeAgain = codeAgainNow();
       validate(JSON.parse(decode(open(restoreData, recoveryKey(wordInput), 'backup-v1'))));
@@ -397,7 +521,7 @@ export default function App() {
     {/* Each tile starts an add of that kind, asking which folder (finding 12). */}
     <View style={styles.tiles}>{([['page','keepLetters','file'],['phone','keepTexts','photo'],['receipt','keepBills','photo'],['camera','keepPhotos','photo'],['calendar','keepNotes','note'],['medical','keepSchool','file']] as [GlyphName, StringKey, Draft['kind']][])
       .map(([g,key,kind]) => <Pressable key={key} accessibilityRole="button" accessibilityLabel={t(key)} disabled={busy} onPress={() => addTo(DEFAULT_ADD_FOLDER, kind)}
-        style={({ pressed }) => [styles.tile,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Text {...textProps(lang)} style={{ color:palette.fg, fontSize:12, lineHeight:16, textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Text></Pressable>)}</View>
+        style={({ pressed }) => [styles.tile, large && styles.tileWide,{ backgroundColor:palette.tile, opacity: pressed ? .7 : 1 }]}><Glyph name={g} bg={palette.tile} /><Words style={{ color:palette.fg, fontSize:12, lineHeight:line(16), textAlign:'center', fontFamily:bodyFont(lang) }}>{t(key)}</Words></Pressable>)}</View>
     <P section>{t('home')}</P>
     {homeButtons(state).map(b => b.kind === 'folder'
       ? <BigButton key={b.id} id={`kmp-folder-${b.id}`} glyph={b.own ? 'folder' : folderGlyph[b.id] ?? 'folder'} title={folderName(b.id)} go={t('open')} disabled={busy}
@@ -440,11 +564,11 @@ export default function App() {
           {i.tags.length > 0 && <P muted>{t('tagsShown')}: {i.tags.join(', ')}</P>}</View></View>
       {btn('open', () => { setItemId(i.id); setViewUri(null); navigate('detail'); })}</Card>) : <P muted>{t('empty')}</P>}
     {btn('folderPdf', () => { setSelection(false); setCover(''); setSelected(folderItems.map(i => i.id)); setWithHistory(false); navigate('pdf'); })}<P muted>{t(folderFoot(folder))}</P>{btn('add', () => addTo(folder), false, true)}</>;
-  else if (screen === 'add') body = <><P heading>{editing ? t('edit'):t('addTo',{ folder:title })}</P>
+  else if (screen === 'add') body = <><P heading>{editing ? t('edit'):t('addTo',{ folder:title })}</P>{waitingCards}
     {/* Which folder: asked on every add and change, starting from the neutral one (findings 1, 7). */}
     <P section>{t('whichFolder')}</P>
     {shownFolders.map(f => <Button quiet key={f.id} checked={draft.folder === f.id} title={`${draft.folder === f.id ? '✓':'○'} ${folderName(f.id)}`} onPress={() => { setFolder(f.id); setDraft(d => ({...d,folder:f.id,checklist:null})); }} />)}
-    {!editing && <View style={styles.row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={styles.flex}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { setPicked([]); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
+    {!editing && <View style={row}>{(['photo','file','note'] as const).map(kind => <View key={kind} style={cell}><Button id={`kmp-kind-${kind}`} title={t(kind)} checked={draft.kind===kind} onPress={() => { leavePicked(true); setDraft(d => ({...d,kind,bytes:null,filename:null,mime:null})); }} /></View>)}</View>}
     {draft.kind !== 'note' && <>{!editing && draft.kind === 'photo' && btn('takePhoto', doRun(snap, 'workingCamera'))}
       {!editing && btn(draft.kind === 'photo' ? 'pickPhoto':'pick', doRun(() => pick(false), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}
       {editing && btn('replaceFile', doRun(() => pick(true), draft.kind === 'photo' ? 'workingPhotos' : 'workingFile'))}{editing && replacement && <P muted>{t('replaceKept')}</P>}
@@ -457,7 +581,7 @@ export default function App() {
     {ent.plus ? <Field label={t('tags')} value={tagInput} onChange={setTagInput} />
       : <Button quiet title={t('tagsLocked')} onPress={() => { void flushFields().then(() => { setPlusBack('add'); navigate('plus'); }); }} disabled={busy} />}
     <P muted>{t('addingDate')}</P>
-    {btn('cancel', () => { setDraft(blankDraft(folder)); setPicked([]); setReplacement(null); navigate(editing ? 'detail' : 'folder'); },true)}</>;
+    {btn('cancel', () => { setDraft(blankDraft(folder)); leavePicked(); setReplacement(null); navigate(editing ? 'detail' : 'folder'); },true)}</>;
   else if (screen === 'detail' && item) body = <><P muted>{title}</P><P heading>{item.title}</P><Card>
     <P>{t('happened')}: {displayDay(item.happenedOn)} {item.happenedOn ? t('yourDate'):''}</P><P>{t('saved')}: {displayDate(item.savedOn)}</P>
     <P>{t('changed')}: {item.changedOn ? displayDate(item.changedOn):t('never')}</P></Card>
@@ -506,9 +630,11 @@ export default function App() {
     {btn('backUp', doRun(async () => { const data = vault.backup(await device.backupKey());
       await share(() => files.shareBytes(data, backupName(new Date()), 'application/octet-stream')); setBackupShared(true); }), false, nudge !== 'check')}
     <P muted>{t('backupCheckHint')}</P>{btn('backupCheck', doRun(async () => {
-      try { if (checkData) { await vault.checkBackup(checkData,await device.backupKey());setCheckData(null);setBackupFailed(false);setBackupShared(false);setNotice(t('backupDone')); } else setCheckData(await files.pickBackup()); }
+      try { await savedBackupTap({ held:checkData, pick:files.pickBackup, unlocked:() => vaultRef.current === vault, hold:setCheckData,
+        check:async data => { await vault.checkBackup(data,await device.backupKey());setBackupFailed(false);setBackupShared(false);setNotice(t('backupDone')); } }); }
       catch(e) { setBackupFailed(true);throw e; }
     }), false, nudge === 'check')}
+    {checkData !== null && <Card tone="gold" id="kmp-backup-chosen"><P>{t('backupChosen')}</P></Card>}
     <Card><P>{t('recovery')}</P><P muted>{t('confirmed')}</P>{btn('renewWords', () => { setCurrentCode(''); navigate('renew'); })}</Card><P heading>{t('newPhone')}</P><P>{t('restoreHint')}</P><P muted>{t('loss')}</P>
     {btn('restore', () => {setRestoreData(null);setWordInput('');navigate('restore');})}<P muted>{t('restoreSafety')}</P></>;
   else if (screen === 'settings') body = <><P heading>{t('settings')}</P><P muted>{t('noAnalytics')}</P>
@@ -547,6 +673,8 @@ export default function App() {
     {btn('eraseNow', doRun(async () => {
       await device.eraseAll(currentCodeNow());
       vaultRef.current?.lock(); vaultRef.current = undefined; setVault(undefined); setCurrentCode(''); setBiometric(false); setHeard(null); setSample(false);
+      form.current = null; wordsAside.current = '';
+      setPicked([]); setUnread([]); setStill(false); setUnstored(false); setFormStill(false); setReplacement(null); setDraft(blankDraft(DEFAULT_ADD_FOLDER));
       setRemovePref(DEFAULT_REMOVE_PREF); setBackupShared(false); resume.current = 'home'; navigate('first'); setNotice(t('erased'));
     }), false, false, true)}{btn('cancel', () => navigate('settings'), true)}</>;
   else if (screen === 'heard') body = <><P heading>{t('heardTitle')}</P><P muted>{t('heardOptional')}</P>
@@ -561,7 +689,7 @@ export default function App() {
   else if (screen === 'custom') body = <><P heading>{t('makeOwn')}</P><Field label={t('folderName')} value={newFolder} onChange={setNewFolder} />
     {btn('createFolder',doRun(async () => { const id = await vault.addFolder(newFolderNow().trim(),ent.plus);setFolder(id);setNewFolder('');navigate('folder'); }), false, true)}</>;
   else if (screen === 'plus') { const page = plusPage(ent.plus);
-    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
+    body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{plusBack === 'add' && overCard}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
     {!ent.plus && <><P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
     <Card><P>{t('unlimited')}</P></Card><Card><P>{t('plusFolders')}</P></Card><Card><P>{t('plusTags')}</P></Card><Card><P>{t('plusLines')}</P></Card><Card><P>{t('selectedPdf')}</P></Card></>}
     {/* A member is never asked to pay again (finding 6); the price, Restore, Terms · Privacy once, Not now last (finding 12). */}
@@ -570,7 +698,7 @@ export default function App() {
     {productsState === 'missing' && <Card tone="gold"><P>{t('storeMissing', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
     {productsState === 'failed' && <Card tone="gold"><P>{t('storeFailed', { store: storeName })}</P><Button title={t('retry')} onPress={loadProducts} disabled={busy} /></Card>}
     {products.map(p => <Card key={p.id}><P heading>{t('lifetimePrice',{price:p.price})}</P>
-        <P muted>{t('lifetimeTerms')}</P><Button id="kmp-buy" primary title={t('buyLifetime',{price:p.price})} disabled={busy||billing.mode==='mock'} onPress={doRun(() => buy(p))} /></Card>)}
+        <P muted>{t('lifetimeTerms')}</P></Card>)}
     <P muted>{t('storeConfirm')}</P></>}
     {page.restore && btn('restorePurchases',doRun(restorePlus))}{note}
     {/* Android only (Google Play's reviewer); on iOS and the web ReviewCode renders nothing and has no code in the bundle. */}
@@ -581,7 +709,9 @@ export default function App() {
   // The screen's main button stays in view at the bottom (finding 7: "Save passcode" was below the fold;
   // finding 3: a refused date showed far above Save).
   let footer: React.ReactNode = null;
-  if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
+  // At the largest text these were six screens down, so a new person met a page with no way on.
+  if (ready && screen === 'first' && large) footer = starts;
+  else if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
     if (!/^\d{6}$/.test(codeNow()) || codeNow() !== codeAgainNow()) throw Error('PASSCODE_INVALID');
     if (biometric && !(await device.biometricCheck(t('useBio')))) throw Error('BIOMETRIC_FAILED');
     setWordsMode('setup'); setWords(phrase(device.random)); navigate('phrase');
@@ -589,9 +719,16 @@ export default function App() {
   else if (ready && screen === 'add' && vault) footer = <>{!!error && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{dateErrorBySave}
     {confirm === 'edit' ? <Card><P>{t('confirmEdit')}</P>{btn('yesSave', doRun(saveDraft, 'workingSave'))}{btn('keep', () => setConfirm(null),true)}</Card> :
       <Button primary id="kmp-save" title={editing ? t('saveChanges'):t('saveTo',{folder:title})} disabled={busy} onPress={editing ? () => setConfirm('edit'):doRun(saveDraft, 'workingSave')} />}</>;
+  // Buy sits here too: at the largest text it was screens below the fold. Its words stop growing where a heading's do,
+  // so the bar never fills a small phone. A member never sees it (finding 6).
+  else if (ready && screen === 'plus' && plusPage(ent.plus).plans && lifetime) { const p = lifetime;
+    footer = <Button capped id="kmp-buy" primary title={t('buyLifetime',{price:p.price})} disabled={busy||billing.mode==='mock'} onPress={doRun(() => buy(p))} />; }
   return <Theme.Provider value={palette}><LangContext.Provider value={lang}><SafeAreaView style={[styles.container,{backgroundColor:palette.bg}]}>
-    <KeyboardAvoidingView style={styles.flex} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-    <ScrollView key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+    {/* Android draws edge to edge: the system neither keeps the status bar icons readable on the app's
+        background nor lifts the Save bar above the keyboard, so the app does both (24 Dec 2026). */}
+    {Platform.OS === 'android' && <StatusBar barStyle="auto" />}
+    <KeyboardAvoidingView style={styles.flex} behavior="padding">
+    <ScrollView ref={scroller} key={screen} testID={ready ? `kmp-screen-${screen}` : 'kmp-screen-loading'} contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
       {ready && !['first','home','lock','heard'].includes(screen) && <Button quiet id="kmp-back" title={['folder','backup','settings','custom'].includes(screen) || (screen === 'plus' && plusBack !== 'add')?t('backHome'):['add','detail','pdf'].includes(screen)&&backTitle?t('backTo',{folder:backTitle}):t('back')} onPress={back} disabled={busy} />}
       {!!error && screen !== 'add' && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{backupFailed && <Card tone="red"><P id="kmp-backup-failed">{t('backupFailed')}</P></Card>}
       {!!notice && <Card tone="ok"><P id="kmp-notice">{notice}</P></Card>}{body}
@@ -601,7 +738,7 @@ export default function App() {
     {/* "Working…" floats over the top of the screen instead of pushing it down as she taps (finding 16). */}
     {busy && <View pointerEvents="none" style={[styles.busy,{ top:insets.top + 8 }]}><View style={[styles.busyPill,{ backgroundColor:palette.card, borderColor:palette.line }]}><P muted id="kmp-busy">{t(busyLabel)}</P></View></View>}
     {vault && ['home','backup','settings'].includes(screen) && <View testID="kmp-tabs" style={[styles.tabs,{backgroundColor:palette.card}]}>
-      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
+      {(['home','backup','settings'] as const).map(tab => <View key={tab} style={styles.flex}><Button quiet fixed id={`kmp-tab-${tab}`} checked={screen===tab} title={t(tab==='home'?'folders':tab)} onPress={() => navigate(tab)} disabled={busy} /></View>)}
     </View>}
   </SafeAreaView></LangContext.Provider></Theme.Provider>;
 }
@@ -624,12 +761,12 @@ const isPicture = (i: Item) => !!i.bytes && (i.kind === 'photo' || !!i.mime?.sta
 function BigButton({ glyph, title, sub, go, tag, dashed, disabled, onPress, id }: {
   id?: string; glyph: GlyphName; title: string; sub: string; go: string; tag?: string; dashed?: boolean; disabled?: boolean; onPress: () => void;
 }) {
-  const c = React.useContext(Theme), lang = React.useContext(LangContext), tp = textProps(lang);
+  const c = React.useContext(Theme), lang = React.useContext(LangContext), large = useLargeText(), line = useLine();
   return <Pressable testID={id} accessibilityRole="button" accessibilityLabel={`${title}. ${sub}`} disabled={disabled} onPress={onPress}
-    style={({ pressed }) => [styles.big, { backgroundColor:c.card, borderColor: dashed ? c.muted : c.ok, borderStyle: dashed ? 'dashed' : 'solid', opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
+    style={({ pressed }) => [styles.big, large && styles.bigStacked, { backgroundColor:c.card, borderColor: dashed ? c.muted : c.ok, borderStyle: dashed ? 'dashed' : 'solid', opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <Glyph name={glyph} size={44} />
-    <View style={styles.flex}><Text {...tp} style={{ color:c.fg, fontSize:16, lineHeight:22, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Text>
-      <Text {...tp} style={{ color:c.muted, fontSize:13, lineHeight:18, fontFamily:bodyFont(lang) }}>{sub}</Text></View>
+    <View style={large ? undefined : styles.flex}><Words style={{ color:c.fg, fontSize:16, lineHeight:line(22), fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11 }}>{tag}</Text>}</Words>
+      <Words style={{ color:c.muted, fontSize:13, lineHeight:line(18), fontFamily:bodyFont(lang) }}>{sub}</Words></View>
     <Text style={{ color:c.ok, fontSize:15, fontWeight:'600', fontFamily:bodyFont(lang, true) }}>{go}</Text>
   </Pressable>;
 }
@@ -637,12 +774,12 @@ function BigButton({ glyph, title, sub, go, tag, dashed, disabled, onPress, id }
 function TickRow({ title, sub, done, add, tag, first, disabled, onPress, id }: {
   id?: string; title: string; first?: boolean; sub?: string; done?: boolean; add?: boolean; tag?: string; disabled?: boolean; onPress: () => void;
 }) {
-  const c = React.useContext(Theme), lang = React.useContext(LangContext), tp = textProps(lang);
+  const c = React.useContext(Theme), lang = React.useContext(LangContext), line = useLine();
   return <Pressable testID={id} accessibilityRole={add ? 'button' : 'checkbox'} accessibilityState={{ checked: add ? undefined : !!done, disabled }} accessibilityLabel={title}
     disabled={disabled} onPress={onPress} style={({ pressed }) => [styles.tickRow, { borderTopColor:c.line, borderTopWidth: first ? 0 : 1, opacity: disabled ? .5 : pressed ? .7 : 1 }]}>
     <View style={[styles.box, { borderColor: add || done ? c.ok : c.muted, borderStyle: add ? 'dashed' : 'solid', backgroundColor: done ? c.ok : 'transparent' }]}>
-      <Text style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:18 }}>{done ? '✓' : add ? '+' : ''}</Text></View>
-    <View style={styles.flex}><Text {...tp} style={{ color: add ? c.ok : c.fg, fontSize:15, lineHeight:20, fontWeight: add ? '600' : '400', fontFamily:bodyFont(lang, !!add) }}>{add ? title.replace(/^\+\s*/, '') : title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11, fontWeight:'600' }}>{tag}</Text>}</Text>
-      {sub && <Text {...tp} style={{ color:c.muted, fontSize:12, lineHeight:16, fontFamily:bodyFont(lang) }}>{sub}</Text>}</View>
+      <Text allowFontScaling={false} style={{ color: done ? c.card : c.ok, fontSize:15, fontWeight:'700', lineHeight:line(18) }}>{done ? '✓' : add ? '+' : ''}</Text></View>
+    <View style={styles.flex}><Words style={{ color: add ? c.ok : c.fg, fontSize:15, lineHeight:line(20), fontWeight: add ? '600' : '400', fontFamily:bodyFont(lang, !!add) }}>{add ? title.replace(/^\+\s*/, '') : title}{tag ? '  ' : ''}{tag && <Text style={{ color:c.gold, fontSize:11, fontWeight:'600' }}>{tag}</Text>}</Words>
+      {sub && <Words style={{ color:c.muted, fontSize:12, lineHeight:line(16), fontFamily:bodyFont(lang) }}>{sub}</Words>}</View>
   </Pressable>;
 }

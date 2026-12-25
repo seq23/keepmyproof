@@ -121,6 +121,22 @@ const checks={
     if (bad.length) throw Error(`FACTS_GATE ${bad.length}:\n${bad.slice(0, 20).join('\n')}`);
     console.log(`  ${states.length} state pages, ${pages.length} pages checked`);
   },
+  'rival-price-age':async()=>{
+    // Every rival price the site prints was read on the rival's own page (site/lib/rival-prices.mjs).
+    // Age alone only warns: the build drops an old figure from headlines itself, so main never goes red by the calendar.
+    const { rivalPriceReport } = await import('../site/lib/rival-prices.mjs');
+    const { TENANT_LANDINGS } = await import('../site/landings-tenant.mjs');
+    const { renderAll, loadFacts, buildDay } = await import('../site/build.mjs');
+    const { SITE } = await import('../site/config.mjs');
+    const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
+    const today = buildDay();
+    const { files, pages } = renderAll({ ...loadFacts(), today });
+    const byPath = new Map(pages.map((p) => [p.path, files[p.file]]));
+    const { errors, warnings } = rivalPriceReport({ compare: json('site/data/compare.json'), plans: json('site/data/alternative-plans.json'), landings: TENANT_LANDINGS },
+      { today, page: (path) => byPath.get(path), ourPrices: Object.values(SITE.prices) });
+    for (const w of warnings) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : '  WARN '}RIVAL_PRICE_AGE ${w}`);
+    if (errors.length) throw Error(`RIVAL_PRICE_STALE ${errors.length}:\n${errors.join('\n')}`);
+  },
   'preview-screens':()=>{
     // Every app screen has a screenshot step in the simulator preview (docs/preview.md), or a stated reason.
     const problems=drift(readFileSync(APP,'utf8'),readFileSync(FLOW,'utf8'));

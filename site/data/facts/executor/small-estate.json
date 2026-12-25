@@ -642,37 +642,48 @@
         {
           "claim_en": "Nevada's small estate affidavit requires that at least 40 days have passed since the death.",
           "claim_es": "En Nevada, la declaración jurada de herencia pequeña exige que hayan pasado al menos 40 días desde la muerte.",
-          "source_url": "https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
+          "source_url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/entitlement",
           "source_name": "Nevada Courts Self-Help Center",
           "quote": "At least 40 days have passed since the person died.",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "In Nevada, a surviving spouse can use the affidavit for estates under $150,000; other relatives can use it for estates under $25,000, not counting vehicles.",
           "claim_es": "En Nevada, el cónyuge sobreviviente puede usar la declaración jurada para herencias de menos de $150,000; otros familiares, para herencias de menos de $25,000, sin contar vehículos.",
-          "source_url": "https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
+          "source_url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/entitlement",
           "source_name": "Nevada Courts Self-Help Center",
           "quote": "A surviving spouse can use this process if the value of the estate is less than $150,000, and other relatives can use this process if the value of the estate is less than $25,000 (value of vehicles is not included).",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "In Nevada, if relatives have higher priority than you, you must notify them at least 14 days before signing the affidavit.",
           "claim_es": "En Nevada, si hay familiares con más prioridad que usted, debe avisarles al menos 14 días antes de firmar la declaración jurada.",
-          "source_url": "https://selfhelp.nvcourts.gov/pro/small-estates/entitlement",
+          "source_url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/entitlement",
           "source_name": "Nevada Courts Self-Help Center",
           "quote": "you must give notice of your intention to those relatives with higher priority at least 14 days before signing the form",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "Nevada's \"set aside\" is a simplified probate process for estates under $150,000 when a court order is needed, usually because there is a house or land.",
           "claim_es": "En Nevada, el \"set aside\" es un proceso sucesorio simplificado para herencias de menos de $150,000 cuando se necesita una orden judicial, normalmente porque hay una casa o terreno.",
-          "source_url": "https://selfhelp.nvcourts.gov/pro/small-estates",
+          "source_url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/set-aside",
           "source_name": "Nevada Courts Self-Help Center",
           "quote": "is a simplified probate process where the estate value is less than $150,000, but a court order is needed to transfer assets (usually because there is a house or land)",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         }
       ],
-      "official_links": []
+      "official_links": [
+        {
+          "label_en": "Nevada Courts Self-Help Center: Affidavit of Entitlement",
+          "label_es": "Nevada Courts Self-Help Center: Affidavit of Entitlement",
+          "url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/entitlement"
+        },
+        {
+          "label_en": "Nevada Courts Self-Help Center: Set Aside",
+          "label_es": "Nevada Courts Self-Help Center: Set Aside",
+          "url": "https://selfhelp.nvcourts.gov/self-help/probate/small-estates/set-aside"
+        }
+      ]
     },
     "NJ": {
       "facts": [
@@ -772,12 +783,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Ohio, a person other than the spouse who paid, or agreed in writing to pay, the funeral and burial costs may apply for a summary release from administration.",
-          "claim_es": "En Ohio, una persona que no es el cónyuge y que pagó, o se comprometió por escrito a pagar, el funeral y el entierro puede pedir una liberación sumaria de administración.",
+          "claim_en": "In Ohio, a person other than the spouse who paid, or agreed in writing to pay, the funeral and burial costs may apply for a summary release from administration if the assets are worth no more than $5,000 or the funeral and burial costs, whichever is less.",
+          "claim_es": "En Ohio, una persona que no es el cónyuge y que pagó, o se comprometió por escrito a pagar, el funeral y el entierro puede pedir una liberación sumaria de administración si los bienes no valen más de $5,000 o del costo del funeral y el entierro, lo que sea menor.",
           "source_url": "https://probate.franklincountyohio.gov/Departments/Estates-Small",
           "source_name": "Franklin County Probate Court (Ohio)",
-          "quote": "A person who is not the surviving spouse of the decedent who has paid or is obligated in writing to pay the decedent's funeral and burial expenses may apply for an order granting summary release from",
-          "checked": "2026-11-02"
+          "quote": "may apply for an order granting summary release from administration if the value of the assets does not exceed the lesser of $5,000 or the amount of the decedent's funeral and burial expenses",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "In Franklin County, Ohio, court costs for a summary release from administration are listed at $105.00.",

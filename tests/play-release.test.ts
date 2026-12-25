@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
-import { codeProblems, releaseNotes, preparedTrack, sentTrack, listingChanges, shotsDiffer, HIGHEST_BUILT, run, sendStops, shotUploadUrl, playCaller, PACKAGE } from '../scripts/store/play-release.mjs';
+import { codeProblems, releaseNotes, notesFor, builtVersion, preparedTrack, sentTrack, listingChanges, shotsDiffer, HIGHEST_BUILT, run, sendStops, shotUploadUrl, playCaller, PACKAGE } from '../scripts/store/play-release.mjs';
 import { knownHere } from '../scripts/release-gate.mjs';
 import play from '../store/google-play.json';
 
@@ -42,19 +42,22 @@ test('release notes: every language present, none over Play\'s 500 characters, a
 test('prepare keeps what production serves and adds one draft; send needs that draft and makes it the one completed release', () => {
   const prod = live()[0];
   const notes = [{ language: 'en-US', text: 'x' }];
-  const prepared = preparedTrack(prod, '6', notes);
+  const prepared = preparedTrack(prod, '6', notes, '1.0.2');
   assert.deepEqual(prepared.releases.map(r => [r.versionCodes, r.status]), [[['4'], 'completed'], [['6'], 'draft']]);
-  assert.equal(prepared.releases[1].name, '1.0 (6)');
+  assert.equal(prepared.releases[1].name, '1.0.2 (6)');
   // An older draft is replaced, never kept beside the new one.
   const stale = { ...prod, releases: [...prod.releases, { versionCodes: ['5'], status: 'draft' }] };
-  assert.deepEqual(preparedTrack(stale, '6', notes).releases.map(r => r.status), ['completed', 'draft']);
-  const sent = sentTrack(prepared, '6');
+  assert.deepEqual(preparedTrack(stale, '6', notes, '1.0.2').releases.map(r => r.status), ['completed', 'draft']);
+  const sent = sentTrack(prepared, '6', notes, '1.0.2');
   assert.deepEqual(sent.releases.map(r => [r.versionCodes, r.status]), [[['6'], 'completed']]);
   assert.deepEqual(sent.releases[0].releaseNotes, notes);
-  assert.throws(() => sentTrack(prod, '6'), /NO_PRODUCTION_DRAFT/);
-  assert.throws(() => sentTrack(prepared, '7'), /NO_PRODUCTION_DRAFT/);
+  assert.throws(() => sentTrack(prod, '6', notes, '1.0.2'), /NO_PRODUCTION_DRAFT/);
+  assert.throws(() => sentTrack(prepared, '7', notes, '1.0.2'), /NO_PRODUCTION_DRAFT/);
   // Already completed (sent once) is not a draft: send refuses to resend it.
-  assert.throws(() => sentTrack({ releases: [{ versionCodes: ['6'], status: 'completed' }] }, '6'), /NO_PRODUCTION_DRAFT/);
+  assert.throws(() => sentTrack({ releases: [{ versionCodes: ['6'], status: 'completed' }] }, '6', notes, '1.0.2'), /NO_PRODUCTION_DRAFT/);
+  // A draft prepared before the notes or the version changed is refused, not sent.
+  assert.throws(() => sentTrack(prepared, '6', [{ language: 'en-US', text: 'new words' }], '1.0.2'), /STALE_DRAFT[\s\S]*en-US notes differ/);
+  assert.throws(() => sentTrack(prepared, '6', notes, '1.0.3'), /STALE_DRAFT[\s\S]*named "1\.0\.2 \(6\)", not "1\.0\.3 \(6\)"/);
 });
 
 test('listing changes: only fields that differ, and a language Play does not list yet is added whole', () => {
@@ -115,13 +118,41 @@ const shotHashes = Object.fromEntries(LOCS.map(l => [l, shotBytes[l]!.map(b => c
 const files = { wanted: play.listings, notes: JSON.parse(readFileSync(new URL('../store/play-release-notes.json', import.meta.url), 'utf8')),
   shotBytes, shotHashes, contactEmail: 'support@keepmyproof.com' };
 const clear = async () => [];
+const version = () => files.notes.version as string;   // the build and the notes belong together
 const quiet = { log: () => {} };
 const writes = (calls: Call[]) => calls.filter(([m, p, , o]) => m !== 'GET' && !(m === 'POST' && p === '' && !o?.url) && !(m === 'DELETE' && /^\/\d+$/.test(p)));
+
+test('notes written for another version, or for none, stop prepare and send before Play is touched', async () => {
+  for (const mode of ['prepare', 'send']) for (const [notes, built] of [[{ ...files.notes, version: '1.0.1' }, '1.0.2'], [files.notes, '9.9.9'], [{ ...files.notes, version: undefined }, '1.0.2']] as const) {
+    const p = fakePlay();
+    await assert.rejects(run(mode, '6', { call: p.call, files: { ...files, notes }, version: () => built, gate: clear, ...quiet }), /NOTES_VERSION/);
+    assert.deepEqual(p.calls, [], `${mode}: Play was called`);
+  }
+  assert.throws(() => notesFor({ ...files.notes, version: undefined }, ''), /NOTES_VERSION/);
+  const p = fakePlay();
+  await run('prepare', '6', { call: p.call, files, version, ...quiet });
+  assert.equal(p.store.tracks[0].releases.at(-1).name, `${files.notes.version} (6)`);
+});
+
+test('the version comes from the build that put this code on Play, never from the checkout; an unknown build is a stop', () => {
+  const proof = (n: number) => `OUTPUT play internal track: ${PACKAGE} versionCode ${n} is a draft release (no other track holds it).`;
+  const logs: Record<string, string> = { 3: proof(12), 2: proof(11), 1: proof(1) };
+  const versions: Record<string, string> = { c: "version: '1.0.3'", b: "version: '1.0.2'", a: 'none' };
+  const gh = (args: string[]) => {
+    if (args[1]!.includes('/runs?')) return JSON.stringify({ workflow_runs: [{ id: 4, head_sha: 'd' }, { id: 3, head_sha: 'c' }, { id: 2, head_sha: 'b' }, { id: 1, head_sha: 'a' }] });
+    if (args[0] === 'run') { const l = logs[args[2]!]; if (!l) throw Error('HTTP 410'); return l; }
+    return versions[/ref=(\w)$/.exec(args.at(-1)!)![1]!]!;
+  };
+  assert.equal(builtVersion('12', gh), '1.0.3');
+  assert.equal(builtVersion('11', gh), '1.0.2');
+  assert.throws(() => builtVersion('1', gh), /BUILD_VERSION\] app\.config\.ts at a/);
+  assert.throws(() => builtVersion('13', gh), /BUILD_VERSION\] no green Android build[\s\S]*4 runs looked at, 1 logs unreadable/);
+});
 
 test('send runs the release gate first: any stop it raises opens no edit and sends nothing', async () => {
   for (const code of ['DEVICE_RELEASE_GATE_PENDING', 'PRICE_RECHECK_PENDING', 'LEGAL_URLS_UNREACHABLE', 'SUPPORT_ADDRESS_NOT_ON_DOMAIN']) {
     const p = fakePlay(), lines: string[] = [];
-    const exit = await run('send', '6', { call: p.call, files, gate: async () => [{ code, why: 'x' }], log: l => lines.push(l) });
+    const exit = await run('send', '6', { call: p.call, files, version, gate: async () => [{ code, why: 'x' }], log: l => lines.push(l) });
     assert.equal(exit, 2, code);
     assert.deepEqual(p.calls, [], `${code}: Play was called`);
     assert.match(lines.join('\n'), new RegExp(`NAMED STOP \\[${code}\\][\\s\\S]*nothing was sent to Play`));
@@ -134,24 +165,24 @@ test('send runs the release gate first: any stop it raises opens no edit and sen
 
 test('send with Play unreachable commits nothing and says so; a failure mid-send deletes the edit', async () => {
   const down = fakePlay({ failOn: () => true });
-  await assert.rejects(run('send', '6', { call: down.call, files, gate: clear, ...quiet }), /HTTP 503[\s\S]*nothing was committed to Play/);
+  await assert.rejects(run('send', '6', { call: down.call, files, version, gate: clear, ...quiet }), /HTTP 503[\s\S]*nothing was committed to Play/);
   assert.ok(!down.calls.some(([, p]) => p.endsWith(':commit')));
   const p = fakePlay();
-  await run('prepare', '6', { call: p.call, files, ...quiet });
+  await run('prepare', '6', { call: p.call, files, version, ...quiet });
   const mid = fakePlay({ failOn: ([m, p]) => m === 'POST' && p.includes('uploadType=media') });
   Object.assign(mid.store, structuredClone(p.store));
   const before = structuredClone(mid.store);
-  await assert.rejects(run('send', '6', { call: mid.call, files, gate: clear, ...quiet }), /nothing was committed to Play/);
+  await assert.rejects(run('send', '6', { call: mid.call, files, version, gate: clear, ...quiet }), /nothing was committed to Play/);
   assert.deepEqual(mid.store, before, 'Play changed although the send failed');
   assert.deepEqual(Object.keys(mid.edits), [], 'the edit was left open');
 });
 
 test('prepare then send: listing, contact email, screenshots (uploadType=media) and the release all land and read back', async () => {
   const p = fakePlay(), lines: string[] = [];
-  assert.equal(await run('prepare', '6', { call: p.call, files, log: l => lines.push(l) }), 0);
+  assert.equal(await run('prepare', '6', { call: p.call, files, version, log: l => lines.push(l) }), 0);
   assert.deepEqual(p.store.tracks[0].releases.map((r: any) => [r.versionCodes[0], r.status]), [['4', 'completed'], ['6', 'draft']]);
   assert.equal(p.store.details.contactEmail, 'old@example.invalid', 'prepare changed the listing');
-  assert.equal(await run('send', '6', { call: p.call, files, gate: clear, log: l => lines.push(l) }), 0, lines.join('\n'));
+  assert.equal(await run('send', '6', { call: p.call, files, version, gate: clear, log: l => lines.push(l) }), 0, lines.join('\n'));
   assert.deepEqual(p.store.tracks[0].releases.map((r: any) => [r.versionCodes[0], r.status]), [['6', 'completed']]);
   assert.equal(p.store.details.contactEmail, 'support@keepmyproof.com');
   assert.deepEqual(listingChanges(p.store.listings, play.listings), []);
@@ -164,21 +195,21 @@ test('prepare then send: listing, contact email, screenshots (uploadType=media) 
   // Sending again: production already serves 6, so it is refused and nothing is written.
   const again = fakePlay(); Object.assign(again.store, structuredClone(p.store));
   const said: string[] = [];
-  assert.equal(await run('send', '6', { call: again.call, files, gate: clear, log: l => said.push(l) }), 2);
+  assert.equal(await run('send', '6', { call: again.call, files, version, gate: clear, log: l => said.push(l) }), 2);
   assert.match(said.join('\n'), /CODE_REFUSED\] production already serves versionCode 6/);
   assert.deepEqual(writes(again.calls), []);
   // A draft that is missing (prepare never ran) refuses too, and the edit is deleted.
   const bare = fakePlay();
-  await assert.rejects(run('send', '6', { call: bare.call, files, gate: clear, ...quiet }), /NO_PRODUCTION_DRAFT[\s\S]*nothing was committed/);
+  await assert.rejects(run('send', '6', { call: bare.call, files, version, gate: clear, ...quiet }), /NO_PRODUCTION_DRAFT[\s\S]*nothing was committed/);
   assert.deepEqual(writes(bare.calls), []); assert.deepEqual(Object.keys(bare.edits), []);
 });
 
 test('a commit Play does not keep is a NAMED STOP, never done; status writes nothing', async () => {
   const p = fakePlay();
-  await run('prepare', '6', { call: p.call, files, ...quiet });
+  await run('prepare', '6', { call: p.call, files, version, ...quiet });
   const lost = fakePlay({ dropOnCommit: true }); Object.assign(lost.store, structuredClone(p.store));
   const lines: string[] = [];
-  assert.equal(await run('send', '6', { call: lost.call, files, gate: clear, log: l => lines.push(l) }), 2);
+  assert.equal(await run('send', '6', { call: lost.call, files, version, gate: clear, log: l => lines.push(l) }), 2);
   const out = lines.join('\n');
   assert.match(out, /NOT_ON_PLAY\] versionCode 6 reads back as draft, not completed/);
   assert.match(out, /NOT_ON_PLAY\] contact email reads back as old@example\.invalid/);

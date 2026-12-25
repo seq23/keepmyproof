@@ -163,3 +163,36 @@ test('what Apple reads names the version the build ships, and no other (review o
     assert.deepEqual([...new Set(named)], [version], `${f} names only ${version}`);
   }
 });
+
+test("iPhone What's New is written for the version the build ships, in all four listing languages", () => {
+  const version = /version:\s*'([0-9.]+)'/.exec(read('app.config.ts'))?.[1];
+  const notes = JSON.parse(read('store/app-store-release-notes.json'));
+  assert.equal(notes.version, version, `store/app-store-release-notes.json is written for ${notes.version}, the build ships ${version}`);
+  for (const locale of ['en-US', 'es-MX', 'zh-Hans', 'ko']) {
+    const text = String(notes[locale] ?? '').trim();
+    assert.ok(text.length > 0 && text.length <= 4000, `${locale}: ${text.length} characters`);
+  }
+});
+
+test("Google Play What's New is written for the version the build ships", () => {
+  const version = /version:\s*'([0-9.]+)'/.exec(read('app.config.ts'))?.[1];
+  const notes = JSON.parse(read('store/play-release-notes.json'));
+  assert.ok(version, 'app.config.ts names a version');
+  assert.equal(notes.version, version, `store/play-release-notes.json is written for ${notes.version}, the build ships ${version}`);
+});
+
+/** The listing text of one language as people read it: the top of store/<lang>.md, or the Google Play full text. */
+const priceProblems = (texts: Record<string, string>, usd = String(SITE.prices.lifetimeUSD)) =>
+  Object.entries(texts).filter(([, s]) => !new RegExp(`\\$${usd.replace('.', '\\.')}(?!\\d)`).test(s)).map(([f]) => f);
+
+test('the one-time price is in every store listing, in all four languages and on both stores', () => {
+  const texts: Record<string, string> = { 'store/es-MX.live.json': JSON.parse(read('store/es-MX.live.json')).description };
+  for (const lang of LANGS) {
+    texts[`store/${lang}.md`] = read(`store/${lang}.md`).split(/^## /m)[0]!;
+    texts[`google-play.json ${lang}`] = (play.listings as Record<string, { full: string }>)[lang]!.full;
+  }
+  assert.equal(Object.keys(texts).length, LANGS.length * 2 + 1);
+  assert.deepEqual(priceProblems(texts), [], 'these listings no longer state the price the site and the app charge');
+  // It can fail: a listing without the price, or with another one, is named.
+  assert.deepEqual(priceProblems({ ...texts, 'store/ko.md': texts['store/ko.md']!.replaceAll('$39.99', ''), 'store/zh.md': texts['store/zh.md']!.replaceAll('$39.99', '$49.99') }).sort(), ['store/ko.md', 'store/zh.md']);
+});

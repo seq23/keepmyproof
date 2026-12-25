@@ -142,10 +142,10 @@ export const strings = {
     "금고를 여는 중…"
   ],
   "firstTitle": [
-    "Keep your photos and papers private, in a vault on this device.",
-    "Guarde sus fotos y documentos en privado, en una bóveda en este dispositivo.",
-    "把您的照片和文件私密地保存在这台设备上的保险箱里。",
-    "사진과 서류를 이 기기의 금고에 비공개로 보관하세요."
+    "The deposit. The unpaid hours. Have your proof ready before anyone argues.",
+    "El depósito. Las horas sin pagar. Tenga su prueba lista antes de que alguien discuta.",
+    "押金。没付的工时。在有人争辩之前，先把证据准备好。",
+    "보증금. 못 받은 근무 시간. 누가 따지기 전에 증거를 준비해 두세요."
   ],
   "vaultTitle": [
     "Your private vault for photos and documents",
@@ -154,16 +154,16 @@ export const strings = {
     "사진과 서류를 위한 나만의 비공개 금고"
   ],
   "vaultLock": [
-    "Locked with your passcode or {bio}. Nothing you keep here shows up in your camera roll.",
-    "Protegida con su código o {bio}. Nada de lo que guarde aquí aparece en el carrete de fotos.",
-    "用密码或{bio}上锁。保存在这里的内容不会出现在相册中。",
-    "암호나 {bio}(으)로 잠겨요. 여기에 보관한 것은 사진 앱의 앨범에 나타나지 않아요."
+    "Locked with your passcode or {bio}. The vault locks a copy of each photo you add. The original stays in Photos until you delete it.",
+    "Protegida con su código o {bio}. La bóveda guarda bajo llave una copia de cada foto que agregue. El original sigue en Fotos hasta que usted lo elimine.",
+    "用密码或{bio}上锁。保险箱会锁住您添加的每张照片的副本。原图会一直留在“照片”中，直到您删除它。",
+    "암호나 {bio}(으)로 잠겨요. 금고는 추가한 사진마다 사본을 잠가 보관해요. 원본은 직접 삭제하기 전까지 사진 앱에 남아 있어요."
   ],
   "vaultLockAndroid": [
-    "Locked with your passcode or fingerprint. Nothing you keep here shows up in your photo gallery.",
-    "Protegida con su código o huella digital. Nada de lo que guarde aquí aparece en su galería de fotos.",
-    "用密码或指纹上锁。保存在这里的内容不会出现在相册中。",
-    "암호나 지문으로 잠겨요. 여기에 보관한 것은 사진 갤러리에 나타나지 않아요."
+    "Locked with your passcode or fingerprint. The vault locks a copy of each photo you add. The original stays in your Photos or Gallery app until you delete it there.",
+    "Protegida con su código o huella digital. La bóveda guarda bajo llave una copia de cada foto que agregue. El original sigue en su app Fotos o Galería hasta que usted lo elimine allí.",
+    "用密码或指纹上锁。保险箱会锁住您添加的每张照片的副本。原图会一直留在您的 Google 相册或图库应用中，直到您在那里删除它。",
+    "암호나 지문으로 잠겨요. 금고는 추가한 사진마다 사본을 잠가 보관해요. 원본은 그 앱에서 직접 삭제하기 전까지 사진 앱이나 갤러리에 남아 있어요."
   ],
   "lockVault": [
     "Private vault",
@@ -234,8 +234,8 @@ export const strings = {
   "stays": [
     "Stays on this device",
     "Se queda en este dispositivo",
-    "只保存在这台设备上",
-    "이 기기에만 저장"
+    "保存在这台设备上",
+    "이 기기에 저장"
   ],
   "local": [
     "Locked and scrambled. What's in your vault leaves only when you send it or back it up.",
@@ -250,16 +250,16 @@ export const strings = {
     "처음 25개 항목은 무료"
   ],
   "five": [
-    "All {n} folders included.",
-    "Incluye las {n} carpetas.",
-    "包含全部 {n} 个文件夹。",
-    "{n}개 폴더가 모두 포함돼요."
+    "All {n} folders, PDFs and backup included.",
+    "Incluye las {n} carpetas, los PDF y la copia de seguridad.",
+    "包含全部 {n} 个文件夹、PDF 和备份。",
+    "{n}개 폴더, PDF, 백업이 모두 포함돼요."
   ],
   "lawFirm": [
-    "KeepMyProof keeps your papers in order. It is not a law firm and does not give legal advice.",
-    "KeepMyProof mantiene sus documentos en orden. No es un bufete ni da asesoría legal.",
-    "KeepMyProof 帮您整理文件。它不是律师事务所，也不提供法律建议。",
-    "KeepMyProof는 서류 정리를 돕습니다. 법률 사무소가 아니며 법률 자문을 제공하지 않습니다."
+    "Not a law firm. Not legal advice.",
+    "No es un bufete ni da asesoría legal.",
+    "不是律师事务所，不提供法律建议。",
+    "법률 사무소가 아니며 법률 자문을 제공하지 않습니다."
   ],
   "step1": [
     "Step 1 of 4",
@@ -494,6 +494,12 @@ export const strings = {
     "Plan gratis: {n} de 25 documentos usados.",
     "免费版：已使用 {n}/25 项。",
     "무료 플랜: 25개 중 {n}개 사용."
+  ],
+  "homeOver": [
+    "Free plan: {n} items saved.",
+    "Plan gratis: {n} documentos guardados.",
+    "免费版：已保存 {n} 项。",
+    "무료 플랜: {n}개 저장됨."
   ],
   "plusCount": [
     "Plus is on · {n} items",
@@ -844,10 +850,10 @@ export const strings = {
     "원본 파일도 저장 ›"
   ],
   "plusPdf": [
-    "With Plus you can also choose a date range and add a cover page.",
-    "Con Plus también puede elegir un rango de fechas y añadir una portada.",
-    "使用 Plus，您还可以选择日期范围并添加封面。",
-    "Plus를 쓰면 기간을 고르고 표지도 넣을 수 있어요."
+    "Sending it to someone? Plus makes a PDF of just the dates you pick, with a cover page.",
+    "¿Se lo va a enviar a alguien? Plus hace un PDF solo con las fechas que usted elija, con portada.",
+    "要发给别人？Plus 可只用您选的日期生成 PDF，并带封面。",
+    "누군가에게 보내시나요? Plus는 고른 기간만 담아 표지까지 있는 PDF를 만들어요."
   ],
   "contents": [
     "Contents",
@@ -975,6 +981,12 @@ export const strings = {
     "✓ 您的备份已恢复，每个文件都已检查。",
     "✓ 백업을 복원했고 모든 파일을 확인했어요."
   ],
+  "backupChosen": [
+    "Backup chosen. Tap “Check the saved backup” again to check it.",
+    "Copia elegida. Toque «Comprobar la copia guardada» otra vez para comprobarla.",
+    "备份已选好。再点一次“检查已保存的备份”即可检查。",
+    "백업을 골랐어요. ‘저장한 백업 확인’을 다시 눌러 확인하세요."
+  ],
   "backupDone": [
     "✓ Backup checked.",
     "✓ Copia comprobada.",
@@ -982,16 +994,16 @@ export const strings = {
     "✓ 백업을 확인했어요."
   ],
   "limitTitle": [
-    "You've kept 25 items on the free plan",
-    "Ya guardó 25 documentos en el plan gratis",
-    "您在免费版中已保存 25 项",
-    "무료 플랜에서 25개 항목을 보관했어요"
+    "25 items kept. The next one could be the one you need.",
+    "25 documentos guardados. El próximo podría ser el que necesite.",
+    "已保存 25 项。下一项也许正是您需要的那一项。",
+    "25개 항목을 보관했어요. 다음 항목이 꼭 필요한 하나일 수 있어요."
   ],
   "plusTitle": [
-    "KeepMyProof Plus",
-    "KeepMyProof Plus",
-    "KeepMyProof Plus",
-    "KeepMyProof Plus"
+    "KeepMyProof Plus: keep every piece of proof",
+    "KeepMyProof Plus: guarde todas sus pruebas",
+    "KeepMyProof Plus：保存每一份证据",
+    "KeepMyProof Plus: 모든 증거를 빠짐없이 보관하세요"
   ],
   "keepsFree": [
     "Everything you've kept stays yours. Opening, PDFs, saving originals, backup and restore stay free, always.",
@@ -1000,28 +1012,28 @@ export const strings = {
     "보관한 모든 것은 계속 내 것이에요. 열기, PDF 만들기, 원본 저장, 백업과 복원은 언제나 무료예요."
   ],
   "plusLets": [
-    "Plus lets you keep adding:",
-    "Con Plus puede seguir añadiendo:",
-    "有了 Plus，您可以继续添加：",
-    "Plus로 계속 추가할 수 있어요:"
+    "In some states, a landlord who wrongly keeps your deposit can owe you up to 3 times the money, and you can still report unpaid overtime up to 3 years later. Keep every photo and pay stub with Plus:",
+    "En algunos estados, un arrendador que se queda con su depósito sin derecho puede deberle hasta 3 veces el dinero, y usted todavía puede denunciar horas extra sin pagar hasta 3 años después. Con Plus, guarde cada foto y cada talón de pago:",
+    "在有些州，房东无理扣下您的押金，最多可能要还您 3 倍的钱；加班费没付，最长 3 年内仍可投诉。用 Plus 保存每张照片和工资单：",
+    "일부 주에서는 집주인이 보증금을 부당하게 돌려주지 않으면 최대 3배를 물어줘야 할 수 있고, 못 받은 초과근무 수당은 최대 3년까지 신고할 수 있어요. Plus로 모든 사진과 급여 명세서를 보관하세요:"
   ],
   "unlimited": [
-    "Unlimited items",
-    "Documentos sin límite",
-    "不限数量的项目",
-    "무제한 항목"
+    "Unlimited items: every photo, receipt and pay stub",
+    "Documentos sin límite: cada foto, recibo y talón de pago",
+    "不限数量：每张照片、收据和工资单",
+    "무제한 항목: 모든 사진, 영수증, 급여 명세서"
   ],
   "plusFolders": [
-    "Your own folders",
-    "Sus propias carpetas",
-    "您自己的文件夹",
-    "나만의 폴더"
+    "Your own folders: one for each home, job or case",
+    "Sus propias carpetas: una para cada vivienda, trabajo o caso",
+    "您自己的文件夹：每处住所、每份工作、每件事各一个",
+    "나만의 폴더: 집, 직장, 사건마다 하나씩"
   ],
   "selectedPdf": [
-    "PDF of a date range, with a cover page",
-    "PDF de un rango de fechas, con portada",
-    "按日期范围生成 PDF，带封面",
-    "기간을 골라 만드는 PDF, 표지 포함"
+    "A PDF of just the dates you pick, with a cover page, ready to send",
+    "Un PDF solo con las fechas que elija, con portada, listo para enviar",
+    "只含您所选日期的 PDF，带封面，随时可发送",
+    "고른 기간만 담은 PDF, 표지까지 있어 바로 보낼 수 있어요"
   ],
   "lifetimePrice": [
     "{price} once",
@@ -1030,16 +1042,16 @@ export const strings = {
     "{price} 한 번 결제"
   ],
   "lifetimeTerms": [
-    "Lifetime. One payment, no renewal. Plus stays yours for life.",
-    "De por vida. Un solo pago, sin renovación. Plus es suyo de por vida.",
-    "终身版。一次付款，不会续订。Plus 终身归您所有。",
-    "평생 이용. 한 번 결제하고 갱신되지 않아요. Plus를 평생 쓸 수 있어요."
+    "Pay once, keep Plus for life. No subscription, no renewal.",
+    "Pague una vez y Plus es suyo de por vida. Sin suscripción ni renovación.",
+    "一次付款，Plus 终身归您所有。没有订阅，不会续订。",
+    "한 번 결제하면 Plus를 평생 쓸 수 있어요. 구독도 갱신도 없어요."
   ],
   "buyLifetime": [
-    "Buy lifetime for {price} ›",
-    "Comprar de por vida por {price} ›",
-    "以 {price} 购买终身版 ›",
-    "{price}에 평생 이용권 구매 ›"
+    "Keep everything for {price}, once ›",
+    "Guardar todo por {price}, una sola vez ›",
+    "一次性 {price}，全部保存 ›",
+    "{price} 한 번 결제로 모두 보관하기 ›"
   ],
   "notNow": [
     "Not now",
@@ -1419,6 +1431,60 @@ export const strings = {
     "已选择 {n} 张照片。每张都单独保存，并以拍摄日期命名。",
     "사진 {n}장을 골랐어요. 한 장씩 따로 저장되고, 찍은 날짜로 이름이 붙어요."
   ],
+  "stillHere": [
+    "{n} photos are still here, not saved yet. Press Save to keep them.",
+    "{n} fotos siguen aquí, sin guardar todavía. Pulse Guardar para conservarlas.",
+    "{n} 张照片还在这里，尚未保存。请按保存。",
+    "사진 {n}장이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "stillHereOne": [
+    "Your photo or file is still here, not saved yet. Press Save to keep it.",
+    "Su foto o archivo sigue aquí, sin guardar todavía. Pulse Guardar para conservarlo.",
+    "您的照片或文件还在这里，尚未保存。请按保存。",
+    "사진이나 파일이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "formBack": [
+    "What you entered is still here, not saved yet. Press Save to keep it.",
+    "Lo que escribió sigue aquí, sin guardar todavía. Pulse Guardar para conservarlo.",
+    "您填写的内容还在这里，尚未保存。请按保存。",
+    "입력하신 내용이 아직 저장되지 않은 채 여기 있어요. 저장을 눌러 보관하세요."
+  ],
+  "notStoredYet": [
+    "Not stored on this device yet: if the app closes before you save, choose them again.",
+    "Aún no está guardado en este dispositivo: si la app se cierra antes de guardar, elíjalos otra vez.",
+    "尚未存储在此设备上：如果应用在保存前关闭，请重新选择。",
+    "아직 이 기기에 저장되지 않았어요. 저장하기 전에 앱이 닫히면 다시 골라 주세요."
+  ],
+  "pickLost": [
+    "What you chose before could not be brought back. It is not saved. Choose it again.",
+    "No se pudo recuperar lo que eligió antes. No está guardado. Elíjalo otra vez.",
+    "您之前选择的内容无法找回。该内容未保存，请重新选择。",
+    "전에 고른 것을 다시 불러오지 못했어요. 저장되지 않았으니 다시 골라 주세요."
+  ],
+  "heldCheckFailed": [
+    "Couldn't check for photos you chose before. Lock the app and unlock it to try again.",
+    "No se pudo comprobar si había fotos elegidas antes. Bloquee la app y desbloquéela para intentarlo otra vez.",
+    "无法检查您之前选择的照片。请锁定应用后再解锁重试。",
+    "전에 고른 사진을 확인하지 못했어요. 앱을 잠갔다가 다시 잠금 해제해 주세요."
+  ],
+  "photosUnread": [
+    "Not added: {list}. Choose again; a file over 25 MB has to be made smaller first.",
+    "No se añadieron: {list}. Elíjalas otra vez; un archivo de más de 25 MB debe reducirse primero.",
+    "未添加：{list}。请重新选择；超过 25 MB 的文件需先缩小。",
+    "추가되지 않음: {list}. 다시 골라 주세요. 25MB가 넘는 파일은 먼저 줄여야 해요."
+  ],
+  "unreadPhoto": [
+    "photo {n}",
+    "foto {n}",
+    "第 {n} 张照片",
+    "{n}번째 사진"
+  ],
+  "overFree": [
+    "Keep all {n} with Plus. Free holds {limit} items and you have {have}, so these do not all fit. Not saved yet: all {n} wait here until you save or cancel. You can also choose fewer.",
+    "Guarde los {n} con Plus. La versión gratis guarda {limit} documentos y usted tiene {have}, así que no caben todos. Aún no se han guardado: los {n} esperan aquí hasta que guarde o cancele. También puede elegir menos.",
+    "用 Plus 可保存全部 {n} 项。免费版可存 {limit} 项，您已有 {have} 项，放不下全部。目前尚未保存：这 {n} 项会留在这里，直到您保存或取消。您也可以少选一些。",
+    "Plus로 {n}개를 모두 보관하세요. 무료는 {limit}개까지인데 {have}개가 있어 다 들어가지 않아요. 아직 저장되지 않았어요. 저장하거나 취소할 때까지 {n}개는 여기 남아요. 더 적게 골라도 돼요."
+  ],
   "photoTaken": [
     "Photo {date}",
     "Foto {date}",
@@ -1786,28 +1852,28 @@ export const strings = {
     "날짜가 적혀 있고 정리되어 있어 필요할 때 바로 공유할 수 있어요."
   ],
   "planFree": [
-    "Free forever for 25 items. Plus adds unlimited items, your own folders, tags and date-range PDFs.",
-    "Gratis para siempre hasta 25 documentos. Plus añade documentos sin límite, sus propias carpetas, etiquetas y PDF por fechas.",
-    "25 项以内永久免费。Plus 可添加不限数量的项目、您自己的文件夹、标签和按日期范围的 PDF。",
-    "25개 항목까지 평생 무료예요. Plus는 무제한 항목, 나만의 폴더, 태그, 기간별 PDF를 더해 줘요."
+    "Free forever for 25 items. Plus keeps every photo, receipt and pay stub, for one payment.",
+    "Gratis para siempre hasta 25 documentos. Plus guarda cada foto, recibo y talón de pago, con un solo pago.",
+    "25 项以内永久免费。Plus 一次付款，保存每张照片、收据和工资单。",
+    "25개 항목까지 평생 무료예요. Plus는 한 번 결제로 모든 사진, 영수증, 급여 명세서를 보관해요."
   ],
   "planNear": [
-    "{left} free items left. Plus has no limit.",
-    "Le quedan {left} documentos gratis. Plus no tiene límite.",
-    "还剩 {left} 个免费项目。Plus 不限数量。",
-    "무료 항목이 {left}개 남았어요. Plus는 제한이 없어요."
+    "{left} free items left. Photos of one move-in can use them up. Plus has no limit.",
+    "Le quedan {left} documentos gratis. Las fotos de una sola mudanza pueden agotarlos. Plus no tiene límite.",
+    "还剩 {left} 个免费项目。一次入住拍的照片就可能用完。Plus 不限数量。",
+    "무료 항목이 {left}개 남았어요. 입주 사진만으로도 다 쓸 수 있어요. Plus는 제한이 없어요."
   ],
   "planNearOne": [
-    "1 free item left. Plus has no limit.",
-    "Le queda 1 documento gratis. Plus no tiene límite.",
-    "还剩 1 个免费项目。Plus 不限数量。",
-    "무료 항목이 1개 남았어요. Plus는 제한이 없어요."
+    "1 free item left. Keep the rest of your proof with Plus: no limit, one payment.",
+    "Le queda 1 documento gratis. Guarde el resto de sus pruebas con Plus: sin límite, un solo pago.",
+    "还剩 1 个免费项目。用 Plus 保存其余证据：不限数量，一次付款。",
+    "무료 항목이 1개 남았어요. 나머지 증거는 Plus로 보관하세요. 제한 없이, 한 번 결제로요."
   ],
   "planFull": [
-    "All 25 free items are used. Everything you kept stays open, and PDFs, backup and restore stay free. Plus lets you keep adding.",
-    "Ya usó los 25 documentos gratis. Todo lo que guardó sigue abierto, y los PDF, la copia y la restauración siguen gratis. Con Plus puede seguir añadiendo.",
-    "25 个免费项目已用完。您保存的一切仍可打开，PDF、备份和恢复依然免费。有了 Plus，您可以继续添加。",
-    "무료 항목 25개를 모두 썼어요. 보관한 것은 계속 열 수 있고 PDF, 백업, 복원도 계속 무료예요. Plus로 계속 추가할 수 있어요."
+    "All 25 free items are used. Plus keeps your next photo, receipt and pay stub. What you kept stays open, and PDFs, backup and restore stay free.",
+    "Ya usó los 25 documentos gratis. Plus guarda su próxima foto, recibo y talón de pago. Lo que guardó sigue abierto, y los PDF, la copia y la restauración siguen gratis.",
+    "25 个免费项目已用完。Plus 可保存您接下来的照片、收据和工资单。已保存的内容仍可打开，PDF、备份和恢复依然免费。",
+    "무료 항목 25개를 모두 썼어요. 다음 사진, 영수증, 급여 명세서는 Plus로 보관하세요. 보관한 것은 계속 열 수 있고 PDF, 백업, 복원도 계속 무료예요."
   ],
   "planPlus": [
     "Yours for life: unlimited items, your own folders, tags and date-range PDFs.",

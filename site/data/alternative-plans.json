@@ -2,8 +2,13 @@
   "_about": "What a co-parenting app costs, from its own pricing page, with the date it was read. Plain facts only: no review quotes, no reviewer names, nominative names. Rendered on /alternatives/<slug>. Re-read when alternatives.json is re-measured.",
   "plans": {
     "talkingparents": {
-      "checked": "2026-12-19",
+      "checked": "2026-12-23",
       "url": "https://talkingparents.com/pricing",
+      "counted": {
+        "usd": 7,
+        "per": "month",
+        "plan": "Essentials"
+      },
       "en": [
         "Its pricing page says \"You need a paid subscription to use the TalkingParents app\". A 30-day free trial is listed on the Enhanced and Ultimate plans, not on Essentials.",
         "It lists three plans: Essentials at $7, Enhanced at $16 and Ultimate at $32 a month, with an \"Annual (Save 8%)\" option.",
@@ -16,8 +21,13 @@
       ]
     },
     "ourfamilywizard": {
-      "checked": "2026-12-19",
+      "checked": "2026-12-23",
       "url": "https://www.ourfamilywizard.com/pricing",
+      "counted": {
+        "usd": 110,
+        "per": "year",
+        "from": true
+      },
       "en": [
         "Its pricing page lists four plans billed yearly: Choose your own at $110, Essentials at $149.99, Premium at $216 and Max at $299.88, with two-year prices of $220, $276, $396 and $551.76.",
         "It says each parent needs their own subscription, and that one parent may pay for the other.",
@@ -27,6 +37,42 @@
         "Su página de precios muestra cuatro planes anuales: Choose your own a $110, Essentials a $149.99, Premium a $216 y Max a $299.88, con precios a dos años de $220, $276, $396 y $551.76.",
         "Dice que cada padre necesita su propia suscripción y que un padre puede pagar la del otro.",
         "Dice que ofrece suscripciones gratis o con descuento a padres con necesidad económica, y una tarifa muy reducida para familias militares."
+      ]
+    },
+    "appclose": {
+      "checked": "2026-12-23",
+      "url": "https://appclose.com/",
+      "counted": {
+        "usd": 7.99,
+        "per": "month"
+      },
+      "en": [
+        "Its site lists one all-inclusive plan: \"$7.99/month if you subscribe on the web\" and \"$8.99/month if you subscribe in the app\", billed monthly with \"no annual lock-in required\".",
+        "It offers to \"Try free for 60 days\" with \"No credit card required\".",
+        "It links an \"Apply for fee waiver or military discount\" form, and says it has given free accounts to parents experiencing financial hardship and to survivors of domestic violence."
+      ],
+      "es": [
+        "Su sitio muestra un solo plan con todo incluido: $7.99 al mes si se suscribe en la web y $8.99 al mes si se suscribe en la app, con pago mensual y sin contrato anual.",
+        "Ofrece probarlo gratis por 60 días, sin tarjeta de crédito.",
+        "Tiene un formulario para pedir exención de pago o descuento militar, y dice que ha dado cuentas gratis a padres con dificultades económicas y a sobrevivientes de violencia doméstica."
+      ]
+    },
+    "keepsafe": {
+      "checked": "2026-12-23",
+      "url": "https://apps.apple.com/us/app/secret-photo-vault-keepsafe/id510873505",
+      "where": "store",
+      "counted": {
+        "usd": 23.99,
+        "per": "year",
+        "plan": "Premium"
+      },
+      "en": [
+        "Its App Store listing names an in-app purchase \"Keepsafe Yearly Premium\" at $23.99 and \"Keepsafe Monthly Premium\" at $9.99.",
+        "The listing shows other Premium items at other prices too, so the price you are offered may differ."
+      ],
+      "es": [
+        "Su ficha del App Store nombra una compra dentro de la app, \"Keepsafe Yearly Premium\", a $23.99, y \"Keepsafe Monthly Premium\" a $9.99.",
+        "La ficha muestra otros artículos Premium a otros precios, así que el precio que le ofrezcan puede ser distinto."
       ]
     }
   },
@@ -226,17 +272,35 @@
       "name": "TalkingParents",
       "section": true,
       "kind": "coparent",
-      "checked": "2026-12-19",
+      "checked": "2026-12-23",
       "official": [
         {
           "text": "It says: \"You need a paid subscription to use the TalkingParents app, however, we do offer fee waivers and discounts to co-parents facing financial hardship, survivors of domestic violence, military members, and first responders.\"",
           "url": "https://talkingparents.com/pricing",
-          "read": "2026-12-19"
+          "read": "2026-12-23"
         },
         {
           "text": "Its 30-day free trial is listed on the Enhanced ($16) and Ultimate ($32) plans only, not on Essentials ($7).",
           "url": "https://talkingparents.com/pricing",
-          "read": "2026-12-19"
+          "read": "2026-12-23"
+        }
+      ]
+    },
+    "appclose": {
+      "name": "AppClose",
+      "section": true,
+      "kind": "coparent",
+      "checked": "2026-12-23",
+      "official": [
+        {
+          "text": "It says \"Try free for 60 days\" and \"No credit card required\".",
+          "url": "https://appclose.com/",
+          "read": "2026-12-23"
+        },
+        {
+          "text": "It says that since January 1, 2026 it has given over 29,500 free accounts to parents experiencing financial hardship and to survivors of domestic violence, and it links an \"Apply for fee waiver or military discount\" form.",
+          "url": "https://appclose.com/",
+          "read": "2026-12-23"
         }
       ]
     }

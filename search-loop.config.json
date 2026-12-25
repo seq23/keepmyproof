@@ -124,7 +124,7 @@
       "section_url": "/es/guias",
       "section_name": "Guías",
       "header_html": "<header><a class=\"mark\" href=\"/es/\"><img src=\"/icon-192.png\" alt=\"\" role=\"presentation\" width=\"28\" height=\"28\">KeepMyProof</a><nav aria-label=\"Principal\"><a class=\"lang\" href=\"/es/listas\">Listas gratis</a></nav></header>",
-      "footer_html": "<footer><p>Solo para información. No es asesoría legal. KeepMyProof no es un bufete y no está afiliado al VA, a ningún tribunal ni a ninguna escuela.</p><p class=\"fact\">KeepMyProof es una bóveda privada que oculta sus fotos y documentos en su teléfono, cifrados, sin cuenta y sin anuncios. Además guarda papeles de divorcio, custodia, trabajo, reclamos del VA, albacea e IEP en carpetas con listas. Gratis hasta 25 documentos. En inglés, español, chino y coreano.</p><p>KeepMyProof es un producto de <a href=\"https://billionairehighperformancecoach.com/spry-labs\">Spry Labs</a>.</p></footer>"
+      "footer_html": "<footer><p>Solo para información. No es asesoría legal. KeepMyProof no es un bufete y no está afiliado al VA, a ningún tribunal ni a ninguna escuela.</p><p class=\"fact\">KeepMyProof es una bóveda privada que oculta sus fotos y documentos en su teléfono, cifrados, sin cuenta y sin anuncios. Además guarda papeles de divorcio, custodia, trabajo, reclamos del VA, albacea e IEP en carpetas con listas. Gratis hasta 25 documentos. En inglés, español, chino y coreano.</p><p>KeepMyProof es un producto de <a href=\"https://billionairehighperformancecoach.com/spry-labs\" rel=\"nofollow\">Spry Labs</a>.</p></footer>"
     }
   },
   "allowed_link_targets": [
@@ -176,7 +176,7 @@
       "height": 630
     },
     "header_html": "<header><a class=\"mark\" href=\"/\"><img src=\"/icon-192.png\" alt=\"\" role=\"presentation\" width=\"28\" height=\"28\">KeepMyProof</a><nav aria-label=\"Main\"><a class=\"lang\" href=\"/checklists\">Free checklists</a></nav></header>",
-    "footer_html": "<footer><p>Educational only. Not legal advice. KeepMyProof is not a law firm and is not affiliated with the VA, any court or any school.</p><p class=\"fact\">KeepMyProof is a private phone app for keeping copies of divorce, custody, workplace, VA claim, executor and IEP papers in folders with checklists. Papers stay encrypted on the phone, with no account and no ads. Free for 25 items. In English, Spanish, Chinese and Korean.</p><p>KeepMyProof is made by <a href=\"https://billionairehighperformancecoach.com/spry-labs\">Spry Labs</a>.</p></footer>"
+    "footer_html": "<footer><p>Educational only. Not legal advice. KeepMyProof is not a law firm and is not affiliated with the VA, any court or any school.</p><p class=\"fact\">KeepMyProof is a private phone app for keeping copies of divorce, custody, workplace, VA claim, executor and IEP papers in folders with checklists. Papers stay encrypted on the phone, with no account and no ads. Free for 25 items. In English, Spanish, Chinese and Korean.</p><p>KeepMyProof is made by <a href=\"https://billionairehighperformancecoach.com/spry-labs\" rel=\"nofollow\">Spry Labs</a>.</p></footer>"
   },
   "related": {
     "max_pages_per_new_page": 2,
@@ -376,6 +376,51 @@
         "dated log",
         "texts",
         "export"
+      ]
+    },
+    {
+      "query": "best move in inspection app for renters with timestamped photos of every room",
+      "wants": [
+        "dated photos",
+        "room by room",
+        "pdf report",
+        "no landlord account"
+      ]
+    },
+    {
+      "query": "app to keep custody evidence, screenshots and dated notes locked on iphone",
+      "wants": [
+        "passcode lock",
+        "dated notes",
+        "screenshots",
+        "private"
+      ]
+    },
+    {
+      "query": "offline photo and document vault app with passcode no account no cloud",
+      "wants": [
+        "no account",
+        "no cloud",
+        "passcode lock",
+        "offline"
+      ]
+    },
+    {
+      "query": "how to organize medical records and buddy statements for a va disability claim",
+      "wants": [
+        "medical records",
+        "buddy statements",
+        "photos",
+        "on phone"
+      ]
+    },
+    {
+      "query": "iep binder app for parents to organize school papers and meeting notes",
+      "wants": [
+        "scan papers",
+        "meeting notes",
+        "school emails",
+        "easy to use"
       ]
     }
   ],

@@ -68,7 +68,7 @@ export const COPY = {
     offer: (n, p) => `Free for ${n} items, then $${p.lifetimeUSD} once`,
     iphoneNotOut: 'The KeepMyProof iPhone app is not on the App Store yet. The Android app is on Google Play now.',
     priceNotes: (n) => [`The ${n}-item limit only stops adding. Viewing, PDFs, export, backup and restore never lock, paid or not.`, 'No trial and no plan picked for you. Your store shows the price in your currency before you pay.'],
-    faqH: 'Questions',
+    faqH: 'What else do people ask?',
     faq: (n) => [
       ['Is KeepMyProof legal advice?', 'No. KeepMyProof keeps your papers in order. It is not a law firm, does not give legal, tax or medical advice, and does not calculate deadlines. For advice about your situation, talk to a lawyer, your school or a VA-accredited representative, and bring them the PDF.'],
       ['Can anyone at KeepMyProof see my papers?', 'No. Your papers, photos and notes are encrypted on your phone and are never sent to us, to an analytics service or to AI. They leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own cloud drive.'],
@@ -134,7 +134,7 @@ export const COPY = {
     appStore: 'Abrir en el App Store ›', googlePlay: 'Abrir en Google Play ›',
     vault: { nav: 'Bóveda privada', h: 'Una bóveda privada en su teléfono', altLabel: 'KeepMyProof y Private Photo Vault comparadas',
       answer: 'KeepMyProof también es una bóveda privada para papeles. Las capturas, mensajes, fotos y escaneos que añade quedan en su carpeta, protegidos con su código, Face ID o huella, así que ya no tienen que estar en su carrete.',
-      iphone: 'Solo en iPhone: si activa esa opción al configurar la app o en Ajustes, después de añadir una foto de su biblioteca la app pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción. Si toca Quitar, su iPhone le pide confirmarlo, y la foto queda en Eliminado recientemente durante 30 días. En Android, borre el original en Google Fotos usted mismo.' },
+      iphone: 'Solo en iPhone: si activa esa opción al configurar la app o en Ajustes, después de añadir una foto de su biblioteca la app pregunta "¿Quitar el original de Fotos?". Dejarla en Fotos es la primera opción. Si toca Quitar, su iPhone le pide confirmarlo, y la foto queda en el álbum Eliminado durante 30 días. En Android, borre el original en Google Fotos usted mismo.' },
     useAs: 'Úsela como lista para el divorcio y registro de custodia, carpeta del IEP, lista del albacea o registro de incidentes en el trabajo.',
     folderMore: { 'divorce-prep': [['Registro de custodia ›', '/es/registro-de-custodia'], ['Cómo prepararse para el divorcio ›', '/es/como-prepararse-para-el-divorcio']], 'iep-binder': [['Lista para la reunión del IEP ›', '/es/lista-para-la-reunion-del-iep'], ['¿Qué es un IEP? ›', '/es/preguntas/que-es-un-iep']], 'executor-papers': [['Qué hacer cuando muere un padre o una madre ›', '/es/preguntas/que-hacer-cuando-muere-un-padre']] },
     foldersH: `${folderCount('es', true)} carpetas, cada una con una lista sugerida`,
@@ -168,7 +168,7 @@ export const COPY = {
     offer: (n, p) => `Gratis hasta ${n} documentos, luego $${p.lifetimeUSD} una sola vez`,
     iphoneNotOut: 'La app KeepMyProof para iPhone todavía no está en el App Store. La app para Android ya está en Google Play.',
     priceNotes: (n) => [`El límite de ${n} documentos solo impide añadir. Ver, hacer PDF, exportar, copiar y restaurar nunca se bloquean, pague o no.`, 'No hay prueba gratis ni plan elegido por usted. Su tienda muestra el precio en su moneda antes de pagar.'],
-    faqH: 'Preguntas',
+    faqH: '¿Qué más pregunta la gente?',
     faq: (n) => [
       ['¿KeepMyProof da asesoría legal?', 'No. KeepMyProof mantiene sus documentos en orden. No es un bufete, no da asesoría legal, fiscal ni médica, y no calcula plazos. Para consejos sobre su caso, hable con un abogado, con la escuela o con un representante acreditado por el VA, y lleve el PDF.'],
       ['¿Alguien en KeepMyProof puede ver mis documentos?', 'No. Sus documentos, fotos y notas se guardan cifrados en su teléfono y nunca se nos envían, ni a un servicio de análisis ni a la IA. Solo salen del teléfono cuando usted envía un PDF o un archivo, o guarda su archivo de copia cifrada donde usted elija, como su propia nube.'],
@@ -266,17 +266,21 @@ export const PROMO = {
     lbl: 'Promo and discount codes',
     usd,
     // Title keeps the words people type (promo code, discount code); H1 leads with the two prices.
+    // x = their plan; null when our read of it is too old to stand in a headline.
     title: (n, price, x) => {
+      if (!x) return [`${n} discount code? $${price} once`];
       const them = x.per === 'once' ? usd(x.usd) : `${usd(x.usd)}/yr`;
       return [`${n} promo or discount code? $${price} vs ${them}`, `${n} discount code? $${price} once vs ${them}`, `${n} discount code? $${price} vs ${them}`, `${n} discount code? $${price} once`];
     },
     crumb: (n) => `${n} discount code?`,
     h1: (n, price, x) => {
+      if (!x) return `KeepMyProof: $${price} once, with no ${n} code to look for`;
       if (x.per === 'once') return `KeepMyProof: $${price} once vs ${usd(x.usd)} for ${x.plan}`;
       // `from` = their lowest listed plan, so the figure is a floor and the H1 says so.
       return x.from ? `KeepMyProof: $${price} once vs ${usd(x.usd)} or more every year for ${n}` : `KeepMyProof: $${price} once vs ${usd(x.usd)} every year for ${x.plan}`;
     },
-    desc: (n, price, x) => `We have no ${n} discount code. KeepMyProof needs none: $${price} once, vs ${per(x)} for ${x.per === 'once' ? x.plan : n}. Not affiliated with ${n}.`,
+    desc: (n, price, x) => `We have no ${n} discount code. KeepMyProof needs none: $${price} once${x ? `, vs ${per(x)} for ${x.per === 'once' ? x.plan : n}` : ''}. Not affiliated with ${n}.`,
+    asOf: (d) => `Their price as we read it on ${d}.`,
     offer: (free) => `Free up to ${free} items. No code needed.`,
     lead: (n, kind, free, price) => kind === 'coparent'
       ? `If you outgrow that, Plus is $${price} once, for life: no yearly bill. Your own photos, screenshots and papers stay private on your phone, each with a fingerprint and two dates.`
@@ -319,8 +323,12 @@ export const PROMO = {
     more: { alt: (n) => `Alternatives to ${n}`, cmp: (n) => `KeepMyProof vs ${n}` },
     checked: (n, d) => `We read ${n}'s own pages on ${d}. Apps change their prices, so check ${n}'s page for today's version.`,
     tm: (n) => `${n} is a name that belongs to its owner. KeepMyProof is not affiliated with or endorsed by ${n}.`,
-    tpH: 'Paying less for TalkingParents',
+    sectionH: (n) => `Paying less for ${n}`,
+    sectionCode: (n) => `We have no ${n} promo code to give you: we don't sell them. Below is what ${n}'s own pages say about paying less or trying it first.`,
     link: (n) => `${n} discount code? Compare the price`,
+    moneyH: 'Paying every month somewhere else?',
+    codeLink: (n) => `${n} promo code`,
+    altLink: (n) => `${n} alternative: one payment`,
     llmsH: 'Promo and discount code pages (price next to price, linked and dated; KeepMyProof has no code to sell and is free up to the limit)',
   },
 };

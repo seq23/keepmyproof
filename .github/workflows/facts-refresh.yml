@@ -1,8 +1,9 @@
 name: Facts refresh
 
 # Weekly: re-fetch every official source behind the state pages and keep a fact only while its quote
-# is still on the page (scripts/verify-facts.mjs). A source that cannot be fetched at all keeps its
-# last check for that week (--keep-on-fetch-error); a source that answers without the quote drops the
+# is still on the page (scripts/verify-facts.mjs). Each source is asked once, plainly. One that cannot be
+# read keeps its last check date (--keep-on-fetch-error) and is listed with its address in the run's
+# summary under "COULD NOT READ, OPEN BY HAND"; a source that answers without the quote drops the
 # fact, and a state left with fewer than 3 (or fewer than 2 state-specific) is unpublished on the next
 # deploy. Commits site/data/verified/ to main; Cloudflare Pages redeploys from main.
 on:

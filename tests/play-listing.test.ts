@@ -31,6 +31,31 @@ test('Play frames differ only where Android differs; the App Store frames are un
   assert.deepEqual(SHOTS.map(s => frame(s, 'en', false).drop).filter(Boolean), []);
 });
 
+// Apple guideline 2.3.7: screenshots state no price. The description does, and each store shows its own.
+test('no picture states a price, in any language', () => {
+  const said = JSON.stringify(SHOTS);
+  assert.ok(said.length > 3000, `only ${said.length} characters of picture copy read`);
+  assert.deepEqual(said.match(/[$€£¥₩]\s?\d[\d.,]*/g), null);
+});
+
+test('Spanish store and site text names the album as the Spanish app does', () => {
+  const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8');
+  assert.ok(read('src/strings.ts').includes('álbum Eliminado '), 'the app no longer names the album Eliminado');
+  for (const p of ['store/es.md', 'store/google-play.json', 'site/copy.mjs', 'site/landings.mjs']) {
+    assert.ok(read(p).includes('álbum Eliminado'), `${p} was not read or names no album`);
+    assert.ok(!read(p).includes('Eliminado recientemente'), `${p} uses another name for the album`);
+  }
+});
+
+test('no iPad picture calls the iPad a phone, in any language', () => {
+  const said = SHOTS.flatMap(s => ['en', 'es', 'zh', 'ko'].flatMap(l => {
+    const f = frame(s, l, false, true);
+    return [f.head, f.sub, ...(s.why ? s.bullets![l as 'en'] : [])];
+  })).filter(Boolean) as string[];
+  assert.ok(said.length >= 70, `only ${said.length} iPad lines read`);
+  assert.deepEqual(said.filter(t => /phone|teléfono|手机|휴대폰/i.test(t)), []);
+});
+
 test('the Play listing fits Play limits and its description is the approved store listing, word for word', () => {
   const langs = Object.keys(play.listings);
   assert.deepEqual(langs.sort(), ['en', 'es', 'ko', 'zh']);

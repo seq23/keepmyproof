@@ -19,10 +19,13 @@ const OFFER: Record<string, string> = {
   'zh/vault.html': `前 ${SITE.freeItems} 项免费，之后一次性支付 $${SITE.prices.lifetimeUSD}`,
   'ko/vault.html': `${SITE.freeItems}개 항목까지 무료, 이후 $${SITE.prices.lifetimeUSD} 한 번 결제`,
 };
-const IPHONE: [string, string][] = [
+// [file, language, the day the page last changed when it is not 22 Dec]
+const IPHONE: [string, string, string?][] = [
   ['guides/hide-documents-on-iphone.html', 'en'], ['guides/hide-screenshots-on-iphone.html', 'en'], ['hide-photos-on-iphone.html', 'en'],
   ['es/guias/ocultar-documentos-en-iphone.html', 'es'], ['es/guias/ocultar-capturas-en-iphone.html', 'es'], ['es/ocultar-fotos-en-iphone.html', 'es'],
   ['zh/hide-photos-on-iphone.html', 'zh'], ['ko/hide-photos-on-iphone.html', 'ko'],
+  // The zh and ko vault app pages still describe what the app does on an iPhone, so they say it is not out.
+  ['zh/private-photo-vault-app.html', 'zh', '2026-12-23'], ['ko/private-photo-vault-app.html', 'ko', '2026-12-23'],
 ];
 const NOT_OUT: Record<string, string> = {
   en: 'The KeepMyProof iPhone app is not on the App Store yet. The Android app is on Google Play now.',
@@ -41,16 +44,16 @@ test('home and vault: the free limit, the price and the Google Play button come 
     assert.equal((files[f].match(/class="btn primary"/g) ?? []).length, 1, `${f}: one main button`);
   }
   // A changed page tells search engines so.
-  for (const path of ['/', '/es/', '/vault']) assert.equal(pages.find((p) => p.path === path)!.updated, '2026-12-22', path);
+  for (const [path, day] of [['/', '2026-12-23'], ['/es/', '2026-12-22'], ['/vault', '2026-12-23']]) assert.equal(pages.find((p) => p.path === path)!.updated, day, path);
   // The Spanish store line, now on the first screen, is Spanish.
   assert.ok(files['es/index.html'].includes('Llegará muy pronto al App Store (iPhone).'));
 });
 
 test('iPhone pages say first that our iPhone app is not out, and stop saying it the day it is', () => {
   const { files, pages } = withStores(null, () => renderAll());
-  for (const [f, l] of IPHONE) {
+  for (const [f, l, day = '2026-12-22'] of IPHONE) {
     assert.ok(files[f].split('</h1>')[1].startsWith(`<p class="box" data-iphone-app>${NOT_OUT[l]}</p>`), `${f}: the notice is first`);
-    assert.equal(pages.find((p) => p.file === f)!.updated, '2026-12-22', `${f}: lastmod`);
+    assert.equal(pages.find((p) => p.file === f)!.updated, day, `${f}: lastmod`);
   }
   // Exactly these pages carry it: an iPhone page added in a new language is listed here or this goes red.
   assert.deepEqual(Object.keys(files).filter((f) => files[f].includes('data-iphone-app')).sort(), IPHONE.map(([f]) => f).sort());

@@ -26,6 +26,7 @@ import { VAULT_HUB, LANDINGS, LIMITS } from './landings.mjs';
 import { CJK_COPY } from './landings-cjk.mjs';
 import { AMAZON_BOOKS, AMAZON_INDEX } from './amazon.mjs';
 import { DISCLAIMER } from './disclaimer.mjs';
+import { staleRead } from './lib/rival-prices.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(HERE, '..');
@@ -246,7 +247,7 @@ ${index ? '' : '<meta name="robots" content="noindex,follow">'}
 ${c.vaultBar ? `<nav class="mainnav" aria-label="${esc(c.vaultBar.nav)}"><a href="${VAULT_HREF[lang]}">${esc(c.vaultBar.nav)}</a></nav>` : ''}<nav aria-label="Language">${langLinks}</nav></header>
 <main>${crumbHtml}${body}</main>
 <footer><nav aria-label="${esc(c.nav.home)}">${foot}${vaultFoot}${langLinks}</nav>
-<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
+<p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}" rel="nofollow">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
 </body></html>
 `;
 }
@@ -288,7 +289,20 @@ function vaultSection(lang) {
   return `<h2>${esc(v.h)}</h2><p class="answer">${esc(v.answer)}</p><p>${esc(v.iphone)}</p><ul class="more">${links.map(([t, href]) => `<li><a href="${href}">${esc(t)} ›</a></li>`).join('')}</ul>`;
 }
 
-const HOME_UPDATED = '2026-12-22';
+const HOME_UPDATED = { en: '2026-12-23', es: '2026-12-22' };
+/** The English pages whose readers are choosing between the same apps, and the promo pages each one links to. */
+const VAULT_PROMO = ['keepsafe', 'vaultaire'], CUSTODY_PROMO = ['ourfamilywizard'];
+const RELATED_PROMO = {
+  'private-photo-vault-app': VAULT_PROMO, 'hide-photos-iphone': VAULT_PROMO, 'hide-photos-android': VAULT_PROMO, 'secret-photo-vault': VAULT_PROMO, 'hide-pictures-camera-roll': VAULT_PROMO,
+  'custody-screenshots-private': CUSTODY_PROMO, 'custody-log': CUSTODY_PROMO, 'prepare-for-divorce': CUSTODY_PROMO, 'screenshots-evidence': CUSTODY_PROMO,
+};
+/** The promo pages alternativePages() builds, for the home page, /vault and the related pages to link; `only` picks some. */
+function promoLinks(only) {
+  const file = join(HERE, 'data', 'alternative-plans.json'), promo = existsSync(file) ? readJson(file).promo || {} : {};
+  return Object.entries(promo).filter(([slug, p]) => !slug.startsWith('_') && !p.section && (!only || only.includes(slug))).map(([, p]) => [PROMO.en.codeLink(p.name), p.path]);
+}
+/** The home page's way to the pages that compare one payment with a monthly one (English only, as those pages are). */
+const moneySection = () => `<h2>${esc(PROMO.en.moneyH)}</h2>${linkList([...promoLinks(), [LANDINGS.find((x) => x.id === 'private-photo-vault-app').en.h1, '/private-photo-vault-app'], [PROMO.en.altLink('TalkingParents'), '/alternatives/talkingparents']])}`;
 function home(lang, folders, hubs) {
   const c = COPY[lang], n = SITE.freeItems, faq = c.faq(n);
   const folderHtml = folders.map((f) => `<div class="box"><h3>${hubs[f.id] ? `<a href="${hubPath(hubs, f.id, lang)}">${esc(f.display_name[lang])}</a>` : esc(f.display_name[lang])}</h3><ul>${f.checklist_items.map((i) => `<li>${esc(i.name[lang])}</li>`).join('')}</ul>${
@@ -302,12 +316,13 @@ ${vaultSection(lang)}
 <h2>${esc(c.backupH)}</h2>${list(c.backupList)}
 <h2 id="price">${esc(c.priceH)}</h2><div class="grid two"><div class="box"><h3>${esc(c.free)}</h3>${list(c.freeList(n))}</div>
 <div class="box"><h3>${esc(c.plus)}</h3>${list(c.plusList)}<p class="price">${esc(c.plusPrice(SITE.prices))}</p></div></div>${c.priceNotes(n).map((p) => `<p class="sub">${esc(p)}</p>`).join('')}
+${lang === 'en' ? moneySection() : ''}
 <h2>${esc(c.faqH)}</h2><div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>`;
   const schema = [
     { '@type': 'WebSite', '@id': `${SITE.origin}/#website`, url: `${SITE.origin}/`, name: SITE.name, inLanguage: LANGS, publisher: { '@id': `${SITE.origin}/#organization` } },
     faqSchema(lang, faq), appSchema(lang),
   ];
-  return page({ lang, id: 'home', title: c.homeTitle, desc: c.homeDesc(n), body, schema, updated: HOME_UPDATED });
+  return page({ lang, id: 'home', title: c.homeTitle, desc: c.homeDesc(n), body, schema, updated: HOME_UPDATED[lang] });
 }
 
 /** Who runs the site, by its legal name (owner ruling 29 Nov 2026), and where to write. withEntity=false where the page text already names it. */
@@ -348,7 +363,7 @@ function about(lang) {
   const c = COPY[lang], a = c.about;
   const body = `<h1>${esc(a.h1)}</h1><p class="definition answer">${esc(a.answer)}</p>
 ${a.sections.map(([h, t, xs]) => `<h2>${esc(h)}</h2><p>${esc(t)}</p>${xs ? list(xs) : ''}`).join('\n')}
-<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
+<p>${esc(c.contactLine)} <a href="mailto:${SITE.supportEmail}">${SITE.supportEmail}</a>. <a href="${SITE.parentOrg.url}" rel="nofollow">${esc(SITE.parentOrg.name)}</a> · <a href="${ENTITY.sameAs[0]}" rel="noopener">${esc(a.source)}</a></p>
 ${operatorLine(c)}
 ${faqHtml(lang, a.faq)}`;
   return page({ lang, id: 'about', title: a.title, desc: a.desc, body, schema: [{ '@type': 'AboutPage', name: a.h1, about: { '@id': `${SITE.origin}/#organization` } }, faqSchema(lang, a.faq)] });
@@ -432,8 +447,8 @@ export function loadFacts() {
 }
 
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
-// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The weekly facts refresh
-// rebuilds the site, so a rate that takes effect is shown as in force within a week of its start day.
+// The build day: which dated pay rates a page shows (lib/gate.mjs datedRates). The daily
+// rate-day job (scripts/rate-day.mjs) rebuilds the site on the day a rate starts or ends.
 // Pacific time: the last US mainland zone to reach a new day, so a 1 January rate never shows as
 // today's while it is still 31 December anywhere from California east.
 export const buildDay = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
@@ -545,8 +560,8 @@ const TURN = {
   },
 };
 // Around a change-over (90 days ahead) a page says which figures stop and when. Two sources give an end: a
-// coming rate of the same kind with a different amount, or the row's own `until` (Arizona: the law raises the
-// wage each 1 January and no official page with the new figure could be read, so there is no coming rate).
+// coming rate of the same kind with a different amount, or the row's own `until` (a state whose law raises the
+// wage each 1 January while no official page with the new figure has been read yet: there is no coming rate).
 export function rateTurn(facts, l, today, state) {
   const words = TURN[l], kinds = (f) => [].concat(f.rate?.kind || []);
   const soon = new Date(Date.parse(today) + 90 * 864e5).toISOString().slice(0, 10);
@@ -822,7 +837,7 @@ ${rows.map(([h, xs]) => `<h2>${esc(h)}</h2>${list(xs)}`).join('')}${storeBlock(l
   }
 }
 
-function alternativePages(add) {
+function alternativePages(add, today) {
   const file = join(HERE, 'data', 'alternatives.json');
   if (!existsSync(file)) return ['NAMED STOP [ALTERNATIVES_UNMEASURED] run scripts/measure-complaints.mjs'];
   const data = readJson(file), apps = data.apps || [];
@@ -831,23 +846,32 @@ function alternativePages(add) {
     const a = ALT[l], c = CC[l], idx = pathOf('alternatives', l), pre = l === 'en' ? '/alternatives/' : '/es/alternativas/';
     for (const app of apps) {
       const path = `${pre}${app.slug}`, alt = { en: `/alternatives/${app.slug}`, es: `/es/alternativas/${app.slug}` }, d = fmtDate(l, app.measured);
-      const answer = a.answer(app, a.kind[app.kind], SITE.freeItems), deal = l === 'en' ? promoFor(promo, app.slug) : null, updated = newest(app.measured, deal?.checked);
-      const body = `<p class="lbl">${esc(c.altIndexH1)}</p><h1>${esc(a.h1(app))}</h1><p class="definition answer">${esc(answer)}</p>
+      // A rival whose price we read gets the counted title, H1 and description: one payment against theirs.
+      const plan = plans[app.slug], x = plan?.counted, section = l === 'en' && promo[app.slug]?.section ? promo[app.slug] : null, price = SITE.prices.lifetimeUSD;
+      if (x && !(x.usd * (x.per === 'month' ? 36 : 3) > Number(price))) throw Error(`NAMED STOP [PROMO_NOT_CHEAPER] ${app.slug}: their $${x.usd} a ${x.per} is not above $${price} over three years`);
+      // Past 60 days their figure leaves the headline by itself: the uncounted H1, and the last title, which carries our price only.
+      const old = x && staleRead(plan.checked, today);
+      const h1 = x && !old ? a.counted.h1(app, x, price) : a.h1(app), desc = x ? a.counted.desc(app, price) : a.desc(app);
+      const titles = x ? a.counted.title(app, x, price, Boolean(section)).slice(old ? -1 : 0)
+        : [a.title(app), l === 'en' ? `${app.name} alternative for papers and dated notes` : `Alternativa a ${app.name} para papeles con fecha`, l === 'en' ? `${app.name} alternative for papers` : `Alternativa a ${app.name} para papeles`];
+      const answer = x && app.kind === 'co-parenting app' ? a.counted.coparent(app, SITE.freeItems, price) : a.answer(app, a.kind[app.kind], SITE.freeItems);
+      const deal = l === 'en' ? promoFor(promo, app.slug) : null, updated = [deal?.checked, plan?.checked, section?.checked].reduce(newest, app.measured);
+      const body = `<p class="lbl">${esc(c.altIndexLbl)}</p><h1>${esc(h1)}</h1><p class="definition answer">${esc(answer)}</p>
 <h2>${esc(a.reviewsH)}</h2><p>${esc(a.reviews(app, d))} <a href="${esc(app.store_url)}" rel="noopener nofollow">${esc(a.source)}</a></p>
 <details><summary>${esc(a.method)}</summary><p>${esc(data.method)}</p></details>
-${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p class="sub">${esc(a.planChecked(app, fmtDate(l, plans[app.slug].checked)))} <a href="${esc(plans[app.slug].url)}" rel="noopener nofollow">${esc(a.planSource)}</a></p>` : ''}
-${l === 'en' && promo[app.slug]?.section ? promoSection(promo[app.slug]) : ''}${deal ? promoLink(deal) : ''}<h2>${esc(a.handlesH)}</h2>${list(a.handles(SITE.freeItems, SITE.prices))}
+${plans[app.slug] ? `<h2>${esc(a.planH(app))}</h2>${list(plans[app.slug][l])}<p class="sub">${esc((plan.where === 'store' ? a.storeChecked : a.planChecked)(app, fmtDate(l, plan.checked)))} <a href="${esc(plan.url)}" rel="noopener nofollow">${esc(plan.where === 'store' ? a.storeSource : a.planSource)}</a></p>` : ''}
+${section ? promoSection(section) : ''}${deal ? promoLink(deal) : ''}<h2>${esc(a.handlesH)}</h2>${list(a.handles(SITE.freeItems, SITE.prices))}
 <h2>${esc(a.suitsH(app))}</h2><p>${esc(a.suits[app.kind])}</p>${storeBlock(l)}
 <p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('facts', l)}">${esc(COPY[l].nav.facts)}</a> · <a href="${guidePath(VAULT_GUIDE, l)}">${esc(VAULT_GUIDE[l].h1)}</a></p>
 <p class="sub">${esc(a.tm(app))}</p>`;
-      add({ path, alt, group: 'core', updated, html: shell({ lang: l, path, alt, updated, title: [a.title(app), l === 'en' ? `${app.name} alternative for papers and dated notes` : `Alternativa a ${app.name} para papeles con fecha`, l === 'en' ? `${app.name} alternative for papers` : `Alternativa a ${app.name} para papeles`], desc: a.desc(app), body, crumbs: [{ name: COPY[l].nav.alternatives, path: idx }, { name: app.name, path }],
-        schema: [article(l, path, a.h1(app), a.desc(app), app.first_measured ?? app.measured, updated, [{ name: `${app.app} (App Store)`, url: app.store_url }]), appSchema(l)] }) });
+      add({ path, alt, group: 'core', updated, html: shell({ lang: l, path, alt, updated, title: titles, desc, body, crumbs: [{ name: COPY[l].nav.alternatives, path: idx }, { name: app.name, path }],
+        schema: [article(l, path, h1, desc, app.first_measured ?? app.measured, updated, [{ name: `${app.app} (App Store)`, url: app.store_url }]), appSchema(l)] }) });
     }
     const body = `<h1>${esc(c.altIndexH1)}</h1><p>${esc(c.altIndexDesc)}</p><ul>${apps.map((app) => `<li><a href="${pre}${app.slug}">${esc((a.link ?? a.h1)(app))}</a></li>`).join('')}</ul>${l === 'en' ? Object.keys(promo).map((slug) => promoFor(promo, slug)).filter(Boolean).map(promoLink).join('') : ''}`;
-    const idxUpdated = l === 'en' ? Object.keys(promo).reduce((d, slug) => newest(d, promoFor(promo, slug)?.checked), SITE.updated) : SITE.updated;
+    const idxUpdated = l === 'en' ? Object.keys(promo).reduce((d, slug) => newest(d, promoFor(promo, slug)?.checked), ALTERNATIVES_UPDATED) : newest(SITE.updated, ALTERNATIVES_UPDATED);
     add({ path: idx, alt: { en: pathOf('alternatives', 'en'), es: pathOf('alternatives', 'es') }, group: 'core', updated: idxUpdated, html: page({ lang: l, id: 'alternatives', title: c.altIndexTitle, desc: c.altIndexDesc, body }) });
   }
-  promoPages(add, promo, apps);
+  promoPages(add, promo, apps, today);
   return [];
 }
 
@@ -859,11 +883,13 @@ const promoOfficial = (p) => `<ul>${p.official.map((x) => `<li>${esc(x.text)} <a
 const promoFor = (promo, slug) => (promo[slug] && !promo[slug].section && !slug.startsWith('_') ? promo[slug] : null);
 const promoLink = (p) => `<p data-promo-link><a href="${p.path}">${esc(PROMO.en.link(p.name))}</a></p>`;
 const newest = (a, b) => (b && b > a ? b : a);
+/** The day the /alternatives headline last changed. */
+const ALTERNATIVES_UPDATED = '2026-12-23';
 /** The promo block inside an existing /alternatives page (TalkingParents). */
-const promoSection = (p) => `<h2>${esc(PROMO.en.tpH)}</h2>${promoOfficial(p)}<p class="sub">${esc(PROMO.en.officialNote(p.name, fmtDate('en', p.checked)))}</p>`;
+const promoSection = (p) => `<h2>${esc(PROMO.en.sectionH(p.name))}</h2><p>${esc(PROMO.en.sectionCode(p.name))}</p>${promoOfficial(p)}<p class="sub">${esc(PROMO.en.officialNote(p.name, fmtDate('en', p.checked)))}</p>`;
 const PROMO_KMP = { price: () => COMPARE.en.rows.price.kmp(SITE.freeItems, SITE.prices), privacy: () => COMPARE.en.rows.privacy.kmp(), platform: () => storeLine('en') };
 
-function promoPages(add, promo, altApps) {
+function promoPages(add, promo, altApps, today) {
   const t = PROMO.en, l = 'en', free = SITE.freeItems, price = SITE.prices.lifetimeUSD, cmpApps = existsSync(join(HERE, 'data', 'compare.json')) && comparePublished() ? readJson(join(HERE, 'data', 'compare.json')).apps : [];
   for (const [slug, p] of Object.entries(promo)) {
     if (slug.startsWith('_') || p.section) continue;
@@ -871,7 +897,9 @@ function promoPages(add, promo, altApps) {
     const main = p.versus.plans[0];
     // The pages say ours costs less (once, or within three years); a rival price that stops being so is a human's call, not a silent page.
     if (!(main.usd * (main.per === 'once' ? 1 : 3) > price)) throw Error(`NAMED STOP [PROMO_NOT_CHEAPER] ${slug}: ${main.plan} $${main.usd} is not above $${price}`);
-    const h1 = t.h1(n, price, main), title = t.title(n, price, main), desc = t.desc(n, price, main);
+    // An old read keeps their figure out of the title, H1 and description; the dated lines below still show it.
+    const old = staleRead(p.versus.read, today), shown = old ? null : main;
+    const h1 = t.h1(n, price, shown), title = t.title(n, price, shown), desc = t.desc(n, price, shown);
     const cost = (x, years) => t.usd(Math.round(x.usd * (x.per === 'once' ? 1 : years) * 100) / 100);
     const costRows = [{ plan: t.kmpPlan, usd: price, per: 'once' }, ...p.versus.plans.map((x) => ({ ...x, plan: t.themPlan(x) }))];
     const qa = [[t.codeQ(n), t.codeA(n, free, price)], [t.priceQ(n), t.verdict(n, price, p.versus.plans)], [t.costQ, t.costA(free, price)]];
@@ -880,7 +908,7 @@ function promoPages(add, promo, altApps) {
     const more = [altApps.some((a) => a.slug === slug) && [`/alternatives/${slug}`, t.more.alt(n)], cmpApps.some((a) => a.slug === slug) && [`${COMPARE_PRE}${compareSlug({ slug })}/`, t.more.cmp(n)]].filter(Boolean);
     const body = `${CMP_CSS}<p class="lbl">${esc(t.lbl)}</p><h1>${esc(h1)}</h1><p class="definition answer" data-promo-lead><strong>${esc(t.offer(free))}</strong> ${esc(t.lead(n, p.kind, free, price))}</p>
 ${storeBlock(l)}<p class="sub fine" data-affil>${esc(t.affil(n))}</p>
-${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(qa[1][0])}</h2><p data-verdict>${esc(qa[1][1])}</p>
+${p.appleOnly && storeStatus().soon.includes('appStore') && storeStatus().live.includes('googlePlay') ? `<p data-iphone>${esc(t.iphone(n))}</p>` : ''}${p.kind === 'coparent' ? `<p>${esc(t.court(n))}</p>` : ''}<h2>${esc(qa[1][0])}</h2><p data-verdict>${esc(old ? `${qa[1][1]} ${t.asOf(fmtDate(l, p.versus.read))}` : qa[1][1])}</p>
 ${table}
 <h2>${esc(qa[0][0])}</h2><p data-code-answer>${esc(qa[0][1])}</p>
 <h2>${esc(qa[2][0])}</h2><p>${esc(qa[2][1])}</p>
@@ -1050,8 +1078,8 @@ ${faqHtml(l, x.faq)}
 
 const VAULT_GUIDE_IDS = ['hide-screenshots-iphone', 'hide-documents-iphone', 'hide-screenshots-android', 'hide-documents-android', 'delete-after-saving', 'keep-texts-private'];
 const LP_COPY = {
-  en: { lbl: 'Private vault', keepH: 'Keep it in KeepMyProof', more: 'Related pages', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
-  es: { lbl: 'Bóveda privada', keepH: 'Guárdelo en KeepMyProof', more: 'Páginas relacionadas', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
+  en: { lbl: 'Private vault', keepH: 'How do I keep it in KeepMyProof?', more: 'Where can I read more?', hub: 'All vault guides and pages', compare: 'KeepMyProof and Private Photo Vault compared', printable: 'Free printable', pdf: 'Free checklist (PDF)' },
+  es: { lbl: 'Bóveda privada', keepH: '¿Cómo lo guardo en KeepMyProof?', more: '¿Dónde puedo leer más?', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
 };
 const lpPath = (x, l) => x.path[l];
 /** The vault pages, in the order the hub lists them. */
@@ -1066,6 +1094,9 @@ const linkList = (xs) => `<ul class="more">${xs.map(([t, href]) => `<li><a href=
 
 function landingPages(add, topics, hubs) {
   const folders = launchFolders(topics);
+  // Every vault page ends in the free printable lists (the site's one action), in its own language:
+  // the renter's list and the folders people hiding photos keep records for. The footer alone does not reach them in zh and ko.
+  const printLinks = (l) => linkList(['tenant', 'divorce', 'workplace', 'iep'].map((k) => [`${folderName(folders.find((t) => t.id === FOLDERS[k].topic), l)} · ${(l === 'zh' || l === 'ko' ? CJK_COPY : LP_COPY)[l].pdf}`, FOLDERS[k].pdf[l]]));
   // The hub, in all four languages.
   const hubAlt = { ...VAULT_HUB.path };
   for (const l of ALL_LANGS) {
@@ -1077,7 +1108,7 @@ function landingPages(add, topics, hubs) {
 <h2>${esc(h.howH)}</h2><ol>${h.how.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>
 ${guideSection({ h: h.diffH, a: h.diff, table: h.table })}
 <h2>${esc(h.limitsH)}</h2>${list(limits)}
-<h2>${esc(h.pagesH)}</h2>${linkList(pages)}
+<h2>${esc(h.pagesH)}</h2>${linkList(pages)}${printLinks(l)}${l === 'en' ? `<h2>${esc(PROMO.en.moneyH)}</h2>${linkList(promoLinks())}` : ''}
 ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p>`;
     add({ path, alt: hubAlt, group: 'vault', updated: VAULT_HUB.updated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: VAULT_HUB.updated, crumbs: [{ name: h.h1, path }],
       schema: [article(l, path, h.h1, h.desc, VAULT_HUB.published, VAULT_HUB.updated), faqSchema(l, h.faq), appSchema(l)] }) });
@@ -1096,17 +1127,17 @@ ${faqHtml(l, h.faq)}${storeBlock(l)}<p class="sub">${esc(COPY[l].disclaimer)}</p
       if (!vault && !topic) throw Error(`NAMED STOP [FOLDER_UNMAPPED] landing ${x.id}: no folder ${x.kind}`);
       const lbl = vault ? L.lbl : folderName(topic, l);
       const keep = vault
-        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${storeBlock(l)}`
+        ? `<h2>${esc(G.keepH)}</h2><p>${esc(G.keepBody)}</p>${printLinks(l)}${storeBlock(l)}`
         : `<h2>${esc(cjk ? L.folderKeepH : L.keepH)}</h2><p>${esc(CC[l].keepBody)}</p>${list(checklistItems(topic, l))}<p><a class="btn primary" href="${F.pdf[l]}">${esc(L.pdf)}</a>${x.printable ? `<a class="btn" href="${x.printable[l] ?? x.printable.en}">${esc(L.printable)}</a>` : ''}</p>${storeBlock(l)}`;
       const related = vault
         ? [[L.hub, VAULT_HUB.path[l]], ...vaultLinks(l).filter(([, href]) => href !== path)]
         : [[hubFor(hubs, F.topic, l).h1, hubPath(hubs, F.topic, l)], ...LANDINGS.filter((o) => o.kind === x.kind && o !== x).map((o) => [o[l].h1, o.path[l]]), ...(x.printable ? [[L.printable, x.printable[l] ?? x.printable.en]] : []), [VAULT_HUB[l].h1, VAULT_HUB.path[l]]];
-      const body = `${vault ? vaultBadge(l) : ''}<p class="lbl">${esc(lbl)}</p><h1>${esc(p.h1)}</h1>${x.iphone ? iphoneNotice(l) : ''}<p class="definition answer">${esc(p.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(p.bestFor)}</p>
+      const body = `${vault ? vaultBadge(l) : ''}<p class="lbl">${esc(lbl)}</p><h1>${esc(p.h1)}</h1>${x.iphone || p.iphone ? iphoneNotice(l) : ''}${p.lead ? `<p class="offer"><strong>${esc(p.lead)}</strong></p>` : ''}<p class="definition answer">${esc(p.answer)}</p><p class="sub">${esc(G.bestFor)} ${esc(p.bestFor)}</p>
 ${p.sections.map(guideSection).join('\n')}
 ${faqHtml(l, p.faq)}
 ${keep}
 <h2>${esc(G.sourcesH)}</h2><ul>${x.sources.map((s) => `<li><a href="${esc(s.url[l] ?? s.url.en)}" rel="noopener">${esc(s.name)}</a></li>`).join('')}</ul>
-<h2>${esc(L.more)}</h2>${linkList(related)}
+<h2>${esc(L.more)}</h2>${linkList(l === 'en' && RELATED_PROMO[x.id] ? [...related, ...promoLinks(RELATED_PROMO[x.id])] : related)}
 <p class="sub">${esc(G.notAdvice)}</p><p class="sub">${esc(G.by)} · ${esc(G.published)} <time datetime="${x.published}">${fmtDate(l, x.published)}</time> · ${esc(G.updated)} <time datetime="${x.updated ?? x.checked}">${fmtDate(l, x.updated ?? x.checked)}</time></p>`;
       const crumbs = vault ? [{ name: VAULT_HUB[l].h1, path: VAULT_HUB.path[l] }, { name: p.h1, path }] : [{ name: hubFor(hubs, F.topic, l).h1, path: hubPath(hubs, F.topic, l) }, { name: p.h1, path }];
       add({ path, alt, group: vault ? 'vault' : x.kind, updated: x.updated ?? x.checked, html: shell({ lang: l, path, alt, updated: x.updated ?? x.checked, title: p.title, desc: p.desc, body, speakable: true, crumbs,
@@ -1188,7 +1219,7 @@ function amazonPages(add, topics) {
 <h2>What does the KeepMyProof app do for this?</h2><p>${esc(b.appUse)}</p><p>${esc(priceLine)}</p>${storeBlock(l)}
 ${faqHtml(l, b.faq)}
 ${cta('end')}
-${b.sources.length ? `<h2>Sources</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
+${b.sources.length ? `<h2>Which sources does this page use?</h2><ul>${b.sources.map(([t, u]) => `<li><a href="${esc(u)}" rel="noopener">${esc(t)}</a></li>`).join('')}</ul>` : ''}
 <p><a href="${idx.path}">All KeepMyProof book companions</a> · <a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p>`;
     add({ path, alt: null, group: 'core', html: shell({ lang: l, path, title: [b.title], desc: b.desc, body, speakable: true, crumbs: [crumb0, { name: b.book, path }],
       schema: [{ '@type': 'Book', name: b.book, bookFormat: 'https://schema.org/EBook', publisher: { '@type': 'Organization', name: SITE.parentOrg.name } }, faqSchema(l, b.faq), appSchema(l)] }) });
@@ -1209,7 +1240,7 @@ export function renderAll(input = loadFacts()) {
   const add = (pg) => { const f = out(pg.path); if (files[f]) throw Error(`NAMED STOP [PATH_COLLISION] ${pg.path}`); files[f] = pg.html; pages.push({ ...pg, file: f, html: undefined, index: pg.index ?? !/noindex/.test(pg.html.slice(0, 2000)) }); };
   for (const lang of LANGS) {
     const { privacy, terms } = legalSections(readFileSync(join(ROOT, 'store', `${lang}.md`), 'utf8'));
-    add({ path: pathOf('home', lang), alt: { en: '/', es: '/es/' }, group: 'core', updated: HOME_UPDATED, html: home(lang, folders, hubs) });
+    add({ path: pathOf('home', lang), alt: { en: '/', es: '/es/' }, group: 'core', updated: HOME_UPDATED[lang], html: home(lang, folders, hubs) });
     add({ path: pathOf('terms', lang), alt: { en: pathOf('terms', 'en'), es: pathOf('terms', 'es') }, group: 'core', html: legal(lang, 'terms', terms) });
     add({ path: pathOf('privacy', lang), alt: { en: pathOf('privacy', 'en'), es: pathOf('privacy', 'es') }, group: 'core', html: legal(lang, 'privacy', privacy) });
     add({ path: pathOf('support', lang), alt: { en: pathOf('support', 'en'), es: pathOf('support', 'es') }, group: 'core', html: support(lang) });
@@ -1223,7 +1254,7 @@ export function renderAll(input = loadFacts()) {
   factsPage(add);
   guidePages(add);
   landingPages(add, topics, hubs);
-  stops.push(...alternativePages(add));
+  stops.push(...alternativePages(add, today));
   comparePages(add);
   questionPages(add, files, stops);
   amazonPages(add, topics);
@@ -1260,6 +1291,7 @@ export function renderAll(input = loadFacts()) {
   if (!existsSync(keyFile) || readFileSync(keyFile, 'utf8').trim() !== SITE.indexNowKey) throw Error(`NAMED STOP [INDEXNOW_KEY_FILE] assets/site/${SITE.indexNowKey}.txt is missing or does not hold the key`);
   files[`${SITE.indexNowKey}.txt`] = SITE.indexNowKey;
   files['build.txt'] = process.env.CF_PAGES_COMMIT_SHA || 'local';
+  files['build-day.txt'] = today; // read by scripts/rate-day.mjs
   // KMP_PREVIEW=1 (a branch preview, never production): every response says noindex, and robots.txt asks crawlers to stay out.
   const preview = process.env.KMP_PREVIEW === '1';
   if (preview) files['robots.txt'] = 'User-agent: *\nDisallow: /\n';

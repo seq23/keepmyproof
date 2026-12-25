@@ -970,12 +970,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "Missouri support can end when the child turns 18 and does not continue education.",
-          "claim_es": "En Missouri la manutención puede terminar cuando el hijo cumple 18 años y no continúa sus estudios.",
+          "claim_en": "Missouri support can end when the child turns 18 and does not continue education, unless the child is mentally or physically impaired.",
+          "claim_es": "En Missouri la manutención puede terminar cuando el hijo cumple 18 años y no continúa sus estudios, a menos que tenga una discapacidad mental o física.",
           "source_url": "https://dss.mo.gov/child-support/noncustodial-parent",
           "source_name": "Missouri Family Support Division: Child Support",
-          "quote": "The child turns 18 if they do not continue their education",
-          "checked": "2026-11-02"
+          "quote": "The child turns 18 if they do not continue their education (unless the child is mentally or physically impaired)",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "If the child continues education past high school, support can last until 21.",
@@ -1253,12 +1253,12 @@
     "NC": {
       "facts": [
         {
-          "claim_en": "In general, North Carolina parents are not obligated to support a child once the child turns 18.",
-          "claim_es": "En general, en Carolina del Norte los padres no están obligados a mantener a un hijo después de que cumple 18 años.",
+          "claim_en": "In general, North Carolina parents are not obligated to support a child once the child turns 18. If the child is still in high school, support continues until the child graduates, stops attending regularly, fails to make satisfactory academic progress or turns 20, whichever happens first.",
+          "claim_es": "En general, en Carolina del Norte los padres no están obligados a mantener a un hijo después de que cumple 18 años. Si el hijo sigue en la escuela secundaria, la manutención continúa hasta que se gradúe, deje de asistir con regularidad, no logre un progreso académico satisfactorio o cumpla 20 años, lo que ocurra primero.",
           "source_url": "https://www.nccourts.gov/help-topics/family-and-children/child-support",
           "source_name": "North Carolina Judicial Branch: Child Support",
-          "quote": "In general, parents are not obligated to financially support a child once the child reaches the age of 18.",
-          "checked": "2026-11-02"
+          "quote": "In general, parents are not obligated to financially support a child once the child reaches the age of 18. Parents are required to support a child until the child turns 20 if the child has not yet graduated and remains in high school. In that case, child support will continue until the child graduates, stops attending school regularly, fails to make satisfactory academic progress, or reaches age 20, whichever happens first.",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "If a parent is under 18, that parent's own parents can be obligated to pay support until the parent turns 18.",

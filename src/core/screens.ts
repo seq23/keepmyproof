@@ -13,6 +13,39 @@ export function plusPage(plus: boolean) {
 /** Home's way in to Plus, and the PDF screen's "With Plus you can also…" (findings 1, 6). */
 export const upsell = (plus: boolean) => !plus;
 
+/**
+ * "Check the saved backup" is one tap: choose the file, then every file in it is checked (walk, 24 Dec 2026: the
+ * first tap only chose the file and the screen did not change). Android opens the file chooser as its own screen,
+ * which locks the vault; then the chosen file is held, the screen says to tap again after the unlock, and that tap
+ * checks it without choosing twice. A file that goes to the check is dropped, so after a failure the next tap can
+ * choose another.
+ */
+export async function savedBackupTap({ held, pick, unlocked, hold, check }: {
+  held: string | null; pick: () => Promise<string | null>; unlocked: () => boolean; hold: (data: string | null) => void; check: (data: string) => Promise<void>;
+}) {
+  const data = held ?? await pick();
+  if (data === null) return;
+  if (!unlocked()) return hold(data);
+  hold(null);
+  await check(data);
+}
+
+/**
+ * Large text (walk, 24 Dec 2026): from the largest ordinary text sizes up, things that sit side by side are stacked,
+ * so no word is broken in the middle (a recovery word copied down as two pieces cannot be typed back). iOS xxx-large
+ * is 1.35 and Android's "largest" is 1.3 or more.
+ */
+export const largeText = (fontScale: number) => fontScale >= 1.3;
+/**
+ * Android 14 and later grow big sizes less than small ones, and React Native scales a text's size and its line height
+ * apart. A 16/20 button at the largest text is then too short for its letters, and Android slices the
+ * tails off (g, p, y). So once the phone's text is turned up, Android gets no fixed line height and uses the font's own.
+ * The iPhone grows both by the same amount, so it keeps the design's line height.
+ */
+export const lineHeightAt = (height: number, fontScale: number, os: string) => os === 'android' && fontScale > 1 ? undefined : height;
+/** A screen heading grows this far: at more, one long word ("KeepMyProof?") is wider than a small phone. */
+export const HEADING_MAX_SCALE = 1.6;
+
 /** From this many items the free banner turns amber and counts down (her words 29 Nov 2026: "is there a 1 of 25
  *  counter or something?"). */
 export const NEAR_LIMIT = 20;
@@ -25,10 +58,15 @@ export const NEAR_LIMIT = 20;
 export function planBanner(plus: boolean, n: number, limit: number): { tone: 'ok' | 'gold' | 'amber'; count: StringKey; line: StringKey; left: number } {
   if (plus) return { tone: 'ok', count: 'plusCount', line: 'planPlus', left: 0 };
   const left = Math.max(0, limit - n);
-  if (left === 0) return { tone: 'amber', count: 'homeIntro', line: 'planFull', left };
+  // A restored vault, or one from before Plus ended, can hold more than the limit: "34 of 25 used" reads as a fault.
+  if (left === 0) return { tone: 'amber', count: n > limit ? 'homeOver' : 'homeIntro', line: 'planFull', left };
   if (n >= NEAR_LIMIT) return { tone: 'amber', count: 'homeIntro', line: left === 1 ? 'planNearOne' : 'planNear', left };
   return { tone: 'gold', count: 'homeIntro', line: 'planFree', left };
 }
+/** Korean only: an invisible word joiner (U+2060) wherever Android would break a line inside a word. Spaces still break. */
+export const keepWords = (text: string) => text.replace(/[0-9A-Za-z가-힣)%"'”’」』](?=[가-힣])|[가-힣](?=[0-9A-Za-z])/g, m => m + '\u2060');
+/** A button's closing arrow stays on the line of its last word: at large text " ›" used to drop to a line of its own. */
+export const keepArrow = (title: string) => title.replace(/ ›$/, '\u00a0›');
 /** The Plus button names what you get and what it costs, once the store has said the price ("See Plus" said neither). */
 export const plusButton = (price: string | null): { key: StringKey; price: string } => price ? { key: 'getPlus', price } : { key: 'getPlusNoPrice', price: '' };
 

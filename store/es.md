@@ -1,6 +1,6 @@
 # KeepMyProof
 
-Oculte sus fotos y documentos en una bóveda privada en este dispositivo. El original sigue en Fotos mientras usted no lo quite: si activa la opción al empezar o en Ajustes, después de importar una foto la app le pregunta si quiere quitar el original. Un original que quite sigue en Eliminado recientemente hasta 30 días. El icono y el nombre de la app siguen visibles en su dispositivo.
+Oculte sus fotos y documentos en una bóveda privada en este dispositivo. El original sigue en Fotos mientras usted no lo quite: si activa la opción al empezar o en Ajustes, después de importar una foto la app le pregunta si quiere quitar el original. Un original que quite sigue en el álbum Eliminado hasta 30 días. El icono y el nombre de la app siguen visibles en su dispositivo.
 
 Organice fotos, archivos y notas en siete carpetas con listas sugeridas,
 y en la carpeta «Privado» todo lo demás.
@@ -11,6 +11,7 @@ Sin cuenta. Sin anuncios. Sin análisis de uso. Gratis para sus primeros 25
 documentos. Abrir, hacer PDF de carpetas completas, guardar originales, copiar
 y restaurar siguen gratis. Plus añade documentos sin límite, carpetas y
 etiquetas propias y PDF de un rango de fechas con portada.
+Plus cuesta $39.99 una sola vez, para siempre: un pago, sin suscripción ni renovación.
 
 Solo para información. No es asesoría legal. KeepMyProof no es un bufete ni
 está afiliado al VA. No prepara, presenta ni evalúa un reclamo.

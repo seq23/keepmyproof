@@ -77,7 +77,10 @@ test('finding 6: someone with Plus is never shown Buy, Subscribe, Restore or an 
   assert.equal(upsell(false), true);
   // Every Buy button and the Restore button are inside the page's own switches.
   const plus = screenOf('plus');
-  assert.ok(plus.indexOf("buyLifetime") > plus.indexOf('{page.plans && '), 'Buy is drawn only when page.plans');
+  assert.doesNotMatch(plus, /buyLifetime/, 'Buy is not down the page');
+  assert.match(app, /screen === 'plus' && plusPage\(ent\.plus\)\.plans && lifetime\) \{ const p = lifetime;\s+footer = <Button capped id="kmp-buy"/, 'Buy is pinned at the bottom, and only when page.plans');
+  assert.equal(app.match(/buyLifetime/g)?.length, 1, 'one Buy button');
+  assert.match(app, /<View key=\{noteTurn\.current\} onLayout=\{e => scroller\.current\?\.scrollTo\(/, "the store's answer comes into view");
   assert.ok(plus.includes("{page.restore && btn('restorePurchases'"));
   assert.ok(plus.includes("{page.notNow && btn('notNow'"));
   assert.equal((plus.match(/\{legal\}/g) ?? []).length, 1, 'Terms and Privacy once on the Plus page (finding 12)');
@@ -175,6 +178,6 @@ test('finding 15: every screen and the font-loading moment paint the brand backg
 
 test('finding 4: the preview shortcut comes after the real start, and only a preview build has it', () => {
   const first = screenOf('first');
-  assert.ok(first.indexOf('preview.SKIP_LABEL') > first.indexOf('CONTINUE[l]'), 'Continue in English comes first');
+  assert.ok(first.indexOf('preview.SKIP_LABEL') > first.indexOf('{!large && starts}') && first.includes('{!large && starts}'), 'Continue in English comes first');
   assert.match(app, /process\.env\.EXPO_PUBLIC_KMP_PREVIEW === '1' \? require\('\.\.\/src\/preview'\) : null/);
 });

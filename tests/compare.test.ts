@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SITE } from '../site/config.mjs';
 import { renderAll, compareRows, compareSlug } from '../site/build.mjs';
-import { mentions } from '../scripts/read-compare-listings.mjs';
+import { mentions, readAll } from '../scripts/read-compare-listings.mjs';
 import { fixture } from './site-fixture';
 import { softMin } from '../scripts/lib/soft-limit.mjs';
 
@@ -100,4 +100,21 @@ test('llms-full.txt holds every published page, read from the page itself', () =
     assert.ok(!/- Answer: \s*$/m.test(full), 'no empty answer');
   }
   assert.ok(held.files['llms.txt'].includes(`(${SITE.origin}/llms-full.txt)`), 'llms.txt points at llms-full.txt');
+});
+
+test('a compared page that refuses a plain read keeps its last reading and date, and is listed to open by hand', async () => {
+  const rows: any[] = [
+    { slug: 'a', listing: { url: 'https://example.com/a', read: '2026-12-01', mentions: { pdf: true } } },
+    { slug: 'b', listing: { url: 'https://example.com/b', read: '2026-12-01', mentions: { pdf: false } } },
+    { slug: 'c', sourcePage: 'https://example.com/c' },
+  ];
+  const got = await readAll(rows, { today: '2026-12-24', pause: 0, read: async (row: any) => {
+    if (row.slug !== 'b') throw Error('HTTP 403');
+    return { label: 'help-page', app: 'B', owner: 'B', url: 'https://example.com/b', text: 'Makes a PDF' };
+  } } as any);
+  assert.deepEqual(rows[0].listing, { url: 'https://example.com/a', read: '2026-12-01', mentions: { pdf: true } });
+  assert.equal(rows[1].listing.read, '2026-12-24');
+  assert.equal(rows[1].listing.mentions.pdf, true);
+  assert.deepEqual(got.hand, ['- https://example.com/a (HTTP 403; last read 2026-12-01)', '- https://example.com/c (HTTP 403; never read)']);
+  assert.deepEqual(got.never, ['c']);
 });

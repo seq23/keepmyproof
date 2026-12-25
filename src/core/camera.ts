@@ -15,6 +15,17 @@ export async function fromAsset(a: PickerAsset, read: ReadFile): Promise<Picked>
   return { ...(await read(a.uri, a.fileName ?? 'photo.jpg', a.mimeType ?? 'image/jpeg', a.fileSize ?? undefined)),
     assetId: a.assetId ?? null, takenOn: exifTime(a.exif?.DateTimeOriginal) };
 }
+/** A picked photo that could not be read: its place in the pick (from 1) and its file name, to choose it again. */
+export interface Unread { n: number; name: string | null; tooLarge: boolean }
+/** Reads every photo of a several-photo pick. One that cannot be read never takes the others with it, and is named. */
+export async function readAssets(assets: PickerAsset[], read: ReadFile): Promise<{ picked: Picked[]; unread: Unread[] }> {
+  const picked: Picked[] = [], unread: Unread[] = [];
+  for (const [i, a] of assets.entries()) {
+    try { picked.push(await fromAsset(a, read)); }
+    catch (e) { unread.push({ n: i + 1, name: a.fileName ?? null, tooLarge: (e as Error).message === 'FILE_TOO_LARGE' }); }
+  }
+  return { picked, unread };
+}
 /** The camera calls this module needs; files.ts passes expo-image-picker's, tests pass fakes. */
 export interface CameraApi {
   request(): Promise<{ granted: boolean }>;

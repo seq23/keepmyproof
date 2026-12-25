@@ -2,7 +2,7 @@
 # build: store
 # breaks: A file chosen in the system picker is kept with one byte added.
 diff --git a/src/native/files.ts b/src/native/files.ts
-index 2a29cf8..6280808 100644
+index 34a06ad..174fe98 100644
 --- a/src/native/files.ts
 +++ b/src/native/files.ts
 @@ -7,6 +7,7 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator';
@@ -10,7 +10,7 @@ index 2a29cf8..6280808 100644
  import type { Item } from '../core/model';
  import { tempFile } from './storage';
 +import { b64, unb64 } from '../core/crypto';
- import { fromAsset, takePhoto as take, type Picked } from '../core/camera';
+ import { fromAsset, readAssets, takePhoto as take, type Picked, type Unread } from '../core/camera';
  import { pressedAnchor } from '../anchor';
  export type { Picked } from '../core/camera';
 @@ -18,7 +19,7 @@ async function read(uri: string, filename: string, mime: string, size?: number):
@@ -21,4 +21,4 @@ index 2a29cf8..6280808 100644
 +    return { filename, mime, bytes: b64(new Uint8Array([...unb64(await file.base64()), 0])) };
    } finally { if (file.exists) file.delete(); }
  }
- /** Photos: several at once when `multiple` (finding 5). Files: one. null = cancelled. */
+ /** Photos: several at once when `multiple` (finding 5); any that could not be read come back in `unread`.

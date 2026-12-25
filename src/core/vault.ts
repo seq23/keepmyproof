@@ -1,7 +1,8 @@
 import { b64, decode, hash, open, recoveryKey, seal, unb64, utf8, type Random } from './crypto';
 import { calendarDay, happenedKey, happenedValue } from './dates';
 import { clone, contentDigest, empty, validate, type Item, type Snapshot } from './model';
-export interface AtomicStore { read(): Promise<string | null>; write(ciphertext: string): Promise<void> }
+/** dropHeld: this write is the save of the held photos, so they are cleared in the same transaction (src/core/pending.ts). */
+export interface AtomicStore { read(): Promise<string | null>; write(ciphertext: string, dropHeld?: boolean): Promise<void> }
 export const FREE_LIMIT = 25;
 export function mayAdd(count: number, plus: boolean): boolean { return plus || count < FREE_LIMIT; }
 const day = happenedValue;
@@ -31,14 +32,14 @@ export class Vault {
   /** A copy to read or change; file bytes are shared, not copied (they are immutable strings). */
   snapshot(): Snapshot { if (!this.active) throw Error('LOCKED'); return clone(this.state); }
   lock() { this.active = false; this.key.fill(0); this.state = empty(); }
-  private mutate(change: (s: Snapshot) => void): Promise<void> {
+  private mutate(change: (s: Snapshot) => void, dropHeld = false): Promise<void> {
     const run = async () => {
       if (!this.active) throw Error('LOCKED');
       const before = new Map(this.state.items.map(i => [i.id, i.bytes]));
       const next = this.snapshot(); change(next); const fresh = this.hashed; this.hashed = new Set();
       validate(next, i => i.bytes !== null && (before.get(i.id) === i.bytes || fresh.has(i.id)));
       const cipher = seal(utf8(JSON.stringify(next)), this.key, 'vault-v1', this.random);
-      await this.store.write(cipher);
+      await this.store.write(cipher, dropHeld);
       if (this.active) this.state = next;
     };
     const result = this.queue.then(run); this.queue = result.catch(() => {}); return result;
@@ -46,7 +47,7 @@ export class Vault {
   async add(draft: Draft, plus: boolean) { return (await this.addMany([draft], plus))[0]; }
   /** Several items in one save (several photos picked at once). All or nothing: past the free limit,
    *  none is added and ITEM_LIMIT is thrown. */
-  async addMany(drafts: Draft[], plus: boolean): Promise<string[]> {
+  async addMany(drafts: Draft[], plus: boolean, dropHeld = false): Promise<string[]> {
     const ids = drafts.map(() => hash(this.random(32)));
     await this.mutate(s => {
       if (!plus && s.items.length + drafts.length > FREE_LIMIT) throw Error('ITEM_LIMIT');
@@ -56,7 +57,7 @@ export class Vault {
         s.items.push({ ...rest, ...(takenOn ? { takenOn } : {}), happenedOn: day(draft.happenedOn), id: ids[n], savedOn: this.now(), changedOn: null, history: [], sha256: draft.bytes === null ? null : hash(unb64(draft.bytes)) });
         if (draft.checklist) delete s.ticks[`${draft.folder}/${draft.checklist}`];
       });
-    }); return ids;
+    }, dropHeld); return ids;
   }
   /** Change an item. The earlier version is kept in its history, including the folder it was in and the
    *  file it held when the change moves it (folder) or replaces its file (file). "Saved on" never changes. */
@@ -73,7 +74,8 @@ export class Vault {
       if (folder !== undefined) item.folder = folder;
       if (file) Object.assign(item, { filename: file.filename, mime: file.mime, bytes: file.bytes, sha256: hash(unb64(file.bytes)) });
       if (item.checklist) delete s.ticks[`${item.folder}/${item.checklist}`];
-    });
+      // A replacement file waits beside the vault until now (src/core/pending.ts): saved and no longer waiting, or neither.
+    }, !!change.file);
   }
   /** New recovery words make every earlier backup the old words' backup: the check is cleared so the
    *  app asks for a new backup. */

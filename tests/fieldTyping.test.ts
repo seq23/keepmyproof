@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { Script } from 'node:vm';
 import ts from 'typescript';
 import * as dates from '../src/core/dates';
+import * as screens from '../src/core/screens';
 
 // ApprovalPrep's sim retest (14 Nov 2026): fast typing on iOS lost letters, because a controlled `value` on a
 // screen that redraws each key fights the native box on the new architecture. KeepMyProof's Field had the same
@@ -37,6 +38,7 @@ function mountField() {
     if (id === 'react/jsx-runtime') return { jsx: el, jsxs: el };
     if (id === 'react-native') return { TextInput, View, Text: View, Pressable: View, StyleSheet: { create: (s: unknown) => s }, useColorScheme: () => 'light' };
     if (id === './core/dates') return dates;
+    if (id === './core/screens') return screens;
     if (id === './anchor') return { setPressedAnchor: () => {} };
     throw new Error(`unexpected import ${id}`);
   }, output, output.exports);

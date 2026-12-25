@@ -226,12 +226,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "For a Delaware divorce, separation means living separate and apart for 6 or more months before the court rules on the petition.",
-          "claim_es": "Para un divorcio en Delaware, la separación significa vivir separados 6 meses o más antes de que el tribunal decida sobre la petición.",
+          "claim_en": "For a Delaware divorce, separation means living separate and apart for 6 or more months before the court rules on the petition. No separation period is required when the separation was caused by the other spouse's misconduct.",
+          "claim_es": "Para un divorcio en Delaware, la separación significa vivir separados 6 meses o más antes de que el tribunal decida sobre la petición. No se exige ningún período de separación cuando la separación fue causada por la mala conducta del otro cónyuge.",
           "source_url": "https://delcode.delaware.gov/title13/c015/index.html",
           "source_name": "Delaware Code Title 13, Chapter 15",
-          "quote": "means living separate and apart for 6 or more months immediately preceding the ruling upon the petition for a decree of divorce",
-          "checked": "2026-11-02"
+          "quote": "means living separate and apart for 6 or more months immediately preceding the ruling upon the petition for a decree of divorce, except that no period of separation is required with respect to a marriage characterized under § 1505(b)(2) of this title",
+          "checked": "2026-12-24"
         }
       ],
       "official_links": [
@@ -1039,12 +1039,20 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "North Carolina only allows no-fault divorce, which requires at least one year of separation.",
-          "claim_es": "Carolina del Norte solo permite el divorcio sin culpa, que requiere al menos un año de separación.",
+          "claim_en": "North Carolina allows no-fault divorce after at least one year of separation. Divorce for incurable insanity is a separate ground with its own rules.",
+          "claim_es": "Carolina del Norte permite el divorcio sin culpa después de al menos un año de separación. El divorcio por demencia incurable es una causal aparte, con sus propias reglas.",
           "source_url": "https://www.nccourts.gov/help-topics/divorce-and-marriage/separation-and-divorce",
           "source_name": "North Carolina Judicial Branch",
-          "quote": "North Carolina only allows for no-fault divorce, which requires at least one year of separation.",
-          "checked": "2026-11-02"
+          "quote": "North Carolina only allows for no-fault divorce, which requires at least one year of separation. What is required for a divorce based on incurable insanity?",
+          "checked": "2026-12-24"
+        },
+        {
+          "claim_en": "In North Carolina, a divorce based on incurable insanity requires living apart for at least three years because of your spouse's mental health condition. Your spouse must also have been institutionalized during that time, or found insane by a judge at least three years ago.",
+          "claim_es": "En Carolina del Norte, el divorcio por demencia incurable exige haber vivido separados al menos tres años debido a la condición de salud mental de su cónyuge. Además, su cónyuge debe haber estado internado durante ese tiempo o haber sido declarado demente por un juez hace al menos tres años.",
+          "source_url": "https://www.nccourts.gov/help-topics/divorce-and-marriage/separation-and-divorce",
+          "source_name": "North Carolina Judicial Branch",
+          "quote": "This divorce requires that you and your spouse have been living apart for at least three years because of your spouse's mental health condition, and that your spouse either has been institutionalized during that time or was found \"insane\" by a judge at least three years ago.",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "You can get a simple absolute divorce in North Carolina wherever your spouse lives, if you lived in the state for the six months before filing.",
@@ -1197,12 +1205,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "If the other spouse has lived in Rhode Island for one year and is served there, the filer's residency requirement is treated as met.",
-          "claim_es": "Si el otro cónyuge ha vivido en Rhode Island un año y es notificado allí, se considera cumplido el requisito de residencia de quien presenta.",
+          "claim_en": "If the other spouse has lived in Rhode Island for the year before filing and is actually served with the court papers, the filer's residency requirement is treated as met.",
+          "claim_es": "Si el otro cónyuge ha vivido en Rhode Island durante el año anterior a la presentación y recibe en efecto la notificación de los papeles del tribunal, se considera cumplido el requisito de residencia de quien presenta.",
           "source_url": "https://webserver.rilegislature.gov/Statutes/TITLE15/15-5/15-5-12.htm",
           "source_name": "Rhode Island General Laws § 15-5-12",
           "quote": "is actually served with process, the requirement of this subsection as to domicile and residence on the part of the plaintiff is deemed satisfied and fulfilled.",
-          "checked": "2026-11-02"
+          "checked": "2026-12-24"
         }
       ],
       "official_links": [
@@ -1221,20 +1229,20 @@
     "TX": {
       "facts": [
         {
-          "claim_en": "A Texas divorce can be filed in the county where either spouse has lived for the last 90 days, if they have lived in Texas for the last 6 months.",
-          "claim_es": "Un divorcio en Texas se puede presentar en el condado donde cualquiera de los cónyuges vivió los últimos 90 días, si vivió en Texas los últimos 6 meses.",
+          "claim_en": "To file for divorce in Texas, at least one spouse must have lived in Texas for at least 6 months and in the county where the divorce will be filed for the last 90 days.",
+          "claim_es": "Para presentar un divorcio en Texas, al menos uno de los cónyuges debe haber vivido en Texas al menos 6 meses y en el condado donde se presentará el divorcio los últimos 90 días.",
           "source_url": "https://guides.sll.texas.gov/divorce/filing-for-divorce",
           "source_name": "Texas State Law Library: Filing for Divorce",
-          "quote": "The divorce can be filed in the district court county where either party has lived for the last 90 days, as long as they have also lived in Texas for at least the last 6 months.",
-          "checked": "2026-11-02"
+          "quote": "at least one spouse must have: lived in Texas for at least 6 months lived in the county where the divorce will be filed for the last 90 days",
+          "checked": "2026-12-24"
         },
         {
-          "claim_en": "A spouse living outside Texas can file in the Texas county where the other spouse lives.",
-          "claim_es": "Un cónyuge que vive fuera de Texas puede presentar en el condado de Texas donde vive el otro cónyuge.",
+          "claim_en": "In Texas, a divorce is filed in the county where one or both spouses live, in that county's district court.",
+          "claim_es": "En Texas, el divorcio se presenta en el condado donde vive uno de los cónyuges o ambos, en el tribunal de distrito de ese condado.",
           "source_url": "https://guides.sll.texas.gov/divorce/filing-for-divorce",
           "source_name": "Texas State Law Library: Filing for Divorce",
-          "quote": "they can still file the suit in the county in Texas where the other person lives",
-          "checked": "2026-11-02"
+          "quote": "In Texas, divorces are filed in the county where one or both parties live.",
+          "checked": "2026-12-24"
         },
         {
           "claim_en": "Nonresident spouses can file in Texas if their spouse has lived there for at least the last six months.",
@@ -1480,12 +1488,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "If the court sees a reasonable chance of reconciliation, it can continue the case for 30 to 60 days and suggest counseling.",
-          "claim_es": "Si el tribunal ve una posibilidad razonable de reconciliación, puede aplazar el caso de 30 a 60 días y sugerir consejería.",
-          "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/767/iv/335",
-          "source_name": "Wisconsin Statutes § 767.335",
-          "quote": "it shall continue the matter for further hearing not fewer than 30 nor more than 60 days later",
-          "checked": "2026-11-02"
+          "claim_en": "If the spouses have not lived apart by choice for the 12 months before filing, only one says the marriage is irretrievably broken, and the court sees a reasonable chance of reconciliation, it must put the case off for 30 to 60 days, or until it can next hear it, and may suggest counseling.",
+          "claim_es": "Si los cónyuges no han vivido separados por voluntad propia durante los 12 meses anteriores a la presentación, solo uno dice que el matrimonio está irremediablemente roto y el tribunal ve una posibilidad razonable de reconciliación, debe aplazar el caso de 30 a 60 días, o hasta que pueda volver a verlo, y puede sugerir consejería.",
+          "source_url": "https://docs.legis.wisconsin.gov/statutes/statutes/767/iv/315",
+          "source_name": "Wisconsin Statutes § 767.315",
+          "quote": "it shall continue the matter for further hearing not fewer than 30 nor more than 60 days later, or as soon thereafter as the matter may be reached on the court’s calendar, and may suggest to the parties that they seek counseling",
+          "checked": "2026-12-24"
         }
       ],
       "official_links": [

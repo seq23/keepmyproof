@@ -64,8 +64,23 @@ const WORDS = { 0: 'zero', 1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five',
 // Form and document identifiers (DD-214, SF-180, W-2, VA Form 21-526EZ) are names, not quantities.
 const IDENT = /\b(?:[A-Z]{1,4}-\d[\w-]*|(?:DD|SF|NA)\s+(?:Form\s+)?\d+|[Ff]orm(?:ulario)?\s+(?:[A-Z]{1,4}[- ]?)?\d[\w-]*|\d+-\d+[A-Z]+)\b/g;
 const numbersIn = (s) => (String(s).replace(IDENT, ' ').match(/\d+(?:,\d{3})*(?:\.\d+)?/g) || []).map((n) => n.replace(/,/g, '').replace(/\.0+$/, ''));
+// The one amount a claim may state that its quote does not print: a subtraction, `rate.less: { of, by }`
+// (Arizona's 2027 poster gives $15.65 and "$3.00 per hour less", never $12.65). `by` is in the quote, `usd` is
+// exactly of minus by, both claims show all three amounts and say the subtraction is ours. `of` must be the
+// basic rate the same source gives for the same day, which also dates this one (tests/dated-rates.test.ts reads
+// the whole file for that).
+const cents = (s) => Math.round(Number(s) * 100);
+function lessProblem(f) {
+  const r = f?.rate, l = r?.less;
+  if (!l) return 'none';
+  if (cents(l.of) - cents(l.by) !== cents(r.usd)) return `${l.of} less ${l.by} is not ${r.usd}`;
+  if (!numbersIn(f.quote).includes(numbersIn(l.by)[0])) return `$${l.by} is not in quote`;
+  for (const [k, said] of [['claim_en', /our subtraction/i], ['claim_es', /nuestra resta/i]]) if (!said.test(f[k]) || ![l.of, l.by, r.usd].every((n) => f[k].includes(`$${n}`))) return `${k} does not show the subtraction as ours`;
+  return null;
+}
 export function numberNotInQuote(f) {
-  const q = norm(f.quote), qn = new Set(numbersIn(f.quote)), ql = loose(f.quote);
+  const less = lessProblem(f) ? null : f.rate?.less;
+  const q = norm(f.quote), qn = new Set([...numbersIn(f.quote), ...(less ? numbersIn(`${less.of} ${f.rate.usd} ${(f.rate.from || '').slice(0, 4)}`) : [])]), ql = loose(f.quote);
   for (const n of [...numbersIn(f.claim_en), ...numbersIn(f.claim_es)]) {
     if (qn.has(n)) continue;
     const w = WORDS[Number(n)];
@@ -105,6 +120,7 @@ export function rateProblems(f) {
   const p = [];
   if (!kindsOf(f).length || kindsOf(f).some((k) => !/^[a-z]+(?:-[a-z]+)*$/.test(k))) p.push(['RATE_SHAPE', `kind ${JSON.stringify(r.kind)}`]);
   if (!/^\d{1,3}(?:,\d{3})*(?:\.\d{2,3})?$/.test(String(r.usd))) p.push(['RATE_SHAPE', `usd ${r.usd}`]);
+  else if (r.less) { const why = lessProblem(f); if (why) p.push(['RATE_NOT_STATED', why]); }
   else for (const [k, t] of [['claim_en', f.claim_en], ['claim_es', f.claim_es], ['quote', f.quote]]) if (!new RegExp(`\\$\\s?${String(r.usd).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?!\\d)`).test(t)) p.push(['RATE_NOT_STATED', `$${r.usd} is not in ${k}`]);
   for (const d of ['from', 'until']) if (r[d] !== undefined && !ISO.test(r[d])) p.push(['RATE_SHAPE', `${d} ${r[d]}`]);
   if (ISO.test(r.from || '')) for (const k of ['claim_en', 'claim_es']) if (!f[k].includes(r.from.slice(0, 4))) p.push(['RATE_UNDATED_CLAIM', `${k} does not name ${r.from.slice(0, 4)}`]);

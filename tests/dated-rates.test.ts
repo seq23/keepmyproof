@@ -109,6 +109,23 @@ test('every state with a 2027 figure names it, with the old one, in the 31 Decem
   assert.ok(changing >= 24, `only ${changing} pages change`);
 });
 
+// A subtraction is ours, so it is shown as ours and rests on the dated basic rate from the same source.
+test('an amount worked out by subtraction shows all three amounts, says it is ours, and starts from the same source and day', () => {
+  const data = loadFacts().facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
+  let n = 0;
+  for (const [code, s] of Object.entries(data.states) as any[]) for (const f of s.facts.filter((x: any) => x.rate?.less)) {
+    n++;
+    assert.deepEqual(factProblems(f), [], code);
+    assert.ok(s.facts.some((b: any) => b.rate?.kind === 'basic' && b.rate.usd === f.rate.less.of && b.rate.from === f.rate.from && b.source_url === f.source_url), `${code}: $${f.rate.less.of} is not that source's basic rate`);
+    const bad = (o: any) => factProblems({ ...f, ...o }).length > 0;
+    assert.ok(bad({ rate: { ...f.rate, usd: '12.75' } }), 'a wrong sum');
+    assert.ok(bad({ rate: { ...f.rate, less: undefined } }), 'an amount the quote does not print');
+    assert.ok(bad({ rate: { ...f.rate, usd: '12.60', less: { of: '15.65', by: '3.05' } } }), 'a step the quote does not give');
+    assert.ok(bad({ claim_en: f.claim_en.replace('By our subtraction', 'The poster says') }), 'said as the source\'s own');
+  }
+  assert.equal(n, 1);
+});
+
 // The real data, on a November build, on both sides of the new year and on the first Monday refresh of 2027.
 for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
   test(`minimum-wage pages (${today}): every amount traces to its cited quote, each page has its English/Spanish twin, and the twins carry the same dates`, () => {
@@ -118,7 +135,8 @@ for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
     assert.ok(states.filter((p: any) => p.state.lang === 'es').length >= 48, 'the Spanish wage pages publish');
     for (const p of states as any[]) {
       const s = files[p.file], st = data.states[p.state.code];
-      const quotes = st.facts.map((f: any) => f.quote).join(' ');
+      // An amount we worked out is in no quote; the subtraction test above holds it to the amounts that are.
+      const quotes = st.facts.map((f: any) => `${f.quote}${f.rate?.less ? ` $${f.rate.usd}` : ''}`).join(' ');
       const shown = /<ul class="facts">([\s\S]*?)<\/ul>/.exec(s)![1] + /<p class="definition answer">(.*?)<\/p>/.exec(s)![1] + /<title>(.*?)<\/title>/.exec(s)![1];
       for (const [amount] of shown.matchAll(/\$\d[\d,]*(?:\.\d+)?/g)) assert.ok(quotes.includes(amount.replace(/\.$/, '')) || quotes.includes(amount.replace(/\.00$/, '')), `${p.path}: ${amount} is in no quote`);
       // Twins: the other language exists, links back, and shows the same checked date as its schema.
@@ -142,14 +160,14 @@ const realPage = (today: string, code: string, lang = 'en') => {
 };
 const listOf = (h: string) => visible(/<ul class="facts">([\s\S]*?)<\/ul>/.exec(h)![1]);
 
-test('Arizona: no 2027 figure is published; the $15.15 says its last day, then the page says the rate changes each January 1 and links the state', () => {
-  for (const [lang, lead] of [['en', 'Arizona basic minimum wage: $15.15 an hour through December 31, 2026.'], ['es', 'Salario mínimo básico en Arizona: $15.15 por hora hasta el 31 de diciembre de 2026.']] as const) {
+test('Arizona: $15.65 and the tipped $12.65 replace $15.15 and $12.15 on 1 January, from the state\'s 2027 poster', () => {
+  for (const [lang, lead] of [['en', 'Arizona basic minimum wage: $15.15 an hour through December 31, 2026; $15.65 from January 1, 2027.'], ['es', 'Salario mínimo básico en Arizona: $15.15 por hora hasta el 31 de diciembre de 2026; $15.65 desde el 1 de enero de 2027.']] as const) {
     const eve = realPage('2026-12-31', 'AZ', lang), day = realPage('2027-01-01', 'AZ', lang);
     assert.ok(answerOf(eve).startsWith(lead), answerOf(eve));
+    assert.match(answerOf(day), /^[^$]*\$15\.65/);
     for (const h of [eve, day]) {
-      assert.ok(!visible(h).includes('15.65'), 'a figure no official page was read for');
-      assert.match(listOf(h), lang === 'en' ? /minimum wage on January 1 of each year/ : /1 de enero de cada año/);
-      assert.ok(h.includes('href="https://www.azica.gov"'), 'the state page is linked');
+      assert.match(listOf(h), lang === 'en' ? /\$15\.65[^$]*\$3\.00[^$]*\$12\.65/ : /\$15\.65[^$]*\$3\.00[^$]*\$12\.65/);
+      assert.ok(h.includes('href="https://www.azica.gov/posters-employers-must-display"'), 'the poster page is linked');
     }
     assert.ok(!/15\.15|12\.15/.test(day), 'no 2026 figure after the change');
   }

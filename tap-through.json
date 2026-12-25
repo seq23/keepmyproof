@@ -95,7 +95,7 @@
         },
         {
           "tap": "/^Get unlimited items/",
-          "then": "KeepMyProof Plus",
+          "then": "KeepMyProof Plus: keep every piece of proof",
           "id": "plans"
         },
         {
@@ -225,12 +225,12 @@
       "built": "plus-member:tag-filter"
     },
     {
-      "text": "PDF of a date range, with a cover page",
+      "text": "A PDF of just the dates you pick, with a cover page",
       "on": "paywall:plans",
       "built": "plus-member:range-pdf"
     },
     {
-      "text": "Restore purchases ›",
+      "text": "Restore purchases\u00a0›",
       "on": "paywall:plans",
       "built": "paywall:restore-purchase"
     }
