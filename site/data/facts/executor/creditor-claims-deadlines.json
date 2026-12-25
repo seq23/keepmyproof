@@ -32,12 +32,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Arizona, most claims that arise at or after the death must be presented within four months after they arise.",
-          "claim_es": "En Arizona, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de cuatro meses después de surgir.",
+          "claim_en": "In Arizona, most claims that arise at or after the death must be presented within four months after they arise, or within two years after the death plus the time remaining in a notice period started by an actual or published notice to creditors, whichever is later.",
+          "claim_es": "En Arizona, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de cuatro meses después de surgir, o dentro de dos años después de la muerte más el tiempo que quede de un plazo iniciado por un aviso real o publicado a los acreedores, lo que venza más tarde.",
           "source_url": "https://www.azleg.gov/ars/14/03803.htm",
           "source_name": "Arizona Revised Statutes § 14-3803",
-          "quote": "Any other claim, within the later of four months after it arises",
-          "checked": "2026-11-02",
+          "quote": "1. Two years after the decedent's death plus the time remaining in the period commenced by an actual or published notice pursuant to section 14-3801, subsection A or B. 2. The time prescribed by section 14-3801, subsection B for creditors who are given actual notice and within the time prescribed in section 14-3801, subsection A for all creditors barred by publication. B. A claim that is described in subsection A of this section and that is barred by the nonclaim statute of the decedent's domicile before the giving of notice to creditors in this state is barred in this state. C. All claims against a decedent's estate that arise at or after the death of the decedent, including claims of the state and any political subdivision, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort or other legal basis, are barred against the estate, the personal representative and the heirs and devisees of the decedent, unless presented as either of the following: 1. A claim based on a contract with the personal representative, within four months after performance by the personal representative is due. 2. Any other claim, within the later of four months after it arises or the time specified in subsection A, paragraph 1 of this section.",
+          "checked": "2026-12-23",
           "periods": []
         }
       ],
@@ -54,20 +54,28 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Idaho, a mailed notice tells a creditor to present the claim within 4 months after the published notice or within 60 days after the mailing.",
-          "claim_es": "En Idaho, el aviso por correo indica al acreedor que presente su reclamo dentro de 4 meses después del aviso publicado o dentro de 60 días después del envío.",
+          "claim_en": "In Idaho, a mailed notice tells a creditor to present the claim within 4 months after the published notice or within 60 days after the mailing or delivery of the notice, whichever is later. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Idaho, el aviso por correo indica al acreedor que presente su reclamo dentro de 4 meses después del aviso publicado o dentro de 60 días después del envío o la entrega del aviso, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-801/",
           "source_name": "Idaho Code § 15-3-801",
-          "quote": "notifying the creditor to present his claim within four (4) months after the published notice if given as provided in subsection (a) of this section or within sixty (60) days after the mailing",
-          "checked": "2026-11-02"
+          "quote": "notifying the creditor to present his claim within four (4) months after the published notice if given as provided in subsection (a) of this section or within sixty (60) days after the mailing or delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
         },
         {
-          "claim_en": "In Idaho, most claims that arise at or after the death must be presented within 4 months after they arise.",
-          "claim_es": "En Idaho, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de 4 meses después de surgir.",
+          "claim_en": "In Idaho, most claims from before the death must be presented no later than 3 years after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Idaho, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 3 años después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-803/",
+          "source_name": "Idaho Code § 15-3-803(a)(1)",
+          "quote": "unless presented within the earlier of the following dates: (1) three (3) years after the decedent’s death",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Idaho, most claims that arise at or after the death must be presented within 4 months after they arise, or within 3 years after the death, whichever is later.",
+          "claim_es": "En Idaho, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de 4 meses después de surgir, o dentro de 3 años después de la muerte, lo que venza más tarde.",
           "source_url": "https://legislature.idaho.gov/statutesrules/idstat/title15/t15ch3/sect15-3-803/",
           "source_name": "Idaho Code § 15-3-803",
-          "quote": "any other claim, within the later of four (4) months after it arises",
-          "checked": "2026-11-02",
+          "quote": "(1) three (3) years after the decedent’s death; or (2) within the time provided in section 15-3-801 (b), Idaho Code, for creditors who are given actual notice, and within the time provided in section 15-3-801 (a), Idaho Code, for all creditors barred by publication. (b) All claims described in subsection (a) of this section barred by the nonclaim statute of the decedent’s domicile before the giving of notice to creditors in this state are also barred in this state. (c) All claims against a decedent’s estate which arise at or after the death of the decedent, including claims of the state and any subdivision thereof (except claims for state taxes), whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort, or other legal basis, are barred against the estate, the personal representative, and the heirs and devisees of the decedent, unless presented as follows: (1) a claim based on a contract with the personal representative, within four (4) months after performance by the personal representative is due; (2) any other claim, within the later of four (4) months after it arises, or the time specified in subsection (a)(1) of this section.",
+          "checked": "2026-12-23",
           "periods": []
         }
       ],
@@ -76,28 +84,36 @@
     "ME": {
       "facts": [
         {
-          "claim_en": "In Maine, the published notice tells creditors to present their claims within 4 months.",
-          "claim_es": "En Maine, el aviso publicado indica a los acreedores que presenten sus reclamos dentro de 4 meses.",
+          "claim_en": "In Maine, the published notice tells creditors to present their claims within 4 months. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Maine, el aviso publicado indica a los acreedores que presenten sus reclamos dentro de 4 meses. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-801",
           "quote": "notifying creditors of the estate to present their claims within 4 months after the date of",
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Maine, a creditor who gets a mailed notice may instead have 60 days after the mailing to present the claim.",
-          "claim_es": "En Maine, un acreedor que recibe un aviso por correo puede tener en cambio 60 días desde el envío para presentar su reclamo.",
+          "claim_en": "In Maine, a creditor who gets a mailed notice has until 4 months after the published notice or 60 days after the mailing or delivery of the notice, whichever is later, to present the claim. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Maine, un acreedor que recibe un aviso por correo tiene para presentar su reclamo hasta 4 meses después del aviso publicado o 60 días después del envío o la entrega del aviso, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-801.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-801",
-          "quote": "or within 60 days after the mailing or other delivery of the notice",
-          "checked": "2026-11-02"
+          "quote": "notifying the creditor to present the creditor's claim within 4 months after the published notice, if given as provided in subsection 1 , or within 60 days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
         },
         {
-          "claim_en": "In Maine, a claim filed within 4 months of the published or actual notice to creditors is considered on time.",
-          "claim_es": "En Maine, un reclamo presentado dentro de 4 meses del aviso publicado o real a los acreedores se considera a tiempo.",
+          "claim_en": "In Maine, most claims from before the death must be presented no later than 9 months after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Maine, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 9 meses después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-803.html",
+          "source_name": "Maine Revised Statutes, Title 18-C §3-803(1)(A)",
+          "quote": "unless presented within the earlier of the following: A. Nine months after the decedent's death",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Maine, the State’s claim to be repaid for Medicaid costs is considered on time if it is filed within 4 months of published or actual notice to creditors.",
+          "claim_es": "En Maine, el reclamo del Estado para que se le reembolsen gastos de Medicaid se considera a tiempo si se presenta dentro de 4 meses del aviso publicado o real a los acreedores.",
           "source_url": "https://legislature.maine.gov/statutes/18-C/title18-Csec3-803.html",
           "source_name": "Maine Revised Statutes, Title 18-C §3-803",
-          "quote": "if this claim is filed within 4 months of published or actual notice of creditors, the claim is considered timely filed",
-          "checked": "2026-11-02",
+          "quote": "The State from filing and enforcing a claim for Medicaid reimbursement under Title 22, section 14 . Notwithstanding subsection 1, paragraph A , if this claim is filed within 4 months of published or actual notice of creditors, the claim is considered timely filed.",
+          "checked": "2026-12-23",
           "periods": []
         }
       ],
@@ -106,12 +122,12 @@
     "MD": {
       "facts": [
         {
-          "claim_en": "In Maryland, the claim deadline is tied to 6 months after the death or 2 months after the personal representative mails the creditor a notice.",
-          "claim_es": "En Maryland, el plazo para reclamar se basa en 6 meses después de la muerte o 2 meses después de que el representante personal envía un aviso al acreedor.",
+          "claim_en": "In Maryland, the claim deadline is tied to two dates, and the earlier one counts: 6 months after the death, or 2 months after the personal representative mails or delivers to the creditor a notice saying the claim will be barred unless presented within 2 months.",
+          "claim_es": "En Maryland, el plazo para reclamar se basa en dos fechas y cuenta la que llegue primero: 6 meses después de la muerte, o 2 meses después de que el representante personal envía o entrega al acreedor un aviso que dice que el reclamo quedará prohibido si no se presenta dentro de 2 meses.",
           "source_url": "https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=get&section=8-103&enactments=false",
           "source_name": "Maryland Code, Estates and Trusts § 8-103",
-          "quote": "(1) 6 months after the date of the decedent's death; or (2) 2 months after the personal representative mails or otherwise delivers to the creditor a copy of a notice",
-          "checked": "2026-11-02"
+          "quote": "unless presented within the earlier of the following dates: (1) 6 months after the date of the decedent's death; or (2) 2 months after the personal representative mails or otherwise delivers to the creditor a copy of a notice in the form required by § 7-103 of this article or other written notice, notifying the creditor that the claim will be barred unless the creditor presents the claim within 2 months after the mailing or other delivery of the notice.",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Maryland, a claim based on the personal representative's conduct or contract is barred unless a lawsuit starts within 6 months after the claim arose.",
@@ -148,6 +164,14 @@
     },
     "MN": {
       "facts": [
+        {
+          "claim_en": "In Minnesota, for a debt from before the death, a creditor who was served with the notice must present the claim within the later of four months after the first publication of the notice or one month after being served. A creditor entitled only to the published notice has four months after the date of the court administrator's notice, and most claims end one year after the death, notice or not.",
+          "claim_es": "En Minnesota, para una deuda anterior a la muerte, un acreedor a quien se le notificó el aviso debe presentar su reclamo dentro de cuatro meses después de la primera publicación del aviso o un mes después de la notificación, lo que ocurra más tarde. Un acreedor que solo tiene derecho al aviso publicado tiene cuatro meses desde la fecha del aviso del administrador del tribunal, y la mayoría de los reclamos terminan un año después de la muerte, haya o no aviso.",
+          "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
+          "source_name": "Minnesota Statutes § 524.3-803",
+          "quote": "in the case of a creditor who is only entitled, under the United States Constitution and under the Minnesota Constitution, to notice by publication under section 524.3-801, within four months after the date of the court administrator's notice to creditors which is subsequently published pursuant to section 524.3-801; (2) in the case of a creditor who was served with notice under section 524.3-801(c), within the later to expire of four months after the date of the first publication of notice to creditors or one month after the service; (3) within one year after the decedent's death, whether or not notice to creditors has been published or served under section 524.3-801",
+          "checked": "2026-12-23"
+        },
         {
           "claim_en": "In Minnesota, most claims that arise at or after the death must be presented within four months after they arise.",
           "claim_es": "En Minnesota, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de cuatro meses después de surgir.",
@@ -193,20 +217,20 @@
     "MO": {
       "facts": [
         {
-          "claim_en": "In Missouri, the notice tells creditors to file claims in court within six months from the first publication.",
-          "claim_es": "En Misuri, el aviso indica a los acreedores que presenten sus reclamos en el tribunal dentro de seis meses desde la primera publicación.",
+          "claim_en": "In Missouri, the notice tells creditors to file claims in court within six months from the first publication or, if a copy was mailed to or served on them, within two months from that date, whichever is later.",
+          "claim_es": "En Misuri, el aviso indica a los acreedores que presenten sus reclamos en el tribunal dentro de seis meses desde la primera publicación o, si se les envió por correo o se les entregó una copia, dentro de dos meses desde esa fecha, lo que venza más tarde.",
           "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=473.033",
           "source_name": "Missouri Revised Statutes § 473.033",
-          "quote": "All creditors of the decedent are notified to file claims in court within six months from the date of first publication of this notice",
-          "checked": "2026-11-02"
+          "quote": "All creditors of the decedent are notified to file claims in court within six months from the date of first publication of this notice or if a copy of this notice was mailed to, or served upon, such creditor by the personal representative, then within two months from the date it was mailed or served, whichever is later, or be forever barred to the fullest extent permissible by law.",
+          "checked": "2026-12-23"
         },
         {
-          "claim_en": "In Missouri, a creditor who was mailed or served the notice has two months from that date.",
-          "claim_es": "En Misuri, el acreedor que recibió el aviso por correo o en persona tiene dos meses desde esa fecha.",
+          "claim_en": "In Missouri, a creditor who was mailed or served the notice has until six months from the first publication or two months from the date it was mailed or served, whichever is later. Neither period extends the bar on claims one year after the death.",
+          "claim_es": "En Misuri, el acreedor que recibió el aviso por correo o en persona tiene hasta seis meses desde la primera publicación o dos meses desde el envío o la entrega, lo que venza más tarde. Ninguno de los dos plazos extiende la prohibición de reclamos un año después de la muerte.",
           "source_url": "https://revisor.mo.gov/main/OneSection.aspx?section=473.033",
           "source_name": "Missouri Revised Statutes § 473.033",
-          "quote": "then within two months from the date it was mailed or served",
-          "checked": "2026-11-02"
+          "quote": "within six months from the date of first publication of this notice or if a copy of this notice was mailed to, or served upon, such creditor by the personal representative, then within two months from the date it was mailed or served, whichever is later, or be forever barred to the fullest extent permissible by law. Such six-month period and such two-month period do not extend the limitation period that would bar claims one year after the decedent's death",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Missouri, these notice periods do not extend the rule that bars claims one year after the death.",
@@ -230,20 +254,28 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Montana, a creditor must present the claim within 4 months from the published notice or within 30 days from a mailed notice.",
-          "claim_es": "En Montana, el acreedor debe presentar su reclamo dentro de 4 meses desde el aviso publicado o dentro de 30 días desde el aviso enviado por correo.",
+          "claim_en": "In Montana, a creditor must present the claim within 4 months from the published notice or, if sent a written notice, within 30 days from its mailing or delivery, whichever is later. A separate limit counted from the death can end this time sooner.",
+          "claim_es": "En Montana, el acreedor debe presentar su reclamo dentro de 4 meses desde el aviso publicado o, si recibe un aviso escrito, dentro de 30 días desde su envío o entrega, lo que venza más tarde. Un límite aparte, contado desde la muerte, puede hacer que este plazo termine antes.",
           "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0010/0720-0030-0080-0010.html",
           "source_name": "Montana Code § 72-3-801",
-          "quote": "within 4 months from the published notice if given as provided in subsection (1) or within 30 days from the mailing or other delivery of the notice",
-          "checked": "2026-11-02"
+          "quote": "notifying the creditor to present the creditor's claim within 4 months from the published notice if given as provided in subsection (1) or within 30 days from the mailing or other delivery of the notice, whichever is later, or be forever barred.",
+          "checked": "2026-12-23"
         },
         {
-          "claim_en": "In Montana, most claims that arise at or after the death must be presented within 4 months after they arise.",
-          "claim_es": "En Montana, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de 4 meses después de surgir.",
+          "claim_en": "In Montana, most claims from before the death must be presented no later than 1 year after the death, even if the time counted from the notice would end later.",
+          "claim_es": "En Montana, la mayoría de los reclamos anteriores a la muerte deben presentarse a más tardar 1 año después de la muerte, aunque el plazo contado desde el aviso termine después.",
+          "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0030/0720-0030-0080-0030.html",
+          "source_name": "Montana Code § 72-3-803(1)(a)",
+          "quote": "unless presented within the earlier of the following time limitations: (a) within 1 year after the decedent's death",
+          "checked": "2026-12-23"
+        },
+        {
+          "claim_en": "In Montana, most claims that arise at or after the death must be presented within 4 months after they arise, or within 1 year after the death, whichever is later.",
+          "claim_es": "En Montana, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de 4 meses después de surgir, o dentro de 1 año después de la muerte, lo que venza más tarde.",
           "source_url": "https://mca.legmt.gov/bills/mca/title_0720/chapter_0030/part_0080/section_0030/0720-0030-0080-0030.html",
           "source_name": "Montana Code § 72-3-803",
-          "quote": "any other claim, within the later of 4 months after it arises",
-          "checked": "2026-11-02",
+          "quote": "(a) within 1 year after the decedent's death; or (b) within the time provided by 72-3-801 (2) for creditors who are given actual notice and within the time provided in 72-3-801 (1) for all creditors barred by publication. (2) A claim described in subsection (1) which is barred by the nonclaim statute at the decedent's domicile before the giving of notice to creditors in this state is barred in this state. (3) All claims against a decedent's estate that arise at or after the death of the decedent, including claims of the state and any subdivision of the state, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort, or other legal basis, are barred against the estate, the personal representative, and the heirs and devisees of the decedent unless presented as follows: (a) a claim based on a contract with the personal representative, within 4 months after performance by the personal representative is due; (b) any other claim, within the later of 4 months after it arises or the time specified in subsection (1)(a).",
+          "checked": "2026-12-23",
           "periods": []
         }
       ],
@@ -287,6 +319,14 @@
     },
     "NC": {
       "facts": [
+        {
+          "claim_en": "In North Carolina, a claim from before the death must be presented by the date named in the general notice to creditors. A creditor who has to be mailed or delivered the notice has until that date or 90 days after that mailing or delivery, whichever is later.",
+          "claim_es": "En Carolina del Norte, un reclamo anterior a la muerte debe presentarse a más tardar en la fecha que indica el aviso general a los acreedores. Un acreedor a quien hay que enviarle o entregarle el aviso tiene hasta esa fecha o 90 días después de ese envío o entrega, lo que ocurra más tarde.",
+          "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_28A/GS_28A-19-3.html",
+          "source_name": "North Carolina General Statutes § 28A-19-3",
+          "quote": "which are not presented to the personal representative or collector pursuant to G.S. 28A-19-1 by the date specified in the general notice to creditors as provided for in G.S. 28A-14-1(a) or in those cases requiring the delivery or mailing of notice as provided for in G.S. 28A-14-1(b), within 90 days after the date of the delivery or mailing of the notice if the expiration of said 90-day period is later than the date specified in the general notice to creditors, are forever barred",
+          "checked": "2026-12-23"
+        },
         {
           "claim_en": "In North Carolina, most claims that arise at or after the death must be presented within six months after they arise.",
           "claim_es": "En Carolina del Norte, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de seis meses después de surgir.",
@@ -425,6 +465,14 @@
             }
           ],
           "join": "earlier"
+        },
+        {
+          "claim_en": "In Ohio, the Medicaid estate recovery program must present its claim within 90 days after it receives the recovery notice form or one year after the death, whichever is later.",
+          "claim_es": "En Ohio, el programa de recuperación de Medicaid contra la herencia debe presentar su reclamo dentro de 90 días después de recibir el formulario de aviso de recuperación o un año después de la muerte, lo que ocurra más tarde.",
+          "source_url": "https://codes.ohio.gov/ohio-revised-code/section-2117.061",
+          "source_name": "Ohio Revised Code § 2117.061",
+          "quote": "The administrator of the medicaid estate recovery program shall present a claim for estate recovery to the person responsible for the estate of the decedent or the person's legal representative not later than ninety days after the date on which the medicaid estate recovery notice form is received under division (B) of this section or one year after the decedent's death, whichever is later.",
+          "checked": "2026-12-23"
         }
       ],
       "official_links": []
@@ -447,12 +495,12 @@
           ]
         },
         {
-          "claim_en": "In Oregon, the general claim deadline is four months after notice to interested persons is published.",
-          "claim_es": "En Oregón, el plazo general para reclamar es de cuatro meses después de publicarse el aviso a las personas interesadas.",
+          "claim_en": "In Oregon, the general claim deadline is four months after notice to interested persons is published or, for a creditor the personal representative was required to notify, 45 days after that notice is delivered or mailed, whichever is later. A claim must also be within its own statute of limitations, and some late claims can still be paid.",
+          "claim_es": "En Oregón, el plazo general para reclamar es de cuatro meses después de publicarse el aviso a las personas interesadas o, para un acreedor al que el representante personal debía avisar, 45 días después de entregarse o enviarse ese aviso, lo que venza más tarde. El reclamo también debe estar dentro de su propio plazo de prescripción, y algunos reclamos tardíos todavía pueden pagarse.",
           "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors115.html",
           "source_name": "Oregon Revised Statutes, Chapter 115",
-          "quote": "(a) Four months after the date of publication of notice to interested persons",
-          "checked": "2026-11-02"
+          "quote": "(2) Except as provided in subsection (3) of this section, a claim is barred from payment from the estate if not presented within the statute of limitations applicable to the claim and before the later of: (a) Four months after the date of publication of notice to interested persons; or (b) If the claim was one with respect to which the personal representative was required to deliver or mail a notice under ORS 115.003 (2), 45 days after a notice meeting the requirements of ORS 115.003 (3) is delivered or mailed to the last-known address of the person asserting the claim.",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Oregon, a creditor with an allowed claim that is not paid within six months after the notice may ask the court for an order.",
@@ -506,6 +554,14 @@
     "SC": {
       "facts": [
         {
+          "claim_en": "In South Carolina, the published notice gives creditors eight months after its first publication to present a claim, and no later than one year after the death. A creditor sent a written notice is told to present it within one year after the death or 60 days after the notice is mailed or delivered, whichever is earlier.",
+          "claim_es": "En Carolina del Sur, el aviso publicado da a los acreedores ocho meses desde su primera publicación para presentar un reclamo, y en ningún caso más de un año después de la muerte. A un acreedor que recibe un aviso por escrito se le indica que lo presente dentro de un año después de la muerte o 60 días después del envío o la entrega del aviso, lo que ocurra primero.",
+          "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
+          "source_name": "South Carolina Code §§ 62-3-801 and 62-3-803(a)",
+          "quote": "within eight months after the date of the first publication of the notice or be forever barred. (b) A personal representative may give written notice by mail or other delivery to any creditor, notifying the creditor to present his claim within one year of the decedent's death, or within sixty days from the mailing or other delivery of such notice, whichever is earlier, or be forever barred.",
+          "checked": "2026-12-23"
+        },
+        {
           "claim_en": "In South Carolina, the personal representative must publish a notice to creditors once a week for three weeks in a row in a county newspaper.",
           "claim_es": "En Carolina del Sur, el representante personal debe publicar un aviso a los acreedores una vez por semana durante tres semanas seguidas en un periódico del condado.",
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
@@ -514,12 +570,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In South Carolina, most claims that arise at or after the death must be presented within eight months after they arise.",
-          "claim_es": "En Carolina del Sur, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de ocho meses después de surgir.",
+          "claim_en": "In South Carolina, most claims that arise at or after the death must be presented within eight months after they arise, or within one year after the death, whichever is later.",
+          "claim_es": "En Carolina del Sur, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de ocho meses después de surgir, o dentro de un año después de la muerte, lo que venza más tarde.",
           "source_url": "https://www.scstatehouse.gov/code/t62c003.php",
           "source_name": "South Carolina Code, Title 62 Chapter 3",
-          "quote": "any other claim, within the later of eight months after it arises",
-          "checked": "2026-11-02",
+          "quote": "(1) one year after the decedent's death; or (2) the time provided by Section 62-3-801(b) for creditors who are given actual notice, and within the time provided in Section 62-3-801(a) for all creditors barred by publication. (b) A claim described in subsection (a) which is barred by the nonclaim statute of the decedent's domicile before the giving of notice to creditors in this State is barred in this State. (c) All claims against a decedent's estate which arise at or after the death of the decedent, including claims of the State and any subdivision thereof, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort, or other legal basis, are barred against the estate, the personal representative, and the heirs and devisees of the decedent, unless presented as follows: (1) a claim based on a contract with the personal representative within eight months after performance by the personal representative is due; or (2) any other claim, within the later of eight months after it arises, or the time specified in subsection (a)(1).",
+          "checked": "2026-12-23",
           "periods": []
         },
         {
@@ -548,6 +604,14 @@
     },
     "WA": {
       "facts": [
+        {
+          "claim_en": "In Washington, a creditor who was given actual notice must present the claim within the later of 30 days after the notice is served or mailed or four months after the first published notice.",
+          "claim_es": "En Washington, un acreedor que recibió el aviso directamente debe presentar su reclamo dentro de 30 días después de que se le notifique o envíe el aviso, o dentro de cuatro meses después del primer aviso publicado, lo que ocurra más tarde.",
+          "source_url": "https://app.leg.wa.gov/RCW/default.aspx?cite=11.40.051",
+          "source_name": "Revised Code of Washington § 11.40.051",
+          "quote": "If the personal representative provided notice under RCW 11.40.020 and the creditor was given actual notice as provided in RCW 11.40.020 (1)(c), the creditor must present the claim within the later of: (i) Thirty days after the personal representative's service or mailing of notice to the creditor; and (ii) four months after the date of first publication of the notice;",
+          "checked": "2026-12-23"
+        },
         {
           "claim_en": "In Washington, a creditor who was not reasonably ascertainable must present the claim within four months after the first published notice.",
           "claim_es": "En Washington, un acreedor que no era razonablemente identificable debe presentar su reclamo dentro de cuatro meses después del primer aviso publicado.",
@@ -630,18 +694,26 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Wyoming, a creditor who was mailed notice files within 3 months after first publication or within 30 days after the mailing.",
-          "claim_es": "En Wyoming, un acreedor que recibió aviso por correo presenta su reclamo dentro de 3 meses después de la primera publicación o dentro de 30 días después del envío.",
+          "claim_en": "In Wyoming, a creditor who was mailed notice files within 3 months after first publication or within 30 days after the mailing, whichever date is later.",
+          "claim_es": "En Wyoming, un acreedor que recibió aviso por correo presenta su reclamo dentro de 3 meses después de la primera publicación o dentro de 30 días después del envío, lo que venza más tarde.",
           "source_url": "https://wyoleg.gov/statutes/compress/title02.pdf",
           "source_name": "Wyoming Statutes, Title 2",
-          "quote": "shall file his claim within three (3) months after the date of first publication of the notice in the newspaper, or before the expiration of thirty (30) days",
-          "checked": "2026-11-02"
+          "quote": "shall file his claim within three (3) months after the date of first publication of the notice in the newspaper, or before the expiration of thirty (30) days after the mailing, whichever date is later",
+          "checked": "2026-12-23"
         }
       ],
       "official_links": []
     },
     "FL": {
       "facts": [
+        {
+          "claim_en": "In Florida, a creditor must file a claim in the probate case by the later of 3 months after the notice to creditors is first published or, for a creditor who has to be served with the notice, 30 days after that service.",
+          "claim_es": "En Florida, un acreedor debe presentar su reclamo en el caso de sucesión dentro de 3 meses después de la primera publicación del aviso a los acreedores o, si hay que notificarle el aviso formalmente, hasta 30 días después de esa notificación, lo que ocurra más tarde.",
+          "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
+          "source_name": "Florida Statutes § 733.702",
+          "quote": "no claim or demand against the decedent’s estate that arose before the death of the decedent, including claims of the state and any of its political subdivisions, even if the claims are unmatured, contingent, or unliquidated; no claim for funeral or burial expenses; no claim for personal property in the possession of the personal representative; and no claim for damages, including, but not limited to, an action founded on fraud or another wrongful act or omission of the decedent, is binding on the estate, on the personal representative, or on any beneficiary unless filed in the probate proceeding on or before the later of the date that is 3 months after the time of the first publication of the notice to creditors or, as to any creditor required to be served with a copy of the notice to creditors, 30 days after the date of service on the creditor",
+          "checked": "2026-12-23"
+        },
         {
           "claim_en": "In Florida, 2 years after a death, the estate, the personal representative and the beneficiaries are generally no longer liable for the person's claims.",
           "claim_es": "En Florida, 2 años después de una muerte, la herencia, el representante personal y los beneficiarios por lo general ya no responden por los reclamos contra la persona.",
@@ -651,12 +723,12 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Florida, if the person was 55 or older, the personal representative serves the notice to creditors and a death certificate on the Agency for Health Care Administration within 3 months.",
-          "claim_es": "En Florida, si la persona tenía 55 años o más, el representante personal entrega el aviso a los acreedores y un acta de defunción a la Agency for Health Care Administration dentro de 3 meses.",
+          "claim_en": "In Florida, if the person was 55 or older, the personal representative serves the notice to creditors and a death certificate on the Agency for Health Care Administration within 3 months after the notice to creditors is first published, unless the agency has already filed a claim in the estate.",
+          "claim_es": "En Florida, si la persona tenía 55 años o más, el representante personal entrega el aviso a los acreedores y un acta de defunción a la Agency for Health Care Administration dentro de 3 meses después de la primera publicación del aviso a los acreedores, a menos que la agencia ya haya presentado un reclamo en la sucesión.",
           "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
           "source_name": "Florida Statutes, Chapter 733",
-          "quote": "If a decedent at the time of death was 55 years of age or older, the personal representative shall promptly serve a copy of the notice to creditors and provide a copy of the death certificate on the Agency for Health Care Administration within 3 months",
-          "checked": "2026-11-02",
+          "quote": "If a decedent at the time of death was 55 years of age or older, the personal representative shall promptly serve a copy of the notice to creditors and provide a copy of the death certificate on the Agency for Health Care Administration within 3 months after the first publication of the notice to creditors, unless the agency has already filed a statement of claim in the estate proceedings.",
+          "checked": "2026-12-23",
           "periods": [
             {
               "n": 3,
@@ -736,12 +808,12 @@
     "NV": {
       "facts": [
         {
-          "claim_en": "In Nevada, creditors generally must file claims with the clerk within 90 days after the mailed notice or the first published notice to creditors.",
-          "claim_es": "En Nevada, los acreedores normalmente deben presentar sus reclamos ante el secretario dentro de 90 días después del aviso por correo o de la primera publicación del aviso.",
+          "claim_en": "In Nevada, creditors generally must file claims with the clerk within 90 days after the mailed notice or the first published notice to creditors. A creditor who could not easily be identified when the notice was first published, and is mailed a copy later, has until 30 days after that mailing or 90 days after the first publication, whichever is later.",
+          "claim_es": "En Nevada, los acreedores normalmente deben presentar sus reclamos ante el secretario dentro de 90 días después del aviso por correo o de la primera publicación del aviso. Un acreedor que no era fácil de identificar cuando el aviso se publicó por primera vez, y que recibe una copia por correo después, tiene hasta 30 días después de ese envío o 90 días después de la primera publicación, lo que ocurra más tarde.",
           "source_url": "https://www.leg.state.nv.us/NRS/NRS-147.html",
           "source_name": "Nevada Revised Statutes, Chapter 147",
-          "quote": "must file the claim with the clerk within 90 days after the mailing for those required to be mailed, or 90 days after the first publication of the notice to creditors",
-          "checked": "2026-11-02"
+          "quote": "must file the claim with the clerk within 90 days after the mailing for those required to be mailed, or 90 days after the first publication of the notice to creditors pursuant to NRS 155.020. 2. A creditor who receives a notice to creditors by mail pursuant to subsection 5 of NRS 155.020 must file a claim with the clerk within 30 days after the mailing or 90 days after the first publication of notice to creditors pursuant to NRS 155.020, whichever is later.",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "In Nevada, the 90-day claim period drops to 60 days when summary administration is granted.",
@@ -765,12 +837,12 @@
     "IL": {
       "facts": [
         {
-          "claim_en": "In Illinois, claims against an estate are barred 2 years after the death, whether or not an estate is opened.",
-          "claim_es": "En Illinois, los reclamos contra una herencia quedan prohibidos 2 años después de la muerte, se abra o no la sucesión.",
+          "claim_en": "In Illinois, claims against an estate are barred 2 years after the death at the latest, whether or not an estate is opened. They can be barred sooner, for example by the date stated in a creditor notice.",
+          "claim_es": "En Illinois, los reclamos contra una herencia quedan prohibidos a más tardar 2 años después de la muerte, se abra o no la sucesión. Pueden quedar prohibidos antes, por ejemplo por la fecha que indique un aviso a los acreedores.",
           "source_url": "https://www.ilga.gov/legislation/ilcs/fulltext.asp?DocName=075500050K18-12",
           "source_name": "Illinois Compiled Statutes, 755 ILCS 5/18-12",
-          "quote": "all claims which could have been barred under this Section are, in any event, barred 2 years after decedent's death, whether or not letters of office are issued",
-          "checked": "2026-11-02",
+          "quote": "(3) The claimant or the claimant's address is not known to or reasonably ascertainable by the representative and the claimant does not file a claim with the representative or the court on or before the date stated in the published notice as provided in Section 18-3. (b) Unless sooner barred under subsection (a) of this Section, all claims which could have been barred under this Section are, in any event, barred 2 years after decedent's death, whether or not letters of office are issued upon the estate of the decedent.",
+          "checked": "2026-12-23",
           "periods": [
             {
               "n": 2,
@@ -830,6 +902,14 @@
     "IA": {
       "facts": [
         {
+          "claim_en": "In Iowa, most claims against the estate must be filed with the clerk within the later of four months after the second publication of the notice to creditors or, for a creditor whose identity is reasonably ascertainable, one month after the notice is sent to that creditor by ordinary mail.",
+          "claim_es": "En Iowa, la mayoría de los reclamos contra la herencia deben presentarse ante el secretario dentro de cuatro meses después de la segunda publicación del aviso a los acreedores o, para un acreedor cuya identidad se puede averiguar razonablemente, un mes después de enviarle el aviso por correo ordinario, lo que ocurra más tarde.",
+          "source_url": "https://www.legis.iowa.gov/docs/code/633.410.pdf",
+          "source_name": "Iowa Code § 633.410",
+          "quote": "All claims against a decedent’s estate, other than charges, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract or otherwise, are forever barred against the estate, the personal representative, and the distributees of the estate, unless filed with the clerk within the later to occur of four months after the date of the second publication of the notice to creditors or, as to each claimant whose identity is reasonably ascertainable, one month after service of notice by ordinary mail to the claimant’s last known address.",
+          "checked": "2026-12-23"
+        },
+        {
           "claim_en": "In Iowa, claims against the estate that are not filed on time are barred against the estate, the personal representative and the heirs.",
           "claim_es": "En Iowa, los reclamos contra la herencia que no se presentan a tiempo quedan prohibidos frente a la herencia, el representante personal y los herederos.",
           "source_url": "https://www.legis.iowa.gov/docs/code/633.410.pdf",
@@ -883,11 +963,11 @@
           "checked": "2026-11-02"
         },
         {
-          "claim_en": "In Pennsylvania, one year after the death, claims can no longer be enforced against a good-faith buyer or lender who paid value to the heirs for the person’s real estate, or took a lien on it, while no estate was open, as the law describes. Liens and judgments already on the property at death are not affected.",
-          "claim_es": "En Pensilvania, un año después de la muerte, los reclamos ya no pueden hacerse valer contra un comprador o prestamista de buena fe que pagó a los herederos por un inmueble de la persona fallecida, o recibió un gravamen sobre él, mientras no había una sucesión abierta, según lo describe la ley. Los gravámenes y las sentencias que ya pesaban sobre el inmueble al morir no se ven afectados.",
+          "claim_en": "In Pennsylvania, one year after the death, claims can no longer be enforced against a good-faith buyer or lender who paid value to get the person’s real estate, or a lien on it, from or through those who received it under a will or by inheritance without one, while no estate was open, as the law describes. Liens and judgments already on the property at death are not affected.",
+          "claim_es": "En Pensilvania, un año después de la muerte, los reclamos ya no pueden hacerse valer contra un comprador o prestamista de buena fe que pagó por obtener un inmueble de la persona fallecida, o un gravamen sobre él, de quienes lo recibieron por testamento o por herencia sin testamento, o a través de ellos, mientras no había una sucesión abierta, según lo describe la ley. Los gravámenes y las sentencias que ya pesaban sobre el inmueble al morir no se ven afectados.",
           "source_url": "https://www.palegis.us/statutes/consolidated/view-statute?iFrame=true&txtType=HTM&ttl=20&div=0&chpt=33",
           "source_name": "Pennsylvania Consolidated Statutes, Title 20 Chapter 33",
-          "quote": "shall become unenforceable after one year from the decedent's death against a bona fide grantee of, or holder of a lien on, real property of the decedent",
+          "quote": "shall become unenforceable after one year from the decedent's death against a bona fide grantee of, or holder of a lien on, real property of the decedent who has acquired his interest for value from or through those entitled to the property by will or by intestacy",
           "checked": "2026-12-23",
           "periods": []
         }

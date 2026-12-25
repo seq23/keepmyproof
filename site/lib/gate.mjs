@@ -16,8 +16,9 @@ export const bannedWord = (text) => { for (const re of BANNED) { const m = re.ex
 
 // Official sources only: government domains, plus the federally funded Parent Center network and
 // state agencies whose only site is not on .gov (Florida's Department of Commerce publishes the state
-// minimum wage at floridajobs.org; no .gov host answers for it, checked 21 Nov 2026).
-const OFFICIAL_EXTRA = new Set(['parentcenterhub.org', 'pacourts.us', 'floridajobs.org']);
+// minimum wage at floridajobs.org; no .gov host answers for it, checked 21 Nov 2026). palegis.us is the
+// Pennsylvania General Assembly's official website, linked from pa.gov (checked 23 Dec 2026).
+const OFFICIAL_EXTRA = new Set(['parentcenterhub.org', 'pacourts.us', 'floridajobs.org', 'palegis.us']);
 export function officialSource(url) {
   let u; try { u = new URL(url); } catch { return false; }
   if (u.protocol !== 'https:' && u.protocol !== 'http:') return false;

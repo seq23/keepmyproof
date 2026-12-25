@@ -312,12 +312,12 @@
           "checked": "2026-11-21"
         },
         {
-          "claim_en": "Massachusetts law says a landlord who takes a deposit must give the tenant a written statement of the condition of the home within ten days after the tenancy starts.",
-          "claim_es": "La ley de Massachusetts dice que el arrendador que recibe un depósito debe dar al inquilino una declaración escrita del estado de la vivienda dentro de diez días después de empezar el contrato.",
+          "claim_en": "Massachusetts law says a landlord who takes a deposit must give the tenant a written statement of the condition of the home when the deposit is received or within ten days after the tenancy starts, whichever is later.",
+          "claim_es": "La ley de Massachusetts dice que el arrendador que recibe un depósito debe dar al inquilino una declaración escrita del estado de la vivienda al recibir el depósito o dentro de diez días después de empezar el contrato, lo que ocurra más tarde.",
           "source_url": "https://malegislature.gov/Laws/GeneralLaws/PartII/TitleI/Chapter186/Section15B",
           "source_name": "Massachusetts General Laws, Chapter 186, Section 15B",
-          "quote": "within ten days after commencement of the tenancy, whichever is later, furnish to such tenant or prospective tenant a separate written statement of the present condition of the premises",
-          "checked": "2026-11-21"
+          "quote": "shall, upon receipt of such security deposit, or within ten days after commencement of the tenancy, whichever is later, furnish to such tenant or prospective tenant a separate written statement of the present condition of the premises to be leased or rented.",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "USAGov says to read your lease carefully before getting outside help with a dispute with your landlord.",
@@ -448,20 +448,20 @@
     "MN": {
       "facts": [
         {
-          "claim_en": "Minnesota law says the landlord must return the deposit, or give a written statement of the reasons for keeping it, within three weeks after the tenancy ends.",
-          "claim_es": "La ley de Minnesota dice que el arrendador debe devolver el depósito, o dar por escrito las razones para retenerlo, dentro de tres semanas después de terminar el contrato.",
+          "claim_en": "Minnesota law says the landlord must return the deposit, or give a written statement of the reasons for keeping it, within three weeks after the tenancy ends, once the tenant has told the landlord where to mail it or given delivery instructions.",
+          "claim_es": "La ley de Minnesota dice que el arrendador debe devolver el depósito, o dar por escrito las razones para retenerlo, dentro de tres semanas después de terminar el contrato, una vez que tenga la dirección postal o las instrucciones de entrega del inquilino.",
           "source_url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
           "source_name": "Minnesota Statutes 504B.178, Interest on damage deposits",
-          "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy",
-          "checked": "2026-11-21"
+          "quote": "Every landlord shall: (1) within three weeks after termination of the tenancy; or (2) within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building or dwelling in which the tenant lives for reasons not due to willful, malicious, or irresponsible conduct of the tenant, and after receipt of the tenant's mailing address or delivery instructions, return the deposit to the tenant, with interest thereon as provided in subdivision 2, or furnish to the tenant a written statement showing the specific reason for the withholding of the deposit or any portion thereof.",
+          "checked": "2026-12-23"
         },
         {
-          "claim_en": "Minnesota law sets damages for a landlord who fails to provide the written statement within three weeks.",
-          "claim_es": "La ley de Minnesota fija daños para el arrendador que no da la declaración escrita dentro de tres semanas.",
+          "claim_en": "Minnesota law sets damages for a landlord who fails to provide the written statement within three weeks after the tenancy ends, and after the tenant says where to mail it or gives delivery instructions.",
+          "claim_es": "La ley de Minnesota fija daños para el arrendador que no da la declaración escrita dentro de tres semanas después de terminar el contrato, una vez recibida la dirección postal o las instrucciones de entrega del inquilino.",
           "source_url": "https://www.revisor.mn.gov/statutes/cite/504B.178",
           "source_name": "Minnesota Statutes 504B.178, Interest on damage deposits",
-          "quote": "Any landlord who fails to: (1) provide a written statement within three weeks of termination of the tenancy",
-          "checked": "2026-11-21"
+          "quote": "Any landlord who fails to: (1) provide a written statement within three weeks of termination of the tenancy; (2) provide a written statement within five days of the date when the tenant leaves the building or dwelling due to the legal condemnation of the building or dwelling in which the tenant lives for reasons not due to willful, malicious, or irresponsible conduct of the tenant; (3) transfer or return a deposit as required by subdivision 5; or (4) provide the tenant with notice for an initial inspection and move-out inspection as required by section 504B.182 , and complete an initial inspection and move-out inspection when requested by the tenant, after receipt of the tenant's mailing address or delivery instructions, as required in subdivision 3, is liable to the tenant for damages",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "USAGov says to read your lease carefully before getting outside help with a dispute with your landlord.",
@@ -520,12 +520,12 @@
     "MT": {
       "facts": [
         {
-          "claim_en": "Montana law says the landlord must give the departing tenant a written list of rent due and damage within 30 days after the tenancy ends.",
-          "claim_es": "La ley de Montana dice que el arrendador debe dar al inquilino que se va una lista escrita de la renta debida y los daños dentro de 30 días después de terminar el contrato.",
+          "claim_en": "Montana law says the landlord must give the departing tenant a written list of rent due and damage within 30 days after the tenancy ends or after the premises are surrendered and accepted, whichever happens first.",
+          "claim_es": "La ley de Montana dice que el arrendador debe dar al inquilino que se va una lista escrita de la renta debida y los daños dentro de 30 días después de terminar el contrato o después de que se entregue y acepte la vivienda, lo que ocurra primero.",
           "source_url": "https://archive.legmt.gov/bills/mca/title_0700/chapter_0250/part_0020/section_0020/0700-0250-0020-0020.html",
           "source_name": "Montana Code 70-25-202, List of damages and refund",
-          "quote": "Each landlord, within 30 days subsequent to the termination of a tenancy or within 30 days subsequent to a surrender and acceptance of the leasehold premises, whichever occurs first",
-          "checked": "2026-11-21"
+          "quote": "Each landlord, within 30 days subsequent to the termination of a tenancy or within 30 days subsequent to a surrender and acceptance of the leasehold premises, whichever occurs first, shall provide the departing tenant with a written list of any rent due and any damage and cleaning charges",
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "Montana law says that if there is no damage, cleaning or unpaid rent and the tenant shows utilities are paid, the deposit is due within 10 days.",
@@ -816,12 +816,12 @@
           "checked": "2026-11-21"
         },
         {
-          "claim_en": "Oregon law says any part of the deposit not claimed must be returned no later than 31 days after the tenancy ends.",
-          "claim_es": "La ley de Oregón dice que la parte del depósito que no se reclama se debe devolver a más tardar 31 días después de terminar el contrato.",
+          "claim_en": "Oregon law says any part of the deposit not claimed must be returned no later than 31 days after the tenancy ends and the tenant delivers possession to the landlord.",
+          "claim_es": "La ley de Oregón dice que la parte del depósito que no se reclama se debe devolver a más tardar 31 días después de terminar el contrato y de que el inquilino entregue la posesión al arrendador.",
           "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors090.html",
           "source_name": "Oregon Revised Statutes, Chapter 90 (ORS 90.300)",
           "quote": "not later than 31 days after the tenancy terminates and the tenant delivers possession to the landlord",
-          "checked": "2026-11-21"
+          "checked": "2026-12-23"
         },
         {
           "claim_en": "USAGov says to read your lease carefully before getting outside help with a dispute with your landlord.",
