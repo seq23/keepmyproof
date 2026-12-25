@@ -36,7 +36,7 @@ test('the apartment condition page is one findable page with one H1, one FAQPage
     assert.equal(html.match(/<h1[ >]/g)!.length, 1, `${lang}: H1`);
     assert.equal(html.match(/"@type":"FAQPage"/g)!.length, 1, `${lang}: FAQPage`);
     for (const u of x.rivalsFrom!) assert.ok(html.includes(`href="${u}"`), `${lang}: rival source ${u} not linked`);
-    const [table] = stackTables(html);
+    const [table = ''] = stackTables(html);
     for (const app of ['RentCheck', 'zTenant', 'DepositGenie', 'RentProof', 'KeepMyProof']) assert.match(table, new RegExp(`<th scope="row">${app}`), `${lang}: ${app} row`);
   }
   const read = new Date(`${x.rivalsRead}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -67,7 +67,7 @@ test('the home inventory page compares Encircle, Sortly and KeepMyProof and link
   for (const [lang, path] of LANG_PATHS(x)) {
     const html = page(path);
     for (const u of sortly) assert.ok(html.includes(`href="${u}"`), `${lang}: ${u} not linked`);
-    const [, versus] = stackTables(html);
+    const [, versus = ''] = stackTables(html);
     assert.deepEqual([...versus.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map((m) => m[1]), ['Encircle', 'Sortly', 'KeepMyProof'], lang);
   }
 });

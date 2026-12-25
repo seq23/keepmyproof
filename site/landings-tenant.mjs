@@ -130,10 +130,10 @@ export const TENANT_LANDINGS = [
     id: 'apartment-condition-app', published: APPS_READ, checked: APPS_READ, rivalsRead: APPS_READ, rivalsFrom: [S.rcStore, S.rcPay, S.ztStore, S.dgStore, S.rpStore].map((s) => s.url.en), kind: 'tenant', path: { en: '/tenant/apartment-condition-app', es: '/es/inquilinos/app-estado-apartamento' },
     sources: [S.rcStore, S.rcGuide, S.rcPay, S.rcRes, S.ztStore, S.ztSite, S.ztPlay, S.dgStore, S.dgFaq, S.dgSite, S.rpStore, S.rpPlay, S.hud],
     en: {
-      title: 'Best app to document apartment condition for your deposit | KeepMyProof',
+      title: 'Which app documents apartment condition for a deposit? | KeepMyProof',
       desc: 'Renter inspection apps compared from their own pages, read 25 December 2026: account, offline use, what each costs a renter and what you can send.',
-      h1: 'Best app to document apartment condition for a security deposit',
-      answer: 'No single app is best for every renter. If your landlord invited you, use the app they named. Documenting on your own? Pick one that works offline and gives you a file you can send. KeepMyProof does both, with no account.',
+      h1: 'Which app documents apartment condition for a security deposit?',
+      answer: 'It depends on who asked for the inspection. If your landlord invited you, use the app they named. Documenting on your own? Pick one that works offline and gives you a file you can send. KeepMyProof does both, with no account.',
       bestFor: 'a renter about to get or hand back the keys who wants to choose an app before photographing every room.',
       sections: [
         { h: 'Which app fits your situation?', a: 'Start with who asked for the inspection.', list: ['Your landlord or property manager sent an invitation: use the app it names. RentCheck takes invited residents (and lets you inspect your own unit); zTenant needs an invite from a property management company.', 'You want a walkthrough with no account: RentProof: Move-In Checklist (Audio Immersia) or KeepMyProof.', 'You want file hashes and a ZIP of original photos: DepositGenie.', 'You want move-in photos, the lease, receipts and messages together in one private place: KeepMyProof.'] },
@@ -149,10 +149,10 @@ export const TENANT_LANDINGS = [
       ],
     },
     es: {
-      title: 'La mejor app para documentar el estado de un apartamento | KeepMyProof',
+      title: 'Qué app documenta el estado de un apartamento | KeepMyProof',
       desc: 'Apps de inspección para inquilinos, comparadas según sus propias páginas, leídas el 25 de diciembre de 2026: cuenta, uso sin internet, costo y qué se puede enviar.',
-      h1: 'La mejor app para documentar el estado de un apartamento y su depósito',
-      answer: 'Ninguna app es la mejor para todos los inquilinos. Si su arrendador le envió una invitación, use la app que le indicó. Si documenta por su cuenta, elija una que funcione sin internet y le dé un archivo que pueda enviar. KeepMyProof hace las dos cosas, sin cuenta.',
+      h1: '¿Qué app sirve para documentar el estado de un apartamento y su depósito?',
+      answer: 'Depende de quién pidió la inspección. Si su arrendador le envió una invitación, use la app que le indicó. Si documenta por su cuenta, elija una que funcione sin internet y le dé un archivo que pueda enviar. KeepMyProof hace las dos cosas, sin cuenta.',
       bestFor: 'quien está por recibir o entregar las llaves y quiere elegir una app antes de fotografiar cada cuarto.',
       sections: [
         { h: '¿Qué app le conviene?', a: 'Empiece por quién pidió la inspección.', list: ['Su arrendador o administrador le envió una invitación: use la app que indica. RentCheck recibe a residentes invitados (y deja inspeccionar su propia vivienda); zTenant pide una invitación de una administradora.', 'Quiere un recorrido sin cuenta: RentProof: Move-In Checklist (Audio Immersia) o KeepMyProof.', 'Quiere códigos hash de los archivos y un ZIP con las fotos originales: DepositGenie.', 'Quiere las fotos de entrada, el contrato, los recibos y los mensajes juntos en un lugar privado: KeepMyProof.'] },
@@ -405,18 +405,18 @@ export const TENANT_LANDINGS_CJK = {
       faq: [['입주 점검은 언제 하나요?', '열쇠를 받고 가구를 들이기 전에 되도록 빨리 하세요. 그래야 사진이 받은 그대로의 집을 보여 줍니다. 입주 점검표를 돌려줄 기한을 정한 임대 계약서나 주도 있으니 계약서와 집주인이 준 점검표를 읽어 보세요.'], ['이것은 법률 자문인가요?', '아닙니다. 이 페이지는 정보 제공용이며 법률 자문이 아닙니다. 주별 입주 점검표와 보증금 규정은 HUD의 주별 페이지를 보거나 세입자 권리 기관, 법률 구조 기관에 문의하세요.']] },
   },
   'apartment-condition-app': {
-    zh: { title: '记录公寓状况保押金，哪款应用最合适', desc: '按各应用自己的页面比较租客验房应用，查阅于2026年12月25日：是否需要账户、能否离线使用、租客要付多少钱、能发送什么。', h1: '记录公寓状况、保住押金的最佳应用',
-      answer: '没有一款应用对所有租客都是最好的。如果房东发来了邀请，就用他指定的应用。如果您自己记录，请选一款离线可用、能生成可发送文件的应用。KeepMyProof 两点都能做到，而且无需账户。',
+    zh: { title: '记录公寓状况保押金，该用哪款应用', desc: '按各应用自己的页面比较租客验房应用，查阅于2026年12月25日：是否需要账户、能否离线使用、租客要付多少钱、能发送什么。', h1: '记录公寓状况、保住押金，该用哪款应用？',
+      answer: '这要看是谁要求验房。如果房东发来了邀请，就用他指定的应用。如果您自己记录，请选一款离线可用、能生成可发送文件的应用。KeepMyProof 两点都能做到，而且无需账户。',
       bestFor: '即将拿到或交还钥匙、想在逐间拍照之前先选好应用的租客。',
       sections: [
         { h: '哪款应用适合您的情况？', a: '先看是谁要求验房。', list: ['房东或物业公司发来了邀请：用邀请里指定的应用。RentCheck 接受受邀住户（也允许您检查自己的住处）；zTenant 需要物业管理公司的邀请。', '想不注册账户做一次逐间记录：RentProof: Move-In Checklist（Audio Immersia）或 KeepMyProof。', '想要文件哈希值和原始照片的 ZIP：DepositGenie。', '想把入住照片、租约、收据和往来信息放在同一个私密的地方：KeepMyProof。'] },
         { h: '并排比较', a: '依据各应用自己的页面，查阅于2026年12月25日。价格和方案会变化，下载前请再确认。', table: { stack: true, head: ['应用', '租客付费', '账户', '离线使用', '可发送的内容'], rows: [['RentCheck（iPhone、Android）', '住户免费', '需要，用邮箱注册', '未说明', '带时间戳、可查看或下载的报告；受邀验房的结果交给管理方'], ['zTenant（iPhone、Android）', '免费', '需要物业管理公司的邀请和登录信息', '未说明', '通过邮件收到已签名的 PDF'], ['DepositGenie（iPhone；其网站称 Android 版即将推出）', '免费版每件物品3张照片；Single Phase $12.99，Full Move $19.99，Complete $29.99', '必须注册', '拍照和清单可以；注册、同步和 AI 需要联网', 'PDF 报告，或包含原始照片、CSV、时间戳和 SHA-256 哈希值的 ZIP'], ['RentProof: Move-In Checklist，Audio Immersia（iPhone、Android）', '逐间检查免费；一份无水印 PDF $4.99，或一次性 $14.99 不限次数', '不需要', '可以', '按房间排列、带时间戳照片、备注和报告编号的 PDF'], ['KeepMyProof（Android；iPhone 版即将推出）', '前25件物品免费；Plus 一次性 $39.99，终身使用', '不需要', '可以，在手机上保存和生成', '包含备注的整个文件夹 PDF，或原始文件的 ZIP']] } },
         { h: '应该拍什么？', a: '入住和搬出时，在相同的位置拍相同的房间。', list: ['先在门口拍每个房间，再拍墙面、地板和天花板。', '烤箱、冰箱、洗碗机、橱柜和衣柜的内部。', '马桶、浴缸或淋浴、洗手盆、瓷砖和水槽下方。', '窗户、百叶窗、门、门锁，以及每一处痕迹或损坏的近照。', '水电表读数和您交还的钥匙。'] },
-        { h: 'KeepMyProof 的 PDF 里有什么？', a: '您选择的文件夹生成一个文件，由您自己发送。' + storeLine('zh'), list: ['标题、生成日期、物品数量和目录。', '每件物品（一张照片或一个文件）的备注、文件名、您填写的日期和保存到手机的日期。', '照片每页一张、所附 PDF 的页面，以及页码。', '不包含：左右对照比较、签名栏，也不能证明照片是何时拍摄的。保存日期来自手机时钟。'] },
+        { h: 'KeepMyProof 的 PDF 里有什么？', a: '您选择的文件夹生成一个文件，由您自己发送。' + storeLine('zh'), list: ['标题、生成日期、物品数量和目录。', '每件物品（一张照片或一个文件）的备注、文件名、您填写的日期和保存到手机的日期。', '照片每页一张、所附 PDF 的页面，以及页码。', '不包含：左右对照比较、签名栏，也无法确认照片是何时拍摄的。保存日期来自手机时钟。'] },
       ],
-      faq: [['有没有租客记录公寓状况的免费应用？', '有，但有限制。RentCheck 称对住户免费，zTenant 对受邀租客免费。DepositGenie 免费版每件物品3张照片。KeepMyProof 前25件物品免费，查看、生成 PDF、导出和备份永远不锁定。'], ['带时间戳的照片能证明是谁造成的损坏吗？', '没有任何应用能保证这一点。日期只能按所用时钟表明文件何时保存，不能表明痕迹是谁造成的，也不能决定争议的结果。请把入住照片、书面的问题清单和发送日期保存在一起。'], ['这些应用和 KeepMyProof 有关联吗？', '没有。RentCheck、zTenant、DepositGenie 和 RentProof 是各自所有者的名称，仅用于指称它们。KeepMyProof 与它们没有关联，也未获其认可。有多款应用叫 RentProof，这里指的是 Audio Immersia 的那一款。'], ['这是法律建议吗？', '不是。本页仅供参考，不构成法律建议。各州押金规定请查看 HUD 的州页面，或咨询租客权益机构或法律援助。']] },
-    ko: { title: '보증금을 위한 아파트 상태 기록 앱, 무엇이 좋을까', desc: '각 앱의 자체 페이지를 바탕으로 비교한 세입자 점검 앱, 2026년 12월 25일 확인: 계정, 오프라인 사용, 세입자 비용, 보낼 수 있는 것.', h1: '보증금을 위해 아파트 상태를 기록하는 가장 좋은 앱',
-      answer: '모든 세입자에게 가장 좋은 앱은 없습니다. 집주인이 초대를 보냈다면 그 앱을 쓰세요. 혼자 기록한다면 인터넷 없이 작동하고 보낼 수 있는 파일을 만드는 앱을 고르세요. KeepMyProof는 계정 없이 두 가지를 모두 합니다.',
+      faq: [['有没有租客记录公寓状况的免费应用？', '有，但有限制。RentCheck 称对住户免费，zTenant 对受邀租客免费。DepositGenie 免费版每件物品3张照片。KeepMyProof 前25件物品免费，查看、生成 PDF、导出和备份永远不锁定。'], ['带时间戳的照片能说明损坏是谁造成的吗？', '没有任何应用能保证这一点。日期只能按所用时钟表明文件何时保存，不能表明痕迹是谁造成的，也不能决定争议的结果。请把入住照片、书面的问题清单和发送日期保存在一起。'], ['这些应用和 KeepMyProof 有关联吗？', '没有。RentCheck、zTenant、DepositGenie 和 RentProof 是各自所有者的名称，仅用于指称它们。KeepMyProof 与它们没有关联，也未获其认可。有多款应用叫 RentProof，这里指的是 Audio Immersia 的那一款。'], ['这是法律建议吗？', '不是。本页仅供参考，不构成法律建议。各州押金规定请查看 HUD 的州页面，或咨询租客权益机构或法律援助。']] },
+    ko: { title: '보증금을 위한 아파트 상태 기록 앱, 무엇이 좋을까', desc: '각 앱의 자체 페이지를 바탕으로 비교한 세입자 점검 앱, 2026년 12월 25일 확인: 계정, 오프라인 사용, 세입자 비용, 보낼 수 있는 것.', h1: '보증금을 위해 아파트 상태를 기록할 때 어떤 앱을 쓸까?',
+      answer: '누가 점검을 요청했는지에 따라 다릅니다. 집주인이 초대를 보냈다면 그 앱을 쓰세요. 혼자 기록한다면 인터넷 없이 작동하고 보낼 수 있는 파일을 만드는 앱을 고르세요. KeepMyProof는 계정 없이 두 가지를 모두 합니다.',
       bestFor: '열쇠를 받거나 반납하기 직전, 방마다 사진을 찍기 전에 앱을 고르려는 세입자.',
       sections: [
         { h: '내 상황에는 어떤 앱이 맞나요?', a: '누가 점검을 요청했는지부터 보세요.', list: ['집주인이나 관리 회사가 초대를 보냈다면 초대에 적힌 앱을 쓰세요. RentCheck는 초대받은 입주자를 받으며 본인 집 점검도 할 수 있고, zTenant는 관리 회사의 초대가 필요합니다.', '계정 없이 방마다 기록하고 싶다면 RentProof: Move-In Checklist(Audio Immersia) 또는 KeepMyProof.', '파일 해시값과 원본 사진 ZIP이 필요하다면 DepositGenie.', '입주 사진, 임대 계약서, 영수증, 메시지를 비공개로 한곳에 모으고 싶다면 KeepMyProof.'] },
