@@ -23,7 +23,7 @@
       "paragraphs": [
         "Your application depends heavily on proof of your military service and your official VA disability rating. You will need your discharge papers, which show your dates of service and the character of your discharge. You can request these documents through government archives if you do not have physical copies at home.",
         "The Department of Veterans Affairs provides official letters that detail your disability rating percentage and whether the condition is considered permanent and total. Local tax boards rely on these official letters to confirm that you meet the state requirements for the property tax exemption.",
-        "Store your service records securely as you collect them. Keep physical copies in a safe place at home. If you use a phone app to manage digital copies, choose a secure tool that keeps your files encrypted on your device. KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots and notes you already have. Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it. KeepMyProof has no account, no ads and no analytics, and it never sends your papers to AI. Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own iCloud Drive or Google Drive; the phone's own iCloud or Google backup does not copy them."
+        "Store your service records securely as you collect them. Keep physical copies in a safe place at home. If you use a phone app to manage digital copies, choose a secure tool that keeps your files encrypted on your device. KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots and notes you already have. Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it. KeepMyProof has no account, no ads and no analytics, and it never sends your papers to AI. Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own Google Drive (or iCloud Drive on iPhone); the phone's own iCloud or Google backup does not copy them."
       ],
       "bullets": [
         "Request your military discharge papers from federal archives.",
@@ -57,7 +57,7 @@
     },
     {
       "q": "How do I back up my digital proof files?",
-      "a": "You can save an encrypted backup file of your papers to your own storage choice, such as your personal iCloud Drive or Google Drive. A twelve-word recovery phrase you write down opens your backup on a new phone if needed."
+      "a": "You can save an encrypted backup file of your papers to your own storage choice, such as your personal Google Drive (or iCloud Drive on iPhone). A twelve-word recovery phrase you write down opens your backup on a new phone if needed."
     }
   ],
   "facts_heading": "Before you request your service records",

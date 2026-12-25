@@ -6,3 +6,5 @@ export type StoreName = 'App Store' | 'Google Play';
 export const storeName = (os: string): StoreName => os === 'android' ? 'Google Play' : 'App Store';
 /** "No Plus purchase found for this Apple ID / Google account": Restore names the account that store checked. */
 export const noPurchaseKey = (os: string): StringKey => os === 'android' ? 'noPurchaseGoogle' : 'noPurchaseApple';
+/** Where the backup screen says to save the file: iCloud Drive exists only on Apple phones. */
+export const backupDestinationKey = (os: string): StringKey => os === 'android' ? 'backupDestinationAndroid' : 'backupDestination';
