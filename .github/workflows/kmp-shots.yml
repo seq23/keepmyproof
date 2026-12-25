@@ -22,6 +22,9 @@ jobs:
         run: node .github/shots/mutate.mjs
       - name: Build the site
         run: node site/build.mjs
+      - name: Outcome check on the built page
+        run: grep -c RentCheck site/dist/tenant/apartment-condition-app.html; grep -o "<th scope=\"row\">[^<]*" site/dist/tenant/apartment-condition-app.html
+
       - name: Browser
         if: always()
         run: |
