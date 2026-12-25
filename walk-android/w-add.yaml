@@ -40,6 +40,6 @@ appId: com.keepmyproof.app
 - waitForAnimationToEnd
 - scrollUntilVisible:
     element:
-      id: "kmp-form-back"
+      id: "kmp-back"
     direction: UP
     timeout: 90000

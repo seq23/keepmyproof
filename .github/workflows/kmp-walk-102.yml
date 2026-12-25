@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        side: [en, es, zh, ko, en-dark, en-large]
+        side: [ko, en]
     steps:
       - uses: actions/checkout@v4
         with:

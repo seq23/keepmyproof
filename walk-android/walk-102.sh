@@ -13,7 +13,7 @@ case "$SIDE" in
 esac
 FAILED=""; SHORT=""
 
-adb install -r "$APK" || exit 1
+for t in 1 2 3 4 5 6; do adb install -r "$APK" && break; [ "$t" = 6 ] && { echo "NAMED STOP [INSTALL_FAILED]"; exit 1; }; sleep 15; done
 adb logcat -c
 adb shell settings put global hide_error_dialogs 1
 BOX=1
