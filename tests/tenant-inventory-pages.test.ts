@@ -23,6 +23,55 @@ test('each new page renders in all four languages and links its folder checklist
   }
 });
 
+const LANG_PATHS = (x: { path: { en: string; es: string } }) => [['en', x.path.en], ['es', x.path.es], ['zh', `/zh${x.path.en}`], ['ko', `/ko${x.path.en}`]];
+const landing = (id: string) => TENANT_LANDINGS.find((x) => x.id === id)!;
+const stackTables = (html: string) => html.match(/<table class="cmp long stack"[\s\S]*?<\/table>/g) ?? [];
+
+test('the apartment condition page is one findable page with one H1, one FAQPage, its sources and its read date', () => {
+  const x = landing('apartment-condition-app');
+  const sitemaps = Object.entries(files).filter(([f]) => /^sitemap.*\.xml$/.test(f)).map(([, v]) => v).join('');
+  for (const [lang, path] of LANG_PATHS(x)) {
+    const html = page(path);
+    assert.ok(sitemaps.includes(`<loc>https://keepmyproof.com${path}</loc>`), `${lang}: not in the sitemap`);
+    assert.equal(html.match(/<h1[ >]/g)!.length, 1, `${lang}: H1`);
+    assert.equal(html.match(/"@type":"FAQPage"/g)!.length, 1, `${lang}: FAQPage`);
+    for (const u of x.rivalsFrom!) assert.ok(html.includes(`href="${u}"`), `${lang}: rival source ${u} not linked`);
+    const [table] = stackTables(html);
+    for (const app of ['RentCheck', 'zTenant', 'DepositGenie', 'RentProof', 'KeepMyProof']) assert.match(table, new RegExp(`<th scope="row">${app}`), `${lang}: ${app} row`);
+  }
+  const read = new Date(`${x.rivalsRead}T12:00:00Z`).toLocaleDateString('en-GB', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  assert.match(htmlText(page(x.path.en)), new RegExp(read));
+});
+
+test('the tenant folder hub links the apartment condition page in all four languages', () => {
+  const x = landing('apartment-condition-app');
+  const hubs = ['/tenant-move-in-move-out-checklist', '/es/lista-inquilino-entrada-salida', '/zh/tenant-move-in-move-out-checklist', '/ko/tenant-move-in-move-out-checklist'];
+  LANG_PATHS(x).forEach(([lang, path], i) => assert.ok(page(hubs[i])?.includes(`href="${path}">`), `${lang}: ${hubs[i]} does not link ${path}`));
+});
+
+test('the phone tables stack with a label on every cell, so no column is off screen', () => {
+  for (const [id, tables] of [['apartment-condition-app', 1], ['home-inventory-app', 2]] as const) {
+    for (const [lang, path] of LANG_PATHS(landing(id))) {
+      const found = stackTables(page(path));
+      assert.equal(found.length, tables, `${id} ${lang}: stacking tables`);
+      assert.doesNotMatch(page(path), /<table[^>]*min-width/, `${id} ${lang}: a table forced wider than the phone`);
+      for (const t of found) assert.doesNotMatch(t, /<td>/, `${id} ${lang}: a cell with no label`);
+    }
+  }
+});
+
+test('the home inventory page compares Encircle, Sortly and KeepMyProof and links where Sortly price, offline and export came from', () => {
+  const x = landing('home-inventory-app');
+  const sortly = x.rivalsFrom!.filter((u) => /sortly\.com/.test(u));
+  assert.equal(sortly.length, 3, 'pricing, offline and export pages');
+  for (const [lang, path] of LANG_PATHS(x)) {
+    const html = page(path);
+    for (const u of sortly) assert.ok(html.includes(`href="${u}"`), `${lang}: ${u} not linked`);
+    const [, versus] = stackTables(html);
+    assert.deepEqual([...versus.matchAll(/<th scope="row">([^<]*)<\/th>/g)].map((m) => m[1]), ['Encircle', 'Sortly', 'KeepMyProof'], lang);
+  }
+});
+
 test('every state deposit deadline page quotes an official source with the date it was checked', () => {
   const states = Object.keys(files).filter(f => /^tenant\/security-deposit-return-deadline\/[a-z-]+\.html$/.test(f) && !f.endsWith("/index.html"));
   assert.ok(states.length >= 25, `only ${states.length} state pages`);
