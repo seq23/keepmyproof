@@ -1,0 +1,14 @@
+appId: com.keepmyproof.app
+---
+- scrollUntilVisible:
+    element:
+      text: "Agregar a .*"
+    direction: DOWN
+    timeout: 60000
+- tapOn:
+    text: "Agregar a .*"
+- extendedWaitUntil:
+    visible:
+      id: "kmp-save"
+    timeout: 120000
+- waitForAnimationToEnd
