@@ -120,6 +120,7 @@ label{display:inline-block;margin:0 8px 8px 0}
 .stores{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 0}.store{display:inline-flex;align-items:center;min-height:32px;padding:2px 12px;border:1px solid var(--brass);border-radius:999px;background:var(--card);font-size:14px;font-weight:600}.store small{font:500 12px var(--mono);color:var(--mut);margin-left:6px;text-transform:uppercase;letter-spacing:.04em}
 .states{margin:0 0 12px}.states tbody th{font-weight:600}.states a{display:inline-block;padding:4px 0}.states .src{display:block;font-size:14px;overflow-wrap:anywhere}
 @media (max-width:560px){.long,.long thead,.long tbody{display:block}.long tr{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-top:0}.long thead tr{border-top:1px solid var(--line)}.long th,.long td{border:0}.long tr>:last-child{grid-column:1/-1;padding-top:0}.long td[data-h]::before{content:attr(data-h) ": ";color:var(--mut)}}
+@media (max-width:560px){.stack thead{display:none}.stack th,.stack td{grid-column:1/-1}.stack td{padding-top:0}.stack tbody tr:first-child{border-top:1px solid var(--line)}}
 .mainnav{display:flex}.mainnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600}`;
 const STYLE = CSS + CSS_EXTRA;
 /** The approved logo (light and dark files, byte-identical to the design system); its alt keeps the header link's text "KeepMyProof". */
@@ -657,7 +658,7 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
       const body = `<p class="lbl">${esc(folderName(topic, l))}${esc(usTag(l))}</p><h1>${esc(h.h1)}</h1><p class="definition answer">${esc(h.answer)}</p><p class="sub">${esc(c.notAdvice)}</p>
 <p><a class="btn primary" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>
 ${list(checklistItems(topic, l))}
-${own.length ? `<h2>${esc(h.statesH)}</h2><ul>${own.map((s) => `<li><a href="${P.sub(s, l)}">${esc(s.label[l])}</a></li>`).join('')}</ul><p><a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>` : ''}
+${hubGuide(k, l)}${own.length ? `<h2>${esc(h.statesH)}</h2><ul>${own.map((s) => `<li><a href="${P.sub(s, l)}">${esc(s.label[l])}</a></li>`).join('')}</ul><p><a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>` : ''}
 <h2>${esc(c.keepH)}</h2><p>${esc(c.keepBody)}</p>${storeBlock(l)}${vaBlock(l)}
 ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
       add({ path, alt: hubAlt, group: k, updated: hubUpdated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: hubUpdated,
@@ -1044,9 +1045,15 @@ function toolPages(add, model, stops, toolFacts = []) {
 
 const guidePath = (g, l) => (g.root ? (l === 'en' ? '/' : '/es/') : (l === 'en' ? '/guides/' : '/es/guias/')) + g.slug[l];
 const VAULT_GUIDE = GUIDES.find((g) => g.root);
+/** A wide table scrolls sideways; a `stack` table turns each row into a card on a phone, so nothing is off screen. */
+function tableHtml({ head, rows, stack }) {
+  const cell = (c, i) => (i ? `<td${stack ? ` data-h="${esc(head[i])}"` : ''}>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`);
+  const table = `<table class="${stack ? 'cmp long stack' : 'cmp'}"${stack ? '' : ' style="min-width:560px"'}><thead><tr>${head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map(cell).join('')}</tr>`).join('')}</tbody></table>`;
+  return stack ? table : `<div style="overflow-x:auto">${table}</div>`;
+}
 function guideSection(s) {
   const steps = s.steps ? `<ol>${s.steps.map((x) => `<li>${esc(x)}</li>`).join('')}</ol>` : '';
-  const table = s.table ? `<div style="overflow-x:auto"><table class="cmp" style="min-width:560px"><thead><tr>${s.table.head.map((h) => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${s.table.rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td>${esc(c)}</td>` : `<th scope="row">${esc(c)}</th>`)).join('')}</tr>`).join('')}</tbody></table></div>` : '';
+  const table = s.table ? tableHtml(s.table) : '';
   return `<h2>${esc(s.h)}</h2><p>${esc(s.a)}</p>${steps}${s.list ? list(s.list) : ''}${table}`;
 }
 function guidePages(add) {
@@ -1082,6 +1089,15 @@ const LP_COPY = {
   es: { lbl: 'Bóveda privada', keepH: '¿Cómo lo guardo en KeepMyProof?', more: '¿Dónde puedo leer más?', hub: 'Todas las guías y páginas de la bóveda', compare: 'KeepMyProof y Private Photo Vault comparadas', printable: 'Formato gratis para imprimir', pdf: 'Lista gratis (PDF)' },
 };
 const lpPath = (x, l) => x.path[l];
+/** A folder hub that sends the reader to one landing page as well (folder key -> landing id). */
+const HUB_GUIDE = { tenant: 'apartment-condition-app' };
+function hubGuide(k, l) {
+  const id = HUB_GUIDE[k];
+  if (!id) return '';
+  const x = LANDINGS.find((o) => o.id === id);
+  if (!x) throw Error(`NAMED STOP [NO_HUB_GUIDE] ${k}: ${id}`);
+  return `<p><a href="${lpPath(x, l)}">${esc(x[l].h1)}</a></p>`;
+}
 /** The vault pages, in the order the hub lists them. */
 function vaultLinks(l) {
   const own = LANDINGS.filter((x) => x.kind === 'vault').map((x) => [x[l].h1, lpPath(x, l)]);
