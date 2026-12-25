@@ -35,6 +35,7 @@ const rows: Row[] = [
   { at: claims, starts: "In Missouri, the notice tells", en: [/six months/, /two months/, /later/], es: [/seis meses/, /dos meses/, /más tarde/], ko: [] },
   { at: claims, starts: "In Missouri, a creditor who was mailed", en: [/six months/, /two months/, /later/, /one year after the death/], es: [/seis meses/, /dos meses/, /más tarde/], ko: [] },
   { at: claims, starts: "In Oregon, the general claim deadline", en: [/four months/, /45 days/, /later/], es: [/cuatro meses/, /45 días/, /más tarde/], ko: [] },
+  { at: "divorce/child-support-guidelines", starts: "North Carolina child support normally ends at 18", en: [/still in primary or secondary school/, /turns 20/, /whichever comes first/, /unless the court orders/], es: [/escuela primaria o secundaria/, /cumpla 20 años/, /lo que ocurra primero/, /salvo que el tribunal/], ko: [] },
 ];
 
 // The Spanish and Korean pages show facts only, so a rule the English calculator states needs its own fact there.
@@ -134,4 +135,40 @@ test("only the General Assembly's own host is accepted, not a look-alike", () =>
   assert.equal(officialSource("https://www.palegis.us/statutes"), true);
   assert.equal(officialSource("https://palegis.us/statutes"), true);
   for (const url of ["https://palegis.us.example.com/x", "https://notpalegis.us/x", "https://laws.palegis.us/x", "https://palegis.com/x"]) assert.equal(officialSource(url), false, url);
+});
+
+// Support in North Carolina does not stop at 18 for a child still in school, so every built page of that rule says so.
+test("North Carolina's child support pages say support can run past 18 for a child still in school", () => {
+  const childSupport = "divorce/child-support-guidelines";
+  const { pages, files } = render();
+  const built = pages.filter((p) => p.state && `${p.state.folder}/${p.state.subtopic}` === childSupport && /north-carolina|carolina-del-norte/.test(p.file));
+  assert.deepEqual(built.map((p) => p.state.lang).sort(), ["en", "es", "zh"]);
+  const says: Record<string, RegExp[]> = { en: [/primary or secondary school/, /turns 20/], es: [/escuela primaria o secundaria/, /cumpla 20 años/], zh: [/小学或中学/, /年满20岁/] };
+  for (const p of built) {
+    const page = files[p.file], list = page.slice(page.indexOf('<ul class="facts">'));
+    const html = list.slice(0, list.indexOf("</ul>"));
+    for (const re of says[p.state.lang]) assert.match(html, re, p.file);
+    assert.match(html + page, /href="https:\/\/www\.ncleg\.gov\/[^"]*GS_50-13\.4\.html/, p.file);
+  }
+});
+
+// The calculator shows each of these notes beside a date counted from the death. That date is for claims from
+// before the death; a claim arising at or after it can run longer (15-3-803, 18-C §3-803, 72-3-803, 62-3-803).
+test("the calculator's after-the-death limit says which claims it covers, in English and Spanish", () => {
+  const records = read("legal-records.json")[claims];
+  const inEs = read("legal-records.es.json").words;
+  const { files } = render();
+  const calculators = ["tools/creditor-claim-period-calculator.html", "es/herramientas/calculadora-plazo-reclamos-acreedores.html"];
+  const limits: [string, number, string, string][] = [["ID", 3, "year", "3 años"], ["ME", 9, "month", "9 meses"], ["MT", 1, "year", "1 año"], ["SC", 1, "year", "1 año"]];
+  for (const [code, n, unit, span] of limits) {
+    const rec = records[code];
+    const period = rec.note_periods.find((x: any) => x.note === 0);
+    assert.deepEqual(period.parts, [{ n, unit, from: "death" }], `${code} counts from the death`);
+    const en: string = rec.notes[0], es: string = inEs[en];
+    assert.match(en, new RegExp(`claims from before the death end ${n} ${unit}s? after the death`), code);
+    assert.match(en, /aris(e|es|ing) at (or after the death|the death or (later|afterward))\b[^.]*(run longer|more time)/, code);
+    assert.match(es, new RegExp(`anteriores a la muerte terminan a más tardar ${span} después de la muerte`), code);
+    assert.match(es, /surgen? en la muerte o (después|más tarde)[^.]*(durar más|más tiempo|más largo)/, code);
+    for (const file of calculators) for (const note of [en, es]) assert.ok(files[file].includes(note), `${file} shows the ${code} note`);
+  }
 });
