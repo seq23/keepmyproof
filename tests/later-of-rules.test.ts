@@ -49,6 +49,8 @@ const calculatorRows: Row[] = [
   { at: claims, starts: "In Maine, most claims from before the death", en: [/no later than 9 months after the death/], es: [/a más tardar 9 meses después de la muerte/], ko: [/사망 전/, /9개월 이내/] },
   { at: claims, starts: "In Montana, most claims from before the death", en: [/no later than 1 year after the death/], es: [/a más tardar 1 año después de la muerte/], ko: [/사망 전/, /1년 이내/] },
   { at: claims, starts: "In Idaho, most claims from before the death", en: [/no later than 3 years after the death/], es: [/a más tardar 3 años después de la muerte/], ko: [/사망 전/, /3년 이내/] },
+  { at: claims, starts: "In Delaware, most debts from before or at the death", en: [/8 months of the death/], es: [/anteriores a la muerte/, /8 meses después de la muerte/], ko: [/사망 전/, /8개월/] },
+  { at: claims, starts: "In Arizona, a debt from before the death", en: [/2 years after the death plus/, /whichever comes first/], es: [/2 años después de la muerte/, /lo que ocurra primero/], ko: [] },
   { at: claims, starts: "In Washington, a creditor who was given", en: [/30 days/, /four months/, /later/], es: [/30 días/, /cuatro meses/, /más tarde/], ko: [] },
 ];
 rows.push(...calculatorRows);
@@ -172,3 +174,38 @@ test("the calculator's after-the-death limit says which claims it covers, in Eng
     for (const file of calculators) for (const note of [en, es]) assert.ok(files[file].includes(note), `${file} shows the ${code} note`);
   }
 });
+
+// Four states run a different clock for a debt that arises at the death or later (funeral bills, estate
+// contracts), so the state's own page and the calculator must say which debts the familiar window covers.
+const scopes: { code: string; page: string; statute: RegExp; en: RegExp[]; es: RegExp[] }[] = [
+  { code: "FL", page: "florida", statute: /^https:\/\/www\.leg\.state\.fl\.us\/.*0733/, en: [/cover debts from before the death/, /funeral/, /damage/, /property/], es: [/deudas anteriores a la muerte/, /funerari/, /daños/, /bienes/] },
+  { code: "MN", page: "minnesota", statute: /revisor\.mn\.gov\/statutes\/cite\/524\.3-803$/, en: [/debts from before the death/, /at the death or later gets its own 4 months/], es: [/deudas anteriores a la muerte/, /en la muerte o después tiene sus propios 4 meses/] },
+  { code: "AZ", page: "arizona", statute: /azleg\.gov\/ars\/14\/03803\.htm$/, en: [/debts from before the death/, /2 years after the death/, /at the death or afterward follows a different rule/], es: [/deudas anteriores a la muerte/, /2 años después de la muerte/, /en la muerte o más tarde sigue otra regla/] },
+  { code: "DE", page: "delaware", statute: /delcode\.delaware\.gov\/title12\/c021\/index\.html#2102$/, en: [/from before or at the death/, /after it get 6 months/], es: [/anteriores a la muerte o surgidas en ella/, /después tienen 6 meses/] },
+];
+
+for (const scope of scopes) {
+  test(`${scope.code}: the built pages and calculator say which debts the after-notice or after-death window covers`, () => {
+    const rec = read("legal-records.json")[claims][scope.code];
+    const inEs = read("legal-records.es.json").words;
+    const en = rec.notes.find((n: string) => scope.en.every((re) => re.test(n)));
+    assert.ok(en, "one note states the scope");
+    const es: string = inEs[en];
+    for (const re of scope.es) assert.match(es, re);
+    const source = Object.values<any>(rec.line_sources).find((x) => scope.statute.test(x.source_url));
+    assert.ok(source, "the line cites the statute");
+    const { pages, files } = render();
+    const escaped = (s: string) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("'", "&#39;").replaceAll("<", "&lt;");
+    const says = (file: string, text: string) => files[file].includes(text) || files[file].includes(escaped(text));
+    for (const [lang, line] of [["en", en], ["es", es]]) {
+      const built = pages.filter((p) => p.state && `${p.state.folder}/${p.state.subtopic}` === claims && p.state.lang === lang && p.file.endsWith(`/${scope.page}.html`));
+      assert.equal(built.length, 1, `${lang} ${scope.page} page`);
+      if (lang === "en") {
+        assert.ok(says(built[0].file, line), `${built[0].file} states the scope`);
+        assert.ok(says(built[0].file, source.source_url), `${built[0].file} links the statute`);
+      }
+    }
+    for (const file of ["tools/creditor-claim-period-calculator.html", "es/herramientas/calculadora-plazo-reclamos-acreedores.html"])
+      for (const note of [en, es]) assert.ok(says(file, note), `${file} shows the ${scope.code} note`);
+  });
+}
