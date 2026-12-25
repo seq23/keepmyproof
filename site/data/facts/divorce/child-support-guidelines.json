@@ -1253,12 +1253,20 @@
     "NC": {
       "facts": [
         {
-          "claim_en": "In general, North Carolina parents are not obligated to support a child once the child turns 18. If the child is still in high school, support continues until the child graduates, stops attending regularly, fails to make satisfactory academic progress or turns 20, whichever happens first.",
-          "claim_es": "En general, en Carolina del Norte los padres no están obligados a mantener a un hijo después de que cumple 18 años. Si el hijo sigue en la escuela secundaria, la manutención continúa hasta que se gradúe, deje de asistir con regularidad, no logre un progreso académico satisfactorio o cumpla 20 años, lo que ocurra primero.",
-          "source_url": "https://www.nccourts.gov/help-topics/family-and-children/child-support",
-          "source_name": "North Carolina Judicial Branch: Child Support",
-          "quote": "In general, parents are not obligated to financially support a child once the child reaches the age of 18. Parents are required to support a child until the child turns 20 if the child has not yet graduated and remains in high school. In that case, child support will continue until the child graduates, stops attending school regularly, fails to make satisfactory academic progress, or reaches age 20, whichever happens first.",
-          "checked": "2026-12-24"
+          "claim_en": "North Carolina child support normally ends at 18, but if the child is still in primary or secondary school at 18, it continues until the child graduates, stops attending regularly, fails to make satisfactory academic progress or turns 20, whichever comes first, unless the court orders that it end at 18 or before graduation. It ends earlier if the child is emancipated first.",
+          "claim_es": "En Carolina del Norte la manutención de un hijo normalmente termina a los 18 años, pero si a los 18 el hijo sigue en la escuela primaria o secundaria, continúa hasta que se gradúe, deje de asistir con regularidad, no logre un progreso académico satisfactorio o cumpla 20 años, lo que ocurra primero, salvo que el tribunal ordene que termine a los 18 o antes de la graduación. Termina antes si el hijo se emancipa primero.",
+          "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_50/GS_50-13.4.html",
+          "source_name": "N.C. Gen. Stat. § 50-13.4(c)",
+          "quote": "Payments ordered for the support of a child shall terminate when the child reaches the age of 18 except: (1) If the child is otherwise emancipated, payments shall terminate at that time; (2) If the child is still in primary or secondary school when the child reaches age 18, support payments shall continue until the child graduates, otherwise ceases to attend school on a regular basis, fails to make satisfactory academic progress towards graduation, or reaches age 20, whichever comes first, unless the court in its discretion orders that payments cease at age 18 or prior to high school graduation.",
+          "checked": "2026-12-25"
+        },
+        {
+          "claim_en": "North Carolina has a separate rule for a child enrolled in a cooperative innovative high school program: support ends when the child completes the fourth year of enrollment or turns 18, whichever is later. A note in the statute limits which cases this rule covers.",
+          "claim_es": "Carolina del Norte tiene una regla aparte para un hijo inscrito en un programa de preparatoria innovadora cooperativa (Cooperative Innovative High School): la manutención termina cuando complete el cuarto año de inscripción o cumpla 18 años, lo que ocurra más tarde. Una nota de la ley limita a qué casos se aplica esta regla.",
+          "source_url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_50/GS_50-13.4.html",
+          "source_name": "N.C. Gen. Stat. § 50-13.4(c)",
+          "quote": "If the child is enrolled in a cooperative innovative high school program authorized under Part 9 of Article 16 of Chapter 115C of the General Statutes, then payments shall terminate when the child completes his or her fourth year of enrollment or when the child reaches the age of 18, whichever occurs later.",
+          "checked": "2026-12-25"
         },
         {
           "claim_en": "If a parent is under 18, that parent's own parents can be obligated to pay support until the parent turns 18.",
@@ -1282,6 +1290,11 @@
           "label_en": "North Carolina Judicial Branch: Child Support",
           "label_es": "North Carolina Judicial Branch: Child Support",
           "url": "https://www.nccourts.gov/help-topics/family-and-children/child-support"
+        },
+        {
+          "label_en": "N.C. Gen. Stat. § 50-13.4(c)",
+          "label_es": "N.C. Gen. Stat. § 50-13.4(c)",
+          "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_50/GS_50-13.4.html"
         }
       ]
     },
