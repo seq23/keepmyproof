@@ -64,7 +64,7 @@ export function releaseNotes(notes) {
 
 /** Notes for the version being released, per Play locale. Refuses a notes file written for another version, or for none. */
 export function notesFor(notes, version) {
-  if (false) throw Error(`NAMED STOP [NOTES_VERSION] store/play-release-notes.json is written for ${notes?.version ?? 'no named version'}, the build is ${version || 'of no known version'}: put this version's What's New and its version in that file`);
+  if (!version || notes?.version !== version) throw Error(`NAMED STOP [NOTES_VERSION] store/play-release-notes.json is written for ${notes?.version ?? 'no named version'}, the build is ${version || 'of no known version'}: put this version's What's New and its version in that file`);
   return releaseNotes(notes);
 }
 
