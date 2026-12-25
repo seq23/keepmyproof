@@ -5,6 +5,7 @@ appId: com.keepmyproof.app
       text: "Agregar a .*"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     text: "Agregar a .*"
 - extendedWaitUntil:

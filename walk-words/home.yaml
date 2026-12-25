@@ -5,8 +5,10 @@ appId: com.keepmyproof.app
       id: "kmp-add"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - scrollUntilVisible:
     element:
       text: "\\+ Agregar algo"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60

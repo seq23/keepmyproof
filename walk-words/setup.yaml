@@ -4,7 +4,7 @@ appId: com.keepmyproof.app
     clearState: true
 - extendedWaitUntil:
     visible:
-      id: "kmp-start-es"
+      text: "KeepMyProof"
     timeout: 120000
 - waitForAnimationToEnd
 - scrollUntilVisible:
@@ -12,6 +12,7 @@ appId: com.keepmyproof.app
       id: "kmp-start-es"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "kmp-start-es"
 - scrollUntilVisible:
@@ -19,6 +20,7 @@ appId: com.keepmyproof.app
       id: "Código"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "Código"
 - inputText: "123456"
@@ -28,6 +30,7 @@ appId: com.keepmyproof.app
       id: "Vuelva a escribir los mismos seis números"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "Vuelva a escribir los mismos seis números"
 - inputText: "123456"
@@ -37,6 +40,7 @@ appId: com.keepmyproof.app
       id: "kmp-saveCode"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "kmp-saveCode"
 - extendedWaitUntil:
@@ -49,6 +53,7 @@ appId: com.keepmyproof.app
       text: "1\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "1\\.\\s+[a-z]+"
 - evalScript: ${output.w1 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -57,6 +62,7 @@ appId: com.keepmyproof.app
       text: "2\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "2\\.\\s+[a-z]+"
 - evalScript: ${output.w2 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -65,6 +71,7 @@ appId: com.keepmyproof.app
       text: "3\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "3\\.\\s+[a-z]+"
 - evalScript: ${output.w3 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -73,6 +80,7 @@ appId: com.keepmyproof.app
       text: "4\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "4\\.\\s+[a-z]+"
 - evalScript: ${output.w4 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -81,6 +89,7 @@ appId: com.keepmyproof.app
       text: "5\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "5\\.\\s+[a-z]+"
 - evalScript: ${output.w5 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -89,6 +98,7 @@ appId: com.keepmyproof.app
       text: "6\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "6\\.\\s+[a-z]+"
 - evalScript: ${output.w6 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -97,6 +107,7 @@ appId: com.keepmyproof.app
       text: "7\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "7\\.\\s+[a-z]+"
 - evalScript: ${output.w7 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -105,6 +116,7 @@ appId: com.keepmyproof.app
       text: "8\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "8\\.\\s+[a-z]+"
 - evalScript: ${output.w8 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -113,6 +125,7 @@ appId: com.keepmyproof.app
       text: "9\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "9\\.\\s+[a-z]+"
 - evalScript: ${output.w9 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -121,6 +134,7 @@ appId: com.keepmyproof.app
       text: "10\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "10\\.\\s+[a-z]+"
 - evalScript: ${output.w10 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -129,6 +143,7 @@ appId: com.keepmyproof.app
       text: "11\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "11\\.\\s+[a-z]+"
 - evalScript: ${output.w11 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -137,6 +152,7 @@ appId: com.keepmyproof.app
       text: "12\\.\\s+[a-z]+"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - copyTextFrom:
     text: "12\\.\\s+[a-z]+"
 - evalScript: ${output.w12 = maestro.copiedText.replace(/^\d+\.\s+/, '')}
@@ -145,6 +161,7 @@ appId: com.keepmyproof.app
       id: "kmp-wroteWords"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "kmp-wroteWords"
 - scrollUntilVisible:
@@ -152,6 +169,7 @@ appId: com.keepmyproof.app
       id: "12 palabras, separadas por espacios"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "12 palabras, separadas por espacios"
 - inputText: ${[output.w1, output.w2, output.w3, output.w4, output.w5, output.w6, output.w7, output.w8, output.w9, output.w10, output.w11, output.w12].join(' ')}
@@ -161,6 +179,7 @@ appId: com.keepmyproof.app
       id: "kmp-finish"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "kmp-finish"
 - extendedWaitUntil:

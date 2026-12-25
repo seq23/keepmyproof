@@ -5,6 +5,7 @@ appId: com.keepmyproof.app
       id: "kmp-back"
     direction: UP
     timeout: 60000
+    visibilityPercentage: 60
 - tapOn:
     id: "kmp-back"
 - waitForAnimationToEnd
@@ -28,3 +29,4 @@ appId: com.keepmyproof.app
       text: "Guarde el archivo cifrado en su Google Drive.*"
     direction: DOWN
     timeout: 60000
+    visibilityPercentage: 60
