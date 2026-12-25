@@ -895,15 +895,23 @@
     }
    ],
    "notes": [
-    "A separate outer limit, tied to 2 years after the death, also applies."
+    "The notice windows are for debts from before the death, which also end no later than 2 years after the death plus any time left in a notice period. A debt that arises at the death or afterward follows a different rule."
    ],
    "replaces": [
-    "In Arizona, known creditors must present"
+    "In Arizona, known creditors must present",
+    "In Arizona, a debt from before the death"
    ],
    "source_name": "Arizona Revised Statutes 14-3801",
    "source_url": "https://www.azleg.gov/ars/14/03801.htm",
    "quote": "present the creditor's claim within four months after the published notice, if notice is given as provided in subsection A, or within sixty days after the mailing or other delivery of the notice, whichever is later, or be forever barred.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-25",
+   "line_sources": {
+    "2": {
+     "source_name": "Arizona Revised Statutes 14-3803",
+     "source_url": "https://www.azleg.gov/ars/14/03803.htm",
+     "quote": "unless presented within the earlier of either: 1. Two years after the decedent's death plus the time remaining in the period commenced by an actual or published notice pursuant to section 14-3801, subsection A or B."
+    }
+   }
   },
   "DE": {
    "rules": [
@@ -920,21 +928,28 @@
     }
    ],
    "notes": [
-    "The 8 months run whether or not a notice was given.",
+    "The 8 months are for debts from before or at the death, notice or not; most debts that arise after it get 6 months from when they arise.",
     "Not barred by this rule: debts the executor or administrator is treated as knowing about. These are only mortgages (not the bonds that go with them) and judgments that would be liens on real estate at the date of death, recorded in the county where letters were granted, unless they were left out of the recording office’s general indices."
    ],
    "line_sources": {
+    "1": {
+     "source_name": "Delaware Code, title 12, section 2102",
+     "source_url": "https://delcode.delaware.gov/title12/c021/index.html#2102",
+     "quote": "All claims against a decedent’s estate which arose before or at the death of the decedent"
+    },
     "2": {
      "source_name": "Delaware Code, title 12, section 2103",
      "source_url": "https://delcode.delaware.gov/title12/c021/index.html#2103",
      "quote": "An executor or administrator shall be deemed to have notice only to mortgages (but not of the bonds accompanying such mortgages) and of such judgments as would be liens against real estate at the date of death of the decedent, which mortgages and judgments are of record in the county of this State in which letters were granted upon the estate of the decedent, unless there has been a failure to insert them in the general indices of the office wherein it is proper that they be recorded."
     }
    },
-   "replaces": [],
+   "replaces": [
+    "In Delaware, most debts from before or at the death"
+   ],
    "source_name": "Delaware Code, title 12, section 2102",
    "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
    "quote": "are barred against the estate, the personal representative and the heirs and devisees of the decedent unless presented as provided in § 2104 of this title within 8 months of the decedent’s death whether or not the notice referred to in § 2101 of this title has been given.",
-   "checked": "2026-12-23"
+   "checked": "2026-12-25"
   },
   "DC": {
    "rules": [
@@ -997,7 +1012,8 @@
     }
    ],
    "notes": [
-    "Claims generally end 2 years after the death in any case."
+    "Claims generally end 2 years after the death in any case.",
+    "The 3-month and 30-day windows cover debts from before the death, and also funeral or burial bills, damage claims and claims for personal property the personal representative is holding."
    ],
    "replaces": [
     "In Florida, 2 years after a death",
@@ -1006,7 +1022,7 @@
    "source_name": "Florida Statutes 733.702 and 733.710",
    "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
    "quote": "on or before the later of the date that is 3 months after the time of the first publication of the notice to creditors or, as to any creditor required to be served with a copy of the notice to creditors, 30 days after the date of service on the creditor",
-   "checked": "2026-12-23",
+   "checked": "2026-12-25",
    "note_periods": [
     {
      "note": 0,
@@ -1018,7 +1034,14 @@
       }
      ]
     }
-   ]
+   ],
+   "line_sources": {
+    "3": {
+     "source_name": "Florida Statutes 733.702(1)",
+     "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
+     "quote": "no claim or demand against the decedent’s estate that arose before the death of the decedent, including claims of the state and any of its political subdivisions, even if the claims are unmatured, contingent, or unliquidated; no claim for funeral or burial expenses; no claim for personal property in the possession of the personal representative; and no claim for damages"
+    }
+   }
   },
   "ID": {
    "rules": [
@@ -1307,7 +1330,7 @@
     }
    ],
    "notes": [
-    "Most claims end 1 year after the death, notice or not."
+    "Both notice windows are for debts from before the death, and most of those end 1 year after the death, notice or not. A debt arising at the death or later gets its own 4 months."
    ],
    "replaces": [
     "In Minnesota, for a debt from before the death, a creditor who was served with the notice must present the claim within the later of four months after the first publication of the notice or one month after being served. A creditor entitled only to the published notice has four months after the date of the court administrator's notice, and most claims end one year after the death, notice or not."
@@ -1315,7 +1338,7 @@
    "source_name": "Minnesota Statutes 524.3-803",
    "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
    "quote": "within the later to expire of four months after the date of the first publication of notice to creditors or one month after the service; (3) within one year after the decedent's death, whether or not notice to creditors has been published or served",
-   "checked": "2026-12-23",
+   "checked": "2026-12-25",
    "note_periods": [
     {
      "note": 0,
@@ -1327,7 +1350,14 @@
       }
      ]
     }
-   ]
+   ],
+   "line_sources": {
+    "2": {
+     "source_name": "Minnesota Statutes 524.3-803",
+     "source_url": "https://www.revisor.mn.gov/statutes/cite/524.3-803",
+     "quote": "All claims against a decedent's estate which arise at or after the death of the decedent"
+    }
+   }
   },
   "MO": {
    "rules": [

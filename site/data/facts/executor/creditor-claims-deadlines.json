@@ -32,6 +32,13 @@
           "checked": "2026-11-02"
         },
         {
+          "claim_en": "In Arizona, a debt from before the death must be presented by the notice deadline or by 2 years after the death plus any time left in a notice period, whichever comes first.",
+          "claim_es": "En Arizona, una deuda anterior a la muerte debe presentarse antes de que venza el plazo del aviso o dentro de 2 años después de la muerte más el tiempo que quede de un plazo de aviso, lo que ocurra primero.",
+          "source_url": "https://www.azleg.gov/ars/14/03803.htm",
+          "source_name": "Arizona Revised Statutes § 14-3803",
+          "quote": "are barred against the estate, the personal representative and the heirs and devisees of the decedent, unless presented within the earlier of either: 1. Two years after the decedent's death plus the time remaining in the period commenced by an actual or published notice pursuant to section 14-3801, subsection A or B. 2. The time prescribed by section 14-3801, subsection B for creditors who are given actual notice and within the time prescribed in section 14-3801, subsection A for all creditors barred by publication."
+        },
+        {
           "claim_en": "In Arizona, most claims that arise at or after the death must be presented within four months after they arise, or within two years after the death plus the time remaining in a notice period started by an actual or published notice to creditors, whichever is later.",
           "claim_es": "En Arizona, la mayoría de los reclamos que surgen al momento de la muerte o después deben presentarse dentro de cuatro meses después de surgir, o dentro de dos años después de la muerte más el tiempo que quede de un plazo iniciado por un aviso real o publicado a los acreedores, lo que venza más tarde.",
           "source_url": "https://www.azleg.gov/ars/14/03803.htm",
@@ -707,8 +714,8 @@
     "FL": {
       "facts": [
         {
-          "claim_en": "In Florida, a creditor must file a claim in the probate case by the later of 3 months after the notice to creditors is first published or, for a creditor who has to be served with the notice, 30 days after that service.",
-          "claim_es": "En Florida, un acreedor debe presentar su reclamo en el caso de sucesión dentro de 3 meses después de la primera publicación del aviso a los acreedores o, si hay que notificarle el aviso formalmente, hasta 30 días después de esa notificación, lo que ocurra más tarde.",
+          "claim_en": "In Florida, a creditor must file a claim in the probate case by the later of 3 months after the notice to creditors is first published or, for a creditor who has to be served with the notice, 30 days after that service. These windows cover debts from before the death, and also funeral or burial bills, damage claims and claims for personal property the personal representative is holding.",
+          "claim_es": "En Florida, un acreedor debe presentar su reclamo en el caso de sucesión dentro de 3 meses después de la primera publicación del aviso a los acreedores o, si hay que notificarle el aviso formalmente, hasta 30 días después de esa notificación, lo que ocurra más tarde. Esos plazos cubren las deudas anteriores a la muerte y también los gastos de funeral o entierro, los reclamos por daños y los reclamos de bienes personales que tenga el representante personal.",
           "source_url": "https://www.leg.state.fl.us/Statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0733/0733.html",
           "source_name": "Florida Statutes § 733.702",
           "quote": "no claim or demand against the decedent’s estate that arose before the death of the decedent, including claims of the state and any of its political subdivisions, even if the claims are unmatured, contingent, or unliquidated; no claim for funeral or burial expenses; no claim for personal property in the possession of the personal representative; and no claim for damages, including, but not limited to, an action founded on fraud or another wrongful act or omission of the decedent, is binding on the estate, on the personal representative, or on any beneficiary unless filed in the probate proceeding on or before the later of the date that is 3 months after the time of the first publication of the notice to creditors or, as to any creditor required to be served with a copy of the notice to creditors, 30 days after the date of service on the creditor",
@@ -763,6 +770,13 @@
     },
     "DE": {
       "facts": [
+        {
+          "claim_en": "In Delaware, most debts from before or at the death must be presented within 8 months of the death, whether or not a notice to creditors was given.",
+          "claim_es": "En Delaware, la mayoría de las deudas anteriores a la muerte o que surgen en ese momento deben presentarse dentro de 8 meses después de la muerte, se haya dado o no el aviso a los acreedores.",
+          "source_url": "https://delcode.delaware.gov/title12/c021/index.html",
+          "source_name": "Delaware Code, Title 12 Chapter 21",
+          "quote": "All claims against a decedent’s estate which arose before or at the death of the decedent, including claims of the State and any subdivision thereof, whether due or to become due, absolute or contingent, liquidated or unliquidated, founded on contract, tort or other legal basis, except debts of which notice is presumed pursuant to § 2103 of this title, if not barred earlier by other statute of limitations, are barred against the estate, the personal representative and the heirs and devisees of the decedent unless presented as provided in § 2104 of this title within 8 months of the decedent’s death whether or not the notice referred to in § 2101 of this title has been given."
+        },
         {
           "claim_en": "In Delaware, a claim based on a contract with the personal representative must be presented within 6 months after performance is due.",
           "claim_es": "En Delaware, un reclamo basado en un contrato con el representante personal debe presentarse dentro de 6 meses después de la fecha de cumplimiento.",
