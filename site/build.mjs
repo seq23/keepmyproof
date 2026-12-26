@@ -1199,7 +1199,9 @@ function questionPages(add, files, stops) {
     const end = /(<\/article>\s*)?<\/main>/;
     if (!end.test(html)) { stops.push(`NAMED STOP [QUESTION_NO_MAIN] ${rel}: no </main>, so the page has no place for the ask; not published`); continue; }
     const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: 'en', path, c: COPY.en, esc, soon: live() ? '' : storeBlock('en', path) });
-    add({ path, alt: null, group: 'questions', html: asked.includes(`href="${pathOf('disclaimer', 'en')}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
+    // A page changed after it was published carries that day into the sitemap.
+    const [published, modified] = ['datePublished', 'dateModified'].map((k) => html.match(new RegExp(`"${k}":"(\\d{4}-\\d\\d-\\d\\d)"`))?.[1]);
+    add({ path, alt: null, group: 'questions', updated: modified !== published ? modified : undefined, html: asked.includes(`href="${pathOf('disclaimer', 'en')}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
   }
 }
 

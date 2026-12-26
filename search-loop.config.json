@@ -425,10 +425,10 @@
     }
   ],
   "product": {
-    "checked_at": "2026-11-27 from https://keepmyproof.com/llms.txt, site/copy.mjs and the app code (promise audit fixes)",
+    "checked_at": "2026-12-25 from https://keepmyproof.com/llms.txt, site/config.mjs (stores and price), site/copy.mjs and the app code (promise audit fixes)",
     "facts": [
       "KeepMyProof is a private phone app for iPhone and Android that keeps copies of the papers, photos, screenshots and notes a person already has.",
-      "KeepMyProof is not in the App Store or Google Play yet: it is coming soon to both.",
+      "It is on Google Play (Android) now. It is coming soon to the App Store (iPhone).",
       "Everything you add is encrypted on the phone and locked behind an app passcode, with Face ID or a fingerprint if you want it.",
       "KeepMyProof has no account, no ads and no analytics, and it never sends your papers to AI.",
       "Your papers leave the phone only when you send a PDF or a file yourself, or save your encrypted backup file where you choose, such as your own Google Drive (or iCloud Drive on iPhone); the phone's own iCloud or Google backup does not copy them.",
