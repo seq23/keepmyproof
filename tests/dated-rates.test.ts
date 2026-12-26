@@ -69,22 +69,32 @@ test('the two-date line starts 90 days before a change, stops the day it takes e
   assert.equal(turn('2026-12-31', '16.90'), null, 'same figure');
 });
 
+const wageBuilds = new Map<string, ReturnType<typeof renderAll>>();
+function wageBuild(today: string) {
+  const cached = wageBuilds.get(today);
+  if (cached) return cached;
+  const built = renderAll({ ...loadFacts(), today });
+  const pages = built.pages.filter((p: any) => p.state?.subtopic === 'minimum-wage');
+  const files = Object.fromEntries(pages.map((p: any) => [p.file, built.files[p.file]]));
+  const wage = { ...built, pages, files };
+  wageBuilds.set(today, wage);
+  return wage;
+}
+
 // A page built on 31 December may still be up on 1 January, so its opening words must be true on both
 // days; a page built on 1 January leads with the new figure alone.
 test('California, real data: on 31 December the answer and description give both figures with their dates; on 1 January they lead with $17.40', () => {
-  const real = loadFacts();
-  const ca = (today: string, l: 'en' | 'es') => { const r = renderAll({ ...real, today }); return r.files[r.pages.find((p: any) => p.state?.subtopic === 'minimum-wage' && p.state.code === 'CA' && p.state.lang === l)!.file]; };
   const both = {
     en: 'California basic minimum wage: $16.90 an hour through December 31, 2026; $17.40 from January 1, 2027.',
     es: 'Salario mínimo básico en California: $16.90 por hora hasta el 31 de diciembre de 2026; $17.40 desde el 1 de enero de 2027.',
   };
   const ends = { en: 'The $16.90 figure applies through December 31, 2026.', es: 'La cifra de $16.90 rige hasta el 31 de diciembre de 2026.' };
   for (const l of ['en', 'es'] as const) {
-    const eve = ca('2026-12-31', l);
+    const eve = realPage('2026-12-31', 'CA', l);
     assert.ok(answerOf(eve).startsWith(both[l]), `${l}: ${answerOf(eve)}`);
     assert.ok(descOf(eve).startsWith(both[l]) && descOf(eve).length <= 160, `${l}: ${descOf(eve)}`);
     assert.ok(visible(/<ul class="facts">([\s\S]*?)<\/ul>/.exec(eve)![1]).includes(ends[l]), `${l}: the listed $16.90 says its last day`);
-    const day = ca('2027-01-01', l);
+    const day = realPage('2027-01-01', 'CA', l);
     assert.match(answerOf(day), /^[^$]*(2027[^$]*)?\$17\.40/, `${l}: ${answerOf(day)}`);
     assert.ok(descOf(day).includes('$17.40'), `${l}: ${descOf(day)}`);
     assert.ok(!day.includes('16.90'), `${l}: no old figure after the change`);
@@ -93,7 +103,7 @@ test('California, real data: on 31 December the answer and description give both
 
 // Every state: a page whose rate changes on 1 January never describes itself by the old figure alone.
 test('every state with a 2027 figure names it, with the old one, in the 31 December answer and description, in both languages', () => {
-  const real = loadFacts(), { files, pages } = renderAll({ ...real, today: '2026-12-31' });
+  const real = loadFacts(), { files, pages } = wageBuild('2026-12-31');
   const data = real.facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
   let changing = 0;
   for (const p of pages.filter((p: any) => p.state?.subtopic === 'minimum-wage') as any[]) {
@@ -129,7 +139,7 @@ test('an amount worked out by subtraction shows all three amounts, says it is ou
 // The real data, on a November build, on both sides of the new year and on the first Monday refresh of 2027.
 for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
   test(`minimum-wage pages (${today}): every amount traces to its cited quote, each page has its English/Spanish twin, and the twins carry the same dates`, () => {
-    const real = loadFacts(), { files, pages } = renderAll({ ...real, today });
+    const real = loadFacts(), { files, pages } = wageBuild(today);
     const data = real.facts.workplace.find((d: any) => d.subtopic === 'minimum-wage');
     const states = pages.filter((p: any) => p.state?.subtopic === 'minimum-wage');
     assert.ok(states.filter((p: any) => p.state.lang === 'es').length >= 48, 'the Spanish wage pages publish');
@@ -154,7 +164,7 @@ for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
 
 // The pages the 22 Dec 2026 review named, on the real data, either side of the change.
 const realPage = (today: string, code: string, lang = 'en') => {
-  const r = renderAll({ ...loadFacts(), today });
+  const r = wageBuild(today);
   const p = r.pages.find((x: any) => x.state?.subtopic === 'minimum-wage' && x.state.code === code && x.state.lang === lang)!;
   return r.files[p.file];
 };
@@ -208,9 +218,8 @@ test('where a city or county can set a higher minimum, the page says so with the
 // A page that lists a figure never answers without one (Maine, Minnesota and Washington in Spanish did,
 // when new facts opened with the same eight words as old ones).
 test('every minimum-wage page that lists an amount states one in its answer, before, on and after the change', () => {
-  const real = loadFacts();
   for (const today of ['2026-12-22', '2026-12-31', '2027-01-01', '2027-01-04']) {
-    const { files, pages } = renderAll({ ...real, today });
+    const { files, pages } = wageBuild(today);
     const wage = pages.filter((p: any) => p.state?.subtopic === 'minimum-wage') as any[];
     assert.equal(wage.length, 102, `${today}: 50 states and DC in two languages`);
     for (const p of wage) if (/\$\d/.test(listOf(files[p.file]))) assert.match(answerOf(files[p.file]), /\$\d/, `${today} ${p.path}`);
