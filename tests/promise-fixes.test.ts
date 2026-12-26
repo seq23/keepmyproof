@@ -123,3 +123,18 @@ test('a store the app is live in is never called coming soon, on any page or in 
   }
   assert.deepEqual(stale.slice(0, 5), [], `${stale.length} pages call Google Play coming soon`);
 });
+
+// 25 Dec 2026: the page writer was still told the app was in no store after Google Play went live, and wrote it on
+// question pages. Its store fact is the site's own sentence, so a store going live or away turns this red.
+test('the page writer is told the stores the way site/config.mjs has them', async () => {
+  const { SITE } = await import('../site/config.mjs');
+  const { storeLine, storeStatus } = await import('../site/lib/stores.mjs');
+  const { product } = JSON.parse(readFileSync(new URL('../search-loop.config.json', import.meta.url), 'utf8'));
+  const line = storeLine('en', SITE.stores);
+  const pages = 'then correct the pages in site/questions and data/search-loop/drafts that still say the old thing';
+  assert.ok(product.facts.includes(line), `search-loop.config.json product.facts must carry this sentence, word for word: "${line}" (${pages})`);
+  const names = { appStore: 'App Store', googlePlay: 'Google Play' } as const;
+  for (const k of storeStatus(SITE.stores).live as (keyof typeof names)[]) {
+    assert.deepEqual(product.lacks.filter((l: string) => l.includes(names[k])), [], `the app is in ${names[k]} (site/config.mjs): remove this line from search-loop.config.json product.lacks, ${pages}`);
+  }
+});

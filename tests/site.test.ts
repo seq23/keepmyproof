@@ -334,3 +334,14 @@ test('every legal page names Redwood Reserve Holdings LLC (Spry Labs is its trad
   const org = graph(files['about.html']).find((n) => n.parentOrganization)?.parentOrganization ?? graph(files['index.html']).find((n) => n.parentOrganization)?.parentOrganization;
   assert.equal(org?.legalName, 'Redwood Reserve Holdings LLC');
 });
+
+test('a question page changed after publishing carries that day in the sitemap', () => {
+  const files = render();
+  const sitemaps = Object.entries(files).filter(([name]) => name.startsWith('sitemap')).map(([, body]) => String(body)).join('');
+  const changed = Object.entries(files).filter(([name]) => /^questions\/[^/]+\/index\.html$/.test(name)).flatMap(([name, html]) => {
+    const [published, modified] = ['datePublished', 'dateModified'].map((k) => String(html).match(new RegExp(`"${k}":"(\\d{4}-\\d\\d-\\d\\d)"`))?.[1]);
+    return modified && modified !== published ? [{ slug: name.split('/')[1], modified }] : [];
+  });
+  assert.ok(changed.length > 0, 'no changed question page was read');
+  for (const { slug, modified } of changed) assert.ok(sitemaps.includes(`/questions/${slug}/</loc><lastmod>${modified}</lastmod>`), `${slug} changed ${modified}, but its sitemap date says otherwise`);
+});
