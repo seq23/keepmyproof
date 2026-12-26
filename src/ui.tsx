@@ -4,6 +4,7 @@ import type { Lang } from './core/model';
 import { typingDate } from './core/dates';
 import { HEADING_MAX_SCALE, keepArrow, keepWords, largeText, lineHeightAt } from './core/screens';
 import { setPressedAnchor } from './anchor';
+import { haptics } from './native/haptics';
 // The approved brand (design-keepmyproof, 6 Nov 2026): archive ground, graphite text, lockbox green for what
 // you act on, brass-soft for nudges, deadline red only for a real failure. Light and dark follow the phone.
 const palettes = {
@@ -50,7 +51,8 @@ export function P({ children, muted = false, heading = false, section = false, i
 // The label is the plain title, so a screen reader and the phone walks never meet the no-break space keepArrow draws.
 export function Button({ title, onPress, quiet, disabled, checked, primary, danger, id, fixed, capped }: { title: string; onPress: () => void; quiet?: boolean; disabled?: boolean; checked?: boolean; primary?: boolean; danger?: boolean; id?: string; fixed?: boolean; capped?: boolean }) {
   const c = useContext(Theme), lang = useContext(LangContext), ref = useRef<HostInstance>(null), line = useLine();
-  return <Pressable ref={ref} testID={id} accessibilityRole="button" accessibilityLabel={title} aria-selected={checked} disabled={disabled} onPress={onPress}
+  // A main button answers the finger with a tap, once per press. Quiet and plain buttons stay quiet.
+  return <Pressable ref={ref} testID={id} accessibilityRole="button" accessibilityLabel={title} aria-selected={checked} disabled={disabled} onPress={primary ? () => { haptics.tap(); onPress(); } : onPress}
     onPressIn={() => ref.current?.measureInWindow((x, y, width, height) => setPressedAnchor({ x, y, width, height }))}
     style={({ pressed }) => ({ minHeight:48, borderRadius:12, borderWidth:1.5, borderColor: danger ? c.red : quiet ? c.line : c.ok, backgroundColor: primary ? c.ok : checked ? c.okbg : c.card,
       padding:12, justifyContent:'center', opacity: disabled ? .5 : pressed ? .7 : 1 })}>

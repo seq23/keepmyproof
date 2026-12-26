@@ -1155,6 +1155,18 @@ export const strings = {
     "操作没有完成。您保存的一切都还在。请再试一次。",
     "완료되지 않았어요. 보관한 것은 모두 그대로 있어요. 다시 시도해 주세요."
   ],
+  "crashTitle": [
+    "Something went wrong",
+    "Algo salió mal",
+    "出了点问题",
+    "문제가 생겼어요"
+  ],
+  "crashBody": [
+    "Everything you kept is still here, locked on this phone.",
+    "Todo lo que guardó sigue aquí, bajo llave en este teléfono.",
+    "您保存的一切都还在，锁在这部手机上。",
+    "보관한 것은 모두 그대로, 이 휴대폰에 잠겨 있어요."
+  ],
   "WAIT": [
     "Please wait before trying again. Wrong guesses never erase anything you kept.",
     "Espere antes de volver a intentarlo. Los intentos incorrectos nunca borran nada de lo que guardó.",

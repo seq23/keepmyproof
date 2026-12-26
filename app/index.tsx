@@ -23,6 +23,7 @@ import type { Found, Held, HeldForm } from '../src/core/pending';
 import type { Picked } from '../src/native/files';
 import * as photos from '../src/native/photos';
 import * as review from '../src/native/review';
+import { haptics } from '../src/native/haptics';
 import { guardScreen, withoutSwitcherCover } from '../src/native/screen';
 import { DEFAULT_REMOVE_PREF, photoHint, readRemovePref, removeOriginals, shouldOffer, vaultLines, type RemovePref } from '../src/core/original';
 const vaultCopy = vaultLines(Platform.OS);
@@ -147,7 +148,9 @@ export default function App() {
       if (state === 'background' && vaultRef.current) { keepFormRef.current(); lock(); }
       if (state === 'active') tryBioRef.current();
     });
-    return () => { mounted.current = false; listener.remove(); clearTimeout(formTimer.current); vaultRef.current?.lock(); };
+    // Unmounted (a screen threw, and the error screen took its place): what was typed in the last half second is
+    // sealed first, then the vault locks.
+    return () => { mounted.current = false; listener.remove(); clearTimeout(formTimer.current); if (vaultRef.current) keepFormRef.current(); vaultRef.current?.lock(); };
   }, []);
   // Face ID / Touch ID / fingerprint starts by itself when the lock screen shows (finding 20), once per
   // lock; cancelling it leaves the passcode and the button.
@@ -167,24 +170,30 @@ export default function App() {
     }); return () => listener.remove();
   }, [billing]);
   useEffect(() => { void billing.entitlement().then(setEnt).catch(() => {}); }, [billing]);
-  async function run(job: () => Promise<void>, label: StringKey = 'working') {
+  // main = a main button's work: the phone answers its end by touch (success, or error). A job that returns false
+  // did not do what the button says, so it gets no success.
+  async function run(job: () => Promise<unknown>, label: StringKey = 'working', main = false) {
     if (busyRef.current) return;
     busyRef.current = true; setBusyLabel(label); setBusy(true); setError(''); setNotice('');
     // Every Save / Next / Unlock / Confirm runs here: the busy line is drawn before the job starts (afterPaint: a
     // large restore's decrypt would otherwise freeze the screen with no "Working…"), then the open box finishes
     // editing, so a long note typed fast on a slow phone is saved whole (ApprovalPrep sim retest 2). Jobs read typed
     // values with `…Now()` after this.
-    try { await afterPaint(); await flushFields(); await job(); refresh(n => n+1); }
+    try { await afterPaint(); await flushFields(); const done = await job(); refresh(n => n+1); if (main && done !== false) haptics.success(); }
     catch (e) {
       const key = (e as Error).message;
       // From the Add screen, Back returns to it: what was chosen is still waiting there.
       if (key === 'ITEM_LIMIT' || key === 'PLUS_REQUIRED') { if (screenRef.current === 'add') setPlusBack('add'); navigate('plus'); }
       // A refused passcode or recovery phrase says how long to wait, in seconds or minutes (finding 10).
-      else if (e instanceof LockError && e.seconds > 0) setError(`${e.seconds > 120 ? t('waitMinutes', { n: Math.ceil(e.seconds / 60) }) : t('waitSeconds', { n: e.seconds })}`);
-      else if (!(e as { userCancelled?: boolean }).userCancelled) setError(t(key in strings ? key as StringKey : key === 'REVENUECAT_KEY_MISSING' ? 'mock' : 'error'));
+      else if (!(e as { userCancelled?: boolean }).userCancelled) {
+        setError(e instanceof LockError && e.seconds > 0 ? `${e.seconds > 120 ? t('waitMinutes', { n: Math.ceil(e.seconds / 60) }) : t('waitSeconds', { n: e.seconds })}`
+          : t(key in strings ? key as StringKey : key === 'REVENUECAT_KEY_MISSING' ? 'mock' : 'error'));
+        if (main) haptics.error();
+      }
     } finally { busyRef.current = false; setBusy(false); }
   }
-  const doRun = (job: () => Promise<void>, label?: StringKey) => () => { void run(job, label); };
+  const doRun = (job: () => Promise<unknown>, label?: StringKey) => () => { void run(job, label); };
+  const doMain = (job: () => Promise<unknown>, label?: StringKey) => () => { void run(job, label, true); };
   function chooseLang(l: Lang) { setLang(l); void device.langChoice.write(l).catch(() => setError(copy(l)('error'))); }
   // Plus prices: "Getting the prices…" while they load; when the store cannot be reached, say so with
   // a Try again button instead of a general error (sim review finding 1).
@@ -205,6 +214,8 @@ export default function App() {
     const key = ({ plus:'plusThanks', notPlus:'buyNotPlus', cancelled:'buyCancelled', pending:'buyPending', owned:'buyOwned', mock:'mock', failed:'buyFailed' } as const)[r.result];
     const detail = r.detail ? withStoreCheck(r.detail, await billing.storeCheck().catch(() => '')) : '';
     setStoreNote({ tone: r.result === 'plus' ? 'ok' : 'gold', text: t(key, { store: storeName, code: r.code }), detail });
+    // Buy is a main button: cancelled and waiting-for-approval are neither success nor failure, so they stay quiet.
+    if (r.result === 'plus') haptics.success(); else if (r.result === 'failed' || r.result === 'notPlus') haptics.error();
   }
   async function restorePlus() {
     try { const next = await withoutSwitcherCover(() => billing.restore()); setEnt(next); setStoreNote(next.plus ? { tone:'ok', text:t('restoredPurchases') } : { tone:'gold', text:t(noPurchaseKey(Platform.OS)) }); }
@@ -281,15 +292,15 @@ export default function App() {
     if (!fresh) return;
     leavePicked(); setReplacement(null); form.current = { start: null, kept: '' }; navigate('add');
   }
-  async function saveDraft() {
-    if (!vault) return;
+  async function saveDraft(): Promise<false | void> {
+    if (!vault) return false;
     const draft = draftNow(), dateInput = dateInputNow(), timeInput = timeInputNow(), tagInput = tagInputNow();
     const several = !editing && picked.length > 1;
     if (draft.kind === 'note' && !draft.title.trim()) throw Error('noteNameRequired');
     if ((!several && !draft.title.trim()) || (draft.kind !== 'note' && !draft.bytes)) throw Error('fileRequired');
     let happenedOn: string | null;
     try { happenedOn = resolveHappened({ date:dateInput, time:timeInput, unknown }); }
-    catch (e) { setDateError(t((e as Error).message as StringKey)); return; }
+    catch (e) { setDateError(t((e as Error).message as StringKey)); haptics.error(); return false; }
     const tags = parseTags(tagInput), first = vault.snapshot().items.length === 0;
     let savedIds: string[] = [];
     // From here the form is the vault's: a copy still being written lands first, and none is written after.
@@ -466,7 +477,7 @@ export default function App() {
     <P muted>{t('copyWordsHint')}</P>
     {btn('wroteWords', () => navigate('confirmPhrase'), false, true)}</>;
   else if (screen === 'confirmPhrase') body = <>{wordsMode === 'setup' && <P muted>{t('step4')}</P>}<P heading>{t('confirmWords')}</P><Field label={t('words')} value={wordInput} onChange={setWordInput} multiline />
-    {btn('finish', doRun(async () => {
+    {btn('finish', doMain(async () => {
       if (!equal(b64(recoveryKey(words)), b64(recoveryKey(wordInputNow())))) throw Error('RECOVERY_INVALID');
       if (wordsMode === 'renew') {
         // New recovery words (finding 9): saved only after they are typed back; older backups need the old words.
@@ -477,14 +488,14 @@ export default function App() {
       resume.current = 'home'; setHeardFrom('home'); acceptVault(await device.setup(codeNow(), words, biometric));
     }), false, true)}</>;
   else if (screen === 'lock') body = <><P muted>KeepMyProof</P><P heading>{t('lockVault')}</P><P>{t('locked')}</P><Field id="kmp-passcode" label={t('passcode')} value={code} onChange={setCode} numeric secret />
-    {btn('unlock', doRun(async () => acceptVault(await device.unlock(codeNow())), 'workingCheck'), false, true)}
+    {btn('unlock', doMain(async () => acceptVault(await device.unlock(codeNow())), 'workingCheck'), false, true)}
     {biometric && btn('useBio', doRun(async () => acceptVault(await device.unlockBiometric(t('useBio')))))}
     {btn('forgot', () => navigate('reset'), true)}<P muted>{t('wrongGuesses')}</P>
     {preview && sample && <P muted>{preview.SAMPLE_HINT}</P>}</>;
   else if (screen === 'reset') body = <><P heading>{t('newCode')}</P><Field id="kmp-new-code" label={t('newCode')} value={code} onChange={setCode} secret numeric />
     <Field id="kmp-confirm-code" label={t('confirmCode')} value={codeAgain} onChange={setCodeAgain} numeric secret />
     <Field id="kmp-words" label={t('words')} value={wordInput} onChange={setWordInput} multiline />
-    {btn('reset', doRun(async () => { const code = codeNow(); if (code !== codeAgainNow()) throw Error('PASSCODE_INVALID');
+    {btn('reset', doMain(async () => { const code = codeNow(); if (code !== codeAgainNow()) throw Error('PASSCODE_INVALID');
       await device.appLock.reset(code, { words:wordInputNow() }, () => device.biometricCheck(t('useBio')), device.random); setSample(false); acceptVault(await device.loadVault()); }), false, true)}
     {biometric && btn('useBio', doRun(async () => { const code = codeNow(); if (code !== codeAgainNow()) throw Error('PASSCODE_INVALID');
       await device.appLock.reset(code, { biometric:true }, () => device.biometricCheck(t('useBio')), device.random); setSample(false); acceptVault(await device.loadVault()); }))}<P muted>{t('wrongGuesses')}</P></>;
@@ -496,7 +507,7 @@ export default function App() {
       wordsAside.current = vault ? wordInputNow() : '';
       try { setRestoreData(await files.pickBackup()); } finally { if (vaultRef.current) wordsAside.current = ''; }
     }))}
-    {restoreData && btn('restore', doRun(async () => {
+    {restoreData && btn('restore', doMain(async () => {
       const wordInput = wordInputNow(), code = codeNow(), codeAgain = codeAgainNow();
       validate(JSON.parse(decode(open(restoreData, recoveryKey(wordInput), 'backup-v1'))));
       if (!vault && (!/^\d{6}$/.test(code) || code !== codeAgain)) throw Error('PASSCODE_INVALID');
@@ -616,7 +627,7 @@ export default function App() {
     <P muted>{t('pdfWarning')}</P><P muted>{t('unsupportedPdf')}</P>
     {ent.plus && <><Button title={`${selection?'✓':'○'} ${t('chosen')}`} onPress={() => setSelection(!selection)} />
       {selection && <><Field label={t('from')} placeholder={t('dateFormat')} value={from} keyboard="date" onChange={setFrom} /><Field label={t('to')} placeholder={t('dateFormat')} value={to} keyboard="date" onChange={setTo} /><Field label={t('cover')} value={cover} onChange={setCover} multiline /></>}</>}
-    {btn('savePdf', doRun(async () => {
+    {btn('savePdf', doMain(async () => {
       if (!selected.length) throw Error('NOTHING_CHOSEN');
       const from = fromNow(), to = toNow(), cover = coverNow();
       const items = vault.items(folder, { ids:selected, from:selection && from ? dateBoundary(from,false):undefined, to:selection && to ? dateBoundary(to,true):undefined }, ent.plus);
@@ -658,14 +669,14 @@ export default function App() {
   else if (screen === 'changeCode') body = <><P heading>{t('changeCode').replace(/\s*›$/, '')}</P>
     <Field label={t('currentCode')} value={currentCode} onChange={setCurrentCode} numeric secret />
     <Field label={t('newCode')} value={code} onChange={setCode} numeric secret /><Field label={t('confirmCode')} value={codeAgain} onChange={setCodeAgain} numeric secret />
-    {btn('saveCode', doRun(async () => {
+    {btn('saveCode', doMain(async () => {
       const code = codeNow();
       if (!/^\d{6}$/.test(code) || code !== codeAgainNow()) throw Error('PASSCODE_INVALID');
       await device.changePasscode(currentCodeNow(), code); setCurrentCode(''); setCode(''); setCodeAgain(''); navigate('settings'); setNotice(t('codeChanged'));
     }), false, true)}<P muted>{t('wrongGuesses')}</P></>;
   else if (screen === 'renew') body = <><P heading>{t('renewWords').replace(/\s*›$/, '')}</P><P>{t('renewWhy')}</P>
     <Field label={t('renewCode')} value={currentCode} onChange={setCurrentCode} numeric secret />
-    {btn('continue', doRun(async () => {
+    {btn('continue', doMain(async () => {
       await device.appLock.unlock(currentCodeNow()); setWordsMode('renew'); setWordInput(''); setWords(phrase(device.random)); navigate('phrase');
     }), false, true)}</>;
   else if (screen === 'erase') body = <><P heading>{t('eraseTitle')}</P><Card tone="red"><P>{t('eraseWarn')}</P></Card>
@@ -687,7 +698,7 @@ export default function App() {
       // Skip is instant: the answer is written to the Keychain after the screen has moved on.
       : btn('heardSkip', () => { setHeard('skip'); navigate(heardFrom); void saveHeard(device.heardStore, 'skip').catch(() => {}); }, true)}</>;
   else if (screen === 'custom') body = <><P heading>{t('makeOwn')}</P><Field label={t('folderName')} value={newFolder} onChange={setNewFolder} />
-    {btn('createFolder',doRun(async () => { const id = await vault.addFolder(newFolderNow().trim(),ent.plus);setFolder(id);setNewFolder('');navigate('folder'); }), false, true)}</>;
+    {btn('createFolder',doMain(async () => { const id = await vault.addFolder(newFolderNow().trim(),ent.plus);setFolder(id);setNewFolder('');navigate('folder'); }), false, true)}</>;
   else if (screen === 'plus') { const page = plusPage(ent.plus);
     body = <><P heading>{t(!ent.plus && state.items.length >= FREE_LIMIT ? 'limitTitle':'plusTitle')}</P>{planCard(false)}{plusBack === 'add' && overCard}{ent.plus && <Card tone="ok"><P id="kmp-plus-on">{t('plusOn')}</P></Card>}
     {!ent.plus && <><P>{t('keepsFree')}</P><P>{t('plusLets')}</P>
@@ -711,14 +722,14 @@ export default function App() {
   let footer: React.ReactNode = null;
   // At the largest text these were six screens down, so a new person met a page with no way on.
   if (ready && screen === 'first' && large) footer = starts;
-  else if (ready && screen === 'setup') footer = btn('saveCode', doRun(async () => {
+  else if (ready && screen === 'setup') footer = btn('saveCode', doMain(async () => {
     if (!/^\d{6}$/.test(codeNow()) || codeNow() !== codeAgainNow()) throw Error('PASSCODE_INVALID');
     if (biometric && !(await device.biometricCheck(t('useBio')))) throw Error('BIOMETRIC_FAILED');
     setWordsMode('setup'); setWords(phrase(device.random)); navigate('phrase');
   }), false, true);
   else if (ready && screen === 'add' && vault) footer = <>{!!error && <Card tone="gold"><P id="kmp-error">{error}</P></Card>}{dateErrorBySave}
-    {confirm === 'edit' ? <Card><P>{t('confirmEdit')}</P>{btn('yesSave', doRun(saveDraft, 'workingSave'))}{btn('keep', () => setConfirm(null),true)}</Card> :
-      <Button primary id="kmp-save" title={editing ? t('saveChanges'):t('saveTo',{folder:title})} disabled={busy} onPress={editing ? () => setConfirm('edit'):doRun(saveDraft, 'workingSave')} />}</>;
+    {confirm === 'edit' ? <Card><P>{t('confirmEdit')}</P>{btn('yesSave', doMain(saveDraft, 'workingSave'))}{btn('keep', () => setConfirm(null),true)}</Card> :
+      <Button primary id="kmp-save" title={editing ? t('saveChanges'):t('saveTo',{folder:title})} disabled={busy} onPress={editing ? () => setConfirm('edit'):doMain(saveDraft, 'workingSave')} />}</>;
   // Buy sits here too: at the largest text it was screens below the fold. Its words stop growing where a heading's do,
   // so the bar never fills a small phone. A member never sees it (finding 6).
   else if (ready && screen === 'plus' && plusPage(ent.plus).plans && lifetime) { const p = lifetime;

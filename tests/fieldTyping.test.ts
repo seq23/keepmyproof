@@ -40,6 +40,7 @@ function mountField() {
     if (id === './core/dates') return dates;
     if (id === './core/screens') return screens;
     if (id === './anchor') return { setPressedAnchor: () => {} };
+    if (id === './native/haptics') return { haptics: { tap: () => {} } };
     throw new Error(`unexpected import ${id}`);
   }, output, output.exports);
   const find = (node: any): any => !node || typeof node !== 'object' ? null : node.type === TextInput ? node : [node.props?.children].flat(9).map(find).find(Boolean) ?? null;
