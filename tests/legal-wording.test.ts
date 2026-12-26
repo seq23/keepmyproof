@@ -5,7 +5,7 @@ import { recordOf, CREDITOR, DEPOSIT, TEEN } from '../site/lib/subtopic-facts.mj
 import { extractHtmlText } from '../site/lib/html-text.mjs';
 
 // Six wording corrections of 23 Dec 2026, each read on its official page. Built pages, not the data files.
-const { files, pages } = renderAll() as { files: Record<string, string>; pages: any[] };
+const { files, pages, model } = renderAll() as { files: Record<string, string>; pages: any[]; model: Record<string, any[]> };
 const ENTITY: Record<string, string> = { amp: '&', '#39': "'", quot: '"' };
 // One pass, so an escaped entity is never decoded twice.
 const unescape = (s: string) => s.replace(/&(amp|#39|quot);/g, (_, e: string) => ENTITY[e]);
@@ -80,8 +80,16 @@ test('a page top names the first and last day its facts were read, never the fir
     if (r) { records++; assert.ok(to >= day(new Date(`${r.checked}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })), `${p.file}: main rule read ${r.checked}, top says ${head[0]}`); }
   }
   assert.ok(ranges > 0 && single > 0 && records > 0, `${ranges} ranges, ${single} single, ${records} with a record`);
-  assert.match(page(MI_ES), /Fuentes revisadas entre el .+ y el 23 de diciembre de 2026\./);
-  assert.match(page(MI_ES), /Entre el .+ y el 23 de diciembre de 2026 revisamos/);
-  assert.match(page(MI_KO), /출처 확인일: .+~2026년 12월 23일\./);
-  assert.match(page(MI_KO), /2026년 12월 23일까지 각 출처가/);
+  // Spanish and Korean pages say the same days as their own facts, whatever day the facts refresh last ran.
+  const said: Record<string, number> = { es: 0, ko: 0 }, long = (d: string, lang: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString(lang, { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  for (const p of pages.filter((x) => x.state && x.state.lang in said)) {
+    const { lang, folder, subtopic, code } = p.state, html = page(p.file);
+    const days = model[folder].find((s) => s.data.subtopic === subtopic).states.find((s: any) => s.code === code).byLang[lang].map((f: any) => String(f.verifiedOn)).sort();
+    const a = long(days[0], lang), b = long(days.at(-1), lang);
+    if (a === b) { assert.ok(html.includes(lang === 'es' ? `Fuentes revisadas el ${a}.` : `출처 확인일: ${a}.`), `${p.file}: ${a}`); continue; }
+    said[lang]++;
+    assert.ok(html.includes(lang === 'es' ? `Fuentes revisadas entre el ${a} y el ${b}.` : `출처 확인일: ${a}~${b}.`), `${p.file}: ${a} to ${b}`);
+    assert.ok(html.includes(lang === 'es' ? `Entre el ${a} y el ${b} revisamos` : `${b}까지 각 출처가`), `${p.file}: the answer on where the facts come from says ${b}`);
+  }
+  assert.ok(said.es > 0 && said.ko > 0, `${said.es} Spanish and ${said.ko} Korean ranges`);
 });
