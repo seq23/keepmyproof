@@ -6,20 +6,20 @@ counts Home's folders from `src/core/model.ts` (`appFolders`) and checks the pro
 Nothing here is sent by an agent.
 
 Before pasting (App Store Connect, done by the owner or coordinator, never an agent):
-- Version: the build is 1.0.2 (`app.config.ts`). It can only be created in App Store Connect once 1.0.1 has been
+- Version: the build is 1.0.3 (`app.config.ts`). It can only be created in App Store Connect once 1.0.1 has been
   released (Apple allows one version in progress at a time). Its build can be uploaded to TestFlight before that;
   uploading does not touch the submission waiting for review.
 - In-app purchases: if 1.0.1 was approved and released, `kmp_plus_lifetime` is already approved, so attach nothing.
-  If 1.0.1 was rejected, attach `kmp_plus_lifetime` only to 1.0.2. Leave `kmp_plus_annual` and
+  If 1.0.1 was rejected, attach `kmp_plus_lifetime` only to 1.0.3. Leave `kmp_plus_annual` and
   `kmp_plus_lifetime_launch` off either way: the app never shows or sells them (her ruling 29 Nov 2026,
   free + $39.99 lifetime only), and App Review would read an unfindable purchase.
 - RevenueCat: keep `default` the current offering while a version is in review, so the Plus screen shows the one price below.
 - What's New: the four lines in `store/app-store-release-notes.json`.
-- The listing for 1.0.2: the descriptions and pictures in this folder (`store/<lang>.md`, `store/app-store/<lang>/`).
+- The listing for 1.0.3: the descriptions and pictures in this folder (`store/<lang>.md`, `store/app-store/<lang>/`).
 
 ---
 
-Version 1.0.2.
+Version 1.0.3.
 
 KeepMyProof keeps copies of a person's own papers (photos, files, notes) on the device, encrypted, in folders with suggested checklists. There is no account, no sign-in and no server for papers.
 
