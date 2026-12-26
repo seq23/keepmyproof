@@ -156,10 +156,10 @@ test('a source line shared by a fresh record and an older fact shows the older r
       const reads = kept.facts.filter((f: any) => f.source_url === r.source_url).map((f: any) => String(f.verifiedOn)).sort();
       if (reads[0] === reads.at(-1)) continue;
       shared++;
-      const day = new Date(`${reads[0]}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+      const long = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }), day = long(reads[0]);
       const line = statePage(key, st.code).replace(/&amp;/g, '&').split('<ol class="sources">')[1].split('</li>').find((x) => x.includes(`href="${r.source_url}"`))!;
       assert.ok(main(statePage(key, st.code)).includes(`Sources checked ${day}`) || line.includes(day), `${key}/${st.code}: ${day}`);
-      assert.ok(!line.includes('December 23, 2026'), `${key}/${st.code}: an older fact does not borrow the record's date`);
+      assert.ok(!line.includes(long(reads.at(-1)!)), `${key}/${st.code}: an older fact does not borrow the newer read's date`);
     }
   }
   assert.ok(shared > 0, 'at least one page shares a source');
