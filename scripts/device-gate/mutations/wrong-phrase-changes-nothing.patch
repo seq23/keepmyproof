@@ -7,7 +7,7 @@ index ffc9a08..f1397df 100644
 +++ b/app/index.tsx
 @@ -498,7 +498,7 @@ export default function App() {
      }))}
-     {restoreData && btn('restore', doRun(async () => {
+     {restoreData && btn('restore', doMain(async () => {
        const wordInput = wordInputNow(), code = codeNow(), codeAgain = codeAgainNow();
 -      validate(JSON.parse(decode(open(restoreData, recoveryKey(wordInput), 'backup-v1'))));
 +      try { validate(JSON.parse(decode(open(restoreData, recoveryKey(wordInput), 'backup-v1')))); } catch { /* mutation: taken as empty */ }
