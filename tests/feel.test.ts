@@ -148,7 +148,7 @@ test('a screen that throws: the last half second of typing is sealed before the 
   let cleanup!: () => void;
   const vaultRef = { current: { lock: () => order.push('lock') } as { lock: () => void } | undefined };
   const names = {
-    useEffect: (fn: () => () => void) => { cleanup = fn(); }, mounted: { current: false }, device: new Proxy({}, { get: () => new Proxy(() => new Promise(() => {}), { get: () => () => new Promise(() => {}) }) }),
+    useEffect: (fn: () => () => void) => { cleanup = fn(); }, mounted: { current: false }, device: new Proxy({ startup: () => ({ fresh: false, done: new Promise(() => {}) }) } as Record<string, unknown>, { get: (own, name: string) => own[name] ?? new Proxy(() => new Promise(() => {}), { get: () => () => new Promise(() => {}) }) }),
     setBio: () => {}, bioKind: () => null, Platform: { OS: 'ios' }, setLang: () => {}, setError: () => {}, setReady: () => {}, setScreen: () => {}, setBiometric: () => {}, setHeard: () => {}, setSample: () => {}, setRemovePref: () => {}, setBackupShared: () => {},
     guardScreen: () => new Promise(() => {}), readHeard: () => new Promise(() => {}), readRemovePref: () => new Promise(() => {}), t: (k: string) => k, waiting: { current: {} }, resume: { current: 'home' },
     AppState: { addEventListener: () => ({ remove: () => {} }) }, lock: () => {}, tryBioRef: { current: () => {} }, formTimer: { current: undefined }, vaultRef,

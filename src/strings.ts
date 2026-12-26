@@ -1162,10 +1162,10 @@ export const strings = {
     "문제가 생겼어요"
   ],
   "crashBody": [
-    "Everything you kept is still here, locked on this phone.",
-    "Todo lo que guardó sigue aquí, bajo llave en este teléfono.",
-    "您保存的一切都还在，锁在这部手机上。",
-    "보관한 것은 모두 그대로, 이 휴대폰에 잠겨 있어요."
+    "Everything you kept is still here, locked on this device.",
+    "Todo lo que guardó sigue aquí, bajo llave en este dispositivo.",
+    "您保存的一切都还在，锁在此设备上。",
+    "보관한 것은 모두 그대로, 이 기기에 잠겨 있어요."
   ],
   "WAIT": [
     "Please wait before trying again. Wrong guesses never erase anything you kept.",
