@@ -3,18 +3,18 @@
   "week": "2026-W52",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-26T14:12:07.706Z",
+  "generated_at": "2026-12-27T14:12:23.934Z",
   "state": "off",
   "published": 0,
   "indexed": 1,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 727,
+  "ai_bot_hits": 679,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 30,
+  "held_by_cap": 20,
   "redirected": [],
   "cap": {
     "max_live_pages": 27,
@@ -24,7 +24,6 @@
   },
   "notes": [
     "Search loop is switched off (mode=off)",
-    "NAMED NOTE [MODE_UNREAD] the global switch could not be read (503); running slow for safety",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off"
   ],
@@ -210,5 +209,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/51959328412"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52120852594"
 }
