@@ -133,6 +133,15 @@ function fmtDate(lang, iso = SITE.updated) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString({ es: 'es-US', zh: 'zh-CN', ko: 'ko-KR' }[lang] || 'en-US', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 }
 
+/** "What to gather and where to get it" (data/gather.json, English only). `changed` dates the page it sits on. */
+const loadGather = () => readJson(join(HERE, 'data', 'gather.json'));
+const gatherCites = (g) => g.items.flatMap((i) => i.sources).map((x) => ({ name: x.label, url: x.url }));
+function gatherHtml(g, itemLink = () => '') {
+  const source = (x) => `<a href="${esc(x.url)}" rel="noopener">${esc(x.label)}</a>`;
+  const item = (i) => `<h3>${esc(i.name)}</h3><p>${i.text.map(esc).join(' ')}</p><p class="sub">Source: ${i.sources.map(source).join(' · ')}</p>${itemLink(i)}`;
+  return `<h2 id="gather">${esc(g.h)}</h2>${g.items.map(item).join('')}${g.note ? `<p>${esc(g.note)}</p>` : ''}<p class="sub">Sources checked ${fmtDate('en', g.checked)}.</p><p>${esc(g.keep)}</p>`;
+}
+
 /** The one store switch: SITE.stores. Until a URL is set, "coming soon" and no link, badge or offer. */
 function storeBlock(lang, path) {
   const c = COPY[lang], s = SITE.stores;
@@ -455,7 +464,7 @@ export function loadFacts() {
   const toolVerified = existsSync(tv) ? readJson(tv).facts || {} : {};
   const toolFacts = existsSync(tf) ? readJson(tf).facts.filter((f) => toolVerified[factKey(f)]).map((f) => ({ ...f, verifiedOn: toolVerified[factKey(f)] })) : [];
   const df = join(HERE, 'data', 'fact-days.json'), days = existsSync(df) ? readJson(df).days : {};
-  return { facts, verified, translations, toolFacts, days };
+  return { facts, verified, translations, toolFacts, days, gather: loadGather() };
 }
 
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
@@ -632,7 +641,7 @@ function neighbours(code, published) {
   return STATES[code].neighbours.filter((n) => set.has(n));
 }
 
-function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
+function clusterPages(topics, hubs, cm, add, stops, gather, today = buildDay()) {
   const folders = launchFolders(topics);
   for (const [k, F] of Object.entries(FOLDERS)) {
     const topic = folders.find((t) => t.id === F.topic), subs = cm[k] || [];
@@ -671,14 +680,18 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
       const h = hub(l), c = CC[l], path = P.hub(l), n = measure(l, h.answer), [lo, hi] = RANGE[l];
       if (n < lo || n > hi) throw Error(`NAMED STOP [ANSWER_LENGTH] hub ${k} ${l}: ${n} (allowed ${lo}-${hi})`);
       const own = subs.filter((s) => subLangs(s).includes(l));
+      const g = l === 'en' ? gather[F.topic] : null;
+      const updated = g ? [hubUpdated, g.changed].sort().at(-1) : hubUpdated;
+      const asked = h.faq.filter((f) => f[2]).map((f) => ({ name: f[2].label, url: f[2].url }));
+      const cites = g ? [...new Map([...asked, ...gatherCites(g)].map((x) => [x.url, x])).values()] : asked;
       const body = `<p class="lbl">${esc(folderName(topic, l))}${esc(usTag(l))}</p><h1>${esc(h.h1)}</h1><p class="definition answer">${esc(h.answer)}</p><p class="sub">${esc(c.notAdvice)}</p>
 <p><a class="btn" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>
 ${list(checklistItems(topic, l))}
-${hubGuide(k, l)}${own.length ? `<h2>${esc(h.statesH)}</h2><ul>${own.map((s) => `<li><a href="${P.sub(s, l)}">${esc(s.label[l])}</a></li>`).join('')}</ul><p><a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>` : ''}
+${g ? `${gatherHtml(g)}\n` : ''}${hubGuide(k, l)}${own.length ? `<h2>${esc(h.statesH)}</h2><ul>${own.map((s) => `<li><a href="${P.sub(s, l)}">${esc(s.label[l])}</a></li>`).join('')}</ul><p><a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>` : ''}
 <h2>${esc(c.keepH)}</h2><p>${esc(c.keepBody)}</p>${vaBlock(l)}
 ${faqHtml(l, h.faq)}<p class="sub">${esc(c.notAdvice)}</p>`;
-      add({ path, alt: hubAlt, group: k, updated: hubUpdated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated: hubUpdated,
-        crumbs: [{ name: h.h1, path }], schema: [article(l, path, h.title, h.desc, F.published, hubUpdated, h.faq.filter((f) => f[2]).map((f) => ({ name: f[2].label, url: f[2].url }))), faqSchema(l, h.faq), appSchema(l)] }) });
+      add({ path, alt: hubAlt, group: k, updated, html: shell({ lang: l, path, alt: hubAlt, title: h.title, desc: h.desc, body, speakable: true, updated,
+        crumbs: [{ name: h.h1, path }], schema: [article(l, path, h.title, h.desc, F.published, updated, cites), faqSchema(l, h.faq), appSchema(l)] }) });
     }
     if (!subs.length) continue;
 
@@ -827,7 +840,7 @@ ${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
 
 // ---------- checklists, facts, alternatives ----------
 
-function checklistFiles(topics, hubs, add, files) {
+function checklistFiles(topics, hubs, add, files, gather) {
   const folders = launchFolders(topics), p = PAGES.find((x) => x.id === 'checklists');
   const alt = Object.fromEntries(ALL_LANGS.map((l) => [l, p[l]]));
   for (const l of ALL_LANGS) {
@@ -839,10 +852,14 @@ function checklistFiles(topics, hubs, add, files) {
     }
     const path = p[l];
     const cjk = l === 'zh' || l === 'ko';
+    const g = l === 'en' ? gather.checklists : null;
+    const updated = g ? { updated: [SITE.updated, g.changed].sort().at(-1) } : {};
+    // A list whose folder page says where to get each paper links straight to that section.
+    const deeper = (i) => { const F = FOLDERS[i.folder], more = gather[F.topic]; return more ? `<p><a href="${hubPath(hubs, F.topic, l)}#gather">${esc(more.h)}</a></p>` : ''; };
     const body = `${cjk ? vaultBadge(l) : ''}<h1>${esc(c.checklistsH1)}</h1><p class="definition answer">${esc(c.checklistsAnswer)}</p>${cjk ? vaultHero(l, null) : ''}<p class="sub">${esc(c.notAdvice)}</p>
-<div class="grid two">${Object.values(FOLDERS).map((F) => { const t = folders.find((x) => x.id === F.topic); return `<div class="box"><h3>${esc(folderName(t, l))}</h3>${list(checklistItems(t, l))}<p><a class="btn" href="${F.pdf[l]}">${esc(c.pdfLink)}</a></p><p><a href="${hubPath(hubs, F.topic, l)}">${esc(c.hubLink(hubFor(hubs, F.topic, l).h1))}</a></p></div>`; }).join('')}</div>
+${g ? gatherHtml(g, deeper) : ''}<div class="grid two">${Object.values(FOLDERS).map((F) => { const t = folders.find((x) => x.id === F.topic); return `<div class="box"><h3>${esc(folderName(t, l))}</h3>${list(checklistItems(t, l))}<p><a class="btn" href="${F.pdf[l]}">${esc(c.pdfLink)}</a></p><p><a href="${hubPath(hubs, F.topic, l)}">${esc(c.hubLink(hubFor(hubs, F.topic, l).h1))}</a></p></div>`; }).join('')}</div>
 ${l === 'zh' || l === 'ko' ? `<p class="fact">${esc(cp.factSentence(SITE.freeItems))}</p>` : ''}`;
-    add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: c.checklistsTitle, desc: c.checklistsDesc, body, speakable: l === 'zh' || l === 'ko',
+    add({ path, alt, group: 'core', ...updated, html: shell({ lang: l, path, alt, title: c.checklistsTitle, desc: c.checklistsDesc, body, ...updated, speakable: l === 'zh' || l === 'ko',
       crumbs: l === 'zh' || l === 'ko' ? [] : [{ name: cp.nav.checklists, path }],
       schema: Object.values(FOLDERS).map((F) => ({ '@type': 'DigitalDocument', name: hubFor(hubs, F.topic, l).h1, url: url(F.pdf[l]), encodingFormat: 'application/pdf', inLanguage: HREFLANG[l], isAccessibleForFree: true })) }) });
   }
@@ -1320,8 +1337,9 @@ export function renderAll(input = loadFacts()) {
     add({ path: pathOf('about', lang), alt: { en: pathOf('about', 'en'), es: pathOf('about', 'es') }, group: 'core', html: about(lang) });
   }
   const { model, stops, today, planned } = clusterModel(input);
-  clusterPages(topics, hubs, model, add, stops, today);
-  checklistFiles(topics, hubs, add, files);
+  const gather = input.gather || loadGather();
+  clusterPages(topics, hubs, model, add, stops, gather, today);
+  checklistFiles(topics, hubs, add, files, gather);
   toolPages(add, model, stops, input.toolFacts);
   factsPage(add);
   guidePages(add);
