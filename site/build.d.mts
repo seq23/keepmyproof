@@ -3,8 +3,8 @@ export interface SitePage {
   alt: Record<string, string> | null;
   state?: { folder: string; subtopic: string; code: string; lang: string; facts: number };
 }
-export interface SiteInput { facts: Record<string, any[]>; verified: Record<string, Record<string, string>>; translations?: Record<string, any>; toolFacts?: any[]; today?: string }
-export declare function loadFacts(): SiteInput & { facts: Record<string, any[]> };
+export interface SiteInput { facts: Record<string, any[]>; verified: Record<string, Record<string, string>>; translations?: Record<string, any>; toolFacts?: any[]; days?: Record<string, string>; today?: string }
+export declare function loadFacts(): SiteInput & { facts: Record<string, any[]>; days: Record<string, string> };
 export declare function rateTitle(data: any, facts: any[], code: string, l: string, today: string): string[];
 export declare function render(input?: SiteInput): Record<string, string>;
 export declare function renderAll(input?: SiteInput): { files: Record<string, string>; pages: SitePage[]; stops: string[]; model: Record<string, any[]> };

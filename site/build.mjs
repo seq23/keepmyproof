@@ -16,6 +16,7 @@ import { CC, FOLDERS, FACTS_PAGE, ALT } from './cluster-copy.mjs';
 import { COPY_CJK, CC_CJK, STATES_CJK, HUBS_CJK, LANG_NAME, HREFLANG, koSearchWords, koFormalOnce } from './copy-cjk.mjs';
 import { STATES, STATE_CODES, slugify } from './lib/states.mjs';
 import { gateState, bannedWord, htmlText, officialSource, claimCounts, factKey, enoughFacts, untranslated, zhSpacing } from './lib/gate.mjs';
+import { valueKey, pageDays } from './lib/fact-days.mjs';
 import { checklistPdf } from './pdf.mjs';
 import { stateIndexed } from './lib/indexed-states.mjs';
 import { repeatsPhrase, shortenNames, leansBack } from './lib/names.mjs';
@@ -303,7 +304,8 @@ const RELATED_PROMO = {
   'private-photo-vault-app': VAULT_PROMO, 'hide-photos-iphone': VAULT_PROMO, 'hide-photos-android': VAULT_PROMO, 'secret-photo-vault': VAULT_PROMO, 'hide-pictures-camera-roll': VAULT_PROMO,
   'custody-screenshots-private': CUSTODY_PROMO, 'custody-log': CUSTODY_PROMO, 'prepare-for-divorce': CUSTODY_PROMO, 'screenshots-evidence': CUSTODY_PROMO,
 };
-/** The line English custody pages carry for a parent weighing a paid co-parenting app. */
+/** The line English custody pages carry for a parent weighing a paid co-parenting app, and the day they gained it. */
+const COPARENT_ASK_ADDED = '2026-12-28';
 const COPARENT_ASK = '<p data-promo-link>Looking at paid co-parenting apps too? Before you pay for one, see what we found when we looked for an <a href="/ourfamilywizard-promo-code">OurFamilyWizard promo code</a>: its prices and the discounts it lists itself.</p>';
 /** The promo pages alternativePages() builds, for the home page, /vault and the related pages to link; `only` picks some. */
 function promoLinks(only) {
@@ -452,7 +454,8 @@ export function loadFacts() {
   const tf = join(HERE, 'data', 'tool-facts.json'), tv = join(process.env.KMP_VERIFIED_DIR || join(HERE, 'data', 'verified'), 'tools.json');
   const toolVerified = existsSync(tv) ? readJson(tv).facts || {} : {};
   const toolFacts = existsSync(tf) ? readJson(tf).facts.filter((f) => toolVerified[factKey(f)]).map((f) => ({ ...f, verifiedOn: toolVerified[factKey(f)] })) : [];
-  return { facts, verified, translations, toolFacts };
+  const df = join(HERE, 'data', 'fact-days.json'), days = existsSync(df) ? readJson(df).days : {};
+  return { facts, verified, translations, toolFacts, days };
 }
 
 /** Which state pages publish, per language: verified facts only, ≥3 with ≥2 state-specific, no banned word. */
@@ -461,7 +464,7 @@ export function loadFacts() {
 // Pacific time: the last US mainland zone to reach a new day, so a 1 January rate never shows as
 // today's while it is still 31 December anywhere from California east.
 export const buildDay = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(now);
-export function clusterModel({ facts, verified, translations = {}, today = buildDay() }) {
+export function clusterModel({ facts, verified, translations = {}, days = {}, today = buildDay() }) {
   const model = {}, stops = [], planned = {};
   for (const [k, files] of Object.entries(facts)) {
     const subs = [], usedEs = new Set(), plan = (planned[k] = []);
@@ -488,16 +491,20 @@ export function clusterModel({ facts, verified, translations = {}, today = build
         if (g.stop) { stops.push(`NAMED STOP [${g.stop[0]}] ${k}/${data.subtopic}/${code}: ${g.stop[1]}; not published`); continue; }
         const b = bannedWord([fill(data.title_en, code), fill(data.title_es, code, 'es'), ...g.facts.flatMap((f) => [f.claim_en, f.claim_es])].join(' '));
         if (b) { stops.push(`NAMED STOP [BANNED_WORD] ${k}/${data.subtopic}/${code}: "${b}"; not published`); continue; }
-        const byLang = { en: g.facts.map((f) => ({ ...f, claim: f.claim_en })), es: g.facts.map((f) => ({ ...f, claim: f.claim_es })) };
+        const shown = (f, claim) => ({ ...f, claim, changedOn: days[valueKey(f, claim)] });
+        const byLang = { en: g.facts.map((f) => shown(f, f.claim_en)), es: g.facts.map((f) => shown(f, f.claim_es)) };
         for (const l of langs.slice(2)) {
           const tr = translations[k][`${data.subtopic}.${l}`].facts || {};
-          let fl = g.facts.filter((f) => tr[factKey(f)] && !untranslated(tr[factKey(f)], l)).map((f) => ({ ...f, claim: l === 'ko' ? koSearchWords(tr[factKey(f)]) : tr[factKey(f)] }));
+          let fl = g.facts.filter((f) => tr[factKey(f)] && !untranslated(tr[factKey(f)], l)).map((f) => ({ ...shown(f, tr[factKey(f)]), claim: l === 'ko' ? koSearchWords(tr[factKey(f)]) : tr[factKey(f)] }));
           if (l === 'ko') { const cs = koFormalOnce(fl.map((f) => f.claim), titles[l]); fl = fl.map((f, i) => ({ ...f, claim: cs[i] })); }
           const stop = enoughFacts(fl) || (bannedWord(fl.map((f) => f.claim).join(' ') + fill(titles[l], code, l)) ? ['BANNED_WORD', l] : null);
           if (stop) stops.push(`NAMED SKIP [${l.toUpperCase()}_${stop[0]}] ${k}/${data.subtopic}/${code}: ${stop[1]}`);
           else byLang[l] = fl;
         }
-        states.push({ code, byLang, facts: g.facts, links: (entry.official_links || []).filter((x) => officialSource(x.url)) });
+        const verifiedFacts = entry.facts.filter((f) => (verified[k] || {})[factKey(f)]);
+        const moved = Object.fromEntries(Object.entries(byLang).map(([l, fs]) => [l, pageDays(fs, verifiedFacts, today)]));
+        const valueDays = verifiedFacts.flatMap((f) => [f.claim_en, f.claim_es].map((claim) => days[valueKey(f, claim)]));
+        states.push({ code, byLang, moved, valueDays, facts: g.facts, links: (entry.official_links || []).filter((x) => officialSource(x.url)) });
       }
       if (states.length) subs.push({ data, titles, slug: { en: data.subtopic, es, zh: data.subtopic, ko: data.subtopic }, label: Object.fromEntries(Object.entries(titles).map(([l, t]) => [l, subtopicLabel(t, l)])), states });
     }
@@ -655,9 +662,10 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
     const keep = (l, s, brief = false) => { const c = CC[l], own = s?.data?.[`keep_${l}`]; return `<h2>${esc(c.keepH)}</h2>${own ? `<p>${esc(own)}</p>` : ''}${brief ? '' : `<p>${esc(c.keepBody)}</p>${list(checklistItems(topic, l))}`}
 <p><a class="btn" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>${vaBlock(l)}`; };
 
-    // Hub in all four languages. Published: the folder's own first day; updated: the newest official-source check behind it.
+    // Hub in all four languages. Published: the folder's own first day; updated: the last day a fact under it changed.
+    // It shows no pay rate, so a rate that starts or ends changes none of its words and leaves its date alone.
     if (!F.published) throw Error(`NAMED STOP [NO_PUBLISHED_DATE] folder ${k}`);
-    const hubUpdated = [F.published, ...subs.flatMap((s) => s.states.flatMap((x) => Object.values(x.byLang).flat().map((f) => f.verifiedOn)))].filter(Boolean).sort().at(-1);
+    const hubUpdated = [F.published, ...subs.flatMap((s) => s.states.flatMap((x) => x.valueDays))].filter(Boolean).sort().at(-1);
     const hubAlt = altOf(ALL_LANGS, P.hub);
     for (const l of ALL_LANGS) {
       const h = hub(l), c = CC[l], path = P.hub(l), n = measure(l, h.answer), [lo, hi] = RANGE[l];
@@ -704,7 +712,9 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
     : `<ul class="links">${pub.map((code) => `<li><a href="${P.state(s, code, l)}">${esc(stateName(code, l))}</a></li>`).join('')}</ul>`}${shared ? `<h2>${esc(TABLE_COPY.en.example)}</h2><p>${esc(shared)}</p>` : ''}
 <p><a href="${P.hub(l)}">${esc(c.hubLink(hub(l).h1))}</a> · <a href="${P.index(l)}">${esc(c.byState(folderName(topic, l)))}</a></p>${keep(l, s)}`;
         const desc = answer.length > 160 ? answer.slice(0, 157).replace(/\s+\S*$/, '') + '…' : answer;
-        const checks = s.states.flatMap((x) => (x.byLang[l] || []).map((f) => f.verifiedOn)).filter(Boolean).sort(), subPub = [F.published, checks[0]].filter(Boolean).sort().at(-1), subUpd = [subPub, checks.at(-1)].filter(Boolean).sort().at(-1);
+        const moved = s.states.flatMap((x) => (x.moved[l] ? [x.moved[l]] : []));
+        const subPub = [F.published, moved.map((x) => x.first).filter(Boolean).sort()[0]].filter(Boolean).sort().at(-1);
+        const subUpd = [F.published, ...moved.map((x) => x.last)].filter(Boolean).sort().at(-1);
         add({ path, alt: subAlt, group: k, updated: subUpd, html: shell({ lang: l, path, alt: subAlt, title, desc, body, updated: subUpd,
           crumbs: [{ name: hub(l).h1, path: P.hub(l) }, { name: s.label[l], path }], schema: [article(l, path, title, desc, subPub, subUpd)] }) });
       }
@@ -716,6 +726,9 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
           const day = exampleDay(today), date = (iso) => fmtDate(l, iso), kept = l === 'en' ? keptPage(key, code, stateName(code, l), st.byLang[l], { day, date }) : null;
           const facts = kept ? kept.facts : st.byLang[l], dates = facts.map((f) => f.verifiedOn).sort(), first = dates[0], last = dates[dates.length - 1];
           const c = CC[l], S = stateName(code, l), path = P.state(s, code, l), turn = rateTurn(facts, l, today, S);
+          const asks = l === 'en' && k === 'divorce' && s.data.subtopic === 'custody-and-parenting-plans';
+          const pub = [F.published, st.moved[l].first].filter(Boolean).sort().at(-1);
+          const mod = [pub, st.moved[l].last, asks ? COPARENT_ASK_ADDED : null].filter(Boolean).sort().at(-1);
           const claims = facts.map((f, i) => (turn?.ends.has(i) ? `${f.claim} ${turn.ends.get(i)}` : f.claim));
           // What the opening answer is built from: around a rate change, the two-date line comes first.
           const said = turn ? [turn.lead, ...facts.filter((f, i) => !turn.pair.has(i) && !turn.ends.has(i)).map((f) => f.claim)] : kept?.answer || claims;
@@ -763,7 +776,7 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
 <h2>${esc(c.sourcesH)}</h2><ul class="facts">${facts.map((f, i) => { const n = srcs.findIndex((g) => g.url === f.source_url) + 1; return `<li>${esc(shown[i])} <a href="${esc(f.source_url)}" rel="noopener" aria-label="${esc(f.source_name)}">[${n}]</a></li>`; }).join('')}</ul>
 <p class="sub">${esc(c.sourcesList)}</p><ol class="sources">${srcs.map((g) => `<li><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a>${oneDate ? '' : `. <span class="sub">${esc(c.checked(fmtDate(l, g.verifiedOn)))}</span>`}</li>`).join('')}</ol>
 ${own}${links.length ? `<h2>${esc(c.linksH)}</h2><ul>${links.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x[`label_${l}`] || x.label_en || x.url)}</a></li>`).join('')}</ul>` : ''}
-${keep(l, s, true)}${l === 'en' && k === 'divorce' && s.data.subtopic === 'custody-and-parenting-plans' ? COPARENT_ASK : ''}
+${keep(l, s, true)}${asks ? COPARENT_ASK : ''}
 <h2>${esc(c.moreHere(S))}</h2><ul>${others.map((o) => `<li><a href="${P.state(o, code, l)}">${esc(fill(o.titles[l], code, l))}</a></li>`).join('')}<li><a href="${P.hub(l)}">${esc(c.hubLink(hub(l).h1))}</a></li><li><a href="${P.sub(s, l)}">${esc(subShort)}${l === 'zh' ? '：' : ': '}${esc(c.allStates.toLowerCase())}</a></li></ul>
 ${near.length ? `<h2>${esc(c.nearby)}</h2><ul class="links">${near.map((n) => `<li><a href="${P.state(s, n, l)}">${esc(stateName(n, l))}</a>${nearFact[n] ? `: ${esc(nearFact[n])}` : ''}</li>`).join('')}</ul>` : ''}
 ${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
@@ -803,9 +816,9 @@ ${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
           for (const step of ladder) { const p = step(); if (!p[0]) continue; parts = p; body = render(...p); if (!repeats(body)) break; }
           if (repeats(body)) stops.push(`NAMED NOTE [REPEATED_PHRASE] ${k}/${s.data.subtopic}/${code} ${l}: an 8-word phrase still repeats 4+ times`);
           const faq = parts[2];
-          add({ path, alt, hreflang, index, group: k, updated: last, state: { folder: k, subtopic: s.data.subtopic, code, lang: l, facts: facts.length }, html: shell({ lang: l, path, alt, hreflang, index, updated: last, title, desc, body, speakable: true,
+          add({ path, alt, hreflang, index, group: k, updated: mod, state: { folder: k, subtopic: s.data.subtopic, code, lang: l, facts: facts.length }, html: shell({ lang: l, path, alt, hreflang, index, updated: mod, title, desc, body, speakable: true,
             crumbs: [{ name: hub(l).h1, path: P.hub(l) }, { name: s.label[l], path: P.sub(s, l) }, { name: S, path }],
-            schema: [article(l, path, h1, desc, first, last, facts.map((f) => ({ name: f.source_name, url: f.source_url }))), ...(kept ? [] : [faqSchema(l, faq)]), appSchema(l)] }) });
+            schema: [article(l, path, h1, desc, pub, mod, facts.map((f) => ({ name: f.source_name, url: f.source_url }))), ...(kept ? [] : [faqSchema(l, faq)]), appSchema(l)] }) });
         }
       }
     }
@@ -1030,11 +1043,12 @@ function toolPages(add, model, stops, toolFacts = []) {
       if (tool.kind === 'printable') ui = `${PRINT_CSS}<p class="sub no-print">${esc(u.unsaved)}</p><p><label>${esc(u.name)} <input type="text"></label> <label>${esc(u.from)} <input type="date"></label> <label>${esc(u.to)} <input type="date"></label></p>
 <div style="overflow-x:auto"><table class="pr" style="min-width:640px"><thead><tr>${tool.cols[l].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead><tbody id="pr-rows"></tbody></table></div><template id="pr-row"><tr>${tool.cols[l].map((c) => `<td><textarea aria-label="${esc(c)}"></textarea></td>`).join('')}</tr></template>
 <p class="no-print"><button class="btn" type="button" id="pr-add">${esc(u.add)}</button><button class="btn" type="button" id="pr-print">${esc(u.print)}</button></p>`;
+      const asks = l === 'en' && tool.id === 'coparenting-log', updated = asks ? COPARENT_ASK_ADDED : undefined;
       const body = `<p class="lbl">${esc(u.toolsH)}${l === 'es' ? ' · Estados Unidos' : ''}</p><h1>${esc(tool.h1[l])}</h1><p class="definition answer">${esc(tool.answer[l])}</p><p class="sub">${esc(CC[l].notAdvice)}</p>
 <div data-tool="${tool.kind}">${ui}</div><script type="application/json" id="tool-strings">${JSON.stringify(tool.kind === 'calc' ? { ...S, events: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, v[l]])) } : S).replace(/</g, '\\u003c')}</script>
 <div class="no-print"><h2>${esc(CC[l].keepH)}</h2><p>${esc(CC[l].keepBody)}</p><p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p></div>
-${l === 'en' && tool.id === 'coparenting-log' ? `<div class="no-print">${COPARENT_ASK}</div>\n` : ''}<div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
-      add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: tool.title[l], desc: tool.desc[l], body, speakable: true,
+${asks ? `<div class="no-print">${COPARENT_ASK}</div>\n` : ''}<div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
+      add({ path, alt, group: 'core', updated, html: shell({ lang: l, path, alt, updated, title: tool.title[l], desc: tool.desc[l], body, speakable: true,
         crumbs: [{ name: COPY[l].nav.tools, path: pathOf('tools', l) }, { name: tool.h1[l], path }],
         schema: [{ '@type': 'WebApplication', name: tool.h1[l], url: url(path), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, inLanguage: l, publisher: { '@id': `${SITE.origin}/#organization` } }, faqSchema(l, tool.faq[l]), appSchema(l)] }) });
     }
@@ -1282,7 +1296,7 @@ export function questionHub(add, files, pages, hubs) {
   const updated = [cfg.updated, ...items.map((i) => i.published).filter(Boolean)].sort().at(-1);
   const body = `<h1>Questions people ask about their papers</h1>
 <p class="definition answer">Plain answers about the records people are asked for: in a divorce or custody case, at work, after a death, for a school plan and as a veteran. Pick your subject, then your question. Each page is general information.</p><p class="sub">${esc(CC.en.notAdvice)}</p>
-${sections.map((s) => { const [href, text] = more(s); return `<h2>${esc(s.h2)}</h2><p>${esc(s.intro)}</p><ul class="more">${s.items.map((i) => `<li><a href="${i.path}"${i.lang === 'en' ? '' : ` lang="${i.lang}" hreflang="${i.lang}"`}>${esc(i.h1)}&nbsp;›</a></li>`).join('')}</ul><p><a href="${href}">${esc(text)}</a></p>`; }).join('\n')}`;
+${sections.map((s) => { const [href, text] = more(s); return `<h2>${esc(s.h2)}</h2><p>${esc(s.intro)}</p><ul class="more">${s.items.map((i) => `<li><a href="${i.path}"${i.lang === 'en' ? '' : ` lang="${i.lang}" hreflang="${i.lang}"`}>${esc(i.h1)}&nbsp;›</a></li>`).join('')}<li><a href="${href}">${esc(text)}&nbsp;›</a></li></ul>`; }).join('\n')}`;
   add({ path, alt: { en: path }, group: 'questions', updated, html: shell({ lang: 'en', path, alt: { en: path }, updated, body, speakable: true,
     title: ['Questions about your papers and records | KeepMyProof', 'Questions about your papers | KeepMyProof'],
     desc: 'Plain answers about papers and records for divorce and custody, problems at work, after a death, IEPs and veterans. Not legal advice.',
