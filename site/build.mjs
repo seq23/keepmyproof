@@ -216,6 +216,7 @@ export function offersShown(node, body) {
 // Every Chinese page is tidied as it leaves shell(), the one place all of its text passes: model
 // translations and joined copy left spaces between Chinese characters ("弗吉尼亚州 的…", "。 来源").
 function shell(page) { const html = shellHtml(page); return page.lang === 'zh' ? zhSpacing(html) : html; }
+const PROMO_FOOT = [['/ourfamilywizard-promo-code', 'OurFamilyWizard promo code'], ['/keepsafe-promo-code', 'Keepsafe promo code'], ['/vaultaire-promo-code', 'Vaultaire promo code']];
 // `alt`: the page's translations, linked for readers. `hreflang`: the ones search engines are told about (null: none).
 function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDesc, descMore = [], body, schema = [], crumbs = [], index = true, speakable = false, updated = SITE.updated }) {
   const c = COPY[lang];
@@ -235,6 +236,8 @@ function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDe
   if (crumbs.length) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ name: c.nav.home, path: pathOf('home', lang) }, ...crumbs].map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.name, item: url(x.path) })) });
   const crumbHtml = crumbs.length > 1 ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="${pathOf('home', lang)}">${esc(c.nav.home)}</a>${crumbs.slice(0, -1).map((x) => ` › <a href="${x.path}">${esc(x.name)}</a>`).join('')}</nav>` : '';
   const foot = ['home', 'about', 'checklists', 'tools', 'guides', 'facts', 'alternatives', 'terms', 'privacy', 'disclaimer', 'support'].map((p) => `<a href="${pathOf(p, lang)}"${p === 'about' ? ' rel="author"' : ''}>${c.nav[p]}</a>`).join('');
+  // Our promo pages, in every English footer: Google knew none of them (Search Console, 28 Dec 2026: "unknown to Google", no referring page).
+  const promoFoot = lang === 'en' && !['disclaimer', 'terms', 'privacy'].some((p) => path === pathOf(p, 'en')) ? PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('') : '';
   const vaultFoot = c.vault ? `<a href="${VAULT_HUB.path[lang]}">${esc(c.vault.nav)}</a>` : '';
   return `<!doctype html><html lang="${HREFLANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url(path)}">${altLinks}
@@ -250,7 +253,7 @@ ${index ? '' : '<meta name="robots" content="noindex,follow">'}
 <body><header><a class="mark" href="${pathOf('home', lang)}">${LOGO}</a>
 ${c.vaultBar ? `<nav class="mainnav" aria-label="${esc(c.vaultBar.nav)}"><a href="${VAULT_HREF[lang]}">${esc(c.vaultBar.nav)}</a></nav>` : ''}<nav aria-label="Language">${langLinks}</nav></header>
 <main>${crumbHtml}${body}</main>
-<footer><nav aria-label="${esc(c.nav.home)}">${foot}${vaultFoot}${langLinks}</nav>
+<footer><nav aria-label="${esc(c.nav.home)}">${foot}${vaultFoot}${promoFoot}${langLinks}</nav>
 <p>${esc(c.disclaimer)}</p><p class="fact">${esc(c.factSentence(SITE.freeItems))}${live() ? '' : ` ${esc(c.comingSoon)}`}</p><p>${esc(c.madeBy)} <a href="${SITE.parentOrg.url}" rel="nofollow">${SITE.parentOrg.name}</a>. ${esc(c.updated)} <time datetime="${updated}">${fmtDate(lang, updated)}</time>.</p></footer>
 </body></html>
 `;
@@ -1195,13 +1198,14 @@ function questionPages(add, files, stops) {
     const own = LANDINGS.flatMap((x) => Object.values(x.path)).find((p) => p.replace(/\/$/, '') === path.replace(/\/$/, ''));
     if (own) { stops.push(`NAMED SKIP [QUESTION_DUPLICATE] ${rel}: ${own} is a landing page (site/landings.mjs); the engine's copy is not published`); continue; }
     // The engine's footer carries no links; every page links the disclaimer, terms and privacy.
-    const legalLinks = `<p><a href="${pathOf('disclaimer', 'en')}">${COPY.en.nav.disclaimer}</a> · <a href="${pathOf('terms', 'en')}">${COPY.en.nav.terms}</a> · <a href="${pathOf('privacy', 'en')}">${COPY.en.nav.privacy}</a></p></footer>`;
+    const l = /<html[^>]*lang="es/.test(html) ? 'es' : 'en'; // the engine writes a Spanish page here too
+    const legalLinks = `<p><a href="${pathOf('disclaimer', l)}">${COPY[l].nav.disclaimer}</a> · <a href="${pathOf('terms', l)}">${COPY[l].nav.terms}</a> · <a href="${pathOf('privacy', l)}">${COPY[l].nav.privacy}</a></p>${/<html[^>]*lang="en/.test(html) ? `<nav aria-label="Promo codes">${PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}</nav>` : ''}</footer>`;
     const end = /(<\/article>\s*)?<\/main>/;
     if (!end.test(html)) { stops.push(`NAMED STOP [QUESTION_NO_MAIN] ${rel}: no </main>, so the page has no place for the ask; not published`); continue; }
-    const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: 'en', path, c: COPY.en, esc, soon: live() ? '' : storeBlock('en', path) });
+    const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: l, path, c: COPY[l], esc, soon: live() ? '' : storeBlock(l, path) });
     // A page changed after it was published carries that day into the sitemap.
     const [published, modified] = ['datePublished', 'dateModified'].map((k) => html.match(new RegExp(`"${k}":"(\\d{4}-\\d\\d-\\d\\d)"`))?.[1]);
-    add({ path, alt: null, group: 'questions', updated: modified !== published ? modified : undefined, html: asked.includes(`href="${pathOf('disclaimer', 'en')}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
+    add({ path, alt: null, group: 'questions', updated: modified !== published ? modified : undefined, html: asked.includes(`href="${pathOf('disclaimer', l)}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
   }
 }
 
