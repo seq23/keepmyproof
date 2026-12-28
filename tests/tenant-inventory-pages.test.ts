@@ -95,7 +95,7 @@ test('every state deposit deadline page quotes an official source with the date 
     // was read 23 Dec, the kept fact 26 Dec). Older is honest; what may never happen is a newer day, or none.
     const shown = [...t.matchAll(/Checked ([A-Z][a-z]+ \d{1,2}, 20\d\d)/g)].map((m) => new Date(`${m[1]} 12:00 UTC`).toISOString().slice(0, 10)).sort();
     assert.ok(shown.length && shown[0] <= day, `${code}: a source last read on ${long(day)} is shown as checked on ${shown[0] || 'no day'}`);
-    assert.match(t, new RegExp(`Sources checked ${long(day)}`), `${code}: headline claims a newer check than its kept source (${day})`);
+    assert.match(t, new RegExp(`Sources checked ${long(shown[0]!)}`), `${code}: the headline does not start at its oldest read (${shown[0]})`);
   }
   for (const f of states) {
     const t = htmlText(files[f] as string);
