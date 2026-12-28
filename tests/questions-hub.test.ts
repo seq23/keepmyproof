@@ -26,6 +26,13 @@ test('every link on /questions/ goes to a page the build makes', () => {
   assert.deepEqual(inside.filter((l) => !built.has(l)), []);
 });
 
+test('each subject ends its list with its checklist link, so it is as tall as the question links', () => {
+  const lists = [...main('questions/index.html').matchAll(/<ul class="more">([\s\S]*?)<\/ul>/g)].map((m) => links(m[1]));
+  assert.ok(lists.length >= 5);
+  for (const list of lists) assert.ok(!list.at(-1)!.startsWith(HUB), `${list.at(-1)} is a question, not the subject's page`);
+  assert.doesNotMatch(main('questions/index.html'), /<p><a /);
+});
+
 test('a new question page that no heading names is still listed', () => {
   const made: Record<string, string> = {};
   const path = '/questions/a-page-the-engine-wrote-today/';
