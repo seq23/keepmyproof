@@ -1,0 +1,90 @@
+{
+  "_about": "The 'where to get each paper' sections on /checklists and three folder hubs, English only. Every item cites an official (.gov) page opened on the 'checked' day. 'changed' is the day the words changed: it dates the page. Re-reading a source moves only 'checked'. No legal advice, no promised result.",
+  "checklists": {
+    "h": "Which list do I need, and what do I gather first?",
+    "changed": "2026-12-28",
+    "checked": "2026-12-28",
+    "keep": "Each list is a folder in KeepMyProof, so what you gather has one place on your phone, encrypted.",
+    "items": [
+      { "folder": "divorce", "name": "Separating or divorcing", "text": [ "Use the divorce list. Start with your latest tax return: the IRS says your filing status depends on whether you are married on the last day of the year." ],
+        "sources": [ { "label": "IRS Publication 504: divorced or separated individuals", "url": "https://www.irs.gov/publications/p504" } ] },
+      { "folder": "va", "name": "Filing a VA disability claim", "text": [ "Use the VA claim list. Start with your DD214 and service treatment records: VA.gov names both when it describes claim evidence." ],
+        "sources": [ { "label": "VA.gov: evidence needed", "url": "https://www.va.gov/disability/how-to-file-claim/evidence-needed/" } ] },
+      { "folder": "executor", "name": "Handling things after a death", "text": [ "Use the executor list. Start with the will and the death certificate. Many organizations ask for a certified copy of the certificate; some tasks may need only a photocopy, so ask each one." ],
+        "sources": [ { "label": "USA.gov: death certificates", "url": "https://www.usa.gov/death-certificate" } ] },
+      { "folder": "iep", "name": "Your child's special education plan", "text": [ "Use the IEP list. Start with the current IEP and progress reports. A school must let you inspect your child's records without unnecessary delay, before any IEP meeting, and no more than 45 days after you ask." ],
+        "sources": [ { "label": "U.S. Department of Education: 34 CFR 300.613", "url": "https://sites.ed.gov/idea/regs/b/f/300.613" } ] },
+      { "folder": "workplace", "name": "Trouble at work", "text": [ "Use the workplace list. Start with dated notes and messages about what happened. For job discrimination, the EEOC says you generally have 180 days to file a charge, or 300 where a state or local law also covers it. Check your own deadline early." ],
+        "sources": [ { "label": "EEOC: time limits for filing a charge", "url": "https://www.eeoc.gov/time-limits-filing-charge" } ] },
+      { "folder": "tenant", "name": "Renting a home", "text": [ "Use the renting list. Start with your lease and read it. USA.gov points you to the state agency that handles tenant rights where you live." ],
+        "sources": [ { "label": "USA.gov: tenant rights", "url": "https://www.usa.gov/tenant-rights" } ] },
+      { "folder": "inventory", "name": "Listing what you own", "text": [ "Use the home inventory list. Go one room at a time. The IRS has a free room-by-room workbook made for listing belongings after a loss." ],
+        "sources": [ { "label": "IRS Publication 584: loss workbook", "url": "https://www.irs.gov/publications/p584" } ] }
+    ]
+  },
+  "divorce-prep": {
+    "h": "Where to get a copy of each paper",
+    "changed": "2026-12-28",
+    "checked": "2026-12-28",
+    "note": "Messages and your co-parenting log come from you: no office issues them.",
+    "keep": "As each copy arrives, KeepMyProof can keep it in a folder with this checklist, encrypted on your phone.",
+    "items": [
+      { "name": "Bank statements", "text": [ "Contact your bank directly for copies of your own records. It may charge a fee." ],
+        "sources": [ { "label": "HelpWithMyBank.gov: copies of bank records", "url": "https://www2.helpwithmybank.gov/help-topics/complaints-inquiries/inquiries/inquiry-account-records.html" } ] },
+      { "name": "Retirement statements", "text": [ "A private employer's plan must send you benefit statements: every three months if you choose your own investments in a 401(k)-type plan, once a year if you do not, and once every three years for a pension. Find your latest one." ],
+        "sources": [ { "label": "Department of Labor: your retirement plan", "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/what-you-should-know-about-your-retirement-plan" } ] },
+      { "name": "Credit cards and loans", "text": [ "Get your credit reports at AnnualCreditReport.com, the only authorized site. You can check each one free once a week. They include most bank credit card accounts and loans, so you can see which statements to ask for." ],
+        "sources": [ { "label": "Federal Trade Commission: free credit reports", "url": "https://consumer.ftc.gov/articles/free-credit-reports" } ] },
+      { "name": "Tax returns and W-2s", "text": [ "IRS transcripts are free, online or by mail, and include wage and income statements.", "For a full copy of a return you filed, with its attachments, send IRS Form 4506. There is a fee." ],
+        "sources": [ { "label": "IRS: get your tax records", "url": "https://www.irs.gov/individuals/get-transcript" }, { "label": "IRS Topic 156: copies of returns", "url": "https://www.irs.gov/taxtopics/tc156" } ] },
+      { "name": "Home loan and car", "text": [ "Home loan: look for your Closing Disclosure, the five-page form with the final details of the mortgage.", "Car registration: your state motor vehicle agency." ],
+        "sources": [ { "label": "CFPB: what is a Closing Disclosure?", "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-closing-disclosure-en-1983/" }, { "label": "USA.gov: state motor vehicle services", "url": "https://www.usa.gov/state-motor-vehicle-services" } ] },
+      { "name": "Marriage certificate and earlier court papers", "text": [ "Marriage certificate: the vital records office of the state where you married.", "Decree from an earlier divorce: the clerk of the county or city where you got that divorce." ],
+        "sources": [ { "label": "USA.gov: marriage certificate", "url": "https://www.usa.gov/marriage-certificate" }, { "label": "USA.gov: divorce decree", "url": "https://www.usa.gov/divorce-decree" } ] }
+    ]
+  },
+  "executor-papers": {
+    "h": "What each paper is and who issues it",
+    "changed": "2026-12-28",
+    "checked": "2026-12-28",
+    "note": "The California court pages below show how one state does it. Your state's rules and names may differ, so check your county probate court.",
+    "keep": "Add a photo or file of each one to KeepMyProof, which keeps it in an executor folder on your phone, encrypted.",
+    "items": [
+      { "name": "The will", "text": [ "What it is: the paper that should name an executor. Nobody issues it, so look for the signed original.", "In California, whoever finds an original will must deliver it to the court." ],
+        "sources": [ { "label": "California Courts: the personal representative", "url": "https://selfhelp.courts.ca.gov/estate-representative" }, { "label": "California Courts: probate", "url": "https://selfhelp.courts.ca.gov/probate" } ] },
+      { "name": "Death certificate", "text": [ "Issued by the vital records office of the state where the death happened.", "Have the date and place of death ready. The office may also ask how you are related." ],
+        "sources": [ { "label": "USA.gov: death certificates", "url": "https://www.usa.gov/death-certificate" }, { "label": "CDC: where to write for vital records", "url": "https://www.cdc.gov/nchs/w2w/index.htm" } ] },
+      { "name": "Court papers naming the executor", "text": [ "Often called Letters. The court issues them, and they show banks and others that you have been officially appointed." ],
+        "sources": [ { "label": "California Courts: Letters (form DE-150)", "url": "https://selfhelp.courts.ca.gov/jcc-form/DE-150" } ] },
+      { "name": "Estate tax number and IRS notice", "text": [ "An EIN is a tax ID. The IRS lists running an estate as a reason to get one, and it is free from the IRS.", "IRS Form 56 tells the IRS you are acting for the person." ],
+        "sources": [ { "label": "IRS: get an employer identification number", "url": "https://www.irs.gov/businesses/small-businesses-self-employed/get-an-employer-identification-number" }, { "label": "IRS: about Form 56", "url": "https://www.irs.gov/forms-pubs/about-form-56" } ] },
+      { "name": "Deeds and unclaimed money", "text": [ "A deed is a public record. In California it is at the county recorder's office where the property is.", "USA.gov shows how to search for unclaimed money, including money owed to a relative who died if you are the legal heir." ],
+        "sources": [ { "label": "California Courts: estimate property value", "url": "https://selfhelp.courts.ca.gov/probate/inventory-estimate-value" }, { "label": "USA.gov: unclaimed money", "url": "https://www.usa.gov/unclaimed-money" } ] },
+      { "name": "Bills", "text": [ "A debt that needs to be paid should come from what the person left, their estate. You are generally not responsible for someone else's debt, though shared debts and state law can change that." ],
+        "sources": [ { "label": "CFPB: debts after a death", "url": "https://www.consumerfinance.gov/ask-cfpb/am-i-responsible-for-my-spouses-debts-after-they-die-en-1467/" } ] },
+      { "name": "Family land (heirs' property)", "text": [ "Family land owned jointly by descendants because an estate never cleared probate. The family can use it but does not have a clear title. Old deeds, tax bills and family records are worth keeping together." ],
+        "sources": [ { "label": "USDA Farmers.gov: heirs' property", "url": "https://www.farmers.gov/working-with-us/heirs-property-eligibility" } ] }
+    ]
+  },
+  "va-disability-papers": {
+    "h": "How to get a copy of each paper (DD-214, medical records, VA letters)",
+    "changed": "2026-12-28",
+    "checked": "2026-12-28",
+    "note": "Dated notes from appointments and exams come from you: write them the same day.",
+    "keep": "Add each copy to KeepMyProof, which keeps it in a VA claim folder on your phone, encrypted. It does not file or judge a claim.",
+    "items": [
+      { "name": "DD-214 and service records", "text": [ "Ask the National Archives online at vetrecs.archives.gov (you prove who you are with ID.me), or mail or fax form SF 180. Basic records are generally free for veterans and next of kin.", "Applying for VA benefits? VA says it will request your DD214 when it receives your application.", "Burned in the 1973 St. Louis records fire? VA.gov says you can get help reconstructing them." ],
+        "sources": [ { "label": "National Archives: military service records", "url": "https://www.archives.gov/veterans/military-service-records" }, { "label": "VA.gov: get military service records", "url": "https://www.va.gov/records/get-military-service-records/" }, { "label": "VA.gov: evidence needed", "url": "https://www.va.gov/disability/how-to-file-claim/evidence-needed/" } ] },
+      { "name": "VA medical records", "text": [ "Sign in on VA.gov to find, view, print and download them." ],
+        "sources": [ { "label": "VA.gov: your VA medical records", "url": "https://www.va.gov/health-care/review-medical-records/" } ] },
+      { "name": "Private medical records", "text": [ "Ask the doctor or hospital for a copy. Under federal HIPAA rules they generally have 30 days to act, can extend once by 30 days, and may charge only a reasonable, cost-based fee." ],
+        "sources": [ { "label": "eCFR: 45 CFR 164.524, access to health information", "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-C/part-164/subpart-E/section-164.524" } ] },
+      { "name": "Statements from people who know", "text": [ "They use VA Form 21-10210, the lay or witness statement, sometimes called a buddy statement." ],
+        "sources": [ { "label": "VA.gov: Form 21-10210", "url": "https://www.va.gov/forms/21-10210/" } ] },
+      { "name": "VA letters and decisions", "text": [ "Benefit letters: download them on VA.gov.", "Decision letters: for certain types of claims you can download them from the claim status tool after you sign in." ],
+        "sources": [ { "label": "VA.gov: download benefit letters", "url": "https://www.va.gov/records/download-va-letters/" }, { "label": "VA.gov: claim or appeal status", "url": "https://www.va.gov/claim-or-appeal-status/" } ] },
+      { "name": "Other records VA holds about you", "text": [ "To request your own records, including copies of what you sent, use VA Form 20-10206 (a Freedom of Information Act or Privacy Act request). You can submit it online." ],
+        "sources": [ { "label": "VA.gov: Form 20-10206", "url": "https://www.va.gov/forms/20-10206/" } ] }
+    ]
+  }
+}
