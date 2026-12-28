@@ -503,7 +503,8 @@ export function clusterModel({ facts, verified, translations = {}, days = {}, to
         }
         const verifiedFacts = entry.facts.filter((f) => (verified[k] || {})[factKey(f)]);
         const moved = Object.fromEntries(Object.entries(byLang).map(([l, fs]) => [l, pageDays(fs, verifiedFacts, today)]));
-        states.push({ code, byLang, moved, facts: g.facts, links: (entry.official_links || []).filter((x) => officialSource(x.url)) });
+        const valueDays = verifiedFacts.flatMap((f) => [f.claim_en, f.claim_es].map((claim) => days[valueKey(f, claim)]));
+        states.push({ code, byLang, moved, valueDays, facts: g.facts, links: (entry.official_links || []).filter((x) => officialSource(x.url)) });
       }
       if (states.length) subs.push({ data, titles, slug: { en: data.subtopic, es, zh: data.subtopic, ko: data.subtopic }, label: Object.fromEntries(Object.entries(titles).map(([l, t]) => [l, subtopicLabel(t, l)])), states });
     }
@@ -662,8 +663,9 @@ function clusterPages(topics, hubs, cm, add, stops, today = buildDay()) {
 <p><a class="btn" href="${F.pdf[l]}">${esc(c.checklistCta)}</a></p><p class="sub">${esc(c.checklistNote)}</p>${vaBlock(l)}`; };
 
     // Hub in all four languages. Published: the folder's own first day; updated: the last day a fact under it changed.
+    // It shows no pay rate, so a rate that starts or ends changes none of its words and leaves its date alone.
     if (!F.published) throw Error(`NAMED STOP [NO_PUBLISHED_DATE] folder ${k}`);
-    const hubUpdated = [F.published, ...subs.flatMap((s) => s.states.flatMap((x) => Object.values(x.moved).map((m) => m.last)))].filter(Boolean).sort().at(-1);
+    const hubUpdated = [F.published, ...subs.flatMap((s) => s.states.flatMap((x) => x.valueDays))].filter(Boolean).sort().at(-1);
     const hubAlt = altOf(ALL_LANGS, P.hub);
     for (const l of ALL_LANGS) {
       const h = hub(l), c = CC[l], path = P.hub(l), n = measure(l, h.answer), [lo, hi] = RANGE[l];

@@ -9,6 +9,7 @@ import { join } from 'node:path';
 import { renderAll, loadFacts } from '../site/build.mjs';
 import { valueKey, valuesOf, pageDays } from '../site/lib/fact-days.mjs';
 import { stamp, arrivalDays } from '../scripts/fact-days.mjs';
+import { pageText } from '../scripts/rate-day.mjs';
 
 const input = loadFacts();
 const base = renderAll(input);
@@ -60,6 +61,14 @@ test('the pages that gained the co-parenting line are dated the day they gained 
   assert.ok(gained.length > 1 && gained.some((p: any) => p.index));
   assert.deepEqual(gained.filter((p: any) => !(p.updated >= '2026-12-28')).map((p: any) => p.path), []);
   assert.deepEqual(gained.filter((p: any) => p.index && !(before[p.path] >= '2026-12-28')).map((p: any) => p.path), []);
+});
+
+test('the turn of the year re-dates no page whose words stay the same', () => {
+  const was = renderAll({ ...input, today: '2026-12-31' }), now = renderAll({ ...input, today: '2027-01-01' });
+  const dated = new Map(was.pages.map((p: any) => [p.file, p.updated]));
+  const redated = now.pages.filter((p: any) => dated.has(p.file) && dated.get(p.file) !== p.updated);
+  assert.ok(redated.length > 20, `${redated.length} pages took the new day`);
+  assert.deepEqual(redated.filter((p: any) => pageText(String((was.files as any)[p.file])) === pageText(String((now.files as any)[p.file]))).map((p: any) => p.path), []);
 });
 
 test('git history dates a value to the day it arrived and stayed; only an uncommitted value gets today', () => {
