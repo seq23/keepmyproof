@@ -1198,13 +1198,14 @@ function questionPages(add, files, stops) {
     const own = LANDINGS.flatMap((x) => Object.values(x.path)).find((p) => p.replace(/\/$/, '') === path.replace(/\/$/, ''));
     if (own) { stops.push(`NAMED SKIP [QUESTION_DUPLICATE] ${rel}: ${own} is a landing page (site/landings.mjs); the engine's copy is not published`); continue; }
     // The engine's footer carries no links; every page links the disclaimer, terms and privacy.
-    const legalLinks = `<p><a href="${pathOf('disclaimer', 'en')}">${COPY.en.nav.disclaimer}</a> · <a href="${pathOf('terms', 'en')}">${COPY.en.nav.terms}</a> · <a href="${pathOf('privacy', 'en')}">${COPY.en.nav.privacy}</a></p>${/<html[^>]*lang="en/.test(html) ? `<nav aria-label="Promo codes">${PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}</nav>` : ''}</footer>`;
+    const l = /<html[^>]*lang="es/.test(html) ? 'es' : 'en'; // the engine writes a Spanish page here too
+    const legalLinks = `<p><a href="${pathOf('disclaimer', l)}">${COPY[l].nav.disclaimer}</a> · <a href="${pathOf('terms', l)}">${COPY[l].nav.terms}</a> · <a href="${pathOf('privacy', l)}">${COPY[l].nav.privacy}</a></p>${/<html[^>]*lang="en/.test(html) ? `<nav aria-label="Promo codes">${PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}</nav>` : ''}</footer>`;
     const end = /(<\/article>\s*)?<\/main>/;
     if (!end.test(html)) { stops.push(`NAMED STOP [QUESTION_NO_MAIN] ${rel}: no </main>, so the page has no place for the ask; not published`); continue; }
-    const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: 'en', path, c: COPY.en, esc, soon: live() ? '' : storeBlock('en', path) });
+    const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: l, path, c: COPY[l], esc, soon: live() ? '' : storeBlock(l, path) });
     // A page changed after it was published carries that day into the sitemap.
     const [published, modified] = ['datePublished', 'dateModified'].map((k) => html.match(new RegExp(`"${k}":"(\\d{4}-\\d\\d-\\d\\d)"`))?.[1]);
-    add({ path, alt: null, group: 'questions', updated: modified !== published ? modified : undefined, html: asked.includes(`href="${pathOf('disclaimer', 'en')}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
+    add({ path, alt: null, group: 'questions', updated: modified !== published ? modified : undefined, html: asked.includes(`href="${pathOf('disclaimer', l)}"`) ? asked : asked.replace('</footer>', legalLinks), external: true });
   }
 }
 
