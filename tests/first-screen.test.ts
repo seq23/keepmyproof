@@ -44,7 +44,7 @@ test('home and vault: the free limit, the price and the Google Play button come 
     assert.equal((files[f].match(/class="btn primary"/g) ?? []).length, 1, `${f}: one main button`);
   }
   // A changed page tells search engines so.
-  for (const [path, day] of [['/', '2026-12-23'], ['/es/', '2026-12-22'], ['/vault', '2026-12-23']]) assert.equal(pages.find((p) => p.path === path)!.updated, day, path);
+  for (const [path, day] of [['/', '2026-12-28'], ['/es/', '2026-12-22'], ['/vault', '2026-12-23']]) assert.equal(pages.find((p) => p.path === path)!.updated, day, path);
   // The Spanish store line, now on the first screen, is Spanish.
   assert.ok(files['es/index.html'].includes('Llegará muy pronto al App Store (iPhone).'));
 });

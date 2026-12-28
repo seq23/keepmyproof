@@ -1,0 +1,56 @@
+{
+  "about": "Headings for /questions/. The list of pages is built from the pages themselves; this file only says which heading a page sits under. A page it does not name is still listed, under 'more'.",
+  "updated": "2026-12-28",
+  "subjects": [
+    {
+      "h2": "Divorce and custody",
+      "intro": "What people ask before and during a separation: which papers to gather, what they are called and which copies to keep.",
+      "hub": "divorce-prep",
+      "slugs": ["can-you-get-a-consent-order-before-divorce", "does-it-matter-who-asks-for-a-divorce-first", "do-screenshots-count-as-evidence", "how-to-get-a-certified-copy-of-my-divorce-decree", "how-to-prepare-divorce-documents-yourself", "how-to-prepare-for-divorce-in-florida", "how-to-prepare-for-divorce-in-massachusetts", "how-to-prepare-for-divorce-in-missouri", "how-to-prepare-for-divorce-in-texas", "how-to-prepare-for-divorce-in-virginia", "what-are-discovery-documents-in-a-divorce", "what-documentation-is-needed-for-a-divorce", "what-to-do-before-asking-for-a-divorce"]
+    },
+    {
+      "h2": "Problems at work",
+      "intro": "Something is going wrong at work and you want it on record: what to write down, what to save and how to put a complaint in writing.",
+      "hub": "workplace-evidence",
+      "slugs": ["app-to-document-a-hostile-work-environment-for-hr", "how-can-you-prove-a-hostile-work-environment", "how-to-write-a-workplace-harassment-complaint-letter"]
+    },
+    {
+      "h2": "Teen work hours and pay",
+      "intro": "For parents and teenagers checking a schedule or a pay rate: school nights, summers, night shifts. State rules differ, so look for your state and check the official source before relying on a figure.",
+      "href": "/workplace/teen-work-hours-and-permits/",
+      "linkText": "Teen work hours by state",
+      "slugs": ["can-a-16-year-old-work-night-shifts", "georgia-labor-laws-for-minors", "hour-restrictions-for-17-year-olds", "how-late-can-a-minor-work-on-a-school-night", "how-many-days-a-week-can-a-minor-work", "how-many-hours-can-a-minor-work-during-the-summer", "how-many-hours-can-a-part-time-17-year-old-work", "how-many-hours-is-a-teen-allowed-to-work-per-week", "maximum-hours-allowed-to-work-in-a-week-under-18", "salario-minimo-en-carolina-del-norte"]
+    },
+    {
+      "h2": "After a death",
+      "intro": "Death certificates, certified copies and the first papers an executor gathers.",
+      "hub": "executor-papers",
+      "slugs": ["certified-copy-of-death-certificate", "how-do-i-get-my-moms-death-certificate", "how-much-does-a-death-certificate-cost", "what-to-do-when-a-parent-dies"]
+    },
+    {
+      "h2": "Veterans papers",
+      "intro": "Offices to contact, a property tax exemption and the papers behind them. KeepMyProof keeps your papers only: it does not prepare, file or judge a claim and is not affiliated with the VA.",
+      "hub": "va-disability-papers",
+      "slugs": ["maryland-department-of-veterans-affairs", "michigan-disabled-veteran-property-tax-exemption", "nashville-va-regional-office", "new-orleans-va-regional-office"]
+    },
+    {
+      "h2": "IEPs and school",
+      "intro": "What an IEP is, where parents can find a parent training and information center, and how to keep school letters in order.",
+      "hub": "iep-binder",
+      "slugs": ["parent-training-and-information-centers", "what-is-an-iep"]
+    },
+    {
+      "h2": "Private photos on your phone",
+      "intro": "Hidden folders and pictures on an iPhone: how they work, and what to check when something seems to be missing.",
+      "href": "/hide-photos-on-iphone",
+      "linkText": "How to hide photos on an iPhone",
+      "slugs": ["empty-hidden-folder-iphone-screenshot", "how-to-hide-pictures-in-camera-roll"]
+    }
+  ],
+  "more": {
+    "h2": "More questions",
+    "intro": "Other questions we have answered.",
+    "href": "/checklists",
+    "linkText": "Printable checklists"
+  }
+}

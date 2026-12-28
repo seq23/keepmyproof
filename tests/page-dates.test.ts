@@ -21,3 +21,13 @@ test('pages keep their own dates across builds, and new pages show their own pub
   assert.match(a['alternatives/keepsafe.html'], /"datePublished":"2026-11-02"/);
   assert.match(a['alternatives/talkingparents.html'], /"datePublished":"2026-11-21"/);
 });
+
+test('the sitemap index dates each section by its newest page, never older and never made up', () => {
+  const { files } = renderAll();
+  const children = [...files['sitemap.xml'].matchAll(/<loc>[^<]*\/(sitemap-[^<]*\.xml)<\/loc><lastmod>([^<]*)<\/lastmod>/g)];
+  assert.ok(children.length >= 4, `only ${children.length} sections read`);
+  for (const [, file, day] of children) {
+    const days = [...files[file].matchAll(/<lastmod>([^<]*)<\/lastmod>/g)].map((m) => m[1]).sort();
+    assert.equal(day, days.at(-1), `${file}: the index says ${day}, its newest page says ${days.at(-1)}`);
+  }
+});
