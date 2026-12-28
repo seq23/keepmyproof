@@ -81,18 +81,25 @@ test('every state deposit deadline page quotes an official source with the date 
   // can age; that is never a CI failure (a wall-clock limit here turned every unrelated PR red on day 15).
   // What must hold instead: the state page shows that source's own older "Checked <day>", and the
   // headline never claims a newer check than its oldest source. Any other stop still goes red here.
-  const kept = new Map<string, string>();
+  const facts = JSON.parse(readFileSync('site/data/facts/tenant/security-deposit-return-deadline.json', 'utf8')).states;
+  const kept: [string, string, string][] = [];
   const bad = (verified.stops as string[]).filter((s) => {
-    const m = s.match(/^NAMED NOTE \[FETCH_FAILED_KEPT\] tenant\/security-deposit-return-deadline\/([A-Z]{2})#\d+: .*\(kept from (\d{4}-\d{2}-\d{2})\)$/);
-    if (m) kept.set(m[1], m[2]);
+    const m = s.match(/^NAMED NOTE \[FETCH_FAILED_KEPT\] tenant\/security-deposit-return-deadline\/([A-Z]{2})#(\d+): .*\(kept from (\d{4}-\d{2}-\d{2})\)$/);
+    if (m) kept.push([m[1], facts[m[1]].facts[Number(m[2]) - 1].source_url, m[3]]);
     return !m;
   });
   assert.deepEqual(bad, []);
   const long = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-  for (const [code, day] of kept) {
-    const t = htmlText(files[`tenant/security-deposit-return-deadline/${STATES[code].slug.en}.html`] as string);
-    assert.match(t, new RegExp(`Checked ${long(day)}`), `${code}: kept source does not show its own date ${day}`);
-    assert.match(t, new RegExp(`Sources checked ${long(day)}`), `${code}: headline claims a newer check than its kept source (${day})`);
+  for (const [code, src, day] of kept) {
+    // Each date is read beside its own source link: another source's older day must never excuse this one.
+    const html = files[`tenant/security-deposit-return-deadline/${STATES[code].slug.en}.html`] as string;
+    const iso = (d: string) => new Date(`${d} 12:00 UTC`).toISOString().slice(0, 10);
+    const rows = [...html.matchAll(/<li><a href="([^"]+)"[^>]*>[^<]*<\/a>\. <span class="sub">Checked ([A-Z][a-z]+ \d{1,2}, 20\d\d)<\/span>/g)].map((m) => [m[1].replaceAll('&amp;', '&'), iso(m[2])]);
+    const own = rows.filter(([u]) => u === src).map(([, d]) => d);
+    assert.ok(own.length, `${code}: ${src} is not listed with its check date`);
+    for (const d of own) assert.ok(d <= day, `${code}: ${src} was last read ${day} but the page says ${d}`);
+    const oldest = rows.map(([, d]) => d).sort()[0];
+    assert.match(htmlText(html), new RegExp(`Sources checked ${long(oldest)}`), `${code}: the headline does not start at its oldest read (${oldest})`);
   }
   for (const f of states) {
     const t = htmlText(files[f] as string);
