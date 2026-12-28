@@ -5,11 +5,14 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SITE } from '../site/config.mjs';
 import { renderAll } from '../site/build.mjs';
-import { HIDE_THIN_STATE_PAGES, INDEXED_STATE_PAGES, EARNED, earnedPages, stateIndexed } from '../site/lib/indexed-states.mjs';
+import { HIDE_THIN_STATE_PAGES, INDEXED_STATE_PAGES, EARNED, WEAK, earnedPages, stateIndexed } from '../site/lib/indexed-states.mjs';
 
 const { files, pages } = renderAll() as { files: Record<string, string>; pages: any[] };
 const states = pages.filter((p) => p.state);
-const allowed = (p: any) => !HIDE_THIN_STATE_PAGES || !!(INDEXED_STATE_PAGES as any)[p.state.lang]?.[p.state.folder]?.includes(p.state.subtopic) || EARNED.has(p.path);
+// The drop list is read straight from its file, not through the set the site uses.
+const weak: string[] = JSON.parse(readFileSync(new URL('../site/data/weak-state-pages.json', import.meta.url), 'utf8')).pages;
+const dropped = new Set(weak);
+const allowed = (p: any) => !HIDE_THIN_STATE_PAGES || EARNED.has(p.path) || (!dropped.has(p.path) && !!(INDEXED_STATE_PAGES as any)[p.state.lang]?.[p.state.folder]?.includes(p.state.subtopic));
 const kept = states.filter(allowed), hidden = states.filter((p) => !allowed(p));
 const robots = (p: any) => /<meta name="robots" content="([^"]*)">/.exec(files[p.file])?.[1];
 const locs = Object.entries(files).filter(([f]) => /^sitemap-.+\.xml$/.test(f)).flatMap(([, x]) => [...x.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]));
@@ -33,9 +36,9 @@ test('kept state pages are in search and in the sitemap; the rest say noindex, f
 // The groups the recovery plan keeps and improves (steps 4 and 5). Hiding one of these would throw that work away.
 const PLAN_KEEPS = ['en iep/evaluation-timeline', 'en iep/transition-planning', 'en workplace/teen-work-hours-and-permits', 'en va/dd214-and-military-records', 'en va/va-regional-office',
   'en executor/creditor-claims-deadlines', 'en tenant/security-deposit-return-deadline', 'en workplace/minimum-wage', 'en workplace/discrimination-complaint-deadlines', 'es workplace/minimum-wage'];
-test('every state page of the groups the plan keeps is in search', () => {
+test('every state page of the groups the plan keeps is in search, but for the weak list', () => {
   for (const g of PLAN_KEEPS) {
-    const own = states.filter((p) => `${p.state.lang} ${p.state.folder}/${p.state.subtopic}` === g);
+    const own = states.filter((p) => `${p.state.lang} ${p.state.folder}/${p.state.subtopic}` === g && (!HIDE_THIN_STATE_PAGES || !dropped.has(p.path)));
     assert.ok(own.length, `${g} has pages`);
     for (const p of own) assert.ok(listed.has(SITE.origin + p.path) && robots(p) === undefined, `${p.path} in search`);
   }
@@ -109,6 +112,25 @@ test('"more for this state" lists pages in search before hidden ones', () => {
     if (flags.includes(true) && flags.includes(false)) { mixed++; assert.ok(flags.lastIndexOf(true) < flags.indexOf(false), p.path); }
   }
   assert.equal(mixed > 0, HIDE_THIN_STATE_PAGES, 'some pages link both kinds');
+});
+
+test('every page on the weak list is a real state page that now says noindex, is in no sitemap and is still linked', () => {
+  const byPath = new Map(states.map((p) => [p.path, p]));
+  assert.equal(new Set(weak).size, weak.length, 'no path twice');
+  assert.deepEqual(weak.filter((path) => !byPath.has(path)), [], 'a mistyped path would drop nothing');
+  for (const path of weak.filter((path) => HIDE_THIN_STATE_PAGES && !EARNED.has(path))) {
+    const p = byPath.get(path);
+    assert.equal(robots(p), 'noindex,follow', path);
+    assert.ok(!listed.has(SITE.origin + path), `${path} in no sitemap`);
+    const parent = pages.find((x) => !x.state && x.path === path.replace(/[^/]+$/, ''));
+    assert.ok(parent && files[parent.file].includes(`href="${path}"`), `${path} is still linked from its subtopic page`);
+  }
+});
+
+test('a page on the weak list that has earned its visits stays in search', () => {
+  const p = states.find((x) => EARNED.has(x.path))!;
+  assert.ok(p && stateIndexed(p.state.lang, p.state.folder, p.state.subtopic, p.path, true, new Set([p.path])));
+  assert.ok([...WEAK].length === weak.length, 'the site reads the whole list');
 });
 
 test('the one-line undo puts every state page back in search', () => {

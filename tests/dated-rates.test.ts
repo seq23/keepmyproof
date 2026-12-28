@@ -154,7 +154,9 @@ for (const today of ['2026-11-23', '2026-12-31', '2027-01-01', '2027-01-04']) {
       assert.ok(twinPath, `${p.path}: no ${twinLang} twin`);
       const twin = pages.find((x: any) => x.path === twinPath)!;
       assert.ok(twin, `${p.path}: ${twinPath} is not built`);
-      assert.ok(files[twin.file].includes(`hreflang="${p.state.lang}" href="${SITE.origin}${p.path}"`), `${twinPath} links back to ${p.path}`);
+      // A reader can always switch back. Search engines are told about the pair only when both sides are in search.
+      assert.ok(files[twin.file].includes(`class="lang" href="${p.path}"`), `${twinPath} links a reader back to ${p.path}`);
+      assert.equal(files[twin.file].includes(`hreflang="${p.state.lang}" href="${SITE.origin}${p.path}"`), p.index && twin.index, `${twinPath} names ${p.path} to search engines exactly when both are in search`);
       const modified = graph(s).find((n: any) => n['@type'] === 'Article').dateModified;
       assert.equal(p.updated, modified, `${p.path}: the sitemap date is the schema date`);
       assert.equal(twin.updated, p.updated, `${p.path} and ${twinPath}: same checked date`);
