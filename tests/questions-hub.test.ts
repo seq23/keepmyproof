@@ -57,6 +57,6 @@ test('the English custody state pages and the co-parenting log tool link the Our
 // A safety detail, so its wording is pinned: hiding moves the one picture, and "delete the original" would destroy it.
 test('the hidden-folder page links Apple and never says an original stays behind to delete', () => {
   const page = main('questions/empty-hidden-folder-iphone-screenshot/index.html');
-  assert.ok(links(page).includes('https://support.apple.com/en-us/104987'));
+  assert.ok(new Set(links(page)).has('https://support.apple.com/en-us/104987'));
   assert.doesNotMatch(page, /delete the original camera roll copy|original file remains/i);
 });
