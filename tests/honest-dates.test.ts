@@ -73,7 +73,7 @@ test('the turn of the year re-dates no page whose words stay the same', () => {
 
 test('git history dates a value to the day it arrived and stayed; only an uncommitted value gets today', () => {
   const root = mkdtempSync(join(tmpdir(), 'kmp-days-'));
-  const git = (day: string, ...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...args], { cwd: root, env: { ...process.env, GIT_COMMITTER_DATE: `${day}T12:00:00Z`, GIT_AUTHOR_DATE: `${day}T12:00:00Z` }, stdio: 'ignore' });
+  const git = (day: string, ...args: string[]) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', '-c', 'commit.gpgsign=false', ...args], { cwd: root, env: { ...process.env, GIT_COMMITTER_DATE: `${day}T12:00:00Z`, GIT_AUTHOR_DATE: `${day}T12:00:00Z` }, stdio: 'ignore' });
   const fact = (claim: string) => ({ source_url: 'https://a.gov/x', source_name: 'A', quote: 'q', claim_en: claim });
   const write = (...claims: string[]) => writeFileSync(join(root, 'site/data/facts/va/one.json'), JSON.stringify({ subtopic: 'one', states: { TX: { facts: claims.map(fact) } } }));
   try {
