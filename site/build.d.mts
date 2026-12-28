@@ -20,3 +20,4 @@ export declare const COMPARE_PRE: string;
 export declare function compareSlug(app: { slug: string }): string;
 export declare function compareRows(app: any): { key: string; h: string; kmp: string; them: { text: string; url: string; read: string } }[];
 export declare function llmsFull(pages: SitePage[], files: Record<string, string>): string;
+export declare function questionHub(add: (page: { html: string; updated?: string }) => void, files: Record<string, string>, pages: { path: string; file: string; index: boolean }[], hubs: unknown): void;
