@@ -34,6 +34,10 @@ export const earnedPages = (rows, statePaths) => {
 // Written by scripts/kept-state-pages.mjs from data/search-console/pages_90d.json. Never edit it by hand.
 export const EARNED = new Set(JSON.parse(readFileSync(new URL('../data/kept-state-pages.json', import.meta.url), 'utf8')).pages);
 
+// Pages inside those groups that are near-copies of a neighbour and that nobody found (search repair, 28 Dec 2026).
+// One path a line; remove a line to put that page back in search. A page that earned visits stays in anyway.
+export const WEAK = new Set(JSON.parse(readFileSync(new URL('../data/weak-state-pages.json', import.meta.url), 'utf8')).pages);
+
 /** Is this state page one that search engines may list? */
-export const stateIndexed = (lang, folder, subtopic, path, hide = HIDE_THIN_STATE_PAGES) =>
-  !hide || !!INDEXED_STATE_PAGES[lang]?.[folder]?.includes(subtopic) || EARNED.has(path);
+export const stateIndexed = (lang, folder, subtopic, path, hide = HIDE_THIN_STATE_PAGES, weak = WEAK) =>
+  !hide || EARNED.has(path) || (!weak.has(path) && !!INDEXED_STATE_PAGES[lang]?.[folder]?.includes(subtopic));
