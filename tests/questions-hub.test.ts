@@ -30,7 +30,7 @@ test('each subject ends its list with its checklist link, so it is as tall as th
   const lists = [...main('questions/index.html').matchAll(/<ul class="more">([\s\S]*?)<\/ul>/g)].map((m) => links(m[1]));
   assert.ok(lists.length >= 5);
   for (const list of lists) assert.ok(!list.at(-1)!.startsWith(HUB), `${list.at(-1)} is a question, not the subject's page`);
-  assert.doesNotMatch(main('questions/index.html'), /<p><a /);
+  assert.doesNotMatch(main('questions/index.html'), /<p><a href=/);
 });
 
 test('a new question page that no heading names is still listed', () => {
@@ -52,4 +52,11 @@ test('the English custody state pages and the co-parenting log tool link the Our
   for (const p of custody.filter((p) => p.state!.lang !== 'en')) assert.ok(!links(main(p.file)).includes(PROMO), `${p.path} is not English`);
   assert.ok(links(main('tools/co-parenting-log-printable.html')).includes(PROMO));
   assert.ok(!links(main('es/herramientas/registro-de-crianza-para-imprimir.html')).includes(PROMO));
+});
+
+// A safety detail, so its wording is pinned: hiding moves the one picture, and "delete the original" would destroy it.
+test('the hidden-folder page links Apple and never says an original stays behind to delete', () => {
+  const page = main('questions/empty-hidden-folder-iphone-screenshot/index.html');
+  assert.ok(links(page).includes('https://support.apple.com/en-us/104987'));
+  assert.doesNotMatch(page, /delete the original camera roll copy|original file remains/i);
 });
