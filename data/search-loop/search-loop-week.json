@@ -1,20 +1,20 @@
 {
   "schema": "search-loop-week-v1",
-  "week": "2026-W52",
+  "week": "2026-W53",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-27T14:12:23.934Z",
+  "generated_at": "2026-12-28T14:15:32.475Z",
   "state": "off",
   "published": 0,
   "indexed": 1,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 679,
+  "ai_bot_hits": 696,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 20,
+  "held_by_cap": 10,
   "redirected": [],
   "cap": {
     "max_live_pages": 27,
@@ -25,7 +25,9 @@
   "notes": [
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
-    "BUILD skipped: mode=off"
+    "BUILD skipped: mode=off",
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed",
+    "CHECK learning: can-be-#1 weight \"unanswered\" 17.7 -> 15.9 (0% of 21 can-be-#1 pages picked on it reached the top 3)"
   ],
   "lanes": {
     "ratio": {
@@ -46,7 +48,7 @@
     },
     "weights": {
       "neighbour": 35,
-      "unanswered": 17.7,
+      "unanswered": 15.9,
       "weak_top10": 40,
       "demand": 10
     },
@@ -85,6 +87,13 @@
         "from": 19.7,
         "to": 17.7,
         "why": "0% of 17 can-be-#1 pages picked on it reached the top 3"
+      },
+      {
+        "week": "2026-W53",
+        "signal": "unanswered",
+        "from": 17.7,
+        "to": 15.9,
+        "why": "0% of 21 can-be-#1 pages picked on it reached the top 3"
       }
     ],
     "competition": "ok: 15 top-10 read(s) via brave"
@@ -209,5 +218,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52120852594"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52312944228"
 }
