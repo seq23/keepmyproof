@@ -5800,9 +5800,9 @@
   },
   "https://keepmyproof.com/workplace/minimum-wage/vermont": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/trabajo/salario-minimo-horas-extra-y-salario/vermont": {
    "verdict": "NEUTRAL",
@@ -5967,310 +5967,361 @@
    "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/district-of-columbia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T05:23:53Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/illinois": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T00:54:10Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-22T18:59:47Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/indiana": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/hawai": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T10:00:51Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/illinois": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T13:05:50Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/indiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T07:43:17Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T07:52:04Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/maine": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T11:54:33Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T22:01:30Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/maryland": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T09:10:03Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/maryland": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T19:57:13Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/massachusetts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T21:29:14Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/massachusetts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T12:32:05Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/minnesota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T15:40:10Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T21:51:55Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/michigan": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T04:08:40Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/minnesota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T16:52:18Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-05T21:20:54Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "verdict": "NEUTRAL",
+   "state": "Excluded by ‘noindex’ tag",
+   "last_crawl": "2026-12-28T12:44:35Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/misuri": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T06:31:12Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/montana": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/montana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/nevada": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nevada": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/new-hampshire": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-08T01:33:01Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
-  },
-  "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nuevo-hampshire": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-08T01:33:01Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
+  },
+  "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nuevo-hampshire": {
+   "verdict": "PASS",
+   "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T17:13:41Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/new-jersey": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T10:26:43Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nueva-jersey": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T20:31:17Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nuevo-mexico": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:07:03Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/new-mexico": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-07T15:27:48Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T13:53:25Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/new-york": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T21:19:52Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/nueva-york": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-11T19:02:53Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/north-carolina": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/carolina-del-norte": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/dakota-del-norte": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T05:07:04Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/north-dakota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-07T17:40:18Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "verdict": "NEUTRAL",
+   "state": "Excluded by ‘noindex’ tag",
+   "last_crawl": "2026-12-28T00:14:02Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/ohio": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T17:06:25Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/ohio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T09:50:22Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/oregon": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/oregon": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/pennsylvania": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T09:03:23Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/pensilvania": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:43:16Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/rhode-island": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/rhode-island": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/vermont": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/vermont": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T07:20:24Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T09:16:45Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/virginia-occidental": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/west-virginia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/overtime-rules/wisconsin": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/": {
    "verdict": "PASS",
@@ -6286,9 +6337,10 @@
   },
   "https://keepmyproof.com/es/trabajo/reglas-de-pago-de-horas-extra/wisconsin": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/alabama": {
    "verdict": "PASS",
@@ -6297,10 +6349,11 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/alabama": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:33:45Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arizona": {
    "verdict": "PASS",
@@ -6312,7 +6365,8 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T18:16:35Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/arkansas": {
    "verdict": "NEUTRAL",
@@ -6321,10 +6375,11 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/california": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T21:58:17Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/california": {
    "verdict": "NEUTRAL",
@@ -6333,16 +6388,18 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/arkansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T12:09:01Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T14:23:05Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/colorado": {
    "verdict": "NEUTRAL",
@@ -6358,9 +6415,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/delaware": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/district-of-columbia": {
    "verdict": "NEUTRAL",
@@ -6369,16 +6427,18 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/distrito-de-columbia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T12:22:44Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T05:51:51Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/georgia": {
    "verdict": "NEUTRAL",
@@ -6400,15 +6460,17 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/hawai": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/idaho": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/illinois": {
    "verdict": "NEUTRAL",
@@ -6418,9 +6480,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/illinois": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/indiana": {
    "verdict": "NEUTRAL",
@@ -6430,9 +6493,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/indiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/iowa": {
    "verdict": "PASS",
@@ -6442,15 +6506,17 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/iowa": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-22T05:07:04Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/kansas": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T20:08:11Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/kentucky": {
    "verdict": "PASS",
@@ -6465,10 +6531,11 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T19:29:35Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/louisiana": {
    "verdict": "NEUTRAL",
@@ -6478,9 +6545,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/luisiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maine": {
    "verdict": "NEUTRAL",
@@ -6490,9 +6558,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/maine": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/maryland": {
    "verdict": "NEUTRAL",
@@ -6501,10 +6570,11 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/maryland": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T13:11:41Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/massachusetts": {
    "verdict": "NEUTRAL",
@@ -6514,9 +6584,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/massachusetts": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-16T20:45:53Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/michigan": {
    "verdict": "NEUTRAL",
@@ -6526,9 +6597,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/michigan": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-20T17:06:45Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/minnesota": {
    "verdict": "PASS",
@@ -6537,16 +6609,18 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T10:07:51Z",
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/misuri": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/missouri": {
    "verdict": "NEUTRAL",
@@ -6562,21 +6636,24 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/montana": {
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "inspected_at": "2026-11-12T11:25:30.691Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-16T06:20:16Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/nuevo-hampshire": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/nueva-jersey": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/nevada": {
    "verdict": "NEUTRAL",
@@ -6598,15 +6675,17 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/nevada": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/nebraska": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T13:21:10Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/new-hampshire": {
    "verdict": "NEUTRAL",
@@ -6628,9 +6707,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/carolina-del-norte": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/north-dakota": {
    "verdict": "PASS",
@@ -6645,28 +6725,32 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/nueva-york": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T06:19:25Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/dakota-del-norte": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-16T07:36:57Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/oregon": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/pensilvania": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/rhode-island": {
    "verdict": "NEUTRAL",
@@ -6682,9 +6766,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/rhode-island": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/south-carolina": {
    "verdict": "NEUTRAL",
@@ -6694,9 +6779,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/carolina-del-sur": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/south-dakota": {
    "verdict": "NEUTRAL",
@@ -6706,9 +6792,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/dakota-del-sur": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/tennessee": {
    "verdict": "NEUTRAL",
@@ -6723,22 +6810,25 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/tennessee": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T09:11:51Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/texas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T07:15:50Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/utah": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/utah": {
    "verdict": "NEUTRAL",
@@ -6753,10 +6843,11 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/vermont": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T23:09:30Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/virginia": {
    "verdict": "NEUTRAL",
@@ -6766,15 +6857,17 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/virginia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/washington": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T00:09:29Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/washington": {
    "verdict": "PASS",
@@ -6784,9 +6877,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/virginia-occidental": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/teen-work-hours-and-permits/wisconsin": {
    "verdict": "NEUTRAL",
@@ -6802,9 +6896,10 @@
   },
   "https://keepmyproof.com/es/trabajo/horas-de-trabajo-limites-nocturnos-y-permisos/wisconsin": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/": {
    "verdict": "PASS",
@@ -6814,9 +6909,10 @@
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/alabama": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-14T22:42:23Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/": {
    "verdict": "NEUTRAL",
@@ -6825,328 +6921,382 @@
    "inspected_at": "2026-12-23T09:03:34.153Z"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/alabama": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T08:02:56Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/alaska": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/arizona": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/alaska": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/arizona": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/arkansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/california": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/california": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/arkansas": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T06:38:53Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/connecticut": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T05:01:36Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-10T04:40:32Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/connecticut": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-11T13:24:09Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/delaware": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/delaware": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/distrito-de-columbia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/district-of-columbia": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T07:07:13Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/florida": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/florida": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/georgia": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-06T07:52:13Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/hawaii": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-06T11:29:30Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "verdict": "NEUTRAL",
+   "state": "Excluded by ‘noindex’ tag",
+   "last_crawl": "2026-12-25T20:58:30Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/hawai": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
-   "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-04T13:46:16Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/illinois": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T03:07:22Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/illinois": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:57:04Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/indiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/indiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/iowa": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/iowa": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/kansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/kentucky": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/kansas": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/kentucky": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/louisiana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T23:57:55Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/luisiana": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/maine": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T06:47:49Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/maryland": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/massachusetts": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T07:02:13Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/maryland": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/massachusetts": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T08:21:35Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/michigan": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/minnesota": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/michigan": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/minnesota": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/mississippi": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T23:48:41Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/montana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/misisipi": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/misuri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T07:03:02Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/montana": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/nebraska": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/nebraska": {
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/workplace/unpaid-wages-and-final-paycheck/nevada": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T11:56:28Z",
-   "inspected_at": "2026-11-13T11:25:28.414Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z",
+   "group": "hidden"
   },
   "https://keepmyproof.com/es/trabajo/salarios-no-pagados-dias-de-pago/nevada": {
    "verdict": "NEUTRAL",
@@ -9318,7 +9468,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:35:49Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-de-asuntos-de-veteranos-como-comunicarse/wisconsin": {
    "verdict": "PASS",
@@ -9336,13 +9486,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:55:54Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:13:25Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/alabama": {
    "verdict": "NEUTRAL",
@@ -9354,13 +9504,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:30:08Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/arkansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-03T16:54:58Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T00:02:03Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/arizona": {
    "verdict": "PASS",
@@ -9378,13 +9528,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:39:44Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/california": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:36:42Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/arkansas": {
    "verdict": "PASS",
@@ -9399,10 +9549,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T15:45:47Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-21T04:43:04Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/colorado": {
    "verdict": "PASS",
@@ -9414,7 +9564,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:58:07Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/connecticut": {
    "verdict": "PASS",
@@ -9426,7 +9576,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T01:20:54Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/delaware": {
    "verdict": "PASS",
@@ -9441,22 +9591,22 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/connecticut": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T01:50:36Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-24T09:30:12Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/florida": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:20:51Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-24T14:04:30Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/georgia": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-08T02:19:58Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-28T11:58:37Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/florida": {
    "verdict": "NEUTRAL",
@@ -9480,13 +9630,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T07:07:59Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/hawaii": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-07T17:04:18Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/idaho": {
    "verdict": "NEUTRAL",
@@ -9498,13 +9648,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T15:38:41Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/illinois": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:03:20Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/illinois": {
    "verdict": "NEUTRAL",
@@ -9519,10 +9669,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:17:23Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T12:31:03Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/iowa": {
    "verdict": "PASS",
@@ -9531,10 +9681,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/kansas": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T12:24:38Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T22:21:06Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/kansas": {
    "verdict": "NEUTRAL",
@@ -9543,10 +9693,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/kentucky": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T12:46:16Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-16T23:24:24Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/kentucky": {
    "verdict": "NEUTRAL",
@@ -9558,7 +9708,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:25:01Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/luisiana": {
    "verdict": "PASS",
@@ -9576,13 +9726,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:52:18Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/maryland": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:20:50Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/maryland": {
    "verdict": "PASS",
@@ -9600,13 +9750,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:28:05Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/michigan": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:42:07Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/michigan": {
    "verdict": "PASS",
@@ -9615,10 +9765,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/minnesota": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T12:26:44Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T09:08:40Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/minnesota": {
    "verdict": "NEUTRAL",
@@ -9630,7 +9780,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T13:19:50Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/misisipi": {
    "verdict": "PASS",
@@ -9648,13 +9798,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T10:59:52Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/montana": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:52:54Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/montana": {
    "verdict": "NEUTRAL",
@@ -9666,7 +9816,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:40:48Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/nebraska": {
    "verdict": "NEUTRAL",
@@ -9678,7 +9828,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T11:15:03Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/nevada": {
    "verdict": "PASS",
@@ -9696,13 +9846,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:54:31Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/new-jersey": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:47:35Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/nueva-jersey": {
    "verdict": "NEUTRAL",
@@ -9720,13 +9870,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T11:58:39Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/new-york": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:35:18Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/nueva-york": {
    "verdict": "NEUTRAL",
@@ -9738,7 +9888,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:32:13Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/carolina-del-norte": {
    "verdict": "PASS",
@@ -9756,13 +9906,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:43:23Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/north-dakota": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:16:15Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/ohio": {
    "verdict": "PASS",
@@ -9771,10 +9921,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/oklahoma": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T11:41:28Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-19T13:23:24Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/oklahoma": {
    "verdict": "NEUTRAL",
@@ -9783,16 +9933,16 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/va/va-regional-office/oregon": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T12:07:09Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T06:58:25Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/pennsylvania": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:12:45Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/oregon": {
    "verdict": "NEUTRAL",
@@ -9810,7 +9960,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:43:53Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/rhode-island": {
    "verdict": "NEUTRAL",
@@ -9828,13 +9978,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T07:08:12Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/south-dakota": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:18:42Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/dakota-del-sur": {
    "verdict": "PASS",
@@ -9846,7 +9996,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:21:31Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/tennessee": {
    "verdict": "PASS",
@@ -9858,7 +10008,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T11:07:11Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/texas": {
    "verdict": "PASS",
@@ -9876,13 +10026,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T18:08:30Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/vermont": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:14:12Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/vermont": {
    "verdict": "PASS",
@@ -9894,7 +10044,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T17:00:50Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/virginia": {
    "verdict": "NEUTRAL",
@@ -9906,7 +10056,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:05:35Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/washington": {
    "verdict": "NEUTRAL",
@@ -9918,7 +10068,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T13:23:53Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/virginia-occidental": {
    "verdict": "PASS",
@@ -9930,13 +10080,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:00:45Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/va/va-regional-office/wyoming": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:11:30Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/wyoming": {
    "verdict": "NEUTRAL",
@@ -9948,7 +10098,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T09:51:13Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/va/oficina-regional-de-beneficios-del-va-direccion/wisconsin": {
    "verdict": "PASS",
@@ -9960,61 +10110,61 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-14T19:09:53Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/zh/executor-checklist": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-13T00:38:15Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor-checklist": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T09:09:57Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-13T02:30:45Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T05:49:44Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-08T06:03:04Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T08:42:03Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:33:10Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/arizona": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:00:59Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T11:06:19Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/arizona": {
    "verdict": "NEUTRAL",
@@ -10026,7 +10176,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:05:52Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/delaware": {
    "verdict": "PASS",
@@ -10044,13 +10194,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:36:38Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/florida": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:17:40Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/distrito-de-columbia": {
    "verdict": "NEUTRAL",
@@ -10092,13 +10242,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T13:51:01Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/iowa": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T05:00:34Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/iowa": {
    "verdict": "NEUTRAL",
@@ -10116,7 +10266,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T20:35:13Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/maine": {
    "verdict": "NEUTRAL",
@@ -10128,7 +10278,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:11:17Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/maryland": {
    "verdict": "NEUTRAL",
@@ -10143,10 +10293,10 @@
    "inspected_at": "2026-11-16T11:30:11.401Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/michigan": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:09:57Z",
-   "inspected_at": "2026-11-16T11:30:11.401Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/michigan": {
    "verdict": "NEUTRAL",
@@ -10182,13 +10332,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T13:46:43Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/missouri": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:11:20Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T23:11:08Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/montana": {
    "verdict": "NEUTRAL",
@@ -10200,13 +10350,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T03:19:26Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/nebraska": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T03:13:22Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/nebraska": {
    "verdict": "NEUTRAL",
@@ -10230,7 +10380,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:16:49Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/nevada": {
    "verdict": "PASS",
@@ -10242,13 +10392,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T01:44:21Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/north-carolina": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T07:09:27Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/dakota-del-norte": {
    "verdict": "PASS",
@@ -10260,7 +10410,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:16:09Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/oregon": {
    "verdict": "PASS",
@@ -10278,13 +10428,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T17:59:23Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/rhode-island": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T18:11:49Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/rhode-island": {
    "verdict": "NEUTRAL",
@@ -10302,7 +10452,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:32:34Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/carolina-del-sur": {
    "verdict": "NEUTRAL",
@@ -10320,13 +10470,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T12:13:14Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/creditor-claims-deadlines/washington": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:22:06Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/creditor-claims-deadlines/texas": {
    "verdict": "NEUTRAL",
@@ -10344,7 +10494,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T21:44:49Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/wisconsin": {
    "verdict": "PASS",
@@ -10362,19 +10512,19 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T20:37:28Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/death-certificates/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T16:57:10Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T05:06:40Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/plazos-para-que-los-acreedores-reclamen-contra/wyoming": {
    "verdict": "PASS",
@@ -10389,10 +10539,10 @@
    "inspected_at": "2026-11-17T11:25:30.593Z"
   },
   "https://keepmyproof.com/ko/executor/death-certificates/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T02:17:20Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/alabama": {
    "verdict": "NEUTRAL",
@@ -10464,7 +10614,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T13:39:00Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/death-certificates/california": {
    "verdict": "NEUTRAL",
@@ -10479,10 +10629,10 @@
    "inspected_at": "2026-11-17T11:25:30.593Z"
   },
   "https://keepmyproof.com/executor/death-certificates/colorado": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T02:31:07Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-22T01:07:02Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/death-certificates/colorado": {
    "verdict": "NEUTRAL",
@@ -10548,7 +10698,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:09:24Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/florida": {
    "verdict": "NEUTRAL",
@@ -10566,7 +10716,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:15:14Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/georgia": {
    "verdict": "NEUTRAL",
@@ -10638,7 +10788,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T15:56:50Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/indiana": {
    "verdict": "NEUTRAL",
@@ -10653,10 +10803,10 @@
    "inspected_at": "2026-11-17T11:25:30.593Z"
   },
   "https://keepmyproof.com/executor/death-certificates/iowa": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T01:45:19Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-18T11:18:04Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/iowa": {
    "verdict": "PASS",
@@ -10686,7 +10836,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:27:04Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/kentucky": {
    "verdict": "NEUTRAL",
@@ -10698,7 +10848,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:34:58Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/luisiana": {
    "verdict": "NEUTRAL",
@@ -10752,7 +10902,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T12:40:14Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/massachusetts": {
    "verdict": "PASS",
@@ -10818,7 +10968,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T02:31:37Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/death-certificates/mississippi": {
    "verdict": "NEUTRAL",
@@ -10956,7 +11106,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T03:03:44Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/carolina-del-norte": {
    "verdict": "NEUTRAL",
@@ -10989,10 +11139,10 @@
    "inspected_at": "2026-11-17T11:25:30.593Z"
   },
   "https://keepmyproof.com/executor/death-certificates/ohio": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-04T01:42:52Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-26T11:36:35Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/ohio": {
    "verdict": "NEUTRAL",
@@ -11046,7 +11196,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T01:46:54Z",
-   "inspected_at": "2026-11-17T11:25:30.593Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/pensilvania": {
    "verdict": "NEUTRAL",
@@ -11094,7 +11244,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-08T01:18:59Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/dakota-del-sur": {
    "verdict": "PASS",
@@ -11112,7 +11262,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:35:11Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/death-certificates/tennessee": {
    "verdict": "PASS",
@@ -11172,7 +11322,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:33:02Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/vermont": {
    "verdict": "PASS",
@@ -11196,7 +11346,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-05T06:19:29Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/como-pedir-un-acta-de-defuncion/washington": {
    "verdict": "PASS",
@@ -11268,7 +11418,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:00:01Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/executor-duties/alabama": {
    "verdict": "NEUTRAL",
@@ -11286,13 +11436,13 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T19:22:47Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/executor-duties/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T07:48:53Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/executor-duties/arizona": {
    "verdict": "NEUTRAL",
@@ -11712,19 +11862,19 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:28:23Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/probate-process/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T18:07:30Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/probate-process/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T08:35:09Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/probate-process/alaska": {
    "verdict": "NEUTRAL",
@@ -11778,7 +11928,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:36:16Z",
-   "inspected_at": "2026-11-18T11:24:43.910Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/probate-process/district-of-columbia": {
    "verdict": "NEUTRAL",
@@ -11982,7 +12132,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:40:04Z",
-   "inspected_at": "2026-11-19T19:30:42.467Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/probate-process/nevada": {
    "verdict": "NEUTRAL",
@@ -12081,10 +12231,10 @@
    "inspected_at": "2026-11-19T19:30:42.467Z"
   },
   "https://keepmyproof.com/es/albacea/herencias-pequenas-como-cobrar-los-bienes/": {
-   "verdict": "PASS",
-   "state": "Submitted and indexed",
-   "last_crawl": "2026-11-08T05:35:27Z",
-   "inspected_at": "2026-11-19T19:30:42.467Z"
+   "verdict": "NEUTRAL",
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-11-24T10:16:53Z",
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/small-estate/alabama": {
    "verdict": "PASS",
@@ -12102,7 +12252,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:26:06Z",
-   "inspected_at": "2026-11-19T19:30:42.467Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/small-estate/alaska": {
    "verdict": "NEUTRAL",
@@ -12126,7 +12276,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T10:37:40Z",
-   "inspected_at": "2026-11-19T19:30:42.467Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/herencias-pequenas-como-cobrar-los-bienes/arizona": {
    "verdict": "NEUTRAL",
@@ -12168,7 +12318,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:37:14Z",
-   "inspected_at": "2026-11-19T19:30:42.467Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/herencias-pequenas-como-cobrar-los-bienes/colorado": {
    "verdict": "NEUTRAL",
@@ -12762,7 +12912,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T12:39:08Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/small-estate/alabama": {
    "verdict": "NEUTRAL",
@@ -12852,19 +13002,19 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T14:43:09Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/executor/transfer-on-death-deed/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T13:41:43Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/escrituras-de-transferencia-al-fallecer-tod/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T15:17:01Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/executor/transfer-on-death-deed/arizona": {
    "verdict": "PASS",
@@ -12894,7 +13044,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-04T02:40:36Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/escrituras-de-transferencia-al-fallecer-tod/maine": {
    "verdict": "NEUTRAL",
@@ -13032,7 +13182,7 @@
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T09:37:43Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/albacea/escrituras-de-transferencia-al-fallecer-tod/ohio": {
    "verdict": "NEUTRAL",
@@ -13128,61 +13278,61 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T02:10:45Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/preguntas/que-hacer-cuando-muere-un-padre": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T02:55:39Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/questions/what-to-do-when-a-parent-dies": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-06T22:38:28Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/zh/questions/what-to-do-when-a-parent-dies": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-07T02:50:39Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/iep-binder": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-14T16:16:30Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/zh/iep-binder": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-05T21:12:41Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/iep-binder": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-14T18:32:23Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/carpeta-iep": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-13T22:06:04Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/iep/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T08:14:55Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/iep/": {
    "verdict": "PASS",
    "state": "Submitted and indexed",
    "last_crawl": "2026-11-03T16:50:42Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/iep/dispute-resolution/alaska": {
    "verdict": "PASS",
@@ -13194,13 +13344,13 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T09:05:25Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/iep/desacuerdos-sobre-el-iep-mediacion-reuniones/": {
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-03T16:57:37Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/iep/desacuerdos-sobre-el-iep-mediacion-reuniones/alabama": {
    "verdict": "NEUTRAL",
@@ -13398,7 +13548,7 @@
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
    "last_crawl": "2026-11-04T00:38:56Z",
-   "inspected_at": "2026-11-20T19:09:13.281Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/iep/desacuerdos-sobre-el-iep-mediacion-reuniones/kentucky": {
    "verdict": "NEUTRAL",
@@ -13650,25 +13800,25 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/alternativas/talkingparents": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/ko/co-parenting/free-co-parenting-log": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/zh/co-parenting/free-co-parenting-log": {
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/iep/dispute-resolution/tennessee": {
    "verdict": "PASS",
@@ -13680,7 +13830,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/es/iep/desacuerdos-sobre-el-iep-mediacion-reuniones/dakota-del-sur": {
    "verdict": "NEUTRAL",
@@ -13692,7 +13842,7 @@
    "verdict": "NEUTRAL",
    "state": "URL is unknown to Google",
    "last_crawl": null,
-   "inspected_at": "2026-11-21T18:03:24.133Z"
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   },
   "https://keepmyproof.com/iep/dispute-resolution/utah": {
    "verdict": "NEUTRAL",
@@ -17197,25 +17347,56 @@
    "state": "URL is unknown to Google",
    "last_crawl": null,
    "inspected_at": "2026-12-21T20:17:44.803Z"
+  },
+  "https://keepmyproof.com/es/inquilinos/app-estado-apartamento": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-28T21:33:21.161Z"
+  },
+  "https://keepmyproof.com/tenant/apartment-condition-app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-28T21:33:21.161Z"
+  },
+  "https://keepmyproof.com/zh/tenant/apartment-condition-app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-28T21:33:21.161Z"
+  },
+  "https://keepmyproof.com/executor/creditor-claims-deadlines/pennsylvania": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-28T21:33:21.161Z"
+  },
+  "https://keepmyproof.com/ko/tenant/apartment-condition-app": {
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "inspected_at": "2026-12-28T21:33:21.161Z"
   }
  },
  "property": "https://keepmyproof.com/",
- "generated_at": "2026-12-23T09:03:34.153Z",
- "sitemap_urls": 798,
- "inspected": 798,
+ "generated_at": "2026-12-28T21:33:21.161Z",
+ "sitemap_urls": 803,
+ "inspected": 803,
  "states": {
-  "Submitted and indexed": 194,
-  "Crawled - currently not indexed": 361,
-  "URL is unknown to Google": 234,
-  "Discovered - currently not indexed": 9
+  "Submitted and indexed": 175,
+  "Crawled - currently not indexed": 380,
+  "URL is unknown to Google": 240,
+  "Discovered - currently not indexed": 8
  },
  "hidden": {
   "inspected": 2018,
   "states": {
-   "Submitted and indexed": 615,
-   "Crawled - currently not indexed": 1182,
-   "URL is unknown to Google": 136,
-   "Discovered - currently not indexed": 85
+   "Submitted and indexed": 567,
+   "Crawled - currently not indexed": 1236,
+   "URL is unknown to Google": 193,
+   "Excluded by ‘noindex’ tag": 3,
+   "Discovered - currently not indexed": 19
   }
  }
 }
