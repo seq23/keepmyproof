@@ -237,7 +237,7 @@ function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDe
   const crumbHtml = crumbs.length > 1 ? `<nav class="crumbs" aria-label="Breadcrumb"><a href="${pathOf('home', lang)}">${esc(c.nav.home)}</a>${crumbs.slice(0, -1).map((x) => ` › <a href="${x.path}">${esc(x.name)}</a>`).join('')}</nav>` : '';
   const foot = ['home', 'about', 'checklists', 'tools', 'guides', 'facts', 'alternatives', 'terms', 'privacy', 'disclaimer', 'support'].map((p) => `<a href="${pathOf(p, lang)}"${p === 'about' ? ' rel="author"' : ''}>${c.nav[p]}</a>`).join('');
   // Our promo pages, in every English footer: Google knew none of them (Search Console, 28 Dec 2026: "unknown to Google", no referring page).
-  const promoFoot = lang === 'en' ? PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('') : '';
+  const promoFoot = lang === 'en' && !['disclaimer', 'terms', 'privacy'].some((p) => path === pathOf(p, 'en')) ? PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('') : '';
   const vaultFoot = c.vault ? `<a href="${VAULT_HUB.path[lang]}">${esc(c.vault.nav)}</a>` : '';
   return `<!doctype html><html lang="${HREFLANG[lang]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${url(path)}">${altLinks}
@@ -1198,7 +1198,7 @@ function questionPages(add, files, stops) {
     const own = LANDINGS.flatMap((x) => Object.values(x.path)).find((p) => p.replace(/\/$/, '') === path.replace(/\/$/, ''));
     if (own) { stops.push(`NAMED SKIP [QUESTION_DUPLICATE] ${rel}: ${own} is a landing page (site/landings.mjs); the engine's copy is not published`); continue; }
     // The engine's footer carries no links; every page links the disclaimer, terms and privacy.
-    const legalLinks = `<p><a href="${pathOf('disclaimer', 'en')}">${COPY.en.nav.disclaimer}</a> · <a href="${pathOf('terms', 'en')}">${COPY.en.nav.terms}</a> · <a href="${pathOf('privacy', 'en')}">${COPY.en.nav.privacy}</a></p></footer>`;
+    const legalLinks = `<p><a href="${pathOf('disclaimer', 'en')}">${COPY.en.nav.disclaimer}</a> · <a href="${pathOf('terms', 'en')}">${COPY.en.nav.terms}</a> · <a href="${pathOf('privacy', 'en')}">${COPY.en.nav.privacy}</a></p>${/<html[^>]*lang="en/.test(html) ? `<nav aria-label="Promo codes">${PROMO_FOOT.map(([href, name]) => `<a href="${href}">${name}</a>`).join('')}</nav>` : ''}</footer>`;
     const end = /(<\/article>\s*)?<\/main>/;
     if (!end.test(html)) { stops.push(`NAMED STOP [QUESTION_NO_MAIN] ${rel}: no </main>, so the page has no place for the ask; not published`); continue; }
     const asked = placeAsks(html.replace(end, (m) => ASK_END + m), { lang: 'en', path, c: COPY.en, esc, soon: live() ? '' : storeBlock('en', path) });

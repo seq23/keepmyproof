@@ -241,8 +241,10 @@ test('each promo page is linked from the English pages its readers are on, and f
 test('every English page links the three promo pages from its footer; other languages do not', () => {
   const pages = Object.entries(renderAll(fixture()).files).filter(([p, s]) => p.endsWith('.html') && /<footer>/.test(String(s))) as [string, string][];
   const footLinks = (s: string) => PROMO.map(([, p]) => p.path).filter((path) => (/<footer>[\s\S]*<\/footer>/.exec(s)?.[0] ?? '').includes(`href="${path}"`));
-  const shell = pages.filter(([, s]) => /<footer><nav /.test(s));
-  const en = shell.filter(([, s]) => /<html lang="en/.test(s)), other = shell.filter(([, s]) => !/<html lang="en/.test(s));
+  const legal = /^(disclaimer|terms|privacy)\.html$/;
+  const isEn = ([p, s]: [string, string]) => /<html lang="en/.test(s) && !legal.test(p);
+  const en = pages.filter(isEn), other = pages.filter((x) => !isEn(x));
+  assert.ok(en.filter(([p]) => /^questions\/.+\/index\.html$/.test(p)).length >= 20, 'the search-loop question pages are read');
   assert.ok(en.length > 50 && other.length > 10, `${en.length} English and ${other.length} other pages read`);
   for (const [p, s] of en) assert.equal(footLinks(s).length, 3, `${p}: footer links ${footLinks(s).join(', ') || 'no promo page'}`);
   for (const [p, s] of other) assert.equal(footLinks(s).length, 0, `${p}: an English promo page in its footer`);
