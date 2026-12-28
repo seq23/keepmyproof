@@ -293,13 +293,15 @@ function vaultSection(lang) {
   return `<h2>${esc(v.h)}</h2><p class="answer">${esc(v.answer)}</p><p>${esc(v.iphone)}</p><ul class="more">${links.map(([t, href]) => `<li><a href="${href}">${esc(t)} ›</a></li>`).join('')}</ul>`;
 }
 
-const HOME_UPDATED = { en: '2026-12-23', es: '2026-12-22' };
+const HOME_UPDATED = { en: '2026-12-28', es: '2026-12-22' };
 /** The English pages whose readers are choosing between the same apps, and the promo pages each one links to. */
 const VAULT_PROMO = ['keepsafe', 'vaultaire'], CUSTODY_PROMO = ['ourfamilywizard'];
 const RELATED_PROMO = {
   'private-photo-vault-app': VAULT_PROMO, 'hide-photos-iphone': VAULT_PROMO, 'hide-photos-android': VAULT_PROMO, 'secret-photo-vault': VAULT_PROMO, 'hide-pictures-camera-roll': VAULT_PROMO,
   'custody-screenshots-private': CUSTODY_PROMO, 'custody-log': CUSTODY_PROMO, 'prepare-for-divorce': CUSTODY_PROMO, 'screenshots-evidence': CUSTODY_PROMO,
 };
+/** The line English custody pages carry for a parent weighing a paid co-parenting app. */
+const COPARENT_ASK = '<p data-promo-link>Looking at paid co-parenting apps too? Before you pay for one, see what we found when we looked for an <a href="/ourfamilywizard-promo-code">OurFamilyWizard promo code</a>: its prices and the discounts it lists itself.</p>';
 /** The promo pages alternativePages() builds, for the home page, /vault and the related pages to link; `only` picks some. */
 function promoLinks(only) {
   const file = join(HERE, 'data', 'alternative-plans.json'), promo = existsSync(file) ? readJson(file).promo || {} : {};
@@ -313,7 +315,7 @@ function home(lang, folders, hubs) {
     f.id === 'va-disability-papers' ? `<p class="sub">${esc(c.vaNote)} <a href="${SITE.vaHelp}" rel="noopener">${esc(c.vaLink)}</a></p>` : ''}${
     c.folderMore?.[f.id] ? `<ul class="more">${c.folderMore[f.id].map(([t, href]) => `<li><a href="${href}">${esc(t)}</a></li>`).join('')}</ul>` : ''}</div>`).join('');
   const body = `${vaultBadge(lang)}<h1>${esc(c.h1)}</h1>${firstScreen(lang, pathOf('home', lang))}<p class="definition">${esc(c.definition)}</p>${c.useAs ? `<p>${esc(c.useAs)}</p>` : ''}${vaultHero(lang, [`${c.nav.checklists} ›`, pathOf('checklists', lang)])}
-<h2>${esc(c.foldersH)}</h2><p class="sub">${esc(c.foldersSub)} <a href="${pathOf('checklists', lang)}">${esc(c.nav.checklists)}</a></p><div class="grid">${folderHtml}</div>
+<h2>${esc(c.foldersH)}</h2><p class="sub">${esc(c.foldersSub)} <a href="${pathOf('checklists', lang)}">${esc(c.nav.checklists)}</a></p><div class="grid">${folderHtml}</div>${lang === 'en' ? '\n<p><a href="/questions/">Read the questions people ask about their papers</a></p>' : ''}
 <h2>${esc(c.privateH)}</h2>${list(c.privateList)}
 ${vaultSection(lang)}
 <h2>${esc(c.datesH)}</h2>${list(c.datesList)}
@@ -758,7 +760,7 @@ ${hasTable(key, l) ? stateTable(key, l, s.states.filter((x) => x.byLang[l]).map(
 <h2>${esc(c.sourcesH)}</h2><ul class="facts">${facts.map((f, i) => { const n = srcs.findIndex((g) => g.url === f.source_url) + 1; return `<li>${esc(shown[i])} <a href="${esc(f.source_url)}" rel="noopener" aria-label="${esc(f.source_name)}">[${n}]</a></li>`; }).join('')}</ul>
 <p class="sub">${esc(c.sourcesList)}</p><ol class="sources">${srcs.map((g) => `<li><a href="${esc(g.url)}" rel="noopener">${esc(g.name)}</a>${oneDate ? '' : `. <span class="sub">${esc(c.checked(fmtDate(l, g.verifiedOn)))}</span>`}</li>`).join('')}</ol>
 ${own}${links.length ? `<h2>${esc(c.linksH)}</h2><ul>${links.map((x) => `<li><a href="${esc(x.url)}" rel="noopener">${esc(x[`label_${l}`] || x.label_en || x.url)}</a></li>`).join('')}</ul>` : ''}
-${keep(l, s, true)}
+${keep(l, s, true)}${l === 'en' && k === 'divorce' && s.data.subtopic === 'custody-and-parenting-plans' ? COPARENT_ASK : ''}
 <h2>${esc(c.moreHere(S))}</h2><ul>${others.map((o) => `<li><a href="${P.state(o, code, l)}">${esc(fill(o.titles[l], code, l))}</a></li>`).join('')}<li><a href="${P.hub(l)}">${esc(c.hubLink(hub(l).h1))}</a></li><li><a href="${P.sub(s, l)}">${esc(subShort)}${l === 'zh' ? '：' : ': '}${esc(c.allStates.toLowerCase())}</a></li></ul>
 ${near.length ? `<h2>${esc(c.nearby)}</h2><ul class="links">${near.map((n) => `<li><a href="${P.state(s, n, l)}">${esc(stateName(n, l))}</a>${nearFact[n] ? `: ${esc(nearFact[n])}` : ''}</li>`).join('')}</ul>` : ''}
 ${kept ? '' : `${faqHtml(l, faq)}<p class="sub">${esc(c.notAdvice)}</p>`}`;
@@ -1028,7 +1030,7 @@ function toolPages(add, model, stops, toolFacts = []) {
       const body = `<p class="lbl">${esc(u.toolsH)}${l === 'es' ? ' · Estados Unidos' : ''}</p><h1>${esc(tool.h1[l])}</h1><p class="definition answer">${esc(tool.answer[l])}</p><p class="sub">${esc(CC[l].notAdvice)}</p>
 <div data-tool="${tool.kind}">${ui}</div><script type="application/json" id="tool-strings">${JSON.stringify(tool.kind === 'calc' ? { ...S, events: Object.fromEntries(Object.entries(EVENTS).map(([k, v]) => [k, v[l]])) } : S).replace(/</g, '\\u003c')}</script>
 <div class="no-print"><h2>${esc(CC[l].keepH)}</h2><p>${esc(CC[l].keepBody)}</p><p><a href="${pathOf('checklists', l)}">${esc(COPY[l].nav.checklists)}</a> · <a href="${pathOf('tools', l)}">${esc(COPY[l].nav.tools)}</a></p></div>
-<div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
+${l === 'en' && tool.id === 'coparenting-log' ? `<div class="no-print">${COPARENT_ASK}</div>\n` : ''}<div class="no-print">${faqHtml(l, tool.faq[l])}</div><script src="/tools.js" defer></script>`;
       add({ path, alt, group: 'core', html: shell({ lang: l, path, alt, title: tool.title[l], desc: tool.desc[l], body, speakable: true,
         crumbs: [{ name: COPY[l].nav.tools, path: pathOf('tools', l) }, { name: tool.h1[l], path }],
         schema: [{ '@type': 'WebApplication', name: tool.h1[l], url: url(path), applicationCategory: 'UtilitiesApplication', operatingSystem: 'Any (runs in the browser)', isAccessibleForFree: true, inLanguage: l, publisher: { '@id': `${SITE.origin}/#organization` } }, faqSchema(l, tool.faq[l]), appSchema(l)] }) });
@@ -1254,6 +1256,35 @@ ${linkList(AMAZON_BOOKS.map((b) => [`${b.book}: ${b.free.label.replace(/^Open th
 
 // ---------- the whole site ----------
 
+/**
+ * /questions/: every question page under it, by subject, so each is two clicks from home. The list is built
+ * from the pages themselves; site/data/question-subjects.json only says which heading a page sits under, and
+ * a page it does not name is still listed, under its last heading.
+ */
+export function questionHub(add, files, pages, hubs) {
+  const path = '/questions/', cfg = readJson(join(HERE, 'data', 'question-subjects.json'));
+  const slug = (p) => p.slice(path.length).replace(/\/$/, '');
+  const items = pages.filter((p) => p.path.startsWith(path) && p.path !== path && p.index).map((p) => {
+    const html = files[p.file], h1 = htmlText(/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(html)?.[1] ?? '').trim();
+    if (!h1) throw Error(`NAMED STOP [QUESTION_NO_H1] ${p.path}: no heading to list it by`);
+    return { path: p.path, h1, lang: /<html lang="([a-zA-Z-]+)"/.exec(html)?.[1] ?? 'en', published: html.match(/"datePublished":"(\d{4}-\d\d-\d\d)"/)?.[1] };
+  });
+  const named = new Set(cfg.subjects.flatMap((s) => s.slugs));
+  const sections = [...cfg.subjects, cfg.more]
+    .map((s) => ({ ...s, items: items.filter((i) => (s.slugs ? s.slugs.includes(slug(i.path)) : !named.has(slug(i.path)))) }))
+    .filter((s) => s.items.length);
+  const more = (s) => (s.hub ? [hubPath(hubs, s.hub, 'en'), hubFor(hubs, s.hub, 'en').h1] : [s.href, s.linkText]);
+  // The page's words change when a question page joins it, so that is its date.
+  const updated = [cfg.updated, ...items.map((i) => i.published).filter(Boolean)].sort().at(-1);
+  const body = `<h1>Questions people ask about their papers</h1>
+<p class="definition answer">Plain answers about the records people are asked for: in a divorce or custody case, at work, after a death, for a school plan and as a veteran. Pick your subject, then your question. Each page is general information.</p><p class="sub">${esc(CC.en.notAdvice)}</p>
+${sections.map((s) => { const [href, text] = more(s); return `<h2>${esc(s.h2)}</h2><p>${esc(s.intro)}</p><ul class="more">${s.items.map((i) => `<li><a href="${i.path}"${i.lang === 'en' ? '' : ` lang="${i.lang}" hreflang="${i.lang}"`}>${esc(i.h1)}&nbsp;›</a></li>`).join('')}</ul><p><a href="${href}">${esc(text)}</a></p>`; }).join('\n')}`;
+  add({ path, alt: { en: path }, group: 'questions', updated, html: shell({ lang: 'en', path, alt: { en: path }, updated, body, speakable: true,
+    title: ['Questions about your papers and records | KeepMyProof', 'Questions about your papers | KeepMyProof'],
+    desc: 'Plain answers about papers and records for divorce and custody, problems at work, after a death, IEPs and veterans. Not legal advice.',
+    crumbs: [{ name: 'Questions', path }] }) });
+}
+
 /** Every file of the site plus the page list: { files, pages, stops }. */
 export function renderAll(input = loadFacts()) {
   const topics = readJson(join(ROOT, 'topics.json')), hubs = readJson(join(HERE, 'data', 'hubs.json')).hubs;
@@ -1280,6 +1311,7 @@ export function renderAll(input = loadFacts()) {
   stops.push(...alternativePages(add, today));
   comparePages(add);
   questionPages(add, files, stops);
+  questionHub(add, files, pages, hubs);
   amazonPages(add, topics);
 
   // Our own copy may never carry a banned claim word (state and question pages were gated above).
