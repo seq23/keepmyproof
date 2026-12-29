@@ -9,7 +9,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSy
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SITE, PAGES } from './config.mjs';
-import { OPERATING_SYSTEMS, storeLine, storeStatus } from './lib/stores.mjs';
+import { OPERATING_SYSTEMS, storeLine, storeStatus, entityProfiles } from './lib/stores.mjs';
 import { COPY, COMPARE, PROMO } from './copy.mjs';
 import { folderNames } from './lib/folders.mjs';
 import { CC, FOLDERS, FACTS_PAGE, ALT } from './cluster-copy.mjs';
@@ -236,7 +236,7 @@ function shellHtml({ lang, path, alt, hreflang = alt, title: titles, desc: rawDe
   // Language links: the page's own translations; every language's home is always reachable (zh/ko home = /zh/, /ko/).
   const langLinks = ALL_LANGS.filter((l) => l !== lang).map((l) => `<a class="lang" href="${alt?.[l] || pathOf('home', l)}" hreflang="${HREFLANG[l]}" lang="${HREFLANG[l]}">${LANG_NAME[l]}</a>`).join('');
   const graph = [
-    { '@type': 'Organization', '@id': `${SITE.origin}/#organization`, name: SITE.name, url: `${SITE.origin}/`, logo: `${SITE.origin}/icon-512.png`, email: SITE.supportEmail, sameAs: ENTITY.sameAs,
+    { '@type': 'Organization', '@id': `${SITE.origin}/#organization`, name: SITE.name, url: `${SITE.origin}/`, logo: `${SITE.origin}/icon-512.png`, email: SITE.supportEmail, sameAs: entityProfiles(ENTITY.sameAs),
       parentOrganization: { '@type': 'Organization', '@id': SITE.parentOrg.id, name: SITE.parentOrg.name, legalName: SITE.parentOrg.legalName, url: SITE.parentOrg.url } },
     { '@type': 'WebPage', '@id': `${url(path)}#webpage`, url: url(path), name: title, description: desc, inLanguage: lang, dateModified: updated,
       isPartOf: { '@id': `${SITE.origin}/#website` }, publisher: { '@id': `${SITE.origin}/#organization` },

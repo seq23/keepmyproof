@@ -28,3 +28,8 @@ export function storeLine(lang, stores = SITE.stores) {
 }
 /** The operating systems for search data: both, whatever the launch status. */
 export const OPERATING_SYSTEMS = 'iOS, Android';
+
+/** Website identity links: the real store listings share the same one-switch source as Install and Offer URLs. */
+export function entityProfiles(knownProfiles, stores = SITE.stores) {
+  return [...new Set([...knownProfiles, ...ORDER.map((key) => stores[key]).filter(Boolean)])];
+}

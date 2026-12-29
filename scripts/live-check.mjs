@@ -4,6 +4,9 @@
 // first hop. Read-only, no credentials. Exit 1 with every failure named.
 //   node scripts/live-check.mjs [origin]
 import { SITE } from '../site/config.mjs';
+import { readFileSync } from 'node:fs';
+import { entityProfiles } from '../site/lib/stores.mjs';
+const entity = JSON.parse(readFileSync(new URL('../site/data/entity.json', import.meta.url), 'utf8'));
 import { livePrivacyProblems } from './lib/legal-truth.mjs';
 
 const origin = process.argv[2] || SITE.origin, bad = [], ok = [];
@@ -25,7 +28,7 @@ const home = await get('/'), html = await home.text();
 const graph = (() => { try { return JSON.parse(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)[1])['@graph']; } catch { return []; } })();
 const org = graph.find((n) => n['@type'] === 'Organization');
 check('home JSON-LD', ['Organization', 'WebSite', 'WebPage', 'FAQPage', 'SoftwareApplication'].every((t) => graph.some((n) => n['@type'] === t)), `types: ${graph.map((n) => n['@type']).join(', ')}`);
-check('Organization sameAs and parent', org?.sameAs?.length && org?.parentOrganization?.name, 'sameAs or parentOrganization missing');
+check('Organization sameAs and parent', JSON.stringify(org?.sameAs || []) === JSON.stringify(entityProfiles(entity.sameAs)) && org?.parentOrganization?.['@id'] === entity.parentOrganization['@id'], 'sameAs or parentOrganization differs from expected entity and live stores');
 // No analytics (owner ruling 6 Nov 2026; the privacy page says so): the edge must not inject a third-party
 // script such as Cloudflare Web Analytics. Fetched as a browser would, since injection only targets browsers.
 const asBrowser = await (await get('/', { headers: { accept: 'text/html', 'user-agent': 'Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/130 Safari/537.36' } })).text();

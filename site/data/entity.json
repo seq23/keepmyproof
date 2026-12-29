@@ -1,5 +1,5 @@
 {
-  "_note": "KeepMyProof's identity, and the only place its sameAs is written. site/build.mjs puts name, url, logo, sameAs and parentOrganization into the Organization node on every page. sameAs lists only profiles that resolve today and belong to KeepMyProof (never this site's own host, never a sibling's profile). A store listing or social profile goes in profiles_pending until it exists; scripts/entity-watch.mjs (weekly, .github/workflows/entity-backlink-watch.yml) fetches every URL here and fails by name on a dead one.",
+  "_note": "KeepMyProof's identity, and the single source for its non-store sameAs profiles. site/build.mjs puts name, url, logo, sameAs and parentOrganization into the Organization node on every page. The live store profiles are appended from SITE.stores in site/config.mjs by entityProfiles(), the same switch used by the visible download links. sameAs lists only profiles that resolve today and belong to KeepMyProof (never this site's own host, never a sibling's profile). An unavailable store listing or social profile stays pending until it exists; scripts/entity-watch.mjs (weekly, .github/workflows/entity-backlink-watch.yml) fetches every URL here and fails by name on a dead one.",
   "@id": "https://keepmyproof.com/#organization",
   "name": "KeepMyProof",
   "url": "https://keepmyproof.com/",
