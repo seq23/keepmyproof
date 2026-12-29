@@ -120,6 +120,8 @@ test('before launch: "coming soon to Google Play", no store link, no install lin
       const s = after.files[fileOf(PAGES[0][lang])], app = graph(s).find((n) => n['@type'] === 'SoftwareApplication');
       assert.ok(!app.aggregateRating);
       assert.deepEqual(app.installUrl, [SITE.stores.googlePlay]);
+      const org = graph(s).find((n) => n['@type'] === 'Organization');
+      assert.ok(org.sameAs.includes(SITE.stores.googlePlay), `${lang}: live Play identity reaches the Organization graph`);
       for (const o of app.offers) assert.ok(o.url === SITE.stores.googlePlay && !o.description, `${lang} offer points at the store, no coming soon`);
       for (const o of app.offers.filter((o: any) => o.price !== '0')) assert.ok(visible(s).includes(`$${o.price}`), `${lang} ${o.price}`);
     }
