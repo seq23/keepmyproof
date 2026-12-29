@@ -3,18 +3,18 @@
   "week": "2026-W53",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-28T14:15:32.475Z",
+  "generated_at": "2026-12-29T14:14:47.228Z",
   "state": "off",
   "published": 0,
-  "indexed": 1,
+  "indexed": 0,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 696,
+  "ai_bot_hits": 713,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
   "merged": 0,
-  "held_by_cap": 10,
+  "held_by_cap": 0,
   "redirected": [],
   "cap": {
     "max_live_pages": 27,
@@ -26,8 +26,7 @@
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
     "BUILD skipped: mode=off",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed",
-    "CHECK learning: can-be-#1 weight \"unanswered\" 17.7 -> 15.9 (0% of 21 can-be-#1 pages picked on it reached the top 3)"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -104,20 +103,7 @@
     "misses": 3,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [
-      {
-        "id": "8223c02ec09e97355950794e19a7f470890d73fb",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "ea34474537a9bc3b6ec6d71d5338e95508f180a7",
-        "reason": "not an engine page"
-      },
-      {
-        "id": "1f923504bb0b88f7b30cde94bec7d88b4c76174c",
-        "reason": "failed the gate, left as it was: b5 FAQ answer is 27 words (aim 40-60): \"What app can I use to keep evidence organized duri\""
-      }
-    ],
+    "skipped": [],
     "rejected": [],
     "could_not_tell": 0
   },
@@ -218,5 +204,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52312944228"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52538865100"
 }
