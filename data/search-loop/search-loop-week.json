@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-29T14:14:47.228Z",
+  "generated_at": "2026-12-30T14:15:26.969Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 713,
+  "ai_bot_hits": 766,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -25,8 +25,9 @@
   "notes": [
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
+    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
     "BUILD skipped: mode=off",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 3 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -98,14 +99,14 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "ok",
+    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
     "week": "2026-W52",
-    "misses": 3,
+    "misses": 0,
     "strengthened": [],
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 0
+    "could_not_tell": 1
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -114,7 +115,7 @@
     "queued": []
   },
   "seeds": {
-    "configured": 20,
+    "configured": 24,
     "built": [
       {
         "query": "app to document a hostile work environment for hr",
@@ -201,8 +202,24 @@
       {
         "query": "iep binder app for parents to organize school papers and meeting notes",
         "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "app to keep dated move in photos and lease together for security deposit dispute",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "easiest home inventory app with photos and receipts for insurance claim",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "private app to document workplace incidents with dates and save emails",
+        "reason": "FIND has not read this seed yet"
+      },
+      {
+        "query": "iphone photo vault one time purchase no cloud with backup if phone is lost",
+        "reason": "FIND has not read this seed yet"
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52538865100"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52767783856"
 }
