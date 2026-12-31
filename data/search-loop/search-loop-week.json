@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2026-12-30T14:15:26.969Z",
+  "generated_at": "2026-12-31T14:14:23.067Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 766,
+  "ai_bot_hits": 875,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -27,7 +27,7 @@
     "site config lowers the mode to off",
     "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
     "BUILD skipped: mode=off",
-    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed"
+    "NAMED NOTE [REFRESH_NOTHING_CHANGED] 1 page(s) due, 1 checked, 0 changed"
   ],
   "lanes": {
     "ratio": {
@@ -106,7 +106,7 @@
     "new_candidates": [],
     "skipped": [],
     "rejected": [],
-    "could_not_tell": 1
+    "could_not_tell": 2
   },
   "comparison": {
     "pulled": "ok: 0 row(s)",
@@ -221,5 +221,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52767783856"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/52979722507"
 }

@@ -706,6 +706,19 @@
           "Meta-ExternalAgent": 1
         }
       }
+    },
+    "2026-12-31": {
+      "ai_visitors_not_read": "this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
+      "ai_bot_hits": {
+        "total": 143,
+        "by_bot": {
+          "Amazonbot": 41,
+          "ChatGPT-User (ChatGPT fetch)": 14,
+          "OAI-SearchBot (ChatGPT search)": 14,
+          "GPTBot (OpenAI training)": 12,
+          "ClaudeBot": 62
+        }
+      }
     }
   }
 }
