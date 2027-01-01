@@ -167,6 +167,7 @@ const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
     const r = c.ui.settled(els => (onScreen(els, 'plus') && byId(els, 'kmp-heading')?.text === t('limitTitle') && 'refused') || (onScreen(els, 'add') && 'add screen')
       || byId(els, 'kmp-error')?.text, 30_000, 'the 26th add')!;
     if (r !== 'refused') throw new AppFail(`at ${FREE_LIMIT} free items, Add opened "${r}" instead of the Plus page saying the limit`);
+    c.sim.screenshot(join(c.work, 'plus-page.png')); // the paywall as this device draws it, to be looked at
     const banner = c.ui.text('kmp-count');
     if (banner !== t('homeIntro', { n: FREE_LIMIT })) miss(c, `the Plus page's plan line says "${banner}", not "${t('homeIntro', { n: FREE_LIMIT })}"`);
     c.ui.tap('kmp-notNow');
