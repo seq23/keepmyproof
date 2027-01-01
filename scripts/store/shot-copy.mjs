@@ -1,8 +1,8 @@
 // THE STORE SCREENSHOT STORYBOARD (docs/store-screenshots.md): one benefit headline and one short line per shot, in every
 // listed language (a "|" in a headline or line marks where a line may break: Chinese has no spaces), and which Simulator screen (scripts/store/shots.ts) each shot shows. Every claim is true of the
 // built app (store/en.md) and kept inside the risk brain: no competitor named, no "best" or "most secure", no
-// "bank-level" or "military-grade", no legal outcome. The price is written "US$39.99" because other storefronts set
-// their own price.
+// "bank-level" or "military-grade", no legal outcome. No picture states a price or says anything is free (Apple guideline 2.3.7;
+// scripts/store/price-words.mjs is the list): the price is in the description, and each store shows its own.
 //   App Store: all 10 shots, iPhone 6.9" and iPad 13".   Google Play: the 8 in PLAY (no Face ID lock screen, no iOS
 //   camera-roll line).
 export const LANGS = ['en', 'es', 'zh', 'ko'];
@@ -10,15 +10,23 @@ export const SHOTS = [
   { n: '01', screen: 'home', head: {
       en: 'Your private vault for photos and papers.', es: 'Tu bóveda privada para fotos y papeles.',
       zh: '照片和文件的|私人保险库。', ko: '사진과 서류를 위한 나만의 비밀 금고.' },
+    // Adding a photo makes a copy and backup to your own drive is optional: never "hidden camera roll", "only on your phone" or "no cloud".
+    playHead: { en: 'A locked photo vault & a dated log.', es: 'Bóveda de fotos y registro con fechas.' },
     sub: { en: 'Locked, encrypted and kept on your phone.', es: 'Bajo llave, cifrada y guardada en tu teléfono.',
-      zh: '上锁、加密，只存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에만 보관.' } },
+      zh: '上锁、加密，保存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에 보관.' },
+    padSub: { en: 'Locked, encrypted and kept on your iPad.', es: 'Bajo llave, cifrada y guardada en tu iPad.',
+      zh: '上锁、加密，保存在你的 iPad 上。', ko: '잠금, 암호화, 그리고 내 iPad에 보관.' },
+    playSub: { en: 'Locked, encrypted offline. 12-word recovery phrase.', es: 'Bajo llave, cifrada. Frase de 12 palabras.',
+      zh: '上锁、加密，保存在你的手机上。', ko: '잠금, 암호화, 그리고 내 휴대폰에 보관.' } },
   { n: '02', screen: 'private', head: {
       en: 'Your phone becomes the vault.', es: 'Tu teléfono se convierte en tu bóveda.',
       zh: '让你的手机|变成保险库。', ko: '내 휴대폰이 금고가 됩니다.' },
+    padHead: { en: 'Your iPad becomes the vault.', es: 'Tu iPad se convierte en tu bóveda privada.',
+      zh: '让你的 iPad|变成保险库。', ko: '내 iPad가 금고가 됩니다.' },
     // iPhone/iPad only: after a photo is saved the app offers "Remove from Photos" (src/strings.ts removeAsk/removeWhy);
-    // one tap plus the device's own confirm, never automatic. Android keeps the original (photoCopyAndroid): Play gets playSub.
-    sub: { en: 'Save a photo, then remove it from your camera roll in one tap.', es: 'Guarda la foto y quítala de tu carrete con un toque.',
-      zh: '保存照片后，一键从系统相册移除。', ko: '사진을 저장하고, 탭 한 번으로 사진 앱에서 지우세요.' },
+    // only if that option is on, then Remove plus the device's own confirm, so the line says "choose", never "one tap". Android keeps the original (photoCopyAndroid): Play gets playSub.
+    sub: { en: 'Save a photo, then choose to delete the original.', es: 'Guarda la foto y elige si borras el original.',
+      zh: '保存照片后，可选择删除原图。', ko: '사진을 저장한 뒤, 원본을 삭제할지 선택하세요.' },
     playSub: { en: 'Kept on your phone, locked behind your own passcode.', es: 'Guardado en tu teléfono, con tu propio código.',
       zh: '存在你的手机上，用你自己的密码锁住。', ko: '내 휴대폰에 보관하고, 나만의 비밀번호로 잠급니다.' } },
   { n: '03', screen: 'divorce', head: {
@@ -26,7 +34,8 @@ export const SHOTS = [
     sub: { en: 'Folders and checklists for custody, renting, VA claims, IEPs and more.',
       es: 'Carpetas con listas para custodia, renta, reclamos del VA, IEP y más.',
       zh: '监护、租房、VA 索赔、IEP 等现成文件夹和清单。', ko: '양육권, 임대, VA 청구, IEP 등을 위한 폴더와 체크리스트.' } },
-  { n: '04', screen: 'detail', head: {
+  // playDrop: Play's frames come from iPhone screens; the card sits this many px lower so the iPhone-only line stays off the picture.
+  { n: '04', screen: 'detail', playDrop: 290, head: {
       en: 'The day it happened, next to the day you saved it.', es: 'El día en que pasó, junto al día en que lo guardaste.',
       zh: '发生日期与保存日期，|并排记录。', ko: '일이 있었던 날과 저장한 날을 나란히.' },
     sub: { en: 'Your dates and notes, with every change kept.', es: 'Tus fechas y notas, con cada cambio guardado.',
@@ -43,8 +52,8 @@ export const SHOTS = [
     sub: { en: 'Choose what goes in. Send it to whoever needs it.', es: 'Elige qué incluir y envíalo a quien lo necesite.',
       zh: '选好内容，发给需要的人。', ko: '넣을 항목을 고르고 필요한 사람에게 보내세요.' } },
   { n: '08', screen: 'lock', head: {
-      en: 'Locked with Face ID and your own passcode.', es: 'Protegida con Face ID y tu propio código.',
-      zh: '用 Face ID |和你自己的密码上锁。', ko: 'Face ID와 나만의 비밀번호로 잠금.' },
+      en: 'Your passcode locks it. Face ID is optional.', es: 'Tu código la protege. Face ID es opcional.',
+      zh: '用你的密码上锁，|Face ID 可选开启。', ko: '내 비밀번호로 잠금. |Face ID는 선택 사항.' },
     sub: { en: 'A 6-digit passcode only you know.', es: 'Un código de 6 dígitos que solo tú sabes.',
       zh: '只有你知道的6位密码。', ko: '나만 아는 6자리 비밀번호.' } },
   { n: '09', screen: 'backup', head: {
@@ -53,13 +62,20 @@ export const SHOTS = [
     sub: { en: 'The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive.',
       es: 'El mismo estándar de frase de recuperación que usan las billeteras cripto. Cifrado, en tu propia nube.',
       zh: '与加密货币钱包相同的|助记词标准。|加密后存到你自己的云盘。', ko: '암호화폐 지갑과 같은 복구 문구 표준. 암호화해서 내 드라이브에 보관.' } },
-  { n: '10', screen: 'settings', why: true, head: {
-      en: 'Pay once. No subscription.', es: 'Pagas una vez. Sin suscripción.', zh: '一次付费，没有订阅。', ko: '한 번 결제, 구독 없음.' },
+  { n: '10', screen: 'settings', why: true, playDrop: 200, head: {
+      en: 'No account. No sign-up.', es: 'Sin cuenta. Sin registro.', zh: '不用账号，|不用注册。', ko: '계정 없이, 가입 없이.' },
     bullets: {
-      en: ['Free for your first 25 items', 'Plus is US$39.99, once', 'No account, no sign-up', 'No ads, no analytics', 'Works offline', 'English · Español · 中文 · 한국어'],
-      es: ['Gratis para tus primeros 25 elementos', 'Plus cuesta US$39.99, una sola vez', 'Sin cuenta ni registro', 'Sin anuncios ni analíticas', 'Funciona sin internet', 'English · Español · 中文 · 한국어'],
-      zh: ['前 25 项免费', 'Plus 一次性 US$39.99', '无需账号，无需注册', '无广告，无数据分析', '离线也能用', 'English · Español · 中文 · 한국어'],
-      ko: ['처음 25개 항목은 무료', 'Plus는 US$39.99, 한 번만 결제', '계정도 가입도 필요 없음', '광고 없음, 분석 없음', '오프라인에서도 작동', 'English · Español · 中文 · 한국어'] } },
+      en: ['Your own passcode locks it', 'Backup to your own drive', 'Works offline', 'No ads, no analytics', 'One dated PDF when you need it', 'English · Español · 中文 · 한국어'],
+      es: ['La cierra tu propio código', 'Copia de seguridad en tu propio Drive', 'Funciona sin internet', 'Sin anuncios ni analíticas', 'Un PDF con fechas cuando lo necesites', 'English · Español · 中文 · 한국어'],
+      zh: ['用你自己的密码锁住', '备份到你自己的云盘', '离线也能用', '无广告，无数据分析', '需要时导出带日期的 PDF', 'English · Español · 中文 · 한국어'],
+      ko: ['나만의 비밀번호로 잠금', '내 드라이브에 백업', '오프라인에서도 작동', '광고 없음, 분석 없음', '필요할 때 날짜가 담긴 PDF', 'English · Español · 中文 · 한국어'] } },
 ];
 /** Google Play's 8: the App Store set without the Face ID lock screen and the camera shot. */
 export const PLAY = ['01', '02', '03', '04', '06', '07', '09', '10'];
+/** What one picture says and where its card sits: Play may differ from the App Store, never the reverse.
+ *  An iPad picture (`pad`) never calls the device a phone. */
+export const frame = (s, lang, play, pad) => ({
+  head: (play && s.playHead?.[lang]) || (pad && s.padHead?.[lang]) || s.head[lang],
+  sub: (play && s.playSub ? s.playSub : (pad && s.padSub) || s.sub)?.[lang],
+  drop: (play && s.playDrop) || 0,
+});
