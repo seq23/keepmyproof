@@ -1,8 +1,8 @@
 // THE STORE SCREENSHOT STORYBOARD (docs/store-screenshots.md): one benefit headline and one short line per shot, in every
 // listed language (a "|" in a headline or line marks where a line may break: Chinese has no spaces), and which Simulator screen (scripts/store/shots.ts) each shot shows. Every claim is true of the
 // built app (store/en.md) and kept inside the risk brain: no competitor named, no "best" or "most secure", no
-// "bank-level" or "military-grade", no legal outcome. No picture states a price (Apple guideline 2.3.7): the price is in
-// the description, and each store shows its own.
+// "bank-level" or "military-grade", no legal outcome. No picture states a price or says anything is free (Apple guideline 2.3.7;
+// scripts/store/price-words.mjs is the list): the price is in the description, and each store shows its own.
 //   App Store: all 10 shots, iPhone 6.9" and iPad 13".   Google Play: the 8 in PLAY (no Face ID lock screen, no iOS
 //   camera-roll line).
 export const LANGS = ['en', 'es', 'zh', 'ko'];
@@ -63,12 +63,12 @@ export const SHOTS = [
       es: 'El mismo estándar de frase de recuperación que usan las billeteras cripto. Cifrado, en tu propia nube.',
       zh: '与加密货币钱包相同的|助记词标准。|加密后存到你自己的云盘。', ko: '암호화폐 지갑과 같은 복구 문구 표준. 암호화해서 내 드라이브에 보관.' } },
   { n: '10', screen: 'settings', why: true, playDrop: 200, head: {
-      en: 'Pay once. No subscription.', es: 'Pagas una vez. Sin suscripción.', zh: '一次付费，没有订阅。', ko: '한 번 결제, 구독 없음.' },
+      en: 'No account. No sign-up.', es: 'Sin cuenta. Sin registro.', zh: '不用账号，|不用注册。', ko: '계정 없이, 가입 없이.' },
     bullets: {
-      en: ['Free for your first 25 items', 'Plus removes the 25-item limit', 'No account, no sign-up', 'No ads, no analytics', 'Works offline', 'English · Español · 中文 · 한국어'],
-      es: ['Gratis para tus primeros 25 elementos', 'Plus quita el límite de 25 elementos', 'Sin cuenta ni registro', 'Sin anuncios ni analíticas', 'Funciona sin internet', 'English · Español · 中文 · 한국어'],
-      zh: ['前 25 项免费', 'Plus 解除 25 项上限', '无需账号，无需注册', '无广告，无数据分析', '离线也能用', 'English · Español · 中文 · 한국어'],
-      ko: ['처음 25개 항목은 무료', 'Plus는 25개 제한이 없습니다', '계정도 가입도 필요 없음', '광고 없음, 분석 없음', '오프라인에서도 작동', 'English · Español · 中文 · 한국어'] } },
+      en: ['Your own passcode locks it', 'Backup to your own drive', 'Works offline', 'No ads, no analytics', 'One dated PDF when you need it', 'English · Español · 中文 · 한국어'],
+      es: ['La cierra tu propio código', 'Copia de seguridad en tu propio Drive', 'Funciona sin internet', 'Sin anuncios ni analíticas', 'Un PDF con fechas cuando lo necesites', 'English · Español · 中文 · 한국어'],
+      zh: ['用你自己的密码锁住', '备份到你自己的云盘', '离线也能用', '无广告，无数据分析', '需要时导出带日期的 PDF', 'English · Español · 中文 · 한국어'],
+      ko: ['나만의 비밀번호로 잠금', '내 드라이브에 백업', '오프라인에서도 작동', '광고 없음, 분석 없음', '필요할 때 날짜가 담긴 PDF', 'English · Español · 中文 · 한국어'] } },
 ];
 /** Google Play's 8: the App Store set without the Face ID lock screen and the camera shot. */
 export const PLAY = ['01', '02', '03', '04', '06', '07', '09', '10'];

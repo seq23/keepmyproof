@@ -831,6 +831,12 @@ export const strings = {
     "已勾选 {n}/{total} 项，免费。PDF 包括目录、每一项的两个日期、您的笔记，以及每张照片和每一页。",
     "{total}개 중 {n}개 선택, 무료예요. PDF에는 목차, 항목마다 두 가지 날짜, 메모, 모든 사진과 페이지가 들어가요."
   ],
+  "pdfIntroPlus": [
+    "{n} of {total} items ticked. The PDF has a list of contents, both dates on every item, your notes, and every photo and page.",
+    "{n} de {total} documentos marcados. El PDF incluye un índice, ambas fechas en cada documento, sus notas y cada foto y página.",
+    "已勾选 {n}/{total} 项。PDF 包括目录、每一项的两个日期、您的笔记，以及每张照片和每一页。",
+    "{total}개 중 {n}개를 선택했어요. PDF에는 목차, 항목마다 두 가지 날짜, 메모, 모든 사진과 페이지가 들어가요."
+  ],
   "pdfWarning": [
     "Anyone you send the PDF to can read it. You choose where it goes.",
     "Quien reciba el PDF podrá leerlo. Usted elige adónde va.",
@@ -974,6 +980,12 @@ export const strings = {
     "Cada archivo se comprueba antes de agregar nada. Si algo sale mal, lo que hay en este dispositivo queda exactamente igual. Las copias son gratis, siempre.",
     "在添加任何内容之前，每个文件都会先经过检查。如果出了问题，这台设备上的内容会保持原样。备份永远免费。",
     "무엇이든 추가하기 전에 모든 파일을 확인해요. 문제가 생기면 이 기기의 내용은 그대로 유지돼요. 백업은 언제나 무료예요."
+  ],
+  "restoreSafetyPlus": [
+    "Every file is checked before anything is added. If something goes wrong, what's on this device stays exactly as it is.",
+    "Cada archivo se comprueba antes de agregar nada. Si algo sale mal, lo que hay en este dispositivo queda exactamente igual.",
+    "在添加任何内容之前，每个文件都会先经过检查。如果出了问题，这台设备上的内容会保持原样。",
+    "무엇이든 추가하기 전에 모든 파일을 확인해요. 문제가 생기면 이 기기의 내용은 그대로 유지돼요."
   ],
   "restoreChoose": [
     "Choose your encrypted backup ›",
