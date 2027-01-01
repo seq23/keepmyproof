@@ -17,6 +17,7 @@ function screen(c: Ctx, name: string, up: string, reads: string) {
 }
 
 export const CHECKS: Record<string, Check> = {
+  // At least 5 finger actions: unlock, a folder, the Backup tab, the Settings tab and Get Plus.
   'ipad-walk': adapt(c => {
     newVault(c);
     screen(c, 'home', 'home', t('addPhotos'));
@@ -32,5 +33,5 @@ export const CHECKS: Record<string, Check> = {
     try { c.ui.showText([restore]); } catch (e) { throw new AppFail(`the purchase screen has no ${restore} a finger can reach (${(e as Error).message})`); }
     screen(c, 'plus-restore', 'plus', restore);
     return 'Home, a folder, Backup, Settings and the Plus purchase screen drawn and reachable on the iPad';
-  }),
+  }, 5),
 };

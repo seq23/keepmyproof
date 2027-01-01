@@ -1,6 +1,6 @@
 # check: ipad-walk
 # breaks: the purchase screen loses Restore purchases
-# names: Restore purchases
+# expect: Restore purchases
 diff --git a/app/index.tsx b/app/index.tsx
 index e1cfff4..84a2533 100644
 --- a/app/index.tsx

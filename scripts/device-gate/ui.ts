@@ -96,7 +96,10 @@ export class Ui {
   private act(name: string, args: string[]) {
     const r = this.axe(args);
     if (r.status !== 0) throw new TestError(`${name} failed (${r.status}): ${(r.err || r.out).trim().slice(-300)}`);
+    this.steps++;
   }
+  /** Finger actions (taps, typing, swipes) that reached the simulator. */
+  steps = 0;
   last = '';
   saveTree(file: string) { try { this.tree(); } catch { /* keep the last one read */ } writeFileSync(file, this.last || '{}'); }
   tapPoint(x: number, y: number, name = 'tap') { this.act(name, ['tap', '-x', String(x), '-y', String(y)]); this.settle(); }

@@ -604,8 +604,8 @@ function ensureCurFixture(work: string): Fixture {
 }
 
 /** Shared-harness adapter: a KeepMyProof check as a @seq23/device-gate check. The iPad walk (ipad/checks.ts) uses it too. */
-export const adapt = (fn: (c: Ctx) => string): SharedCheck => ({
-  min: 1,
+export const adapt = (fn: (c: Ctx) => string, min = 1): SharedCheck => ({
+  min,
   run: (shared: SharedCtx) => {
     const kmpSim = new Sim(shared.sim.udid, shared.log);
     const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
@@ -625,7 +625,9 @@ export const adapt = (fn: (c: Ctx) => string): SharedCheck => ({
       shared,
     };
     const out = fn(kmpCtx);
-    shared.ui.steps = Math.max(shared.ui.steps, 1);
+    shared.ui.steps += kmpUi.steps;
+    // A check given a real floor is held to the fingers it used; the others (some only read files) keep a floor of 1.
+    if (min === 1) shared.ui.steps = Math.max(shared.ui.steps, 1);
     return out;
   },
 });
