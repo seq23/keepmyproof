@@ -1,4 +1,6 @@
 name: iPad walk
+# A walk of the app broken on purpose ends green when it catches the break, so its runs carry another title.
+run-name: ${{ (inputs.mutate || 'none') == 'none' && 'iPad walk' || 'iPad walk, broken app' }}
 # The iPad Air 11-inch walk a store build needs (App Review tests on one). Called by ios-store-build.yml, and by hand.
 # It uploads nothing and needs no store key.
 # It lives in its own file because it builds the app with the gate switch, which no store build workflow may name.
