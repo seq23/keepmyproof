@@ -48,14 +48,17 @@ function priceText(treeFile, ih) {
   const tree = JSON.parse(readFileSync(treeFile, 'utf8')), roots = Array.isArray(tree) ? tree : [tree];
   const points = roots[0]?.frame?.height;
   if (!points) throw Error(`NAMED STOP [SHOT_TREE_UNREAD] ${treeFile}`);
-  const px = ih / points, found = [];
+  const px = ih / points, found = [], tops = [];
   const walk = n => {
     const f = n.frame, text = n.AXLabel || n.title || n.AXValue || '';
-    if (f?.height > 0 && f.y < points && priceHits(text).length && !(n.children ?? []).length) found.push({ top: f.y * px, bottom: (f.y + f.height) * px, px });
+    const leaf = f?.height > 0 && !(n.children ?? []).length;
+    if (leaf) tops.push(f.y * px);
+    if (leaf && f.y < points && priceHits(text).length) found.push({ top: f.y * px, bottom: (f.y + f.height) * px, px });
     (n.children ?? []).forEach(walk);
   };
   roots.forEach(walk);
-  return found;
+  // Where to cut above the card: just over the next thing on screen, so the box the price sits in goes with it.
+  return found.map(p => { const next = Math.min(...tops.filter(t => t >= p.bottom)); return { ...p, cut: Number.isFinite(next) ? Math.max(next - 8 * p.px, p.bottom + 6 * p.px) : p.bottom + 6 * p.px }; });
 }
 function render(kind, lang, s, play, dest) {
   const k = KINDS[kind], name = PICK[s.screen] ?? s.screen, src = join(rawDir, k.src, lang, `${name}.png`);
@@ -71,7 +74,7 @@ function render(kind, lang, s, play, dest) {
   const bullets = s.why ? `<div style="margin-top:${Math.round(k.gap * 0.6)}px;display:grid;gap:${Math.round(k.sub * 0.42)}px">${s.bullets[lang].map(b =>
     `<div style="display:flex;align-items:center;gap:${Math.round(k.sub * 0.5)}px;font:400 ${Math.round(k.sub * 0.98)}px/1.25 ${sans(lang)};color:#1E2326"><span style="flex:none;width:${Math.round(k.sub * 0.95)}px;height:${Math.round(k.sub * 0.95)}px;border-radius:50%;background:#0B6E4F;color:#F3F4F1;display:grid;place-items:center;font:700 ${Math.round(k.sub * 0.6)}px/1 Sans">✓</span>${b}</div>`).join('')}</div>` : '';
   const prices = priceText(join(rawDir, k.src, lang, 'trees', `${name}.json`), ih);
-  const high = prices.filter(p => p.bottom < ih * 0.4), cut = Math.max(k.cut, ...high.map(p => (p.bottom + 6 * p.px) / ih));
+  const high = prices.filter(p => p.bottom < ih * 0.4), cut = Math.max(k.cut, ...high.map(p => p.cut / ih));
   // The first price text left below the cut: it must fall under the picture's edge (`lowest` rows of the screen show).
   const low = prices.filter(p => p.bottom >= ih * 0.4), lowest = low.length ? Math.min(...low.map(p => p.top - 6 * p.px)) : null;
   const html = join(tmp, 'shot.html'), out = join(tmp, 'shot.png');
@@ -79,7 +82,7 @@ function render(kind, lang, s, play, dest) {
   writeFileSync(html, `<!doctype html><meta charset="utf-8"><style>${FONTS}*{margin:0;box-sizing:border-box}html,body{width:${k.w}px;height:${k.h}px;overflow:hidden;background:#F3F4F1}
 #copy{position:absolute;left:${k.pad}px;top:${k.top + f.drop / 2}px;width:${card}px}
 #card{position:absolute;left:${k.pad}px;width:${card}px;height:${k.h}px;border-radius:${k.radius}px;overflow:hidden;border:3px solid #DADDD6;box-shadow:0 24px 70px rgba(30,35,38,.14);background:#F3F4F1}
-#card img{display:block;width:100%;margin-top:-${Math.round(cut * ih * scale)}px}</style>
+#card img{display:block;width:100%;margin-top:-${Math.round(cut * ih * scale)}px${kind === 'ipad' ? ';clip-path:polygon(0 0,100% 0,100% 96.5%,96% 96.5%,96% 100%,0 100%)' : ''}}</style>
 <div id="copy"><div style="display:flex;align-items:center;gap:${Math.round(k.head * 0.25)}px;margin-bottom:${Math.round(k.head * 0.42)}px">
 <div style="width:${Math.round(k.head * 0.62)}px;height:${Math.round(k.head * 0.62)}px">${SEAL}</div><div style="width:${Math.round(k.head * 0.9)}px;height:${Math.max(6, Math.round(k.head / 14))}px;background:#0B6E4F;border-radius:6px"></div></div>
 <div style="${headLine}">${head}</div>${sub ? `<div style="${subLine}">${sub}</div>` : ''}${bullets}</div>
