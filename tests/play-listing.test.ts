@@ -57,6 +57,15 @@ test('a money sign in a word the reader could not read is not a price; a clear o
   assert.deepEqual(pictureHits(tsv(['gratis', 5])).hits, ['gratis']);
 });
 
+test('money and its number count on one line only; a two-word price phrase counts even when it wraps', () => {
+  const rows = (...lines: string[]) => lines.flatMap((line, n) => line.split(' ').map((t, i) => ['5', '1', '1', '1', n + 1, i + 1, 0, 0, 9, 9, 90, t].join('\t'))).join('\n');
+  assert.deepEqual(pictureHits(rows('저장: 오후 7:42', '원 사진')).hits, []);
+  assert.deepEqual(pictureHits(rows('items: 42', '$ only')).hits, []);
+  assert.notDeepEqual(priceHits('9,99\u00a0€'), []);
+  for (const [top, under] of [['Pay', 'once.'], ['One-time', 'purchase'], ['Pago', 'único.'], ['Paga una', 'sola vez.']])
+    assert.notDeepEqual(pictureHits(rows(top, under)).hits, [], `${top} ${under}`);
+});
+
 test('a picture is cut under the whole box the price sits in, not just under the words', () => {
   const leaf = (y: number, height: number, AXLabel = '') => ({ frame: { y, height }, AXLabel });
   const screen = (children: object[]) => [{ frame: { y: 0, height: 956 }, children }];
