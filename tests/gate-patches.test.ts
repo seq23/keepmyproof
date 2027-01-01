@@ -5,11 +5,13 @@ import assert from 'node:assert/strict';
 import { readdirSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 
-const DIR = 'scripts/device-gate/mutations/';
+const DIRS = ['scripts/device-gate/mutations/', 'scripts/device-gate/ipad/mutations/'];
 
-test('every fault patch of the iPhone gate applies to the code as it is', () => {
-  const patches = readdirSync(DIR).filter(f => f.endsWith('.patch'));
-  assert.ok(patches.length > 0, 'no fault patches found');
-  const stale = patches.flatMap(p => { const r = spawnSync('git', ['apply', '--check', DIR + p], { encoding: 'utf8' }); return r.status === 0 ? [] : [`${p}: ${r.stderr}`]; });
-  assert.deepEqual(stale, []);
+test('every fault patch of the iPhone gate and the iPad walk applies to the code as it is', () => {
+  for (const DIR of DIRS) {
+    const patches = readdirSync(DIR).filter(f => f.endsWith('.patch'));
+    assert.ok(patches.length > 0, `no fault patches found in ${DIR}`);
+    const stale = patches.flatMap(p => { const r = spawnSync('git', ['apply', '--check', DIR + p], { encoding: 'utf8' }); return r.status === 0 ? [] : [`${p}: ${r.stderr}`]; });
+    assert.deepEqual(stale, []);
+  }
 });

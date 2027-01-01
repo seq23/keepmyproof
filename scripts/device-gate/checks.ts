@@ -55,7 +55,7 @@ export function parseCount(text: string): number | null {
   return null;
 }
 const vaultOpen = (els: El[]) => !!byId(els, 'kmp-tabs') || ['folder', 'add', 'detail'].includes(els.find(e => e.id.startsWith('kmp-screen-'))?.id.slice(11) ?? '');
-const onScreen = (els: El[], s: string) => els.some(e => e.id === `kmp-screen-${s}`);
+export const onScreen = (els: El[], s: string) => els.some(e => e.id === `kmp-screen-${s}`);
 
 export function seed(c: Ctx, fx: Fixture) {
   const data = c.sim.container();
@@ -77,7 +77,7 @@ function unlock(c: Ctx, code: string): string {
 }
 function mustUnlock(c: Ctx, code: string) { const r = unlock(c, code); if (r !== 'open') throw new AppFail(`passcode ${code} did not open the vault: "${r}"`); }
 /** Goes to a tab screen (home, backup, settings): Back from a screen without tabs, then the tab. */
-function goTab(c: Ctx, tab: 'home' | 'backup' | 'settings') {
+export function goTab(c: Ctx, tab: 'home' | 'backup' | 'settings') {
   for (let k = 0; k < 5; k++) {
     const els = c.ui.tree();
     if (onScreen(els, tab)) return;
@@ -144,11 +144,11 @@ function mustRefuse(c: Ctx, o: { text: string; words: string; newCode?: string }
   const r = restore(c, o); if (r.outcome !== 'refused') throw new AppFail(`${when}: the app ${r.outcome} it instead of refusing`);
   return r.text;
 }
-function openFolder(c: Ctx, folder: string) {
+export function openFolder(c: Ctx, folder: string) {
   goTab(c, 'home');
   c.ui.tap(`kmp-folder-${folder}`); c.ui.waitFor(els => onScreen(els, 'folder'), 20_000, 'the folder screen');
 }
-const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c, fx); launch(c, 'lock');
+export const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c, fx); launch(c, 'lock');
   if (!existsSync(join(c.sim.gateDir(), 'keychain-done'))) throw new TestError('the gate build did not put the fixture Keychain entries in place (is this the gate build?)');
   mustUnlock(c, fx.m.code); };
 
@@ -603,34 +603,30 @@ function ensureCurFixture(work: string): Fixture {
   return { dir, m: JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest };
 }
 
-/** Shared-harness adapter: wraps each KeepMyProof check for @seq23/device-gate v1.6.0. */
-export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(
-  Object.entries(RAW_CHECKS).map(([name, fn]) => [
-    name,
-    {
-      min: 1,
-      run: (shared: SharedCtx) => {
-        const kmpSim = new Sim(shared.sim.udid, shared.log);
-        const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
-        const old: Fixture = { dir: OLD_FIXTURE_DIR, m: JSON.parse(readFileSync(join(OLD_FIXTURE_DIR, 'manifest.json'), 'utf8')) as Manifest };
-        const cur = ensureCurFixture(shared.work);
-        const kmpCtx: Ctx = {
-          sim: kmpSim,
-          ui: kmpUi,
-          gateApp: shared.gateApp,
-          storeApp: shared.storeApp,
-          work: shared.work,
-          cur,
-          old,
-          log: shared.log,
-          ocr: shared.ocr,
-          misses: shared.misses,
-          shared,
-        };
-        const out = fn(kmpCtx);
-        shared.ui.steps = Math.max(shared.ui.steps, 1);
-        return out;
-      },
-    },
-  ]),
-);
+/** Shared-harness adapter: a KeepMyProof check as a @seq23/device-gate check. The iPad walk (ipad/checks.ts) uses it too. */
+export const adapt = (fn: (c: Ctx) => string): SharedCheck => ({
+  min: 1,
+  run: (shared: SharedCtx) => {
+    const kmpSim = new Sim(shared.sim.udid, shared.log);
+    const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
+    const old: Fixture = { dir: OLD_FIXTURE_DIR, m: JSON.parse(readFileSync(join(OLD_FIXTURE_DIR, 'manifest.json'), 'utf8')) as Manifest };
+    const cur = ensureCurFixture(shared.work);
+    const kmpCtx: Ctx = {
+      sim: kmpSim,
+      ui: kmpUi,
+      gateApp: shared.gateApp,
+      storeApp: shared.storeApp,
+      work: shared.work,
+      cur,
+      old,
+      log: shared.log,
+      ocr: shared.ocr,
+      misses: shared.misses,
+      shared,
+    };
+    const out = fn(kmpCtx);
+    shared.ui.steps = Math.max(shared.ui.steps, 1);
+    return out;
+  },
+});
+export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(Object.entries(RAW_CHECKS).map(([name, fn]) => [name, adapt(fn)]));

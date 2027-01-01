@@ -5,8 +5,18 @@ name: iOS store build
 # (scripts/store/asc-build-check.mjs). It never creates a store version or sends anything to App Review:
 # that is the owner's step. The .ipa is never kept as a run artifact (the repo is public), and the App Store
 # Connect key file is deleted in every case. Same shape as dream-wedding-builder's ios-store-build.yml (#301).
+# A store build first walks the app on an iPad Air 11-inch (App Review tests on one); no iPad pass, no upload.
+# Ordinary landings run the iPhone test only (device-gate.yml). By hand on any branch: -f ipad_only=true.
 on:
   workflow_dispatch:
+    inputs:
+      ipad_only:
+        description: Walk the iPad only, no store build (any branch)
+        type: boolean
+        default: false
+      mutate:
+        description: Break the app on purpose for the iPad walk (a mutations/ name, or all); never builds for the store
+        default: none
 
 permissions:
   contents: read
@@ -14,6 +24,7 @@ permissions:
 jobs:
   # First, on Linux, before a Mac, a signing key or an upload is asked for: has the iPhone test seen this app?
   tested:
+    if: inputs.ipad_only != true
     name: iPhone test covers this build
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -26,9 +37,33 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/store-gate.sh
-  build:
+  ipad:
     needs: tested
-    if: github.ref == 'refs/heads/main'
+    if: "!cancelled() && (inputs.ipad_only || (github.ref == 'refs/heads/main' && needs.tested.result == 'success'))"
+    permissions:
+      contents: read
+      actions: read
+    uses: seq23/device-gate/.github/workflows/gate.yml@768494875821eafe1cfd256dab17607672fbeaf0   # v1.7.0
+    with:
+      app-name: KeepMyProof
+      build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
+      gate-build-env: export EXPO_PUBLIC_KMP_GATE=1
+      verify-builds: |
+        for a in apps/*/KeepMyProof.app; do
+          n=$(grep -a -c 'kmp-gate' "$a/main.jsbundle" || true)
+          case "$a" in apps/app/*|apps/mut-*-store/*) [ "$n" = 0 ] || { echo "NAMED STOP [GATE_SEAM_IN_STORE_APP] $a"; exit 1; } ;;
+            *) [ "$n" -gt 0 ] || { echo "NAMED STOP [GATE_SEAM_MISSING] $a"; exit 1; } ;; esac
+          echo "$a: kmp-gate strings $n"
+        done
+      node-version: '24'
+      gate-dir: scripts/device-gate/ipad
+      device: iPad Air 11-inch
+      label: ipad
+      mutate: ${{ inputs.mutate || 'none' }}
+  build:
+    needs: [tested, ipad]
+    # The iPad walk must have passed on this commit.
+    if: github.ref == 'refs/heads/main' && !inputs.ipad_only && (inputs.mutate || 'none') == 'none'
     environment: reviewed-main
     runs-on: macos-26
     timeout-minutes: 120   # build ~25-45 min + upload + up to 40 min for Apple's processing

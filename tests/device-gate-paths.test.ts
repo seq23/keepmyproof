@@ -50,11 +50,23 @@ test('every file the app build reads is under the device gate\'s build-paths', (
 });
 
 
-test('the gate walks an iPad Air 11-inch as well as an iPhone, on one release of device-gate', () => {
-  const jobs = WF.slice(WF.indexOf('\njobs:\n')).split(/\n(?=  [a-z][\w-]*:\n)/).slice(1);
-  const ipad = jobs.filter(j => /^ +device: iPad Air 11-inch$/m.test(j));
-  assert.equal(ipad.length, 1, 'one job walks the iPad');
-  assert.match(ipad[0]!, /^ +label: ipad$/m, "the iPad's artifacts must not overwrite the iPhone's");
-  assert.equal(jobs.filter(j => !/^ +device:/m.test(j)).length, 1, 'one job still walks the iPhone');
-  assert.equal(new Set([...WF.matchAll(/gate\.yml@([0-9a-f]{40})/g)].map(m => m[1])).size, 1);
+test('a store build walks an iPad Air 11-inch first, on the inputs of the iPhone gate; a landing does not', () => {
+  const store = readFileSync(join(ROOT, '.github/workflows/ios-store-build.yml'), 'utf8');
+  const jobs = (wf: string) => Object.fromEntries(wf.slice(wf.indexOf('\njobs:\n') + 7).split(/\n(?=  [a-z][\w-]*:\n)/).map(j => [j.trim().split(':')[0]!, j]));
+  assert.doesNotMatch(WF, /^ +device:/m, 'a landing runs the iPhone gate only');
+  const { ipad, build } = jobs(store);
+  assert.match(ipad!, /^ +device: iPad Air 11-inch$/m);
+  assert.match(ipad!, /^ +label: ipad$/m);
+  assert.match(ipad!, /^ +gate-dir: scripts\/device-gate\/ipad$/m);
+  const pin = (s: string) => s.match(/gate\.yml@([0-9a-f]{40})/)![1];
+  assert.equal(pin(ipad!), pin(WF), 'one release of device-gate');
+  // the same app inputs word for word: the iPad job takes the app the iPhone gate already built
+  const inputs = WF.slice(WF.indexOf('      app-name:'), WF.indexOf('      mutate: '));
+  assert.match(inputs, /build-paths: .*[\s\S]*gate-build-env: [\s\S]*verify-builds: /);
+  assert.ok(ipad!.includes(inputs), 'the iPad job builds the app as the iPhone gate does');
+  // no status function in the store build's condition: a failed, skipped or cancelled walk stops it
+  assert.match(build!, /^ +needs: \[tested, ipad\]$/m);
+  const when = build!.match(/^ {4}if: (.+)$/m)![1]!;
+  assert.doesNotMatch(when, /always\(|cancelled\(|failure\(|success\(/);
+  assert.match(when, /!inputs\.ipad_only && \(inputs\.mutate \|\| 'none'\) == 'none'/);
 });
