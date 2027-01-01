@@ -25,3 +25,27 @@ export function priceHits(text) {
   const t = joinCjk(String(text));
   return PRICE.flatMap(re => { const m = t.match(re); return m ? [m[0]] : []; });
 }
+
+/**
+ * The price text on one app screen, from its saved element tree (frames in points), scaled to a picture `ih` pixels
+ * high. `cut` is where the picture may start so that text is left out: just over the next thing on screen, so the box
+ * the price sits in goes with it and no sliver of it shows. Null when the tree cannot be read.
+ */
+export function priceFrames(tree, ih) {
+  const roots = Array.isArray(tree) ? tree : [tree];
+  const points = roots[0]?.frame?.height;
+  if (!points) return null;
+  const px = ih / points, found = [], tops = [];
+  const walk = n => {
+    const f = n.frame, text = n.AXLabel || n.title || n.AXValue || '';
+    const leaf = f?.height > 0 && !(n.children ?? []).length;
+    if (leaf) tops.push(f.y * px);
+    if (leaf && f.y < points && priceHits(text).length) found.push({ top: f.y * px, bottom: (f.y + f.height) * px, px });
+    (n.children ?? []).forEach(walk);
+  };
+  roots.forEach(walk);
+  return found.map(p => {
+    const next = Math.min(...tops.filter(t => t >= p.bottom)), under = p.bottom + 6 * p.px;
+    return { ...p, cut: Number.isFinite(next) ? Math.max(next - 8 * p.px, under) : under };
+  });
+}

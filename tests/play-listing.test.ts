@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import config from '../app.config';
 import play from '../store/google-play.json';
 import { SHOTS, frame } from '../scripts/store/shot-copy.mjs';
-import { priceHits } from '../scripts/store/price-words.mjs';
+import { priceFrames, priceHits } from '../scripts/store/price-words.mjs';
 
 // Google Play readiness (19 Nov 2026): Android crops a plain square icon badly, so the app ships an
 // adaptive icon; the Play listing repeats the approved App Store listing and adds no new claim.
@@ -46,6 +46,18 @@ test('the price words catch each way a picture said it, and leave the product wo
     '一次付费，|不用订阅。', '备份永远 免 费。', '한 번 결제,|구독 없이.', '백업은 언제나 무 료입니다.']) assert.notDeepEqual(priceHits(s), [], s);
   for (const s of ['No account. No sign-up.', 'Pay stubs and leases', 'Plus is on · 25 items', '¥ 2025', '6 of 6 items ticked.',
     '2025 원본 사진', 'Sin cuenta. Sin registro.']) assert.deepEqual(priceHits(s), [], s);
+});
+
+// The home screen's paid-for box: its price word ends 13 points above the box's own edge.
+test('a picture is cut under the whole box the price sits in, not just under the words', () => {
+  const leaf = (y: number, height: number, AXLabel = '') => ({ frame: { y, height }, AXLabel });
+  const screen = (children: object[]) => [{ frame: { y: 0, height: 956 }, children }];
+  const [box] = priceFrames(screen([leaf(118, 89), leaf(172, 22, '평생 내 것이에요'), leaf(219, 22, '금고 검색')]), 956)!;
+  assert.equal(box.cut, 211);
+  assert.equal(priceFrames(screen([leaf(172, 22, 'Free')]), 956)![0].cut, 200);
+  assert.equal(priceFrames(screen([leaf(172, 22, 'Free'), leaf(195, 20, 'Next')]), 956)![0].cut, 200);
+  assert.deepEqual(priceFrames(screen([leaf(219, 22, 'Search')]), 956), []);
+  assert.equal(priceFrames([{ children: [] }], 956), null);
 });
 
 test('Spanish store and site text names the album as the Spanish app does', () => {
