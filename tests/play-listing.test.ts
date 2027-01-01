@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import config from '../app.config';
 import play from '../store/google-play.json';
 import { SHOTS, frame } from '../scripts/store/shot-copy.mjs';
+import { priceHits } from '../scripts/store/price-words.mjs';
 
 // Google Play readiness (19 Nov 2026): Android crops a plain square icon badly, so the app ships an
 // adaptive icon; the Play listing repeats the approved App Store listing and adds no new claim.
@@ -31,11 +32,20 @@ test('Play frames differ only where Android differs; the App Store frames are un
   assert.deepEqual(SHOTS.map(s => frame(s, 'en', false).drop).filter(Boolean), []);
 });
 
-// Apple guideline 2.3.7: screenshots state no price. The description does, and each store shows its own.
-test('no picture states a price, in any language', () => {
+// Apple guideline 2.3.7: screenshots state no price and no "free". The description does, and each store shows its own.
+// The same words are looked for in the finished pictures by OCR (scripts/store/check-pictures.mjs, check.yml).
+test('no picture caption states a price or says anything is free, in any language', () => {
   const said = JSON.stringify(SHOTS);
   assert.ok(said.length > 3000, `only ${said.length} characters of picture copy read`);
-  assert.deepEqual(said.match(/[$€£¥₩]\s?\d[\d.,]*/g), null);
+  assert.deepEqual(priceHits(said), []);
+});
+
+test('the price words catch each way a picture said it, and leave the product words alone', () => {
+  for (const s of ['Pay once. No subscription.', 'Free for your first 25 items', 'Plus is US$39.99', '6 of 6 items ticked, free.',
+    'Backup is free, always.', '$39.99', '39,99 €', 'Paga una vez. Sin suscripción.', 'La copia de seguridad es gratis.',
+    '一次付费，|不用订阅。', '备份永远 免 费。', '한 번 결제,|구독 없이.', '백업은 언제나 무 료입니다.']) assert.notDeepEqual(priceHits(s), [], s);
+  for (const s of ['No account. No sign-up.', 'Pay stubs and leases', 'Plus is on · 25 items', '¥ 2025', '6 of 6 items ticked.',
+    '2025 원본 사진', 'Sin cuenta. Sin registro.']) assert.deepEqual(priceHits(s), [], s);
 });
 
 test('Spanish store and site text names the album as the Spanish app does', () => {

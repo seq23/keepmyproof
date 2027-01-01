@@ -9,6 +9,19 @@ concurrency:
   group: check-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Apple 2.3.7 (1 Jan 2027): every committed store picture is read with OCR; a price or "free" anywhere in one,
+  # our caption or the app's own text inside the screen, is red. Anything it cannot read is red too.
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-spa tesseract-ocr-chi-sim tesseract-ocr-kor > /dev/null
+      - run: node scripts/store/check-pictures.mjs
+
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 10
