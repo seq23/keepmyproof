@@ -30,17 +30,31 @@ Shots 1–3 sell on their own: a full vault, the photo vault, the folders. No em
 | 7 | One dated PDF, ready to share. | Choose what goes in. Send it to whoever needs it. | Folder PDF |
 | 8 | Your passcode locks it. Face ID is optional. | A 6-digit passcode only you know. | Lock screen (App Store only) |
 | 9 | Back up with 12 words. | The same recovery-phrase standard crypto wallets use. Encrypted, to your own drive. (BIP39, src/core/crypto.ts) | Backup |
-| 10 | Pay once. No subscription. | Free for your first 25 items · Plus is US$39.99, once · No account · No ads, no analytics · Works offline · 4 languages | Settings |
+| 10 | No account. No sign-up. | Your own passcode locks it · Backup goes to your own drive · Works offline · No ads, no analytics · One dated PDF when you need it · English · Español · 中文 · 한국어 | Settings |
 
 Claims checked against `store/en.md` and the risk brain: no competitor named, no "best", "most secure", "bank-level" or
-"military-grade", no legal outcome; the price says US$ because other storefronts set their own.
+"military-grade", no legal outcome.
+
+## No price and no "free" in a picture (Apple 2.3.7, refused 1 January 2027)
+
+Apple refused 1.0.1: "The screenshots mention the price of the app or its service. Mentions of free or discounted
+services also count as price references." That covers our captions **and the app's own words inside the screen**, in
+every language. The price stays in the description and in the app.
+
+- Words: `scripts/store/price-words.mjs` (four languages). `tests/play-listing.test.ts` runs them over the captions.
+- Pictures: `scripts/store/check-pictures.mjs` reads every file in `store/app-store/` and `store/play/` with OCR; the
+  `pictures` job in `check.yml` runs it on every pull request. A picture it cannot read, a missing picture or a new
+  language folder is red, not a pass.
+- The screenshot vault owns Plus, and a Plus phone reads the PDF and backup screens without the free-plan sentences
+  (`pdfIntroPlus`, `restoreSafetyPlus`), so the pictures show real screens.
 
 ### What the category does (free sources, 29 Nov 2026)
 
 The leading photo-vault listings sell on a lock screen, an album grid and "military-grade encryption", and charge by
 subscription (one leading vault's App Store page lists $9.99 a month and $23.99 a year, with a private cloud and an
 account to sync). Our open lane, said without naming anyone: **one price once, no account, nothing leaves the phone,
-and folders and dates for life's paperwork that no photo vault has**. Shot 10 says that plainly.
+and folders and dates for life's paperwork that no photo vault has**. Shot 10 says the parts a picture may say (no
+account, your own drive, works offline); the price itself is said in the description.
 
 ## How they are made
 
@@ -50,8 +64,8 @@ and folders and dates for life's paperwork that no photo vault has**. Shot 10 sa
    the gate build of the commit, fills it with the invented vault (`scripts/store/demo-vault.ts`, Plus shown as owned
    through the gate seam: `src/gate.ts` `plus`) and walks the screens in each language (`scripts/store/shots.ts`) on an
    iPhone Pro Max and an iPad Pro 13" Simulator. Artifacts: `store-shots-iphone`, `store-shots-ipad`.
-3. `node scripts/store/compose-shots.mjs <artifacts dir> <CJK font dir> --pick <screen>=<variant>` (Mac, light): headline
-   + screen in the KeepMyProof look, written to `store/`.
+3. The same run's `compose` job runs `scripts/store/compose-shots.mjs`: headline + screen in the KeepMyProof look.
+   Artifact `store-shots-composed` holds the finished `store/app-store/` and `store/play/` picture folders; commit them.
 
 The store build never carries any of this: the gate seam is folded out of every store bundle (`scripts/bundle-scan.ts`,
 `tests/store-build.test.ts`), and the release gate refuses a store build with `EXPO_PUBLIC_KMP_GATE` set.

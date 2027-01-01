@@ -137,6 +137,10 @@ const checks={
     for (const w of warnings) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : '  WARN '}RIVAL_PRICE_AGE ${w}`);
     if (errors.length) throw Error(`RIVAL_PRICE_STALE ${errors.length}:\n${errors.join('\n')}`);
   },
+  'store-pictures':()=>{
+    // Apple 2.3.7: no store picture states a price or says "free" (scripts/store/check-pictures.mjs).
+    execFileSync(process.execPath,['scripts/store/check-pictures.mjs'],{stdio:'inherit'});
+  },
   'preview-screens':()=>{
     // Every app screen has a screenshot step in the simulator preview (docs/preview.md), or a stated reason.
     const problems=drift(readFileSync(APP,'utf8'),readFileSync(FLOW,'utf8'));
@@ -147,7 +151,15 @@ const seen=new Set();
 // A row with "blocking": false is a warning: skipped by the gate, run alone with VALIDATE_WARN=1
 // (CI's own "warn:" step, continue-on-error).
 const warnOnly=process.env.VALIDATE_WARN==='1';
+// A row with "job" needs tools only that CI job installs. It runs there (VALIDATE_JOB=<job>); every other run says so
+// and stops if the workflow no longer calls it.
+const job=process.env.VALIDATE_JOB;
+const workflow=readFileSync('.github/workflows/check.yml','utf8');
+for(const row of registry)if(row.job){
+  if(!workflow.includes(`VALIDATE_JOB=${row.job} node scripts/validate.mjs`))throw Error(`VALIDATOR_NOT_IN_CI ${row.name}`);
+  if(row.job!==job)console.log(`ELSEWHERE ${row.name}: runs in the CI job "${row.job}"`);
+}
 let ran=0;
-for(const row of registry){if(seen.has(row.name)||!checks[row.name])throw Error('UNKNOWN_VALIDATOR');seen.add(row.name);if((row.blocking===false)!==warnOnly)continue;await checks[row.name]();ran++;console.log(`PASS ${row.name}`);}
+for(const row of registry){if(seen.has(row.name)||!checks[row.name])throw Error('UNKNOWN_VALIDATOR');seen.add(row.name);if((row.blocking===false)!==warnOnly||row.job!==job)continue;await checks[row.name]();ran++;console.log(`PASS ${row.name}`);}
 if(!ran)throw Error('NO_VALIDATOR_RAN');
 if(Object.keys(checks).some(name=>!seen.has(name)))throw Error('UNREGISTERED_VALIDATOR');

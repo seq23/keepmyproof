@@ -128,8 +128,11 @@ test('finding 13: the item page makes a PDF of that item, and the PDF header cou
   const detail = screenOf('detail');
   assert.match(detail, /btn\('itemPdf', \(\) => \{[^}]*setSelected\(\[item\.id\]\)/);
   assert.doesNotMatch(detail, /'folderPdf'/);
-  assert.match(app, /t\('pdfIntro',\{n:selected\.filter\(/);
+  assert.match(app, /t\(ent\.plus \? 'pdfIntroPlus' : 'pdfIntro',\{n:selected\.filter\(/);
   assert.match(copy('en')('pdfIntro', { n: 1, total: 3 }), /1 of 3/);
+  assert.match(copy('en')('pdfIntroPlus', { n: 1, total: 3 }), /1 of 3/);
+  // The Plus line is the one the store pictures show: no price word in any language (Apple 2.3.7).
+  for (const l of LANGS) assert.doesNotMatch(copy(l)('pdfIntroPlus', { n: 1, total: 3 }), /free|gratis|免费|무료/i, l);
 });
 
 test('finding 14: only the legal folders mention a lawyer, and no Back button wraps', () => {

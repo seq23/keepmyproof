@@ -1,8 +1,8 @@
 # STORE SCREENSHOTS (docs/store-screenshots.md): the real app on iOS Simulators on free GitHub macOS runners, never on the
 # Mac. Builds this commit's gate build (EXPO_PUBLIC_KMP_GATE=1, the device gate's seam: src/gate.ts; never a store build),
 # puts the invented store-screenshot vault in it (scripts/store/demo-vault.ts) and walks the screens in every listed
-# language (scripts/store/shots.ts) on a 6.9" iPhone and a 13" iPad. The raw Simulator screens are the artifact; the
-# words around them are added by scripts/store/compose-shots.mjs and the finished set is committed to store/.
+# language (scripts/store/shots.ts) on a 6.9" iPhone and a 13" iPad. The raw Simulator screens and the finished set are
+# artifacts (words added by scripts/store/compose-shots.mjs in the compose job); the finished set is committed to store/.
 # Runs by hand, or on a push to a store-shots/* branch. Never uploads anything to App Store Connect or Google Play.
 name: Store screenshots (Simulator)
 on:
@@ -131,4 +131,37 @@ jobs:
         with:
           name: store-shots-${{ matrix.device }}
           path: shots/
+          retention-days: 14
+
+  # Headline + screen for every language and device (scripts/store/compose-shots.mjs), so nothing is downloaded to or
+  # drawn on the Mac. Artifact store-shots-composed holds the finished store/ picture folders, ready to commit.
+  compose:
+    needs: walk
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: store-shots-{iphone,ipad}
+          path: raw
+          merge-multiple: true
+      - name: CJK fonts (notofonts/noto-cjk, OFL, pinned release tags)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fonts" && cd "$RUNNER_TEMP/fonts"
+          for f in Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf Serif2.003/Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf \
+                   Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf Sans2.004/Sans/SubsetOTF/KR/NotoSansKR-Regular.otf; do
+            curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 -O "https://github.com/notofonts/noto-cjk/raw/$f"
+          done
+      - name: Compose
+        run: node scripts/store/compose-shots.mjs raw "$RUNNER_TEMP/fonts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots-composed
+          path: |
+            store/app-store/*/*.png
+            store/play/*/phone-*.png
           retention-days: 14
