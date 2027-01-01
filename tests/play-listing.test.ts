@@ -66,6 +66,13 @@ test('money and its number count on one line only; a two-word price phrase count
     assert.notDeepEqual(pictureHits(rows(top, under)).hits, [], `${top} ${under}`);
 });
 
+test('a won sign the reader took for W or a backslash is money before a number in thousands', () => {
+  const tsv = (text: string, conf: number) => ['5', '1', '1', '1', '1', 1, 0, 0, 9, 9, conf, text].join('\t');
+  for (const word of ['W55,000', '\\55,000']) assert.notDeepEqual(pictureHits(tsv(word, 90)).hits, [], word);
+  for (const word of ['W3', 'SW1,000', 'W2024']) assert.deepEqual(pictureHits(tsv(word, 90)).hits, [], word);
+  assert.deepEqual(pictureHits(tsv('W55,000', 0)).hits, []);
+});
+
 test('a picture is cut under the whole box the price sits in, not just under the words', () => {
   const leaf = (y: number, height: number, AXLabel = '') => ({ frame: { y, height }, AXLabel });
   const screen = (children: object[]) => [{ frame: { y: 0, height: 956 }, children }];

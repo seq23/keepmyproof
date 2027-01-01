@@ -9,6 +9,8 @@ const PRICE = [
   // Money next to a number, on one line: a date ending one line and 원 starting the next is not a price.
   // "¥ " with a space is how OCR reads a check mark, so ¥ must touch its number.
   /[$€£₩₹][^\S\n]?\d/, /\d[^\S\n]?[$€£₩₹]/, /¥\d/, /\d[^\S\n]?(?:美元|元|달러|원(?!본))/, /US\$/, /\bUSD\b/,
+  // A small ₩ is read as W or \; only a number written in thousands counts after it (W55,000).
+  /(?<![A-Za-z])[W\\][^\S\n]?\d{1,3},\d{3}/,
   // English
   /\bfree\b/i, /\bpric(?:e|es|ed|ing)\b/i, /\bdiscount(?:s|ed)?\b/i, /\bsubscriptions?\b/i,
   /\bpay(?:s|ing)?\s+once\b/i, /\bone[-\s]time\s+(?:payment|purchase|fee)\b/i, /\blifetime\b/i,
@@ -67,6 +69,6 @@ export function pictureHits(tsv) {
   }
   const join = keep => [...lines.values()].map(w => w.filter(keep).map(x => x.text).join(' ')).join('\n');
   const text = join(() => true);
-  const hits = [...priceHits(text).filter(h => !/[$€£₩₹¥]/.test(h)), ...priceHits(join(w => w.conf >= SURE))];
+  const hits = [...priceHits(text).filter(h => !/[$€£₩₹¥]|^[W\\]\s?\d/.test(h)), ...priceHits(join(w => w.conf >= SURE))];
   return { text, hits: [...new Set(hits)] };
 }
