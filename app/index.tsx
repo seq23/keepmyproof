@@ -617,7 +617,7 @@ export default function App() {
     {btn('edit', () => startEdit(item))}{btn('itemPdf', () => {setSelection(false);setCover('');setSelected([item.id]);setWithHistory(false);navigate('pdf');})}
     {item.bytes && btn('saveOriginals', doRun(async () => share(() => files.shareOriginals([item]))))}
     {confirm === 'remove' ? <Card><P>{t('confirmRemove')}</P>{btn('yesRemove', doRun(async () => { await vault.remove(item.id,true); if(vaultRef.current === vault)navigate('folder'); }))}{btn('keep', () => setConfirm(null),true)}</Card> : btn('remove', () => setConfirm('remove'),true)}</>;
-  else if (screen === 'pdf') body = <><P heading>{t('pdfTitle',{folder:title})}</P><P>{t('pdfIntro',{n:selected.filter(id => folderItems.some(i => i.id === id)).length,total:folderItems.length})}</P>
+  else if (screen === 'pdf') body = <><P heading>{t('pdfTitle',{folder:title})}</P><P>{t(ent.plus ? 'pdfIntroPlus' : 'pdfIntro',{n:selected.filter(id => folderItems.some(i => i.id === id)).length,total:folderItems.length})}</P>
     {/* Anyone can leave items out; earlier versions stay out unless switched on (finding 6). */}
     <P muted>{t('pdfPick')}</P>
     <Card>{folderItems.map(i => <Pressable key={i.id} accessibilityRole="checkbox" accessibilityState={{ checked:selected.includes(i.id) }} accessibilityLabel={i.title}
@@ -647,7 +647,7 @@ export default function App() {
     }), false, nudge === 'check')}
     {checkData !== null && <Card tone="gold" id="kmp-backup-chosen"><P>{t('backupChosen')}</P></Card>}
     <Card><P>{t('recovery')}</P><P muted>{t('confirmed')}</P>{btn('renewWords', () => { setCurrentCode(''); navigate('renew'); })}</Card><P heading>{t('newPhone')}</P><P>{t('restoreHint')}</P><P muted>{t('loss')}</P>
-    {btn('restore', () => {setRestoreData(null);setWordInput('');navigate('restore');})}<P muted>{t('restoreSafety')}</P></>;
+    {btn('restore', () => {setRestoreData(null);setWordInput('');navigate('restore');})}<P muted>{t(ent.plus ? 'restoreSafetyPlus' : 'restoreSafety')}</P></>;
   else if (screen === 'settings') body = <><P heading>{t('settings')}</P><P muted>{t('noAnalytics')}</P>
     <Card><P>{t('language')}</P>{LANGS.map(l => <Button quiet key={l} checked={lang === l} title={`${lang === l ? '✓':'○'} ${LANG_NAME[l]}`} onPress={() => chooseLang(l)} />)}</Card>
     <P section>{t('vaultSection')}</P>

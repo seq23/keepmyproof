@@ -8,6 +8,7 @@ Hello,
 
 Thank you for the review. Version 1.0.3 has these changes:
 
+- Guideline 2.3.7: we replaced the screenshots in every language and for both iPhone and iPad. None of them states a price or mentions anything free or discounted.
 - Screenshots and screen recording are no longer blocked anywhere in the app.
 - There is no separate review build any more. The build you review is the build every customer gets.
 - The iOS app has no review-only path: no review code, no sample vault, no build switch and no hidden setting.
