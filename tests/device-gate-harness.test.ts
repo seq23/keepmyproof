@@ -4,7 +4,11 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
-import { fileLabel, parseBoxes, parseCount, pickerOpen, ratingSheet } from '../scripts/device-gate/checks';
+import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileLabel, parseBoxes, parseCount, pickerOpen, ratingSheet, screenWords } from '../scripts/device-gate/checks';
+import { Sim } from '../scripts/device-gate/sim';
 import { ocrLines } from '@seq23/device-gate';
 import { attempt, caught, decide, type Attempt } from '@seq23/device-gate';
 import { copy } from '../src/strings';
@@ -200,4 +204,28 @@ test('iOS\'s rating sheet is found by its title and its Not Now, and its Not Now
   assert.equal(ratingSheet(ocrLines('0.4 0.9 0.2 0.02\tNot now\n0.4 0.95 0.2 0.02\tNot Now', 402, 874)), undefined);
   // The folder with the sheet gone: nothing to close.
   assert.equal(ratingSheet(ocrLines(RATING_OCR.split('\n').filter(l => !/Enjoying|Tap a star|Not Now/.test(l)).join('\n'), 402, 874)), undefined);
+});
+
+test('on an iPad the picker is seen and a tap lands at its own 2 pixels to the point', () => {
+  // The picker's sidebar as OCR read it on an iPad Air 11-inch (run 53154007658, picker-1-0.txt).
+  assert.equal(pickerOpen([{ text: 'On My iPad' }]), true);
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-scale-'));
+  const ocr = join(dir, 'ocr');
+  writeFileSync(ocr, "#!/bin/sh\nprintf '0.4000 0.5000 0.2000 0.0000\\tCancel\\n'\n"); chmodSync(ocr, 0o755);
+  const png = Buffer.alloc(24); png.writeUInt32BE(1640, 16); png.writeUInt32BE(2360, 20);
+  const sim = { screenshot: (f: string) => writeFileSync(f, png), screenScale: () => 2 };
+  assert.deepEqual(screenWords({ work: dir, ocr, sim } as never, 'shot'), [{ text: 'Cancel', x: 410, y: 590 }]);
+});
+
+test('an iPad\'s Touch ID gets a finger, and an unread screen scale is never a guess', () => {
+  const calls: string[] = [];
+  const sim = new Sim('udid');
+  let scale = '2.000000\n';
+  sim.simctl = (args: string[]) => { calls.push(args.join(' ')); return { status: 0, out: scale, err: '' }; };
+  sim.face(true);
+  assert.ok(calls.includes('spawn udid notifyutil -p com.apple.BiometricKit_Sim.fingerTouch.match'), calls.join('\n'));
+  assert.ok(calls.includes('spawn udid notifyutil -p com.apple.BiometricKit_Sim.pearl.match'), calls.join('\n'));
+  assert.equal(sim.screenScale(), 2);
+  scale = '\n';
+  assert.throws(() => sim.screenScale(), /no screen scale/);
 });

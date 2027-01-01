@@ -72,7 +72,17 @@ export class Sim {
     this.simctl(['spawn', this.udid, 'notifyutil', '-s', 'com.apple.BiometricKit.enrollmentChanged', on ? '1' : '0']);
     this.simctl(['spawn', this.udid, 'notifyutil', '-p', 'com.apple.BiometricKit.enrollmentChanged']);
   }
-  face(match: boolean) { this.simctl(['spawn', this.udid, 'notifyutil', '-p', `com.apple.BiometricKit_Sim.pearl.${match ? 'match' : 'nomatch'}`]); }
+  /** A face or a finger at the sensor: an iPhone has Face ID (pearl), an iPad Air has Touch ID (fingerTouch). */
+  face(match: boolean) {
+    for (const s of ['pearl', 'fingerTouch']) this.simctl(['spawn', this.udid, 'notifyutil', '-p', `com.apple.BiometricKit_Sim.${s}.${match ? 'match' : 'nomatch'}`]);
+  }
+  /** Pixels to the point on this Simulator, from the Simulator itself; unread is a test error, never a guess. */
+  screenScale(): number {
+    const out = this.simctl(['getenv', this.udid, 'SIMULATOR_MAINSCREEN_SCALE']).out.trim();
+    const n = Number(out);
+    if (!(n >= 1)) throw new TestError(`no screen scale from the Simulator: "${out}"`);
+    return n;
+  }
   openOther(bundle = 'com.apple.Preferences') { this.simctl(['launch', this.udid, bundle]); }
   screenshot(file: string) { this.simctl(['io', this.udid, 'screenshot', file], false); }
   /** Screen video of one check attempt; stop() finishes the file. */

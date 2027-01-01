@@ -436,6 +436,8 @@ function filesDir(c: Ctx): string {
   const d = join(g.replace(/^\S+\s+/, '').trim(), 'File Provider Storage'); mkdirSync(d, { recursive: true }); return d;
 }
 const tapEl = (c: Ctx, e: El, name: string) => { const p = center(e.box); c.ui.tapPoint(p.x, p.y, name); };
+/** The picker's own-storage row: "On My iPhone", or "On My iPad" (run 53154007658, picker-1-0.txt). */
+const ON_DEVICE = /^on my (iphone|ipad)$/i;
 const named = (els: El[], words: string[]) => els.find(e => words.includes(e.text) && e.enabled);
 /** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close,
  *  then see in the app's own tree that the app holds the file (`has`). A picker that ignores the tap is closed with its
@@ -453,7 +455,7 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
       wait(1500);
       const words = screenWords(c, `picker-${k}-${s}`);
       const f = fileLabel(words, file);
-      const mine = words.find(w => /^on my iphone$/i.test(w.text));
+      const mine = words.find(w => ON_DEVICE.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
       // iOS 26's grid selects a file by its thumbnail, which sits above the name OCR reads (gate run 46200479133:
       // nine taps on the name, none taken). Tap the thumbnail first; the name is tried once more below.
@@ -473,7 +475,8 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
       const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
-    const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^cancel$/i.test(w.text));
+    // An iPad's picker has no Cancel: its sidebar closes with an X.
+    const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^(cancel|x)$/i.test(w.text));
     if (cancel) c.ui.touchPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.touchPoint(308, 110, 'picker-close');
     wait(2000);
   }
@@ -484,7 +487,7 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
  *  picker-1-closed-0.txt: "gate-smoke-paper.pdf" on the Add screen after the first tap was taken), which read as
  *  "picker still open" and failed a pick that had worked. */
 export function pickerOpen(words: { text: string }[]): boolean {
-  return words.some(w => /^(browse|recents|shared|on my iphone)$/i.test(w.text));
+  return words.some(w => ON_DEVICE.test(w.text) || /^(browse|recents|shared)$/i.test(w.text));
 }
 /** A file's label in the picker, read with OCR. The icon grid wraps a long name under its icon (gate run 46191723448:
  *  "gate-smoke-" on one line and "paper" on the next), so a line is joined with the one straight below it before the
@@ -507,7 +510,9 @@ export function screenWords(c: Ctx, name: string): { text: string; x: number; y:
   const r = run(c.ocr, ['--boxes', png], { timeout: 60_000 });
   writeFileSync(join(c.work, `${name}.txt`), r.out);
   const px = pngSize(png);
-  return parseBoxes(r.out, px.w / 3, px.h / 3);
+  // An iPhone draws 3 pixels to the point, an iPad 2: a fixed 3 put every iPad tap at two thirds of the way.
+  const scale = c.sim.screenScale();
+  return parseBoxes(r.out, px.w / scale, px.h / scale);
 }
 /** OCR's "x y w h<TAB>text" lines (fractions from the top-left) to centres in points on a w × h screen. */
 export function parseBoxes(out: string, w: number, h: number): { text: string; x: number; y: number }[] {
