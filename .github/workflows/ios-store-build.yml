@@ -43,22 +43,8 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: seq23/device-gate/.github/workflows/gate.yml@768494875821eafe1cfd256dab17607672fbeaf0   # v1.7.0
+    uses: ./.github/workflows/ipad-walk.yml
     with:
-      app-name: KeepMyProof
-      build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
-      gate-build-env: export EXPO_PUBLIC_KMP_GATE=1
-      verify-builds: |
-        for a in apps/*/KeepMyProof.app; do
-          n=$(grep -a -c 'kmp-gate' "$a/main.jsbundle" || true)
-          case "$a" in apps/app/*|apps/mut-*-store/*) [ "$n" = 0 ] || { echo "NAMED STOP [GATE_SEAM_IN_STORE_APP] $a"; exit 1; } ;;
-            *) [ "$n" -gt 0 ] || { echo "NAMED STOP [GATE_SEAM_MISSING] $a"; exit 1; } ;; esac
-          echo "$a: kmp-gate strings $n"
-        done
-      node-version: '24'
-      gate-dir: scripts/device-gate/ipad
-      device: iPad Air 11-inch
-      label: ipad
       mutate: ${{ inputs.mutate || 'none' }}
   build:
     needs: [tested, ipad]
