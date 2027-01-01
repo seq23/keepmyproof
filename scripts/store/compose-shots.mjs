@@ -84,16 +84,18 @@ function render(kind, lang, s, play, dest) {
 <div style="width:${Math.round(k.head * 0.62)}px;height:${Math.round(k.head * 0.62)}px">${SEAL}</div><div style="width:${Math.round(k.head * 0.9)}px;height:${Math.max(6, Math.round(k.head / 14))}px;background:#0B6E4F;border-radius:6px"></div></div>
 <div style="${headLine}">${head}</div>${sub ? `<div style="${subLine}">${sub}</div>` : ''}${bullets}</div>
 <div id="card"><img src="file://${src}"></div>
-<script>const c=document.getElementById('copy'),card=document.getElementById('card'),img=card.querySelector('img');let top=c.offsetTop+c.offsetHeight+${k.gap + f.drop / 2};
+<script>const c=document.getElementById('copy'),card=document.getElementById('card'),img=card.querySelector('img');let y=c.offsetTop+c.offsetHeight+${k.gap + f.drop / 2};
 const lowest=${lowest};
-if(lowest!==null){const rows=lowest-${cut * ih},room=${k.h}-top;
+if(lowest!==null){const rows=lowest-${cut * ih},room=${k.h}-y;
 // An iPad screen is a narrow column between wide margins: enlarge it (sides cropped) until the line is past the edge.
 const zoom=Math.min(${k.zoom},Math.max(1,room/(rows*${scale})));
 img.style.width=(zoom*100)+'%';img.style.marginLeft=-((zoom-1)*${card}/2)+'px';img.style.marginTop=-Math.round(${cut * ih * scale}*zoom)+'px';
 // What enlarging cannot do, moving the card lower does.
-top+=Math.max(0,room-rows*${scale}*zoom);}
-card.style.top=top+'px'</script>`);
-  execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--window-size=${k.w},${k.h}`, `--screenshot=${out}`, `file://${html}`], { stdio: 'ignore' });
+y+=Math.max(0,room-rows*${scale}*zoom);}
+card.style.top=y+'px'</script>`);
+  const dom = execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--window-size=${k.w},${k.h}`, `--screenshot=${out}`, '--dump-dom', `file://${html}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  // A page script that does not run leaves the screen card over the headline, and the picture still renders.
+  if (!/<div id="card" style="top: [\d.]+px/.test(dom)) throw Error(`NAMED STOP [SHOT_LAYOUT_NOT_RUN] ${dest}: the card was never placed under the headline`);
   // The stores refuse an alpha channel: a JPEG round trip through sips drops it, then PNG again.
   const jpg = join(tmp, 'flat.jpg');
   execFileSync('sips', ['-s', 'format', 'jpeg', '-s', 'formatOptions', '95', out, '--out', jpg], { stdio: 'ignore' });

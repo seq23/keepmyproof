@@ -1,0 +1,40 @@
+# Render-only branch, never merged: words the raw Simulator screens of run 53149610515 again (no capture walk).
+name: Store screenshots (compose only)
+on:
+  push:
+    branches: ['store-compose/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  compose:
+    runs-on: macos-26
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: store-shots-{iphone,ipad}
+          path: raw
+          merge-multiple: true
+          run-id: 53149610515
+          github-token: ${{ github.token }}
+      - name: CJK fonts (notofonts/noto-cjk, OFL, pinned release tags)
+        run: |
+          mkdir -p "$RUNNER_TEMP/fonts" && cd "$RUNNER_TEMP/fonts"
+          for f in Serif2.003/Serif/SubsetOTF/SC/NotoSerifSC-Bold.otf Serif2.003/Serif/SubsetOTF/KR/NotoSerifKR-Bold.otf \
+                   Sans2.004/Sans/SubsetOTF/SC/NotoSansSC-Regular.otf Sans2.004/Sans/SubsetOTF/KR/NotoSansKR-Regular.otf; do
+            curl -fsSL --retry 4 --retry-all-errors --retry-delay 5 -O "https://github.com/notofonts/noto-cjk/raw/$f"
+          done
+      - name: Compose
+        run: node scripts/store/compose-shots.mjs raw "$RUNNER_TEMP/fonts"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: store-shots-composed
+          path: |
+            store/app-store/*/*.png
+            store/play/*/phone-*.png
+          retention-days: 14
