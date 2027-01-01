@@ -603,7 +603,7 @@ function ensureCurFixture(work: string): Fixture {
   return { dir, m: JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest };
 }
 
-/** Shared-harness adapter: wraps each KeepMyProof check for @seq23/device-gate v1.1.0. */
+/** Shared-harness adapter: wraps each KeepMyProof check for @seq23/device-gate v1.6.0. */
 export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(
   Object.entries(RAW_CHECKS).map(([name, fn]) => [
     name,

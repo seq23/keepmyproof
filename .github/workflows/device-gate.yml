@@ -1,6 +1,6 @@
 # THE DEVICE GATE (docs/device-gate.md, scripts/device-gate/checks.ts): the 11 Simulator release checks of
 # scripts/release-gate.mjs SIMULATOR_CHECKS plus the store-build smoke check, walked on free GitHub macOS runners
-# via seq23/device-gate v1.1.0. Two Release builds of this commit, no store key:
+# via seq23/device-gate v1.6.0, once on an iPhone and once on an iPad. Two Release builds of this commit, no store key:
 #   store (c.storeApp): clean env (no EXPO_PUBLIC_KMP_ switch); proven by store-build-smoke.
 #   gate  (c.gateApp):  EXPO_PUBLIC_KMP_GATE=1 (src/gate.ts seam), used by the 11 checks.
 name: Device gate (Simulator)
@@ -58,7 +58,7 @@ concurrency:
 jobs:
   gate:
     if: github.event_name != 'pull_request'   # see `on:`: a push to a PR only cancels
-    uses: seq23/device-gate/.github/workflows/gate.yml@d659526f639c82400a25b4261d8f78e2b4891648   # v1.1.1
+    uses: seq23/device-gate/.github/workflows/gate.yml@eaa76fc83921bf2c50e2c735243e6a787cccae2d   # v1.6.0
     with:
       app-name: KeepMyProof
       build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
@@ -73,3 +73,25 @@ jobs:
       node-version: '24'
       mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
       group: ${{ github.event.inputs.group || 'all' }}
+  # The same gate on an iPad (App Review tests on one); its artifacts carry "ipad".
+  gate-ipad:
+    if: github.event_name != 'pull_request'   # see `on:`: a push to a PR only cancels
+    uses: seq23/device-gate/.github/workflows/gate.yml@eaa76fc83921bf2c50e2c735243e6a787cccae2d   # v1.6.0
+    with:
+      app-name: KeepMyProof
+      build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
+      gate-build-env: export EXPO_PUBLIC_KMP_GATE=1
+      verify-builds: |
+        for a in apps/*/KeepMyProof.app; do
+          n=$(grep -a -c 'kmp-gate' "$a/main.jsbundle" || true)
+          case "$a" in apps/app/*|apps/mut-*-store/*) [ "$n" = 0 ] || { echo "NAMED STOP [GATE_SEAM_IN_STORE_APP] $a"; exit 1; } ;;
+            *) [ "$n" -gt 0 ] || { echo "NAMED STOP [GATE_SEAM_MISSING] $a"; exit 1; } ;; esac
+          echo "$a: kmp-gate strings $n"
+        done
+      node-version: '24'
+      mutate: ${{ github.event.inputs.mutate || (startsWith(github.ref_name, 'device-gate/mutate') && 'all') || 'none' }}
+      group: ${{ github.event.inputs.group || 'all' }}
+      device: iPad Air 11-inch
+      label: ipad
+      # GitHub runs 5 macOS jobs at once for the whole account.
+      max-parallel: 2
