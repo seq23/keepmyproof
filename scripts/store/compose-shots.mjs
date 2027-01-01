@@ -83,7 +83,7 @@ function render(kind, lang, s, play, dest) {
 <div id="copy"><div style="display:flex;align-items:center;gap:${Math.round(k.head * 0.25)}px;margin-bottom:${Math.round(k.head * 0.42)}px">
 <div style="width:${Math.round(k.head * 0.62)}px;height:${Math.round(k.head * 0.62)}px">${SEAL}</div><div style="width:${Math.round(k.head * 0.9)}px;height:${Math.max(6, Math.round(k.head / 14))}px;background:#0B6E4F;border-radius:6px"></div></div>
 <div style="${headLine}">${head}</div>${sub ? `<div style="${subLine}">${sub}</div>` : ''}${bullets}</div>
-<div id="card"><img src="file://${src}"></div>
+<div id="card"><img decoding="sync" src="file://${src}"></div>
 <script>const c=document.getElementById('copy'),card=document.getElementById('card'),img=card.querySelector('img');let y=c.offsetTop+c.offsetHeight+${k.gap + f.drop / 2};
 const lowest=${lowest};
 if(lowest!==null){const rows=lowest-${cut * ih},room=${k.h}-y;
@@ -93,7 +93,7 @@ img.style.width=(zoom*100)+'%';img.style.marginLeft=-((zoom-1)*${card}/2)+'px';i
 // What enlarging cannot do, moving the card lower does.
 y+=Math.max(0,room-rows*${scale}*zoom);}
 card.style.top=y+'px'</script>`);
-  const dom = execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--window-size=${k.w},${k.h}`, `--screenshot=${out}`, '--dump-dom', `file://${html}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+  const dom = execFileSync(CHROME, ['--headless=new', '--disable-gpu', '--hide-scrollbars', '--run-all-compositor-stages-before-draw', '--disable-checker-imaging', '--force-device-scale-factor=1', '--virtual-time-budget=4000', `--window-size=${k.w},${k.h}`, `--screenshot=${out}`, '--dump-dom', `file://${html}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
   // A page script that does not run leaves the screen card over the headline, and the picture still renders.
   if (!/<div id="card" style="top: [\d.]+px/.test(dom)) throw Error(`NAMED STOP [SHOT_LAYOUT_NOT_RUN] ${dest}: the card was never placed under the headline`);
   // The stores refuse an alpha channel: a JPEG round trip through sips drops it, then PNG again.
