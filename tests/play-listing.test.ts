@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import config from '../app.config';
 import play from '../store/google-play.json';
 import { SHOTS, frame } from '../scripts/store/shot-copy.mjs';
-import { priceFrames, priceHits } from '../scripts/store/price-words.mjs';
+import { pictureHits, priceFrames, priceHits } from '../scripts/store/price-words.mjs';
 
 // Google Play readiness (19 Nov 2026): Android crops a plain square icon badly, so the app ships an
 // adaptive icon; the Play listing repeats the approved App Store listing and adds no new claim.
@@ -49,6 +49,14 @@ test('the price words catch each way a picture said it, and leave the product wo
 });
 
 // The home screen's paid-for box: its price word ends 13 points above the box's own edge.
+test('a money sign in a word the reader could not read is not a price; a clear one, or any "free", is', () => {
+  const tsv = (...words: [string, number][]) => words.map(([t, conf], i) => ['5', '1', '1', '1', '1', i + 1, 0, 0, 9, 9, conf, t].join('\t')).join('\n');
+  assert.deepEqual(pictureHits(tsv(['English', 93], ['$3', 0], ['st=0}', 1])).hits, []);
+  assert.deepEqual(pictureHits(tsv(['$3', 0], ['then', 90], ['$39.99', 91])).hits, ['$3']);
+  assert.deepEqual(pictureHits(tsv(['Just', 91], ['$39.99', 88])).hits, ['$3']);
+  assert.deepEqual(pictureHits(tsv(['gratis', 5])).hits, ['gratis']);
+});
+
 test('a picture is cut under the whole box the price sits in, not just under the words', () => {
   const leaf = (y: number, height: number, AXLabel = '') => ({ frame: { y, height }, AXLabel });
   const screen = (children: object[]) => [{ frame: { y: 0, height: 956 }, children }];

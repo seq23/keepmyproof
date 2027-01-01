@@ -10,7 +10,7 @@ import { availableParallelism } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
-import { priceHits } from './price-words.mjs';
+import { pictureHits } from './price-words.mjs';
 
 const run = promisify(execFile);
 const ROOT = resolve(process.argv[2] ?? join(dirname(fileURLToPath(import.meta.url)), '../../store'));
@@ -49,14 +49,14 @@ for (const [store, names] of SETS) {
 
 // Two layouts: the page as a whole (3) and scattered text (11), so small words inside the app screen are read too.
 async function read({ lang, file, label }) {
-  const texts = [];
+  const reads = [];
   for (const psm of ['3', '11']) {
-    try { texts.push((await run('tesseract', [file, '-', '-l', LANGS[lang].ocr, '--psm', psm], { maxBuffer: 16e6, env: { ...process.env, OMP_THREAD_LIMIT: '1' } })).stdout); }
+    try { reads.push(pictureHits((await run('tesseract', [file, '-', '-l', LANGS[lang].ocr, '--psm', psm, 'tsv'], { maxBuffer: 16e6, env: { ...process.env, OMP_THREAD_LIMIT: '1' } })).stdout)); }
     catch (e) { stop('PICTURE_UNREAD', `${label}: tesseract failed: ${String(e.stderr || e.message).trim().slice(0, 200)}`); }
   }
-  const text = texts.join('\n'), letters = (texts[0].match(LANGS[lang].script) ?? []).length;
+  const letters = (reads[0].text.match(LANGS[lang].script) ?? []).length;
   if (letters < MIN_LETTERS) return { label, unread: letters };
-  return { label, hits: [...new Set(priceHits(text))] };
+  return { label, hits: [...new Set(reads.flatMap(r => r.hits))] };
 }
 
 const results = [];

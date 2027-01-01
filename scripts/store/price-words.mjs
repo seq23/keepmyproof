@@ -49,3 +49,23 @@ export function priceFrames(tree, ih) {
     return { ...p, cut: Number.isFinite(next) ? Math.max(next - 8 * p.px, under) : under };
   });
 }
+
+// A reader meeting letters its language has no model for (中文 on a Spanish picture) writes junk such as "$3" and says it
+// is not sure of it (confidence near 0). A money sign counts only in a word the reader is sure of; the words for "free",
+// "price" and the rest count however unsure it is. A price drawn in our own type reads at 80 or more.
+const SURE = 40;
+
+/** priceHits on what tesseract read, from its TSV output. Also returns the text, so a caller can check it was read. */
+export function pictureHits(tsv) {
+  const lines = new Map();
+  for (const row of String(tsv).split('\n')) {
+    const c = row.split('\t');
+    if (c[0] !== '5' || !c[11]?.trim()) continue;
+    const key = c.slice(1, 5).join('.');
+    lines.set(key, [...(lines.get(key) ?? []), { text: c[11].trim(), conf: Number(c[10]) }]);
+  }
+  const join = keep => [...lines.values()].map(w => w.filter(keep).map(x => x.text).join(' ')).join('\n');
+  const text = join(() => true);
+  const hits = [...priceHits(text).filter(h => !/[$€£₩₹¥]/.test(h)), ...priceHits(join(w => w.conf >= SURE))];
+  return { text, hits: [...new Set(hits)] };
+}
