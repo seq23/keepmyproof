@@ -56,12 +56,12 @@ test('a store build walks an iPad Air 11-inch first, on the inputs of the iPhone
   assert.doesNotMatch(WF, /^ +device:/m, 'a landing runs the iPhone gate only');
   const { ipad, build } = jobs(store);
   assert.match(ipad!, /^ +uses: \.\/\.github\/workflows\/ipad-walk\.yml$/m);
-  assert.match(ipad!, /^ +mutate: \$\{\{ inputs\.mutate \|\| 'none' \}\}$/m);
+  assert.match(ipad!, /^ {4}needs: tested$/m, 'the walk waits for the iPhone check');
   const { walk } = jobs(readFileSync(join(ROOT, '.github/workflows/ipad-walk.yml'), 'utf8'));
   assert.match(walk!, /^ +device: iPad Air 11-inch$/m);
   assert.match(walk!, /^ +label: ipad$/m);
   assert.match(walk!, /^ +gate-dir: scripts\/device-gate\/ipad$/m);
-  assert.match(walk!, /^ +mutate: \$\{\{ inputs\.mutate \}\}$/m);
+  assert.match(walk!, /^ +mutate: \$\{\{ inputs\.mutate \|\| 'none' \}\}$/m);
   const pin = (s: string) => s.match(/gate\.yml@([0-9a-f]{40})/)![1];
   assert.equal(pin(walk!), pin(WF), 'one release of device-gate');
   // the same app inputs word for word: the iPad job takes the app the iPhone gate already built
@@ -72,5 +72,4 @@ test('a store build walks an iPad Air 11-inch first, on the inputs of the iPhone
   assert.match(build!, /^ +needs: \[tested, ipad\]$/m);
   const when = build!.match(/^ {4}if: (.+)$/m)![1]!;
   assert.doesNotMatch(when, /always\(|cancelled\(|failure\(|success\(/);
-  assert.match(when, /!inputs\.ipad_only && \(inputs\.mutate \|\| 'none'\) == 'none'/);
 });

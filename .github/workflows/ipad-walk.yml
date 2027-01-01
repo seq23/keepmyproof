@@ -1,8 +1,10 @@
 name: iPad walk
-# The iPad Air 11-inch walk a store build needs (App Review tests on one). Called by ios-store-build.yml only.
+# The iPad Air 11-inch walk a store build needs (App Review tests on one). Called by ios-store-build.yml, and by hand.
+# It uploads nothing and needs no store key.
 # It lives in its own file because it builds the app with the gate switch, which no store build workflow may name.
 on:
   workflow_call:
+  workflow_dispatch:
     inputs:
       mutate:
         description: Break the app on purpose (a mutations/ name, or all)
@@ -31,4 +33,4 @@ jobs:
       gate-dir: scripts/device-gate/ipad
       device: iPad Air 11-inch
       label: ipad
-      mutate: ${{ inputs.mutate }}
+      mutate: ${{ inputs.mutate || 'none' }}
