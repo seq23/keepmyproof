@@ -9,7 +9,7 @@ import { randomBytes } from 'node:crypto';
 import { copy } from '../../src/strings';
 import { phrase } from '../../src/core/crypto';
 import { AppFail, run, TestError, Sim } from './sim';
-import { byId, center, Ui, type El } from './ui';
+import { byId, center, Ui, type El, type Press } from './ui';
 import { waitLines, type Check as SharedCheck, type Ctx as SharedCtx, type Line } from '@seq23/device-gate';
 import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, padded, readBackup } from './backup-tool';
 import { FREE_LIMIT } from '../../src/core/vault';
@@ -438,34 +438,45 @@ function filesDir(c: Ctx): string {
 }
 const tapEl = (c: Ctx, e: El, name: string) => { const p = center(e.box); c.ui.tapPoint(p.x, p.y, name); };
 /** The picker's own-storage row: "On My iPhone", or "On My iPad" (run 53154007658, picker-1-0.txt). */
-const ON_DEVICE = /^on my (iphone|ipad)$/i;
+// With its row highlighted an iPad's reads "• On MyiPad" (run 53164788436, picker-1-1.txt).
+const ON_DEVICE = /^\W*on my\s*(iphone|ipad)$/i;
+/** A press held long enough opens the picker row's menu instead of the row: on an iPad Simulator the 0.15 s rest did
+ *  that (run 53164788436, picker-1-1.png). The first press is the iPhone's; each time a menu is seen the next is other. */
+export const menuUp = (words: { text: string }[]) => words.some(w => /get info|remove from sidebar/i.test(w.text));
+export const pressAfter = (menus: number): Press => menus === 0 ? 'rest' : (['tap', 'short', 'physical'] as const)[(menus - 1) % 3]!;
 const named = (els: El[], words: string[]) => els.find(e => words.includes(e.text) && e.enabled);
 /** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close,
  *  then see in the app's own tree that the app holds the file (`has`). A picker that ignores the tap is closed with its
  *  own Cancel and a new one opened. */
 /** Points from the OCR'd file name up to its thumbnail's centre in the Files grid (402×874 points). */
 const ICON_ABOVE_NAME = 55;
-function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => unknown, what: string) {
+export function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => unknown, what: string) {
   // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
   // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
   // only the Add screen). It is read with OCR on screenshots and tapped by those points.
+  let menus = 0;
+  const press = (x: number, y: number, name: string) => c.ui.touchPoint(x, y, name, pressAfter(menus));
+  /** Closes an open menu with a press on the empty bottom right of the screen, and changes the next press. */
+  const closeMenu = () => { const s = c.ui.tree()[0]!.box; menus++; c.log(`picker: a press opened a menu; now pressing '${pressAfter(menus)}'`); press(Math.round(s.x2 * 0.8), Math.round(s.y2 * 0.85), 'picker-menu-close'); };
   for (let k = 1; k <= 3; k++) {
     c.ui.tap(open);
     let picked = false;
     for (let s = 0; s < 12 && !picked; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-${s}`);
+      if (menuUp(words)) { closeMenu(); continue; }
       const f = fileLabel(words, file);
       const mine = words.find(w => ON_DEVICE.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
       // iOS 26's grid selects a file by its thumbnail, which sits above the name OCR reads (gate run 46200479133:
       // nine taps on the name, none taken). Tap the thumbnail first; the name is tried once more below.
-      if (f) { c.ui.touchPoint(f.x, Math.max(0, f.y - ICON_ABOVE_NAME), 'picker-file-icon'); picked = true; }
-      else if (mine) c.ui.touchPoint(mine.x, mine.y, 'picker-on-my-iphone');
-      else if (browse) c.ui.touchPoint(browse.x, browse.y, 'picker-browse');
+      if (f) { press(f.x, Math.max(0, f.y - ICON_ABOVE_NAME), 'picker-file-icon'); picked = true; }
+      else if (mine) press(mine.x, mine.y, 'picker-on-my-iphone');
+      else if (browse) press(browse.x, browse.y, 'picker-browse');
     }
-    if (!picked) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
-    for (let s = 0; s < 10; s++) {
+    // Once a menu has been seen, a press that changed nothing gets a new picker and the next press.
+    if (!picked && !(menus && k < 3)) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
+    for (let s = 0; picked && s < 10; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
       if (!pickerOpen(words)) {
@@ -473,13 +484,16 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
         if (c.ui.waitFor(has, 60_000, what, false)) return;
         throw new TestError(`the system file picker closed after the tap on ${file}, but the app never showed ${what} (picker-${k}-closed-${s}.png)`);
       }
-      const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
+      // A menu on the file means the press picked nothing: close it and start again in a new picker.
+      if (menuUp(words)) { closeMenu(); break; }
+      const o = words.find(w => /^open$/i.test(w.text)); if (o) press(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
     // An iPad's picker has no Cancel: its sidebar closes with an X.
     const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^(cancel|x)$/i.test(w.text));
-    if (cancel) c.ui.touchPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.touchPoint(308, 110, 'picker-close');
+    if (cancel) press(cancel.x, cancel.y, 'picker-cancel'); else press(308, 110, 'picker-close');
     wait(2000);
+    if (menus) menus++;
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
 }
