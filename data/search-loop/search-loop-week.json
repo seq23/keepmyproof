@@ -3,13 +3,13 @@
   "week": "2026-W53",
   "site": "keepmyproof.com",
   "tier": "own",
-  "generated_at": "2027-01-01T14:14:23.495Z",
+  "generated_at": "2027-01-02T14:12:17.604Z",
   "state": "off",
   "published": 0,
   "indexed": 0,
   "pace": 0,
   "ai_visitors": "not read: this zone's plan has no referrer field, and the Cloudflare Web Analytics beacon is not on the site (not in the home page, no page loads in 7 days): turn on Web Analytics for keepmyproof.com",
-  "ai_bot_hits": 856,
+  "ai_bot_hits": 872,
   "conversions": "not read: no conversion source configured for this site (form fills / checkouts)",
   "wins": 0,
   "undone": 0,
@@ -25,7 +25,6 @@
   "notes": [
     "Search loop is switched off (mode=off)",
     "site config lowers the mode to off",
-    "not read: AI answer misses (Boss OS did not read AI answers in 2026-W52 (status not_read)); could not tell this run",
     "BUILD skipped: mode=off",
     "NAMED NOTE [REFRESH_NOTHING_CHANGED] 2 page(s) due, 1 checked, 0 changed"
   ],
@@ -99,12 +98,21 @@
     "competition": "ok: 15 top-10 read(s) via brave"
   },
   "ai_misses": {
-    "read": "not read: Boss OS did not read AI answers in 2026-W52 (status not_read)",
-    "week": "2026-W52",
-    "misses": 0,
+    "read": "ok",
+    "week": "2026-W53",
+    "misses": 2,
     "strengthened": [],
     "new_candidates": [],
-    "skipped": [],
+    "skipped": [
+      {
+        "id": "8223c02ec09e97355950794e19a7f470890d73fb",
+        "reason": "not an engine page"
+      },
+      {
+        "id": "1f923504bb0b88f7b30cde94bec7d88b4c76174c",
+        "reason": "mode=off does not strengthen pages"
+      }
+    ],
     "rejected": [],
     "could_not_tell": 3
   },
@@ -221,5 +229,5 @@
       }
     ]
   },
-  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/53150219261"
+  "run_url": "https://github.com/seq23/keepmyproof/actions/runs/53308733492"
 }
