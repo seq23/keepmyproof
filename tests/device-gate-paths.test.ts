@@ -49,3 +49,27 @@ test('every file the app build reads is under the device gate\'s build-paths', (
   assert.deepEqual(files.filter(f => !under(f, BUILD_PATHS)), [], 'bundled files outside build-paths');
 });
 
+
+test('a store build walks an iPad Air 11-inch first, on the inputs of the iPhone gate; a landing does not', () => {
+  const store = readFileSync(join(ROOT, '.github/workflows/ios-store-build.yml'), 'utf8');
+  const jobs = (wf: string) => Object.fromEntries(wf.slice(wf.indexOf('\njobs:\n') + 7).split(/\n(?=  [a-z][\w-]*:\n)/).map(j => [j.trim().split(':')[0]!, j]));
+  assert.doesNotMatch(WF, /^ +device:/m, 'a landing runs the iPhone gate only');
+  const { ipad, build } = jobs(store);
+  assert.match(ipad!, /^ +uses: \.\/\.github\/workflows\/ipad-walk\.yml$/m);
+  assert.match(ipad!, /^ {4}needs: tested$/m, 'the walk waits for the iPhone check');
+  const { walk } = jobs(readFileSync(join(ROOT, '.github/workflows/ipad-walk.yml'), 'utf8'));
+  assert.match(walk!, /^ +device: iPad Air 11-inch$/m);
+  assert.match(walk!, /^ +label: ipad$/m);
+  assert.match(walk!, /^ +gate-dir: scripts\/device-gate\/ipad$/m);
+  assert.match(walk!, /^ +mutate: \$\{\{ inputs\.mutate \|\| 'none' \}\}$/m);
+  const pin = (s: string) => s.match(/gate\.yml@([0-9a-f]{40})/)![1];
+  assert.equal(pin(walk!), pin(WF), 'one release of device-gate');
+  // the same app inputs word for word: the iPad job takes the app the iPhone gate already built
+  const inputs = WF.slice(WF.indexOf('      app-name:'), WF.indexOf('      mutate: '));
+  assert.match(inputs, /build-paths: .*[\s\S]*gate-build-env: [\s\S]*verify-builds: /);
+  assert.ok(walk!.includes(inputs), 'the iPad job builds the app as the iPhone gate does');
+  // no status function in the store build's condition: a failed, skipped or cancelled walk stops it
+  assert.match(build!, /^ +needs: \[tested, ipad\]$/m);
+  const when = build!.match(/^ {4}if: (.+)$/m)![1]!;
+  assert.doesNotMatch(when, /always\(|cancelled\(|failure\(|success\(/);
+});

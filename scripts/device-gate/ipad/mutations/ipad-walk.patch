@@ -1,0 +1,16 @@
+# check: ipad-walk
+# breaks: the purchase screen loses Restore purchases
+# expect: Restore purchases
+diff --git a/app/index.tsx b/app/index.tsx
+index e1cfff4..84a2533 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -711,7 +711,7 @@ export default function App() {
+     {products.map(p => <Card key={p.id}><P heading>{t('lifetimePrice',{price:p.price})}</P>
+         <P muted>{t('lifetimeTerms')}</P></Card>)}
+     <P muted>{t('storeConfirm')}</P></>}
+-    {page.restore && btn('restorePurchases',doRun(restorePlus))}{note}
++    {note}
+     {/* Android only (Google Play's reviewer); on iOS and the web ReviewCode renders nothing and has no code in the bundle. */}
+     <ReviewCode eligible={billing.mode === 'sandbox' && !ent.plus} busy={busy} run={job => { void run(job); }} setError={setError}
+       appUserId={() => billing.appUserId()} refresh={() => billing.refresh()} onEntitlement={setEnt} />

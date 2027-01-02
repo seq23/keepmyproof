@@ -1,0 +1,38 @@
+name: iPad walk
+# A walk of the app broken on purpose ends green when it catches the break, so its runs carry another title.
+run-name: ${{ (inputs.mutate || 'none') == 'none' && 'iPad walk' || 'iPad walk, broken app' }}
+# The iPad Air 11-inch walk a store build needs (App Review tests on one). Called by ios-store-build.yml, and by hand.
+# It uploads nothing and needs no store key.
+# It lives in its own file because it builds the app with the gate switch, which no store build workflow may name.
+on:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      mutate:
+        description: Break the app on purpose (a mutations/ name, or all)
+        type: string
+        default: none
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  walk:
+    uses: seq23/device-gate/.github/workflows/gate.yml@7b4faa5a071eceea434db77a702ddeeb9c041d85   # v1.7.0
+    with:
+      app-name: KeepMyProof
+      build-paths: app src modules assets topics.json package-lock.json package.json app.config.ts tsconfig.json
+      gate-build-env: export EXPO_PUBLIC_KMP_GATE=1
+      verify-builds: |
+        for a in apps/*/KeepMyProof.app; do
+          n=$(grep -a -c 'kmp-gate' "$a/main.jsbundle" || true)
+          case "$a" in apps/app/*|apps/mut-*-store/*) [ "$n" = 0 ] || { echo "NAMED STOP [GATE_SEAM_IN_STORE_APP] $a"; exit 1; } ;;
+            *) [ "$n" -gt 0 ] || { echo "NAMED STOP [GATE_SEAM_MISSING] $a"; exit 1; } ;; esac
+          echo "$a: kmp-gate strings $n"
+        done
+      node-version: '24'
+      gate-dir: scripts/device-gate/ipad
+      device: iPad Air 11-inch
+      label: ipad
+      mutate: ${{ inputs.mutate || 'none' }}

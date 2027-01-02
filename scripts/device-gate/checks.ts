@@ -9,7 +9,7 @@ import { randomBytes } from 'node:crypto';
 import { copy } from '../../src/strings';
 import { phrase } from '../../src/core/crypto';
 import { AppFail, run, TestError, Sim } from './sim';
-import { byId, center, Ui, type El } from './ui';
+import { byId, center, Ui, type El, type Press } from './ui';
 import { waitLines, type Check as SharedCheck, type Ctx as SharedCtx, type Line } from '@seq23/device-gate';
 import { againstManifest, bigger, compare, CORRUPTIONS, corrupt, padded, readBackup } from './backup-tool';
 import { FREE_LIMIT } from '../../src/core/vault';
@@ -55,7 +55,7 @@ export function parseCount(text: string): number | null {
   return null;
 }
 const vaultOpen = (els: El[]) => !!byId(els, 'kmp-tabs') || ['folder', 'add', 'detail'].includes(els.find(e => e.id.startsWith('kmp-screen-'))?.id.slice(11) ?? '');
-const onScreen = (els: El[], s: string) => els.some(e => e.id === `kmp-screen-${s}`);
+export const onScreen = (els: El[], s: string) => els.some(e => e.id === `kmp-screen-${s}`);
 
 export function seed(c: Ctx, fx: Fixture) {
   const data = c.sim.container();
@@ -77,7 +77,7 @@ function unlock(c: Ctx, code: string): string {
 }
 function mustUnlock(c: Ctx, code: string) { const r = unlock(c, code); if (r !== 'open') throw new AppFail(`passcode ${code} did not open the vault: "${r}"`); }
 /** Goes to a tab screen (home, backup, settings): Back from a screen without tabs, then the tab. */
-function goTab(c: Ctx, tab: 'home' | 'backup' | 'settings') {
+export function goTab(c: Ctx, tab: 'home' | 'backup' | 'settings') {
   for (let k = 0; k < 5; k++) {
     const els = c.ui.tree();
     if (onScreen(els, tab)) return;
@@ -144,11 +144,11 @@ function mustRefuse(c: Ctx, o: { text: string; words: string; newCode?: string }
   const r = restore(c, o); if (r.outcome !== 'refused') throw new AppFail(`${when}: the app ${r.outcome} it instead of refusing`);
   return r.text;
 }
-function openFolder(c: Ctx, folder: string) {
+export function openFolder(c: Ctx, folder: string) {
   goTab(c, 'home');
   c.ui.tap(`kmp-folder-${folder}`); c.ui.waitFor(els => onScreen(els, 'folder'), 20_000, 'the folder screen');
 }
-const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c, fx); launch(c, 'lock');
+export const newVault = (c: Ctx, fx = c.cur) => { c.sim.freshInstall(c.gateApp); seed(c, fx); launch(c, 'lock');
   if (!existsSync(join(c.sim.gateDir(), 'keychain-done'))) throw new TestError('the gate build did not put the fixture Keychain entries in place (is this the gate build?)');
   mustUnlock(c, fx.m.code); };
 
@@ -167,6 +167,7 @@ const RAW_CHECKS: Record<string, (c: Ctx) => string> = {
     const r = c.ui.settled(els => (onScreen(els, 'plus') && byId(els, 'kmp-heading')?.text === t('limitTitle') && 'refused') || (onScreen(els, 'add') && 'add screen')
       || byId(els, 'kmp-error')?.text, 30_000, 'the 26th add')!;
     if (r !== 'refused') throw new AppFail(`at ${FREE_LIMIT} free items, Add opened "${r}" instead of the Plus page saying the limit`);
+    c.sim.screenshot(join(c.work, 'plus-page.png')); // the paywall as this device draws it, to be looked at
     const banner = c.ui.text('kmp-count');
     if (banner !== t('homeIntro', { n: FREE_LIMIT })) miss(c, `the Plus page's plan line says "${banner}", not "${t('homeIntro', { n: FREE_LIMIT })}"`);
     c.ui.tap('kmp-notNow');
@@ -436,33 +437,46 @@ function filesDir(c: Ctx): string {
   const d = join(g.replace(/^\S+\s+/, '').trim(), 'File Provider Storage'); mkdirSync(d, { recursive: true }); return d;
 }
 const tapEl = (c: Ctx, e: El, name: string) => { const p = center(e.box); c.ui.tapPoint(p.x, p.y, name); };
+/** The picker's own-storage row: "On My iPhone", or "On My iPad" (run 53154007658, picker-1-0.txt). */
+// With its row highlighted an iPad's reads "• On MyiPad" (run 53164788436, picker-1-1.txt).
+const ON_DEVICE = /^\W*on my\s*(iphone|ipad)$/i;
+/** A press held long enough opens the picker row's menu instead of the row: on an iPad Simulator the 0.15 s rest did
+ *  that (run 53164788436, picker-1-1.png). The first press is the iPhone's; each time a menu is seen the next is other. */
+export const menuUp = (words: { text: string }[]) => words.some(w => /get info|remove from sidebar/i.test(w.text));
+export const pressAfter = (menus: number): Press => menus === 0 ? 'rest' : (['tap', 'short', 'physical'] as const)[(menus - 1) % 3]!;
 const named = (els: El[], words: string[]) => els.find(e => words.includes(e.text) && e.enabled);
 /** The real document picker: open it with the app's button, go to On My iPhone, tap the file, see the picker close,
  *  then see in the app's own tree that the app holds the file (`has`). A picker that ignores the tap is closed with its
  *  own Cancel and a new one opened. */
 /** Points from the OCR'd file name up to its thumbnail's centre in the Files grid (402×874 points). */
 const ICON_ABOVE_NAME = 55;
-function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => unknown, what: string) {
+export function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => unknown, what: string) {
   // The picker is drawn by another process (com.apple.DocumentManagerUICore.Service), so AXe's tree of the app never
   // holds it (gate run 46188281479: the picker was open on Recents, final.png/screen.mp4, while every tree read showed
   // only the Add screen). It is read with OCR on screenshots and tapped by those points.
+  let menus = 0;
+  const press = (x: number, y: number, name: string) => c.ui.touchPoint(x, y, name, pressAfter(menus));
+  /** Closes an open menu with a press on the empty bottom right of the screen, and changes the next press. */
+  const closeMenu = () => { const s = c.ui.tree()[0]!.box; menus++; c.log(`picker: a press opened a menu; now pressing '${pressAfter(menus)}'`); press(Math.round(s.x2 * 0.8), Math.round(s.y2 * 0.85), 'picker-menu-close'); };
   for (let k = 1; k <= 3; k++) {
     c.ui.tap(open);
     let picked = false;
     for (let s = 0; s < 12 && !picked; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-${s}`);
+      if (menuUp(words)) { closeMenu(); continue; }
       const f = fileLabel(words, file);
-      const mine = words.find(w => /^on my iphone$/i.test(w.text));
+      const mine = words.find(w => ON_DEVICE.test(w.text));
       const browse = words.find(w => /^browse$/i.test(w.text));
       // iOS 26's grid selects a file by its thumbnail, which sits above the name OCR reads (gate run 46200479133:
       // nine taps on the name, none taken). Tap the thumbnail first; the name is tried once more below.
-      if (f) { c.ui.touchPoint(f.x, Math.max(0, f.y - ICON_ABOVE_NAME), 'picker-file-icon'); picked = true; }
-      else if (mine) c.ui.touchPoint(mine.x, mine.y, 'picker-on-my-iphone');
-      else if (browse) c.ui.touchPoint(browse.x, browse.y, 'picker-browse');
+      if (f) { press(f.x, Math.max(0, f.y - ICON_ABOVE_NAME), 'picker-file-icon'); picked = true; }
+      else if (mine) press(mine.x, mine.y, 'picker-on-my-iphone');
+      else if (browse) press(browse.x, browse.y, 'picker-browse');
     }
-    if (!picked) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
-    for (let s = 0; s < 10; s++) {
+    // Once a menu has been seen, a press that changed nothing gets a new picker and the next press.
+    if (!picked && !(menus && k < 3)) throw new TestError(`${file} is not in Files › On My iPhone (read with OCR, picker-${k}-*.txt)`);
+    for (let s = 0; picked && s < 10; s++) {
       wait(1500);
       const words = screenWords(c, `picker-${k}-closed-${s}`);
       if (!pickerOpen(words)) {
@@ -470,12 +484,16 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
         if (c.ui.waitFor(has, 60_000, what, false)) return;
         throw new TestError(`the system file picker closed after the tap on ${file}, but the app never showed ${what} (picker-${k}-closed-${s}.png)`);
       }
-      const o = words.find(w => /^open$/i.test(w.text)); if (o) c.ui.touchPoint(o.x, o.y, 'picker-open');
+      // A menu on the file means the press picked nothing: close it and start again in a new picker.
+      if (menuUp(words)) { closeMenu(); break; }
+      const o = words.find(w => /^open$/i.test(w.text)); if (o) press(o.x, o.y, 'picker-open');
     }
     c.log(`picker attempt ${k}: the picker did not take the tap; cancelled`);
-    const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^cancel$/i.test(w.text));
-    if (cancel) c.ui.touchPoint(cancel.x, cancel.y, 'picker-cancel'); else c.ui.touchPoint(308, 110, 'picker-close');
+    // An iPad's picker has no Cancel: its sidebar closes with an X.
+    const cancel = screenWords(c, `picker-${k}-cancel`).find(w => /^(cancel|x)$/i.test(w.text));
+    if (cancel) press(cancel.x, cancel.y, 'picker-cancel'); else press(308, 110, 'picker-close');
     wait(2000);
+    if (menus) menus++;
   }
   throw new TestError(`the system file picker did not take the tap on ${file} in 3 fresh pickers`);
 }
@@ -484,7 +502,7 @@ function pickInPicker(c: Ctx, open: string, file: string, has: (els: El[]) => un
  *  picker-1-closed-0.txt: "gate-smoke-paper.pdf" on the Add screen after the first tap was taken), which read as
  *  "picker still open" and failed a pick that had worked. */
 export function pickerOpen(words: { text: string }[]): boolean {
-  return words.some(w => /^(browse|recents|shared|on my iphone)$/i.test(w.text));
+  return words.some(w => ON_DEVICE.test(w.text) || /^(browse|recents|shared)$/i.test(w.text));
 }
 /** A file's label in the picker, read with OCR. The icon grid wraps a long name under its icon (gate run 46191723448:
  *  "gate-smoke-" on one line and "paper" on the next), so a line is joined with the one straight below it before the
@@ -507,7 +525,9 @@ export function screenWords(c: Ctx, name: string): { text: string; x: number; y:
   const r = run(c.ocr, ['--boxes', png], { timeout: 60_000 });
   writeFileSync(join(c.work, `${name}.txt`), r.out);
   const px = pngSize(png);
-  return parseBoxes(r.out, px.w / 3, px.h / 3);
+  // An iPhone draws 3 pixels to the point, an iPad 2: a fixed 3 put every iPad tap at two thirds of the way.
+  const scale = c.sim.screenScale();
+  return parseBoxes(r.out, px.w / scale, px.h / scale);
 }
 /** OCR's "x y w h<TAB>text" lines (fractions from the top-left) to centres in points on a w × h screen. */
 export function parseBoxes(out: string, w: number, h: number): { text: string; x: number; y: number }[] {
@@ -583,34 +603,32 @@ function ensureCurFixture(work: string): Fixture {
   return { dir, m: JSON.parse(readFileSync(manifestPath, 'utf8')) as Manifest };
 }
 
-/** Shared-harness adapter: wraps each KeepMyProof check for @seq23/device-gate v1.1.0. */
-export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(
-  Object.entries(RAW_CHECKS).map(([name, fn]) => [
-    name,
-    {
-      min: 1,
-      run: (shared: SharedCtx) => {
-        const kmpSim = new Sim(shared.sim.udid, shared.log);
-        const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
-        const old: Fixture = { dir: OLD_FIXTURE_DIR, m: JSON.parse(readFileSync(join(OLD_FIXTURE_DIR, 'manifest.json'), 'utf8')) as Manifest };
-        const cur = ensureCurFixture(shared.work);
-        const kmpCtx: Ctx = {
-          sim: kmpSim,
-          ui: kmpUi,
-          gateApp: shared.gateApp,
-          storeApp: shared.storeApp,
-          work: shared.work,
-          cur,
-          old,
-          log: shared.log,
-          ocr: shared.ocr,
-          misses: shared.misses,
-          shared,
-        };
-        const out = fn(kmpCtx);
-        shared.ui.steps = Math.max(shared.ui.steps, 1);
-        return out;
-      },
-    },
-  ]),
-);
+/** Shared-harness adapter: a KeepMyProof check as a @seq23/device-gate check. The iPad walk (ipad/checks.ts) uses it too. */
+export const adapt = (fn: (c: Ctx) => string, min = 1): SharedCheck => ({
+  min,
+  run: (shared: SharedCtx) => {
+    const kmpSim = new Sim(shared.sim.udid, shared.log);
+    const kmpUi = new Ui(kmpSim, join(shared.work, 'flows'), shared.log);
+    const old: Fixture = { dir: OLD_FIXTURE_DIR, m: JSON.parse(readFileSync(join(OLD_FIXTURE_DIR, 'manifest.json'), 'utf8')) as Manifest };
+    const cur = ensureCurFixture(shared.work);
+    const kmpCtx: Ctx = {
+      sim: kmpSim,
+      ui: kmpUi,
+      gateApp: shared.gateApp,
+      storeApp: shared.storeApp,
+      work: shared.work,
+      cur,
+      old,
+      log: shared.log,
+      ocr: shared.ocr,
+      misses: shared.misses,
+      shared,
+    };
+    const out = fn(kmpCtx);
+    shared.ui.steps += kmpUi.steps;
+    // A check given a real floor is held to the fingers it used; the others (some only read files) keep a floor of 1.
+    if (min === 1) shared.ui.steps = Math.max(shared.ui.steps, 1);
+    return out;
+  },
+});
+export const CHECKS: Record<string, SharedCheck> = Object.fromEntries(Object.entries(RAW_CHECKS).map(([name, fn]) => [name, adapt(fn)]));

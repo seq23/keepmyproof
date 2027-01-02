@@ -69,6 +69,15 @@ const overlaps = (a: Box, b: Box) => Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1)
 
 /** The words a try ends with when AXe cannot see the screen; gate.ts reboots the Simulator before the next try. */
 export const BLIND = 'AXe saw nothing on screen';
+/** The four ways AXe can press a point. 'rest' is the iPhone's; the others are for a Simulator that read it as a long
+ *  press (see pickInPicker in checks.ts). */
+export type Press = 'rest' | 'short' | 'physical' | 'tap';
+export const pressArgs = (x: number, y: number, press: Press): string[] => {
+  const at = ['-x', String(x), '-y', String(y)];
+  if (press === 'tap') return ['tap', ...at];
+  if (press === 'physical') return ['tap', ...at, '--tap-style', 'physical'];
+  return ['touch', ...at, '--down', '--up', '--delay', press === 'short' ? '0.05' : '0.15'];
+};
 export class Ui {
   static blankMs = 20_000;
   constructor(private sim: Sim, private dir: string, private log: (s: string) => void) { mkdirSync(dir, { recursive: true }); }
@@ -87,7 +96,10 @@ export class Ui {
   private act(name: string, args: string[]) {
     const r = this.axe(args);
     if (r.status !== 0) throw new TestError(`${name} failed (${r.status}): ${(r.err || r.out).trim().slice(-300)}`);
+    this.steps++;
   }
+  /** Finger actions (taps, typing, swipes) that reached the simulator. */
+  steps = 0;
   last = '';
   saveTree(file: string) { try { this.tree(); } catch { /* keep the last one read */ } writeFileSync(file, this.last || '{}'); }
   tapPoint(x: number, y: number, name = 'tap') { this.act(name, ['tap', '-x', String(x), '-y', String(y)]); this.settle(); }
@@ -95,7 +107,7 @@ export class Ui {
    *  ignore AXe's simulator tap (gate run 46194572011) and its instant physical tap too: in gate run 46197309987 the
    *  touch server delivered every down and up to com.apple.DocumentManager.Service, yet neither a file nor the close
    *  button was taken. A real tap rests about a tenth of a second; this one rests 0.15 s before it lifts. */
-  touchPoint(x: number, y: number, name = 'touch') { this.act(name, ['touch', '-x', String(x), '-y', String(y), '--down', '--up', '--delay', '0.15']); this.settle(); }
+  touchPoint(x: number, y: number, name = 'touch', press: Press = 'rest') { this.act(name, pressArgs(x, y, press)); this.settle(); }
   /** A short pause for the tap's animation (screen change, keyboard) before the next read. */
   private settle(ms = 700) { Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms); }
   private swipe(view: Box, dy: number) {

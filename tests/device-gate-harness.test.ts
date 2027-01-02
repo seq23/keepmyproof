@@ -3,8 +3,12 @@
 // never did the wrong thing.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BLIND, byId, clear, elements, keyboard, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
-import { fileLabel, parseBoxes, parseCount, pickerOpen, ratingSheet } from '../scripts/device-gate/checks';
+import { BLIND, byId, clear, elements, keyboard, pressArgs, Ui, type AxNode, type El } from '../scripts/device-gate/ui';
+import { chmodSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileLabel, menuUp, parseBoxes, parseCount, pickerOpen, pickInPicker, pressAfter, ratingSheet, screenWords } from '../scripts/device-gate/checks';
+import { Sim } from '../scripts/device-gate/sim';
 import { ocrLines } from '@seq23/device-gate';
 import { attempt, caught, decide, type Attempt } from '@seq23/device-gate';
 import { copy } from '../src/strings';
@@ -200,4 +204,78 @@ test('iOS\'s rating sheet is found by its title and its Not Now, and its Not Now
   assert.equal(ratingSheet(ocrLines('0.4 0.9 0.2 0.02\tNot now\n0.4 0.95 0.2 0.02\tNot Now', 402, 874)), undefined);
   // The folder with the sheet gone: nothing to close.
   assert.equal(ratingSheet(ocrLines(RATING_OCR.split('\n').filter(l => !/Enjoying|Tap a star|Not Now/.test(l)).join('\n'), 402, 874)), undefined);
+});
+
+test('on an iPad the picker is seen and a tap lands at its own 2 pixels to the point', () => {
+  // The picker's sidebar as OCR read it on an iPad Air 11-inch (run 53154007658, picker-1-0.txt).
+  assert.equal(pickerOpen([{ text: 'On My iPad' }]), true);
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-scale-'));
+  const ocr = join(dir, 'ocr');
+  writeFileSync(ocr, "#!/bin/sh\nprintf '0.4000 0.5000 0.2000 0.0000\\tCancel\\n'\n"); chmodSync(ocr, 0o755);
+  const png = Buffer.alloc(24); png.writeUInt32BE(1640, 16); png.writeUInt32BE(2360, 20);
+  const sim = { screenshot: (f: string) => writeFileSync(f, png), screenScale: () => 2 };
+  assert.deepEqual(screenWords({ work: dir, ocr, sim } as never, 'shot'), [{ text: 'Cancel', x: 410, y: 590 }]);
+});
+
+test('an iPad\'s Touch ID gets a finger, and an unread screen scale is never a guess', () => {
+  const calls: string[] = [];
+  const sim = new Sim('udid');
+  let scale = '2.000000\n';
+  sim.simctl = (args: string[]) => { calls.push(args.join(' ')); return { status: 0, out: scale, err: '' }; };
+  sim.face(true);
+  assert.ok(calls.includes('spawn udid notifyutil -p com.apple.BiometricKit_Sim.fingerTouch.match'), calls.join('\n'));
+  assert.ok(calls.includes('spawn udid notifyutil -p com.apple.BiometricKit_Sim.pearl.match'), calls.join('\n'));
+  assert.equal(sim.screenScale(), 2);
+  scale = '\n';
+  assert.throws(() => sim.screenScale(), /no screen scale/);
+});
+
+// The iPad picker as OCR read it after a press that was held too long (run 53164788436, picker-1-1.txt): the row's menu
+// is up and the row reads "• On MyiPad". Only a press other than the 0.15 s rest is taken as a press.
+test('a picker press read as a long press: the menu is closed and the next press is a different one', () => {
+  const menu = ['• On MyiPad', 'Get Info', 'XRemove from Sidebar'];
+  assert.equal(menuUp(menu.map(text => ({ text }))), true);
+  assert.equal(menuUp([{ text: 'On My iPad' }]), false);
+  assert.equal(pickerOpen([{ text: '• On MyiPad' }]), true);
+  const dir = mkdtempSync(join(tmpdir(), 'kmp-menu-'));
+  const screen = join(dir, 'screen');
+  const ocr = join(dir, 'ocr');
+  writeFileSync(ocr, `#!/bin/sh\ncat ${screen}\n`); chmodSync(ocr, 0o755);
+  const line = (text: string, x: number, y: number) => `${x} ${y} 0.0000 0.0000\t${text}\n`;
+  const show = (state: string) => writeFileSync(screen, state === 'menu' ? line('Get Info', 0.1, 0.3)
+    : state === 'sidebar' ? line('On My iPad', 0.15, 0.27)
+    : state === 'folder' ? line('On My iPad', 0.15, 0.27) + line('gate-smoke-paper', 0.5, 0.2)
+    : line('Add', 0.5, 0.1));
+  const png = Buffer.alloc(24); png.writeUInt32BE(1640, 16); png.writeUInt32BE(2360, 20);
+  let state = 'sidebar', ignored = ''; const presses: string[] = [];
+  const ui = {
+    tap: () => { state = 'sidebar'; show(state); },
+    tree: () => [{ box: { x1: 0, y1: 0, x2: 820, y2: 1180 } }],
+    touchPoint: (_x: number, _y: number, name: string, how: string) => {
+      presses.push(`${name}:${how}`);
+      if (name === 'picker-menu-close') state = 'sidebar';
+      else if (how === 'rest') state = 'menu';
+      else if (how === ignored) return;
+      else if (name === 'picker-on-my-iphone') state = 'folder';
+      else if (name === 'picker-file-icon') state = 'app';
+      show(state);
+    },
+    waitFor: () => true,
+  };
+  const sim = { screenshot: (f: string) => writeFileSync(f, png), screenScale: () => 2 };
+  const pick = () => pickInPicker({ work: dir, ocr, sim, ui, log: () => {} } as never, 'kmp-pick', 'gate-smoke-paper', () => true, 'the paper');
+  pick();
+  assert.deepEqual(presses, ['picker-on-my-iphone:rest', 'picker-menu-close:tap', 'picker-on-my-iphone:tap', 'picker-file-icon:tap']);
+  // Where the plain tap is ignored, the next picker presses another way.
+  ignored = 'tap'; presses.length = 0;
+  pick();
+  assert.equal(presses.at(-1), 'picker-file-icon:short', presses.join(' '));
+});
+
+test('each way of pressing is its own AXe command, and the iPhone press is unchanged', () => {
+  assert.deepEqual(pressArgs(1, 2, 'rest'), ['touch', '-x', '1', '-y', '2', '--down', '--up', '--delay', '0.15']);
+  assert.deepEqual(pressArgs(1, 2, 'short'), ['touch', '-x', '1', '-y', '2', '--down', '--up', '--delay', '0.05']);
+  assert.deepEqual(pressArgs(1, 2, 'physical'), ['tap', '-x', '1', '-y', '2', '--tap-style', 'physical']);
+  assert.deepEqual(pressArgs(1, 2, 'tap'), ['tap', '-x', '1', '-y', '2']);
+  assert.deepEqual([0, 1, 2, 3, 4].map(pressAfter), ['rest', 'tap', 'short', 'physical', 'tap']);
 });

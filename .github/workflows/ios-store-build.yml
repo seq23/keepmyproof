@@ -5,6 +5,8 @@ name: iOS store build
 # (scripts/store/asc-build-check.mjs). It never creates a store version or sends anything to App Review:
 # that is the owner's step. The .ipa is never kept as a run artifact (the repo is public), and the App Store
 # Connect key file is deleted in every case. Same shape as dream-wedding-builder's ios-store-build.yml (#301).
+# A store build first walks the app on an iPad Air 11-inch (App Review tests on one); no iPad pass, no upload.
+# Ordinary landings run the iPhone test only (device-gate.yml). The iPad walk alone, by hand: the "iPad walk" workflow.
 on:
   workflow_dispatch:
 
@@ -26,8 +28,16 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash scripts/store-gate.sh
-  build:
+  ipad:
     needs: tested
+    if: github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      actions: read
+    uses: ./.github/workflows/ipad-walk.yml
+  build:
+    needs: [tested, ipad]
+    # The iPad walk must have passed on this commit.
     if: github.ref == 'refs/heads/main'
     environment: reviewed-main
     runs-on: macos-26
