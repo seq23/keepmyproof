@@ -168,7 +168,7 @@ export const ALT = {
     storeChecked: (a, d) => `From ${a.name}'s App Store listing, read on ${d}. Prices change; check the listing.`, storeSource: 'App Store listing',
     counted: {
       // `code` = the page also answers the promo code question (promo.<slug>.section), so its title may ask it.
-      title: (a, x, price, code) => (code ? [`${a.name} promo code or alternative? $${price} once`]
+      title: (a, x, price, code) => (code ? [`${a.name} promo code or alternative? $${price} once`, `${a.name} promo code or alternative?`]
         : [...(x.per === 'year' ? [`${a.name} alternative: $${price} once vs ${usd(x.usd)} a year`] : [`${a.name} alternative: $${price} once vs ${usd(x.usd)} a month`]), `${a.name} alternative: $${price} once`]),
       h1: (a, x, price) => (x.per === 'month'
         ? `KeepMyProof: $${price} once vs ${usd(x.usd)} every month for ${a.name}${x.plan ? ` ${x.plan}` : ''}`
