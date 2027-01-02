@@ -1353,6 +1353,24 @@ export const strings = {
     "完成 ›",
     "완료 ›"
   ],
+  "friendTitle": [
+    "Know someone who needs this?",
+    "¿Conoce a alguien a quien le sirva?",
+    "身边有人需要它吗？",
+    "필요한 분이 주변에 있나요?"
+  ],
+  "friendShare": [
+    "Tell a friend ›",
+    "Contarle a alguien ›",
+    "告诉朋友 ›",
+    "친구에게 알리기 ›"
+  ],
+  "friendMessage": [
+    "KeepMyProof keeps photos, papers and dated notes locked on your own phone. No account needed.",
+    "KeepMyProof guarda fotos, papeles y notas con fecha bajo llave en su propio teléfono. Sin crear una cuenta.",
+    "KeepMyProof 把照片、文件和带日期的记录锁在您自己的手机里，无需注册账号。",
+    "KeepMyProof은 사진, 서류, 날짜가 적힌 기록을 내 휴대폰에 잠가 보관합니다. 계정이 필요 없습니다."
+  ],
   "heardSettings": [
     "How you found us",
     "Cómo nos encontró",

@@ -34,6 +34,7 @@ import { Button, Card, Field, LangContext, P, Theme, Words, bodyFont, flushField
 // (scripts/bundle-scan.mjs proves it on the exported iOS bundle; the release gate refuses a store build with it set).
 const preview: typeof import('../src/preview') | null = process.env.EXPO_PUBLIC_KMP_PREVIEW === '1' ? require('../src/preview') : null;
 import { Glyph, folderGlyph, type GlyphName } from '../src/icons';
+import { friendMessage } from '../src/core/tellFriend';
 import { HEARD, readHeard, saveHeard, sendHeard, type Heard, type HeardAnswer } from '../src/core/heard';
 import { backupDestinationKey, noPurchaseKey, storeName as storeFor } from '../src/core/store';
 const HEARD_KEY: Record<Heard, StringKey> = { google:'heardGoogle', ai:'heardAi', store:'heardStore', advocate:'heardAdvocate', friend:'heardFriend', social:'heardSocial', other:'heardOther' };
@@ -662,6 +663,9 @@ export default function App() {
       <Switch accessibilityLabel={folderName(f.id)} value={!state.hidden.includes(f.id)} disabled={busy} onValueChange={on => void run(async () => vault.hide(f.id, !on))} /></View>)}</Card>
     <Card><P>{t('heardSettings')}</P><P muted>{heard && heard !== 'skip' ? t(HEARD_KEY[heard], { store: storeName }) : t('heardNone')}</P>
       <Button quiet title={t('heardChange')} onPress={() => { setHeardFrom('settings'); navigate('heard'); }} disabled={busy} /></Card>
+    {/* The phone's own share sheet, opened by a tap only: one line and the plain site address (src/core/tellFriend.ts). */}
+    <Card><P>{t('friendTitle')}</P><Button quiet id="kmp-friend" title={t('friendShare')} disabled={busy}
+      onPress={() => void Share.share({ message: friendMessage(lang) }).catch(() => {})} /></Card>
     {btn('ownFolder', () => ent.plus ? navigate('custom'):navigate('plus'))}{planCard(!ent.plus)}
     {btn('restorePurchases', doRun(restorePlus))}{note}{legal}
     <Button quiet title={t('disclaimer')} onPress={() => void Linking.openURL(disclaimerUrl)} />{btn('lockNow', lock,true)}
